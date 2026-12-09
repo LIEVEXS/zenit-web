@@ -1,0 +1,17 @@
+---
+// Detalles con icono (como en la web antigua): zona, metros, dormitorios y baños.
+import Icon from './Icon.astro';
+import type { Lang, Propiedad } from '../lib/types';
+import { lugar, num, t } from '../lib/i18n';
+interface Props { lang: Lang; p: Propiedad; conLugar?: boolean }
+const { lang, p, conLugar = true } = Astro.props;
+const items: { i: string; v: string; title: string }[] = [];
+if (conLugar) items.push({ i: 'pin', v: lugar(p), title: t(lang, 'l_of') });
+if (p.superficie) items.push({ i: 'ruler', v: `${num(p.superficie)} m²`, title: t(lang, 'superficie') });
+else if (p.superficieParcela) items.push({ i: 'plot', v: `${num(p.superficieParcela)} m²`, title: t(lang, 'parcela') });
+if (p.dormitorios) items.push({ i: 'bed', v: String(p.dormitorios), title: t(lang, p.tipo === 'negocio' ? 'hab' : 'dormitorios') });
+if (p.banos) items.push({ i: 'bath', v: String(p.banos), title: t(lang, 'banos_l') });
+---
+{items.length > 0 && (
+  <ul class="dets">{items.map((x) => <li title={x.title}><Icon name={x.i} size={16} /><span>{x.v}</span></li>)}</ul>
+)}

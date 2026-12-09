@@ -1,6 +1,9 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Booking from '../../../components/Booking.astro';
+import Caracteristicas from '../../../components/Caracteristicas.astro';
+import Mapa from '../../../components/Mapa.astro';
+import Icon from '../../../components/Icon.astro';
 import { LANGS, TIPO_SLUG, type Lang, type Propiedad } from '../../../lib/types';
 import { getContenido } from '../../../lib/cms';
 import { href, hrefTipo, lugar, mailProp, ml, mlList, precio, specs, t, tags, waProp, waSeguroProp, waShare, fmt } from '../../../lib/i18n';
@@ -17,6 +20,7 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const url = site + Astro.url.pathname;
 const titulo = ml(p.titulo, lang), gancho = ml(p.gancho, lang) || titulo, lead = ml(p.entradilla, lang);
 const best = mlList(p.lomejor, lang), desc = mlList(p.descripcion, lang), tg = tags(p, lang), sp = specs(p, lang);
+const spIcons = [p.superficie && 'ruler', p.dormitorios && 'bed', p.banos && 'bath'].filter(Boolean) as string[];
 const vendido = p.estado === 'vendido';
 const cta: Record<string, Record<string, string>> = {
   es: { piso: 'Las buenas viviendas en Sanxenxo no esperan al verano. Reserva tu visita hoy.', casa: 'Ven a verla con calma. Reserva tu visita y te acompañamos.', local: 'Cuéntanos tu negocio y te decimos si este local encaja. Pide una visita.', negocio: 'Pide más información y una visita privada.', solar: 'Te explicamos qué se puede construir. Pide una visita al terreno.' },
@@ -56,12 +60,15 @@ const metaDesc = `${precio(p.precio, lang)} · ${lugar(p)}${sp.length ? ' · ' +
       <div class={`pr${vendido ? ' sold' : ''}`}>{vendido ? t(lang, 'vendido') : precio(p.precio, lang)}</div>
       <h1>{gancho}</h1>
       <p class="sub">{titulo}</p>
-      {sp.length > 0 && <div class="specs">{sp.map((s) => <div><b>{s.v}</b><span>{s.u}</span></div>)}</div>}
+      {sp.length > 0 && <div class="specs">{sp.map((s, i) => <div><Icon name={spIcons[i] ?? 'check'} size={22} /><b>{s.v}</b><span>{s.u}</span></div>)}</div>}
       {!vendido && <Booking lang={lang} p={p} ajustes={aj} url={url} />}
       {lead && <p class="lead2">{lead}</p>}
       {best.length > 0 && <ul class="best">{best.map((b) => <li>{b}</li>)}</ul>}
       {desc.length > 0 && <><h2 class="deth">{t(lang, 'det_h')}</h2><div class="desc">{desc.map((x) => <p>{x}</p>)}</div></>}
-      {tg.length > 0 && <div class="tags">{tg.map((x) => <span>{x}</span>)}</div>}
+      <Caracteristicas lang={lang} p={p} />
+      {p.tipoNegocio && <div class="tags"><span>{p.tipoNegocio}</span></div>}
+      <h2 class="deth" style="margin-top:26px">{t(lang, 'zona_aprox')}</h2>
+      <Mapa lang={lang} props={[p]} alto="260px" modo="ficha" />
       {p.energia?.consumo && <p class="small">{fmt(t(lang, 'energia'), { c: p.energia.consumo, e: p.energia.emisiones ?? '' })}</p>}
       {!vendido && <p class="ctal">{cta[lang]?.[p.tipo] ?? cta.es[p.tipo]}</p>}
       {!vendido && conSeguro && (

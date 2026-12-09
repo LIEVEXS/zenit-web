@@ -1,0 +1,39 @@
+---
+// "Casillitas" de características, como en la web antigua: cada característica en su recuadro con icono y Sí / No.
+import Icon from './Icon.astro';
+import type { Lang, Propiedad } from '../lib/types';
+import { CAR, ml, num, t } from '../lib/i18n';
+interface Props { lang: Lang; p: Propiedad }
+const { lang, p } = Astro.props;
+
+// Las mismas casillas que enseñaba la web antigua para cada tipo.
+const BASE: Record<string, string[]> = {
+  piso: ['garaje', 'terraza', 'amueblado', 'vistas', 'piscina', 'primeraLinea'],
+  casa: ['garaje', 'terraza', 'amueblado', 'vistas', 'piscina', 'primeraLinea'],
+  local: ['garaje', 'terraza', 'amueblado', 'vistas', 'admiteAnimales', 'licenciaTuristica'],
+  solar: ['vistas', 'primeraLinea'],
+  negocio: ['garaje', 'terraza', 'almacen', 'luminoso', 'exterior', 'aireAcondicionado', 'acondicionado', 'accesible', 'salidaHumos'],
+};
+const tiene = new Set(p.caracteristicas);
+const lista = [...(BASE[p.tipo] ?? BASE.piso)];
+for (const k of p.caracteristicas) if (!lista.includes(k) && CAR[k]) lista.push(k);
+
+const datos: { i: string; n: string; v: string }[] = [{ i: 'ref', n: t(lang, 'referencia'), v: p.ref }];
+if (p.superficie) datos.push({ i: 'ruler', n: t(lang, 'superficie'), v: `${num(p.superficie)} m²` });
+if (p.superficieParcela) datos.push({ i: 'plot', n: t(lang, 'parcela'), v: `${num(p.superficieParcela)} m²` });
+if (p.dormitorios) datos.push({ i: 'bed', n: t(lang, p.tipo === 'negocio' ? 'hab' : 'dormitorios'), v: String(p.dormitorios) });
+if (p.banos) datos.push({ i: 'bath', n: t(lang, 'banos_l'), v: String(p.banos) });
+---
+<section class="caract" aria-label={t(lang, 'caract_h')}>
+  <h2 class="deth">{t(lang, 'caract_h')}</h2>
+  <ul class="casillas">
+    {datos.map((d) => <li class="dato"><Icon name={d.i} /><span class="n">{d.n}</span><b>{d.v}</b></li>)}
+    {lista.map((k) => (
+      <li class={tiene.has(k) ? 'si' : 'no'}>
+        <Icon name={k} />
+        <span class="n">{ml(CAR[k], lang)}</span>
+        <b><Icon name={tiene.has(k) ? 'check' : 'x'} size={14} />{t(lang, tiene.has(k) ? 'si' : 'no')}</b>
+      </li>
+    ))}
+  </ul>
+</section>

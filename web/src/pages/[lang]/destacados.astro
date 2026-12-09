@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import PropCard from '../../components/PropCard.astro';
+import { LANGS, type Lang } from '../../lib/types';
+import { getContenido, enVenta } from '../../lib/cms';
+import { href, hrefProp, ml, t } from '../../lib/i18n';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const c = await getContenido();
+// Todas las marcadas como destacadas en el panel (sin límite), en su orden; si no hay ninguna, las más caras.
+const venta = enVenta(c);
+const marcadas = venta.filter((p) => p.destacado);
+const lista = marcadas.length ? marcadas : venta.slice(0, 9);
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: t(lang, 'dest_h'), numberOfItems: lista.length,
+  itemListElement: lista.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: site + hrefProp(lang, p), name: ml(p.gancho, lang) || ml(p.titulo, lang) })) }];
+---
+<Base lang={lang} title={`${t(lang, 'dest_h')} · Inmobiliaria Zenit Sanxenxo`} description={t(lang, 'dest_lead')} ld={ld} activo="destacados">
+  <section id="destacados"><div class="wrap">
+    <div class="eyebrow">{t(lang, 'destacados')}</div>
+    <h1 class="pg">{t(lang, 'dest_h')}</h1>
+    <p class="lead">{t(lang, 'dest_lead')}</p>
+    <div class="cards">{lista.map((p) => <PropCard lang={lang} p={p} />)}</div>
+    <div class="ctas"><a class="btn" href={href(lang, 'comprar')}>{t(lang, 'ver_todas')} ({venta.length})</a><a class="btn ghost" href={href(lang, 'mapa')}>{t(lang, 'ver_mapa')}</a></div>
+  </div></section>
+</Base>

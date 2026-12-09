@@ -6,6 +6,7 @@ import semillaProps from '../data/seed/propiedades.json';
 import semillaArts from '../data/seed/articulos.json';
 import semillaSegs from '../data/seed/seguros.json';
 import semillaAjustes from '../data/seed/ajustes.json';
+import { coordsAprox } from './geo';
 
 const PROJECT = import.meta.env.SANITY_PROJECT_ID as string | undefined;
 const DATASET = (import.meta.env.SANITY_DATASET as string | undefined) || 'production';
@@ -26,6 +27,7 @@ function desdeSemilla(): Contenido {
   const propiedades: Propiedad[] = (semillaProps as any[]).map((p) => ({
     ...p,
     fotos: (p.fotos as { n: number; w: number; h: number }[]).map((f) => fotoLocal(p.ref, f.n, f.w, f.h)),
+    coords: coordsAprox(p),
   }));
   const byRef = Object.fromEntries(propiedades.map((p) => [p.ref, p]));
   const seguros: Seguro[] = (semillaSegs as any[]).map((s) => ({
@@ -53,7 +55,7 @@ async function desdeSanity(): Promise<Contenido> {
   const q = `{
     "propiedades": *[_type == "propiedad" && !(_id in path("drafts.**"))] | order(orden asc, fechaPublicacion desc) {
       ref, tipo, operacion, estado, destacado, orden, titulo, gancho, entradilla, lomejor, descripcion, lugar, municipio, provincia,
-      precio, superficie, superficieParcela, dormitorios, banos, caracteristicas, tipoNegocio, energia, urlAnterior, fechaPublicacion,
+      precio, superficie, superficieParcela, dormitorios, banos, caracteristicas, tipoNegocio, energia, urlAnterior, fechaPublicacion, ubicacion,
       "fotos": fotos[]{ ..., asset->{ _id, url, metadata { dimensions } } }
     },
     "articulos": *[_type == "articulo" && !(_id in path("drafts.**"))] | order(fecha desc) {
@@ -91,6 +93,8 @@ async function desdeSanity(): Promise<Contenido> {
     descripcion: splitText(p.descripcion),
     fotos: (p.fotos ?? []).map(foto).filter(Boolean),
     fechaPublicacion: p.fechaPublicacion ?? '',
+    ubicacion: p.ubicacion ?? null,
+    coords: coordsAprox({ ref: p.ref, lugar: p.lugar, municipio: p.municipio, ubicacion: p.ubicacion ?? null }),
   }));
   const articulos: Articulo[] = (r.articulos ?? []).map((a: any) => ({ ...a, cuerpo: splitText(a.cuerpo), portada: foto(a.portada) }));
   const seguros: Seguro[] = (r.seguros ?? []).map((s: any) => ({ ...s, foto: foto(s.foto) }));

@@ -44,6 +44,10 @@ export interface Propiedad {
   fotos: Foto[];
   urlAnterior?: string | null;
   fechaPublicacion: string;
+  /** Ubicación exacta opcional que se pone en el panel; nunca se publica tal cual. */
+  ubicacion?: { lat: number; lng: number } | null;
+  /** Punto APROXIMADO para el mapa (zona o calle, desplazado unos cientos de metros). */
+  coords: [number, number] | null;
 }
 
 export interface Articulo {

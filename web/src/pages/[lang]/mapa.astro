@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import Mapa from '../../components/Mapa.astro';
+import PropRow from '../../components/PropRow.astro';
+import { LANGS, type Lang } from '../../lib/types';
+import { getContenido, enVenta } from '../../lib/cms';
+import { href, t } from '../../lib/i18n';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const c = await getContenido();
+const venta = enVenta(c);
+---
+<Base lang={lang} title={`${t(lang, 'mapa_h')} · Inmobiliaria Zenit Sanxenxo`} description={t(lang, 'mapa_lead')} activo="mapa">
+  <section class="tight"><div class="wrap">
+    <div class="eyebrow">{t(lang, 'mapa')}</div>
+    <h1 class="pg">{t(lang, 'mapa_h')}</h1>
+    <p class="lead">{t(lang, 'mapa_lead')}</p>
+  </div></section>
+  <div class="wrap mapa-pagina">
+    <Mapa lang={lang} props={venta} alto="min(78vh, 760px)" modo="pagina" />
+  </div>
+  <section class="alt"><div class="wrap">
+    <div class="rows">{venta.map((p) => <PropRow lang={lang} p={p} />)}</div>
+    <div class="ctas"><a class="btn" href={href(lang, 'comprar')}>{t(lang, 'ver_todas')} ({venta.length})</a></div>
+  </div></section>
+</Base>

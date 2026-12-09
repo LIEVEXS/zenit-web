@@ -1,0 +1,74 @@
+---
+// Mapa con la zona APROXIMADA de cada propiedad (OpenStreetMap + Leaflet). Sin JavaScript no se ve, y no pasa nada:
+// el listado sigue funcionando. Un solo punto (ficha): círculo de ~400 m. Varios (listados): marcas clicables.
+import 'leaflet/dist/leaflet.css';
+import type { Lang, Propiedad } from '../lib/types';
+import { hrefProp, lugar, ml, precio, t } from '../lib/i18n';
+interface Props { lang: Lang; props: Propiedad[]; alto?: string; modo?: 'lista' | 'ficha' | 'pagina'; clase?: string }
+const { lang, props, alto = '420px', modo = 'lista', clase = '' } = Astro.props;
+const puntos = props
+  .filter((p) => p.coords)
+  .map((p) => ({
+    ref: p.ref, lat: p.coords![0], lng: p.coords![1], href: hrefProp(lang, p), precio: precio(p.precio, lang),
+    t: ml(p.gancho, lang) || ml(p.titulo, lang), lugar: lugar(p), tipo: t(lang, p.tipo), img: p.fotos[0]?.src ?? '',
+  }));
+const cfg = { modo, puntos, ver: t(lang, 'ver_prop'), aprox: t(lang, 'zona_aprox') };
+---
+{puntos.length > 0 && (
+  <div class={`mapa-wrap ${clase}`}>
+    <div class="mapa" style={`height:${alto}`} data-mapa={JSON.stringify(cfg)} role="region" aria-label={t(lang, 'mapa')}></div>
+    <p class="mapa-nota">{t(lang, 'mapa_nota')}</p>
+  </div>
+)}
+
+<script>
+  import L from 'leaflet';
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+  const NARANJA = '#FF4800';
+  document.querySelectorAll<HTMLElement>('.mapa[data-mapa]').forEach((el) => {
+    const cfg = JSON.parse(el.dataset.mapa || '{}');
+    const ficha = cfg.modo === 'ficha';
+    const tactil = matchMedia('(pointer: coarse)').matches;
+    const map = L.map(el, {
+      scrollWheelZoom: cfg.modo === 'pagina',
+      dragging: !(tactil && cfg.modo !== 'pagina'),
+      zoomControl: true,
+      attributionControl: true,
+    });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 17,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+    }).addTo(map);
+    const capas: Record<string, L.CircleMarker | L.Circle> = {};
+    const popup = (p: any) =>
+      `<a class="mpop" href="${esc(p.href)}">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : ''}` +
+      `<span class="mpop-t">${esc(p.tipo)} · ${esc(p.lugar)}</span><b>${esc(p.precio)}</b><span>${esc(p.t)}</span><em>${esc(cfg.ver)} →</em></a>`;
+    for (const p of cfg.puntos) {
+      const c = ficha
+        ? L.circle([p.lat, p.lng], { radius: 420, color: NARANJA, weight: 2, fillColor: NARANJA, fillOpacity: 0.18 })
+        : L.circleMarker([p.lat, p.lng], { radius: 9, color: '#fff', weight: 2, fillColor: NARANJA, fillOpacity: 0.95 });
+      if (!ficha) c.bindPopup(popup(p), { maxWidth: 240, minWidth: 200 });
+      else c.bindTooltip(cfg.aprox, { direction: 'top' });
+      c.addTo(map);
+      capas[p.ref] = c;
+    }
+    if (ficha) {
+      const p = cfg.puntos[0];
+      map.setView([p.lat, p.lng], 14);
+    } else {
+      // Encuadre inicial en O Salnés; las propiedades lejanas (Teo, Pontecesures…) siguen en el mapa al alejarse.
+      const cerca = cfg.puntos.filter((p: any) => p.lat > 42.38 && p.lat < 42.54 && p.lng > -8.9 && p.lng < -8.72);
+      const base = cerca.length ? cerca : cfg.puntos;
+      map.fitBounds(L.latLngBounds(base.map((p: any) => [p.lat, p.lng])), { padding: [30, 30], maxZoom: 15 });
+    }
+    // Al pasar por una propiedad del listado, se resalta en el mapa.
+    document.querySelectorAll<HTMLElement>('.row[data-ref]').forEach((row) => {
+      const c = capas[row.dataset.ref || ''] as L.CircleMarker | undefined;
+      if (!c || ficha) return;
+      row.addEventListener('mouseenter', () => { c.setStyle({ radius: 14, fillColor: '#111' }); c.bringToFront(); });
+      row.addEventListener('mouseleave', () => c.setStyle({ radius: 9, fillColor: NARANJA }));
+    });
+    // Si el mapa estaba plegado (móvil), recalcula su tamaño al abrirlo.
+    el.closest('details')?.addEventListener('toggle', () => setTimeout(() => map.invalidateSize(), 50));
+  });
+</script>

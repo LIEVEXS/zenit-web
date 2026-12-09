@@ -4,6 +4,8 @@ import PropCard from '../../components/PropCard.astro';
 import PostCard from '../../components/PostCard.astro';
 import SeguroCard from '../../components/SeguroCard.astro';
 import Faq from '../../components/Faq.astro';
+import Carrusel from '../../components/Carrusel.astro';
+import Mapa from '../../components/Mapa.astro';
 import { LANGS, TIPOS, TIPO_SLUG, type Lang } from '../../lib/types';
 import { getContenido, destacadas, enVenta, municipios } from '../../lib/cms';
 import { href, hrefProp, hrefTipo, ml, precio, t } from '../../lib/i18n';
@@ -24,15 +26,14 @@ const ld = [
 ];
 ---
 <Base lang={lang} title={t(lang, 'title').replace(' · Propuesta web', '').replace(' · Website-Vorschlag', '').replace(' · Website proposal', '').replace(' · Proposition de site', '').replace(' · Websitevoorstel', '')} description={ml(aj.metaDescripcion, lang)} ld={ld} activo="inicio">
-  <section class="hero" id="inicio" style="padding:0">
-    {aj.hero && <img src={aj.hero.big} alt="" fetchpriority="high" />}
-    <div class="wrap">
-      <div class="eyebrow">{t(lang, 'hero_eyebrow')}</div>
-      <h1>{t(lang, 'hero_h1')}</h1>
-      <p>{t(lang, 'hero_p')}</p>
-      <a class="btn or" href={href(lang, 'comprar')}>{t(lang, 'hero_cta')}</a>
-    </div>
-  </section>
+  <Carrusel lang={lang} props={dest} />
+
+  <section class="intro" id="inicio"><div class="wrap">
+    <div class="eyebrow">{t(lang, 'hero_eyebrow')}</div>
+    <h1>{t(lang, 'hero_h1')}</h1>
+    <p class="lead">{t(lang, 'hero_p')}</p>
+    <div class="ctas"><a class="btn or" href={href(lang, 'comprar')}>{t(lang, 'hero_cta')}</a><a class="btn ghost" href={href(lang, 'mapa')}>{t(lang, 'ver_mapa')}</a></div>
+  </div></section>
 
   <div class="zonas"><div class="wrap">{munis.map((m) => <a href={href(lang, 'comprar')}>{m.nombre}<i>{m.n}</i></a>)}</div></div>
 
@@ -41,7 +42,15 @@ const ld = [
     <h2>{t(lang, 'sel_h2')}</h2>
     <p class="lead">{t(lang, 'sel_lead')}</p>
     <div class="cards">{dest.map((p) => <PropCard lang={lang} p={p} />)}</div>
-    <div class="ctas"><a class="btn" href={href(lang, 'comprar')}>{t(lang, 'ver_todas')} ({venta.length})</a></div>
+    <div class="ctas"><a class="btn" href={href(lang, 'destacados')}>{t(lang, 'dest_h')}</a><a class="btn ghost" href={href(lang, 'comprar')}>{t(lang, 'ver_todas')} ({venta.length})</a></div>
+  </div></section>
+
+  <section class="alt" id="mapa"><div class="wrap">
+    <div class="eyebrow">{t(lang, 'mapa')}</div>
+    <h2>{t(lang, 'mapa_h')}</h2>
+    <p class="lead">{t(lang, 'mapa_lead')}</p>
+    <Mapa lang={lang} props={venta} alto="min(60vh, 520px)" clase="mapa-home" />
+    <div class="ctas"><a class="btn ghost" href={href(lang, 'mapa')}>{t(lang, 'mapa')} →</a></div>
   </div></section>
 
   <section class="alt tight"><div class="wrap">

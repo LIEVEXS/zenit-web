@@ -1,0 +1,59 @@
+---
+// Carrusel de fotos de la portada (lo que le gustaba a tu padre de la web antigua): una diapositiva por propiedad destacada,
+// con su precio y un botón a la ficha. Sin JavaScript se pasa deslizando; con JavaScript avanza solo cada 5 segundos.
+import Icon from './Icon.astro';
+import type { Lang, Propiedad } from '../lib/types';
+import { hrefProp, lugar, ml, precio, t } from '../lib/i18n';
+interface Props { lang: Lang; props: Propiedad[] }
+const { lang, props } = Astro.props;
+const slides = props.filter((p) => p.fotos.length).slice(0, 7);
+---
+{slides.length > 0 && (
+  <section class="carrusel" aria-roledescription="carousel" aria-label={t(lang, 'dest_h')}>
+    <div class="car-track">
+      {slides.map((p, i) => (
+        <a class="car-slide" href={hrefProp(lang, p)} aria-roledescription="slide" aria-label={`${i + 1} / ${slides.length}`}>
+          <img src={p.fotos[0].big} alt={`${ml(p.titulo, lang)} · Inmobiliaria Zenit`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+          <div class="car-txt">
+            <div class="wrap">
+              <div class="eyebrow">{t(lang, p.tipo)} · {lugar(p)}</div>
+              <p class="car-t">{ml(p.gancho, lang) || ml(p.titulo, lang)}</p>
+              <div class="car-pie"><b class="car-pr">{precio(p.precio, lang)}</b><span class="btn light">{t(lang, 'ver_prop')}</span></div>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+    {slides.length > 1 && (
+      <>
+        <button class="car-btn prev" type="button" aria-label={t(lang, 'anterior')}><Icon name="prev" size={22} /></button>
+        <button class="car-btn next" type="button" aria-label={t(lang, 'siguiente')}><Icon name="next" size={22} /></button>
+        <div class="car-dots">{slides.map((_, i) => <button type="button" aria-label={`${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>)}</div>
+      </>
+    )}
+  </section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('.carrusel').forEach((car) => {
+    const track = car.querySelector<HTMLElement>('.car-track')!;
+    const slides = [...track.children] as HTMLElement[];
+    const dots = [...car.querySelectorAll<HTMLButtonElement>('.car-dots button')];
+    if (slides.length < 2) return;
+    const actual = () => Math.round(track.scrollLeft / track.clientWidth);
+    const ir = (i: number) => track.scrollTo({ left: ((i + slides.length) % slides.length) * track.clientWidth, behavior: 'smooth' });
+    car.querySelector('.prev')?.addEventListener('click', () => ir(actual() - 1));
+    car.querySelector('.next')?.addEventListener('click', () => ir(actual() + 1));
+    dots.forEach((d, i) => d.addEventListener('click', () => ir(i)));
+    track.addEventListener('scroll', () => {
+      const i = actual();
+      dots.forEach((d, j) => (j === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+    }, { passive: true });
+    // Avance automático, salvo si el visitante prefiere menos movimiento, está tocando el carrusel o la pestaña no se ve.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let pausa = false;
+    ['mouseenter', 'touchstart', 'focusin'].forEach((e) => car.addEventListener(e, () => (pausa = true), { passive: true }));
+    ['mouseleave', 'focusout'].forEach((e) => car.addEventListener(e, () => (pausa = false)));
+    setInterval(() => { if (!pausa && !document.hidden) ir(actual() + 1); }, 5000);
+  });
+</script>

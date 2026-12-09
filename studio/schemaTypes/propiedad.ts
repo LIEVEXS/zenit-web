@@ -78,6 +78,14 @@ export const propiedad = defineType({
     defineField({name: 'lugar', title: 'Zona o parroquia', type: 'string', group: 'basico', description: 'Lo que ve el cliente: Portonovo, A Lanzada, Bordóns, Rúa de Madrid…', validation: (Rule) => Rule.required()}),
     defineField({name: 'municipio', title: 'Municipio', type: 'string', group: 'basico', initialValue: 'Sanxenxo', options: {list: MUNICIPIOS}, validation: (Rule) => Rule.required()}),
     defineField({name: 'provincia', title: 'Provincia', type: 'string', group: 'basico', initialValue: 'Pontevedra', options: {list: ['Pontevedra', 'A Coruña', 'Lugo', 'Ourense']}}),
+    defineField({
+      name: 'ubicacion', title: 'Ubicación en el mapa (opcional)', type: 'object', group: 'basico', options: {collapsible: true, collapsed: true},
+      description: 'La web nunca enseña el punto exacto: lo mueve unos cientos de metros y dibuja un círculo de zona. Si se deja vacío, usa la zona o el municipio. Para sacar las coordenadas: Google Maps, clic derecho sobre el sitio y copiar los dos números.',
+      fields: [
+        defineField({name: 'lat', title: 'Latitud (p. ej. 42.401)', type: 'number', validation: (Rule) => Rule.min(41).max(44)}),
+        defineField({name: 'lng', title: 'Longitud (p. ej. -8.806)', type: 'number', validation: (Rule) => Rule.min(-10).max(-6)}),
+      ],
+    }),
     defineField({name: 'superficie', title: 'Superficie construida (m²)', type: 'number', group: 'basico'}),
     defineField({name: 'superficieParcela', title: 'Superficie del terreno (m²)', type: 'number', group: 'basico'}),
     defineField({name: 'dormitorios', title: 'Dormitorios', type: 'number', group: 'basico', description: 'En un hotel o negocio: número de habitaciones'}),

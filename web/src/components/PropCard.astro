@@ -1,10 +1,10 @@
 ---
+import Detalles from './Detalles.astro';
 import type { Lang, Propiedad } from '../lib/types';
-import { hrefProp, lugar, ml, precio, specs, t } from '../lib/i18n';
+import { hrefProp, ml, precio, t } from '../lib/i18n';
 interface Props { lang: Lang; p: Propiedad }
 const { lang, p } = Astro.props;
 const f = p.fotos[0];
-const meta = [lugar(p), ...specs(p, lang).map((s) => `${s.v} ${s.u}`)].join(' · ');
 const alt = `${ml(p.titulo, lang)} · ${precio(p.precio, lang)} · Inmobiliaria Zenit`;
 ---
 <a class="card" href={hrefProp(lang, p)}>
@@ -14,5 +14,5 @@ const alt = `${ml(p.titulo, lang)} · ${precio(p.precio, lang)} · Inmobiliaria 
     <div class="ph nop"><span>{t(lang, 'fotos_prox')}</span><b class="badge">{t(lang, p.tipo)}</b><b class="price">{precio(p.precio, lang)}</b></div>
   )}
   <div class="ti">{ml(p.gancho, lang) || ml(p.titulo, lang)}</div>
-  <div class="me">{meta}</div>
+  <Detalles lang={lang} p={p} />
 </a>
