@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import SeguroCard from '../../components/SeguroCard.astro';
+import { LANGS, type Lang } from '../../lib/types';
+import { getContenido } from '../../lib/cms';
+import { WA_MSG, ml, t, waUrl } from '../../lib/i18n';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const c = await getContenido();
+const aj = c.ajustes;
+const wa = waUrl(aj.segurosWhatsapp, WA_MSG[lang].seg);
+const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: t(lang, 'seg_h1'), itemListElement: c.seguros.map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: ml(s.titulo, lang), description: ml(s.descripcion, lang), provider: { '@type': 'Organization', name: aj.nombre } } })) }];
+---
+<Base lang={lang} title={`${t(lang, 'seg_h1')} · ${t(lang, 'seg_h2')} · Inmobiliaria Zenit`} description={t(lang, 'seg_lead')} ld={ld} activo="seguros">
+  <section id="seguros"><div class="wrap">
+    <div class="eyebrow">{t(lang, 'seguros')}</div>
+    <h1 class="pg">{t(lang, 'seg_h2')}</h1>
+    <p class="lead">{t(lang, 'seg_lead')}</p>
+    <div class="grid3">{c.seguros.map((s) => <SeguroCard lang={lang} s={s} ajustes={aj} />)}</div>
+    <div class="ctas"><a class="btn" href={wa}>{t(lang, 'seg_cta')}</a></div>
+    <p class="note"><a href={wa}>{t(lang, 'seg_rosa').replace('Rosa Telmo', aj.segurosNombre)}</a></p>
+  </div></section>
+</Base>

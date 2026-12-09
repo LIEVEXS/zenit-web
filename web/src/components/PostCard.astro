@@ -1,0 +1,13 @@
+---
+import type { Articulo, Lang } from '../lib/types';
+import { href, ml, t } from '../lib/i18n';
+interface Props { lang: Lang; a: Articulo }
+const { lang, a } = Astro.props;
+const cat: Record<string, string> = { comprar: t(lang, 'comprar'), vender: t(lang, 'publica'), zona: 'Rías Baixas', seguros: t(lang, 'seguros'), noticias: 'Zenit' };
+---
+<a class="post" href={href(lang, 'blog', a.slug)}>
+  <small>{cat[a.categoria] ?? a.categoria} · {ml(a.lectura, lang)}</small>
+  <b>{ml(a.titulo, lang)}</b>
+  <p>{ml(a.extracto, lang)}</p>
+  <span class="n">{t(lang, 'blog_read')}</span>
+</a>

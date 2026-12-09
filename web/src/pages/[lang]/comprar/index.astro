@@ -1,0 +1,19 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Listado from '../../../components/Listado.astro';
+import { LANGS, type Lang } from '../../../lib/types';
+import { getContenido, enVenta } from '../../../lib/cms';
+import { t } from '../../../lib/i18n';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const c = await getContenido();
+const venta = enVenta(c);
+---
+<Base lang={lang} title={`${t(lang, 'comprar_h2')} · ${t(lang, 'comprar')} · Inmobiliaria Zenit Sanxenxo`} description={t(lang, 'comprar_lead')} activo="comprar">
+  <section class="alt" id="comprar"><div class="wrap">
+    <div class="eyebrow">{t(lang, 'comprar')}</div>
+    <h1 class="pg">{t(lang, 'comprar_h2')}</h1>
+    <p class="lead">{t(lang, 'comprar_lead')}</p>
+    <Listado lang={lang} todas={venta} />
+  </div></section>
+</Base>

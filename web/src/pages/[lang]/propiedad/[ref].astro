@@ -1,0 +1,74 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Booking from '../../../components/Booking.astro';
+import { LANGS, TIPO_SLUG, type Lang, type Propiedad } from '../../../lib/types';
+import { getContenido } from '../../../lib/cms';
+import { href, hrefTipo, lugar, mailProp, ml, mlList, precio, specs, t, tags, waProp, waSeguroProp, waShare, fmt } from '../../../lib/i18n';
+
+export async function getStaticPaths() {
+  const c = await getContenido();
+  return LANGS.flatMap((lang) => c.propiedades.map((p) => ({ params: { lang, ref: p.ref }, props: { p } })));
+}
+const lang = Astro.params.lang as Lang;
+const p = Astro.props.p as Propiedad;
+const c = await getContenido();
+const aj = c.ajustes;
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const url = site + Astro.url.pathname;
+const titulo = ml(p.titulo, lang), gancho = ml(p.gancho, lang) || titulo, lead = ml(p.entradilla, lang);
+const best = mlList(p.lomejor, lang), desc = mlList(p.descripcion, lang), tg = tags(p, lang), sp = specs(p, lang);
+const vendido = p.estado === 'vendido';
+const cta: Record<string, Record<string, string>> = {
+  es: { piso: 'Las buenas viviendas en Sanxenxo no esperan al verano. Reserva tu visita hoy.', casa: 'Ven a verla con calma. Reserva tu visita y te acompañamos.', local: 'Cuéntanos tu negocio y te decimos si este local encaja. Pide una visita.', negocio: 'Pide más información y una visita privada.', solar: 'Te explicamos qué se puede construir. Pide una visita al terreno.' },
+  en: { piso: "Good homes in Sanxenxo don't wait for summer. Book your viewing today.", casa: "Come and see it at your own pace. Book a viewing and we'll show you around.", local: "Tell us about your business and we'll tell you if this unit fits. Request a viewing.", negocio: 'Ask for more information and a private viewing.', solar: "We'll explain what can be built. Request a site visit." },
+  fr: { piso: "Les bons logements à Sanxenxo n'attendent pas l'été. Réservez votre visite aujourd'hui.", casa: 'Venez la voir tranquillement. Réservez une visite, nous vous accompagnons.', local: 'Parlez-nous de votre activité et nous vous dirons si ce local convient. Demandez une visite.', negocio: "Demandez plus d'informations et une visite privée.", solar: 'Nous vous expliquons ce qui peut être construit. Demandez une visite du terrain.' },
+  de: { piso: 'Gute Wohnungen in Sanxenxo warten nicht auf den Sommer. Buchen Sie noch heute Ihre Besichtigung.', casa: 'Sehen Sie sich das Haus in Ruhe an. Buchen Sie eine Besichtigung, wir begleiten Sie.', local: 'Erzählen Sie uns von Ihrem Geschäft, und wir sagen Ihnen, ob dieses Lokal passt. Fragen Sie eine Besichtigung an.', negocio: 'Fordern Sie weitere Informationen und eine private Besichtigung an.', solar: 'Wir erklären Ihnen, was gebaut werden darf. Fragen Sie einen Termin vor Ort an.' },
+  nl: { piso: 'Goede woningen in Sanxenxo wachten niet op de zomer. Reserveer vandaag uw bezichtiging.', casa: 'Kom het rustig bekijken. Reserveer een bezichtiging, wij begeleiden u.', local: 'Vertel ons over uw bedrijf en wij zeggen of dit pand past. Vraag een bezichtiging aan.', negocio: 'Vraag meer informatie en een privébezichtiging aan.', solar: 'Wij leggen uit wat er gebouwd mag worden. Vraag een bezoek aan het perceel aan.' },
+};
+const neg = p.tipo === 'local' || p.tipo === 'negocio';
+const conSeguro = p.tipo !== 'solar';
+const TYPE: Record<string, string> = { piso: 'Apartment', casa: 'House', local: 'Place', negocio: 'Place', solar: 'Place' };
+const about: any = { '@type': TYPE[p.tipo], name: titulo, address: { '@type': 'PostalAddress', addressLocality: p.municipio, addressRegion: p.provincia, addressCountry: 'ES' } };
+if (p.superficie) about.floorSize = { '@type': 'QuantitativeValue', value: p.superficie, unitCode: 'MTK' };
+if (p.dormitorios) about.numberOfRooms = p.dormitorios;
+if (p.banos) about.numberOfBathroomsTotal = p.banos;
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'RealEstateListing', name: titulo, headline: gancho, url, identifier: p.ref, datePosted: p.fechaPublicacion || undefined,
+  image: p.fotos.slice(0, 5).map((f) => (f.big.startsWith('http') ? f.big : site + f.big)), description: lead + ' ' + desc.slice(0, 2).join(' '), about,
+  offers: p.precio ? { '@type': 'Offer', price: p.precio, priceCurrency: 'EUR', availability: vendido ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock', businessFunction: p.operacion === 'alquiler' ? 'http://purl.org/goodrelations/v1#LeaseOut' : 'http://purl.org/goodrelations/v1#Sell' } : undefined,
+}];
+const ogImg = p.fotos[0]?.big ?? null;
+const metaDesc = `${precio(p.precio, lang)} · ${lugar(p)}${sp.length ? ' · ' + sp.map((s) => s.v + ' ' + s.u).join(' · ') : ''}. ${lead}`.slice(0, 300);
+---
+<Base lang={lang} title={`${gancho} · ${precio(p.precio, lang)} · Inmobiliaria Zenit`} description={metaDesc} image={ogImg} ld={ld} prop={p} activo="comprar">
+  <div class="wrap fpage">
+    <div class="crumbs"><a href={hrefTipo(lang, p.tipo)}>&larr; {t(lang, TIPO_SLUG[p.tipo])}</a><span class="rf">{t(lang, 'ref')} {p.ref}</span></div>
+    <div class="galw">
+      <div class={`gal${p.fotos.length > 6 ? ' many' : ''}`}>
+        {p.fotos.length ? p.fotos.map((f, i) => (
+          <div class="g"><img src={i === 0 ? f.big : f.src} srcset={`${f.src} 800w, ${f.big} 1600w`} sizes="(min-width:900px) 40vw, 100vw" width={f.w} height={f.h} alt={`${titulo} · ${i + 1}/${p.fotos.length}`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} /></div>
+        )) : <div class="g nop"><span>{t(lang, 'fotos_prox')}</span></div>}
+      </div>
+      <span class="cnt"></span>
+    </div>
+    <div class="fbody">
+      <div class="eyebrow">{t(lang, p.tipo)} · {lugar(p)}{p.operacion === 'alquiler' ? ' · ' + t(lang, 'alquilar') : ''}</div>
+      <div class={`pr${vendido ? ' sold' : ''}`}>{vendido ? t(lang, 'vendido') : precio(p.precio, lang)}</div>
+      <h1>{gancho}</h1>
+      <p class="sub">{titulo}</p>
+      {sp.length > 0 && <div class="specs">{sp.map((s) => <div><b>{s.v}</b><span>{s.u}</span></div>)}</div>}
+      {!vendido && <Booking lang={lang} p={p} ajustes={aj} url={url} />}
+      {lead && <p class="lead2">{lead}</p>}
+      {best.length > 0 && <ul class="best">{best.map((b) => <li>{b}</li>)}</ul>}
+      {desc.length > 0 && <><h2 class="deth">{t(lang, 'det_h')}</h2><div class="desc">{desc.map((x) => <p>{x}</p>)}</div></>}
+      {tg.length > 0 && <div class="tags">{tg.map((x) => <span>{x}</span>)}</div>}
+      {p.energia?.consumo && <p class="small">{fmt(t(lang, 'energia'), { c: p.energia.consumo, e: p.energia.emisiones ?? '' })}</p>}
+      {!vendido && <p class="ctal">{cta[lang]?.[p.tipo] ?? cta.es[p.tipo]}</p>}
+      {!vendido && conSeguro && (
+        <div class="segx"><b>{t(lang, neg ? 'segx_h_neg' : 'segx_h')}</b><p>{t(lang, neg ? 'segx_p_neg' : 'segx_p')}</p><a class="btn ghost" href={waSeguroProp(lang, aj.segurosWhatsapp, p)}>{t(lang, 'segx_btn')}</a></div>
+      )}
+      <div class="fcta"><a class="btn ghost" href={'tel:+34' + aj.telefonos[0].replace(/\s/g, '')}>{t(lang, 'llamar')}</a><a class="btn ghost" href={mailProp(lang, aj.email, p)}>{t(lang, 'email')}</a><a class="btn or" href={waProp(lang, aj.whatsapp, p)}>WhatsApp</a></div>
+      <p class="small">{t(lang, 'referencia')} {p.ref} · <a href={waShare(lang, p, url)}>{t(lang, 'compartir')}</a> · <a href={href(lang, 'comprar')}>{t(lang, 'ver_todas')}</a></p>
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,91 @@
+---
+import Base from '../../layouts/Base.astro';
+import PropCard from '../../components/PropCard.astro';
+import PostCard from '../../components/PostCard.astro';
+import SeguroCard from '../../components/SeguroCard.astro';
+import Faq from '../../components/Faq.astro';
+import { LANGS, TIPOS, TIPO_SLUG, type Lang } from '../../lib/types';
+import { getContenido, destacadas, enVenta, municipios } from '../../lib/cms';
+import { href, hrefProp, hrefTipo, ml, precio, t } from '../../lib/i18n';
+
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const c = await getContenido();
+const aj = c.ajustes;
+const venta = enVenta(c);
+const dest = destacadas(c, 7);
+const munis = municipios(venta);
+const counts = Object.fromEntries(TIPOS.map((x) => [x, venta.filter((p) => p.tipo === x).length]));
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: t(lang, 'sel_h2'), numberOfItems: dest.length,
+    itemListElement: dest.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: site + hrefProp(lang, p), name: ml(p.gancho, lang) || ml(p.titulo, lang) })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: aj.faq.map((q) => ({ '@type': 'Question', name: ml(q.pregunta, lang), acceptedAnswer: { '@type': 'Answer', text: ml(q.respuesta, lang) } })) },
+];
+---
+<Base lang={lang} title={t(lang, 'title').replace(' · Propuesta web', '').replace(' · Website-Vorschlag', '').replace(' · Website proposal', '').replace(' · Proposition de site', '').replace(' · Websitevoorstel', '')} description={ml(aj.metaDescripcion, lang)} ld={ld} activo="inicio">
+  <section class="hero" id="inicio" style="padding:0">
+    {aj.hero && <img src={aj.hero.big} alt="" fetchpriority="high" />}
+    <div class="wrap">
+      <div class="eyebrow">{t(lang, 'hero_eyebrow')}</div>
+      <h1>{t(lang, 'hero_h1')}</h1>
+      <p>{t(lang, 'hero_p')}</p>
+      <a class="btn or" href={href(lang, 'comprar')}>{t(lang, 'hero_cta')}</a>
+    </div>
+  </section>
+
+  <div class="zonas"><div class="wrap">{munis.map((m) => <a href={href(lang, 'comprar')}>{m.nombre}<i>{m.n}</i></a>)}</div></div>
+
+  <section id="seleccion"><div class="wrap">
+    <div class="eyebrow">{t(lang, 'sel_eyebrow')}</div>
+    <h2>{t(lang, 'sel_h2')}</h2>
+    <p class="lead">{t(lang, 'sel_lead')}</p>
+    <div class="cards">{dest.map((p) => <PropCard lang={lang} p={p} />)}</div>
+    <div class="ctas"><a class="btn" href={href(lang, 'comprar')}>{t(lang, 'ver_todas')} ({venta.length})</a></div>
+  </div></section>
+
+  <section class="alt tight"><div class="wrap">
+    <div class="eyebrow">{t(lang, 'comprar')}</div>
+    <h2>{t(lang, 'tipos_h')}</h2>
+    <div class="tipos">{TIPOS.map((x) => <a href={hrefTipo(lang, x)}><b>{t(lang, TIPO_SLUG[x])}</b><span>{counts[x]}</span></a>)}</div>
+  </div></section>
+
+  <section id="vender"><div class="wrap">
+    <div class="eyebrow">{t(lang, 'ven_eyebrow')}</div>
+    <h2>{t(lang, 'ven_h2')}</h2>
+    <p class="lead">{t(lang, 'ven_lead')}</p>
+    <div class="sell">
+      <div><b>{t(lang, 'ven_s1b')}</b><p>{t(lang, 'ven_s1p')}</p></div>
+      <div><b>{t(lang, 'ven_s2b')}</b><p>{t(lang, 'ven_s2p')}</p></div>
+      <div><b>{t(lang, 'ven_s3b')}</b><p>{t(lang, 'ven_s3p')}</p></div>
+    </div>
+    <div class="ctas"><a class="btn or" href={href(lang, 'vender')}>{t(lang, 'publica')}</a></div>
+  </div></section>
+
+  <section class="alt" id="seguros"><div class="wrap">
+    <div class="eyebrow">{t(lang, 'seguros')}</div>
+    <h2>{t(lang, 'seg_h2')}</h2>
+    <p class="lead">{t(lang, 'seg_lead')}</p>
+    <div class="grid3">{c.seguros.slice(0, 3).map((s) => <SeguroCard lang={lang} s={s} ajustes={aj} />)}</div>
+    <div class="ctas"><a class="btn" href={href(lang, 'seguros')}>{t(lang, 'seguros')} →</a></div>
+  </div></section>
+
+  {c.articulos.length > 0 && (
+    <section id="blog"><div class="wrap">
+      <div class="eyebrow">{t(lang, 'blog')}</div>
+      <h2>{t(lang, 'blog_h2')}</h2>
+      <p class="lead">{t(lang, 'blog_lead')}</p>
+      <div class="posts">{c.articulos.slice(0, 3).map((a) => <PostCard lang={lang} a={a} />)}</div>
+    </div></section>
+  )}
+
+  <Faq lang={lang} ajustes={aj} />
+
+  <section class="alt" id="contacto"><div class="wrap">
+    <div class="eyebrow">{t(lang, 'contacto')}</div>
+    <h2>{t(lang, 'con_h2')}</h2>
+    <p class="lead">{t(lang, 'con_lead')}</p>
+    <div class="ctas"><a class="btn or" href={href(lang, 'contacto')}>{t(lang, 'contacto')}</a><a class="btn ghost" href={'tel:+34' + aj.telefonos[0].replace(/\s/g, '')}>{aj.telefonos[0]}</a></div>
+    <div class="about"><h3>{t(lang, 'about_h')}</h3><p>{ml(aj.sobre, lang)}</p></div>
+  </div></section>
+</Base>

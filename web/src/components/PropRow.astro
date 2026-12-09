@@ -1,0 +1,22 @@
+---
+import type { Lang, Propiedad } from '../lib/types';
+import { hrefProp, lugar, ml, precio, slug, specs, t } from '../lib/i18n';
+interface Props { lang: Lang; p: Propiedad }
+const { lang, p } = Astro.props;
+const f = p.fotos[0];
+const meta = specs(p, lang).map((s) => `${s.v} ${s.u}`).join(' · ');
+const vendido = p.estado === 'vendido';
+---
+<a class={`row ${p.tipo} z-${slug(p.municipio)}${vendido ? ' vendido' : ''}`} href={hrefProp(lang, p)}>
+  {f ? (
+    <div class="ph"><img src={f.src} width={f.w} height={f.h} alt={`${ml(p.titulo, lang)} · Inmobiliaria Zenit`} loading="lazy">{vendido && <b class="badge sold">Vendido</b>}</div>
+  ) : (
+    <div class="ph nop"><span>{t(lang, 'fotos_prox')}</span></div>
+  )}
+  <div>
+    <div class="tp">{t(lang, p.tipo)} · {lugar(p)}</div>
+    <div class="pr">{precio(p.precio, lang)}</div>
+    <div class="ti">{ml(p.gancho, lang) || ml(p.titulo, lang)}</div>
+    {meta && <div class="me">{meta}</div>}
+  </div>
+</a>

@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, type Lang } from '../../lib/types';
+import { getContenido } from '../../lib/cms';
+import { t } from '../../lib/i18n';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const c = await getContenido();
+const aj = c.ajustes;
+const e = aj.empresa;
+// Los campos que faltan en la web actual se rellenan desde Ajustes > Empresa; mientras tanto se marcan en naranja.
+function render(p: string): string {
+  let s = p.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  s = s.replace(/NOMBRE EMPRESA\.?/g, e.nombreFiscal ? e.nombreFiscal : '<mark>[nombre de la empresa]</mark>');
+  s = s.replace(/CIF número CIF/g, 'CIF número ' + (e.cif ? e.cif : '<mark>[CIF]</mark>'));
+  s = s.replace(/DIRECCION/g, e.direccionFiscal ? e.direccionFiscal : '<mark>[dirección]</mark>');
+  s = s.replace(/\bEMPRESA\b\.?/g, e.nombreFiscal ? e.nombreFiscal : '<mark>[empresa]</mark>');
+  return s;
+}
+const pendiente = !e.nombreFiscal || !e.cif || !e.direccionFiscal;
+---
+<Base lang={lang} title={`${t(lang, 'legal_title')} · Inmobiliaria Zenit`} description={t(lang, 'legal_title')} noindex={true}>
+  <section><div class="wrap legal">
+    <div class="eyebrow">Legal</div>
+    <h1 class="pg">{t(lang, 'legal_title')}</h1>
+    {pendiente && <p class="lead">{t(lang, 'legal_lead')}</p>}
+    {aj.avisoLegal.map((p) => (/^\d+\.-/.test(p) ? <h2 set:html={render(p)}></h2> : <p set:html={render(p)}></p>))}
+  </div></section>
+</Base>

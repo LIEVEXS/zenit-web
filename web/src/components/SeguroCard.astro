@@ -1,0 +1,14 @@
+---
+import type { Ajustes, Lang, Seguro } from '../lib/types';
+import { hrefTipo, ml, t, waSeguroCat } from '../lib/i18n';
+interface Props { lang: Lang; s: Seguro; ajustes: Ajustes }
+const { lang, s, ajustes: aj } = Astro.props;
+const i = s.orden;
+---
+<div class="box sbox">
+  {s.foto ? <div class="ph"><img src={s.foto.src} width={s.foto.w} height={s.foto.h} alt={`${ml(s.titulo, lang)} · Zenit Seguros`} loading="lazy"></div> : null}
+  <div class="in">
+    <b>{ml(s.titulo, lang)}</b><p>{ml(s.descripcion, lang)}</p>
+    <div class="links"><a href={hrefTipo(lang, s.enlaceTipo)}>{t(lang, `seg_l${i}`)}</a><a class="w" href={waSeguroCat(lang, aj.segurosWhatsapp, ml(s.palabraWhatsApp, lang))}>{t(lang, 'seg_wa')}</a></div>
+  </div>
+</div>

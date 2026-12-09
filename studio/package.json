@@ -1,0 +1,27 @@
+{
+  "name": "zenit-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Panel de administración de la web de Inmobiliaria Zenit (Sanity Studio)",
+  "scripts": {
+    "dev": "sanity dev",
+    "start": "sanity start",
+    "build": "sanity build",
+    "deploy": "sanity deploy"
+  },
+  "dependencies": {
+    "@sanity/client": "^8",
+    "@sanity/icons": "^5",
+    "@sanity/locale-es-es": "^1",
+    "@sanity/vision": "^6.27.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "sanity": "^6.27.0",
+    "styled-components": "^6"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5"
+  }
+}

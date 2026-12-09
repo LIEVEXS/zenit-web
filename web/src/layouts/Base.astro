@@ -1,0 +1,78 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BottomBar from '../components/BottomBar.astro';
+import { getContenido } from '../lib/cms';
+import { LANGS, type Lang, type Propiedad } from '../lib/types';
+import { OG_LOCALE, WA_MSG, switchLang, t } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Imagen para redes (URL absoluta o ruta) */
+  image?: string | null;
+  ld?: object[];
+  /** Propiedad en pantalla: la barra inferior y el menú la mencionan en los mensajes */
+  prop?: Propiedad | null;
+  noindex?: boolean;
+  activo?: string;
+}
+const { lang, title, description, image = null, ld = [], prop = null, noindex = false, activo = '' } = Astro.props;
+// Modo pruebas (MODO_PRUEBAS=true en Netlify): la web nueva funciona en su dirección de prueba sin que Google la indexe,
+// mientras la web antigua sigue en el dominio real. El día del cambio se quita la variable y se vuelve a publicar.
+const pruebas = import.meta.env.MODO_PRUEBAS === 'true';
+const ocultar = noindex || pruebas;
+const c = await getContenido();
+const aj = c.ajustes;
+const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://www.inmobiliariazenit.com';
+const path = Astro.url.pathname;
+const canonical = site + path;
+const img = image ? (image.startsWith('http') ? image : site + image) : aj.hero ? (aj.hero.big.startsWith('http') ? aj.hero.big : site + aj.hero.big) : null;
+const ui = { v_msg: t(lang, 'v_msg'), v_evt: t(lang, 'v_evt'), v_evt_desc: t(lang, 'v_evt_desc') };
+const cfg = { lang, wa: aj.whatsapp, seg: aj.segurosWhatsapp, mail: aj.email, ui, msg: WA_MSG[lang], base: `/${lang}/` };
+const ldAll = [
+  {
+    '@context': 'https://schema.org', '@type': 'RealEstateAgent', name: aj.nombre, url: site + '/', telephone: aj.telefonos.map((x) => '+34' + x.replace(/\s/g, '')),
+    email: aj.email, image: img, description: aj.metaDescripcion[lang] || aj.metaDescripcion.es,
+    address: { '@type': 'PostalAddress', streetAddress: aj.direccion || undefined, addressLocality: 'Sanxenxo', addressRegion: 'Pontevedra', postalCode: '36960', addressCountry: 'ES' },
+    geo: { '@type': 'GeoCoordinates', latitude: 42.4006, longitude: -8.8069 },
+    areaServed: [{ '@type': 'Place', name: 'Rías Baixas' }, { '@type': 'Place', name: 'O Salnés' }, { '@type': 'City', name: 'Sanxenxo' }],
+    knowsLanguage: LANGS, priceRange: '€€',
+  },
+  ...ld,
+];
+---
+<!doctype html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>{title}</title>
+<meta name="description" content={description}>
+<meta name="robots" content={ocultar ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'}>
+<meta name="geo.region" content="ES-PO"><meta name="geo.placename" content="Sanxenxo, Pontevedra"><meta name="geo.position" content="42.4006;-8.8069"><meta name="ICBM" content="42.4006, -8.8069">
+<link rel="canonical" href={canonical}>
+{LANGS.map((l) => <link rel="alternate" hreflang={l} href={site + switchLang(path, l)} />)}
+<link rel="alternate" hreflang="x-default" href={site + switchLang(path, 'es')}>
+<meta property="og:type" content="website"><meta property="og:site_name" content={aj.nombre}><meta property="og:locale" content={OG_LOCALE[lang]}><meta property="og:url" content={canonical}>
+<meta property="og:title" content={title}><meta property="og:description" content={description}>
+{img && <meta property="og:image" content={img} />}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="sitemap" href="/sitemap-index.xml">
+<link rel="preload" href="/fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json" set:html={JSON.stringify(ldAll).replace(/<\//g, '<\\/')}></script>
+<script type="application/json" id="zcfg" set:html={JSON.stringify(cfg).replace(/<\//g, '<\\/')}></script>
+</head>
+<body>
+{pruebas && <div style="background:#FF4800;color:#fff;text-align:center;font-size:12px;letter-spacing:.06em;padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top))">Versión de pruebas · la web oficial sigue en inmobiliariazenit.com</div>}
+<Header lang={lang} ajustes={aj} activo={activo} />
+<slot />
+<Footer lang={lang} ajustes={aj} />
+<BottomBar lang={lang} ajustes={aj} prop={prop} />
+<script src="../scripts/site.ts"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+---
+import type { Ajustes, Lang } from '../lib/types';
+import { ml, t } from '../lib/i18n';
+interface Props { lang: Lang; ajustes: Ajustes }
+const { lang, ajustes: aj } = Astro.props;
+---
+<section id="faq"><div class="wrap">
+  <div class="eyebrow">{t(lang, 'faq_eyebrow')}</div>
+  <h2>{t(lang, 'faq_h2')}</h2>
+  <div class="faq">{aj.faq.map((q) => <details><summary>{ml(q.pregunta, lang)}</summary><div class="a">{ml(q.respuesta, lang)}</div></details>)}</div>
+</div></section>

@@ -1,0 +1,167 @@
+{
+ "_id": "ajustes",
+ "_type": "ajustes",
+ "nombre": "Inmobiliaria Zenit",
+ "telefonos": [
+  "644 340 223",
+  "619 008 785"
+ ],
+ "whatsapp": "34644340223",
+ "email": "info@inmobiliariazenit.com",
+ "localidad": "Sanxenxo (Pontevedra)",
+ "direccion": "",
+ "horario": "",
+ "segurosNombre": "Rosa Telmo",
+ "segurosWhatsapp": "34696994676",
+ "faq": [
+  {
+   "pregunta": {
+    "es": "¿En qué zonas trabajáis?",
+    "en": "Which areas do you cover?",
+    "fr": "Dans quelles zones travaillez-vous ?",
+    "de": "In welchen Gegenden sind Sie tätig?",
+    "nl": "In welke gebieden werken jullie?"
+   },
+   "respuesta": {
+    "es": "En Sanxenxo y Portonovo sobre todo, y en el resto de O Salnés y las Rías Baixas: Cambados, Meaño, Meis, Poio, O Grove y Pontevedra. Tenemos pisos, casas, locales, negocios y solares.",
+    "en": "Mainly Sanxenxo and Portonovo, plus the rest of O Salnés and the Rías Baixas: Cambados, Meaño, Meis, Poio, O Grove and Pontevedra. Apartments, houses, premises, businesses and plots.",
+    "fr": "Surtout à Sanxenxo et Portonovo, et dans le reste d'O Salnés et des Rías Baixas : Cambados, Meaño, Meis, Poio, O Grove et Pontevedra. Appartements, maisons, locaux, commerces et terrains.",
+    "de": "Vor allem in Sanxenxo und Portonovo sowie im übrigen O Salnés und den Rías Baixas: Cambados, Meaño, Meis, Poio, O Grove und Pontevedra. Wohnungen, Häuser, Gewerbeflächen, Betriebe und Grundstücke.",
+    "nl": "Vooral in Sanxenxo en Portonovo, en in de rest van O Salnés en de Rías Baixas: Cambados, Meaño, Meis, Poio, O Grove en Pontevedra. Appartementen, huizen, bedrijfsruimtes, bedrijven en percelen."
+   }
+  },
+  {
+   "pregunta": {
+    "es": "¿Cómo puedo visitar una propiedad?",
+    "en": "How can I view a property?",
+    "fr": "Comment visiter un bien ?",
+    "de": "Wie kann ich eine Immobilie besichtigen?",
+    "nl": "Hoe kan ik een woning bezichtigen?"
+   },
+   "respuesta": {
+    "es": "Desde la ficha de cada propiedad puedes pedir una visita eligiendo día y hora, o escribirnos por WhatsApp con la referencia. Te confirmamos enseguida.",
+    "en": "From each listing you can book a viewing by choosing a day and time, or message us on WhatsApp with the reference. We confirm right away.",
+    "fr": "Depuis la fiche de chaque bien, vous pouvez réserver une visite en choisissant un jour et une heure, ou nous écrire sur WhatsApp avec la référence. Nous confirmons rapidement.",
+    "de": "In jedem Exposé können Sie eine Besichtigung mit Tag und Uhrzeit buchen oder uns per WhatsApp mit der Referenz schreiben. Wir bestätigen umgehend.",
+    "nl": "Vanuit elke woningpagina kunt u een bezichtiging plannen door een dag en tijd te kiezen, of ons via WhatsApp schrijven met de referentie. We bevestigen snel."
+   }
+  },
+  {
+   "pregunta": {
+    "es": "¿Gestionáis alquileres?",
+    "en": "Do you handle rentals?",
+    "fr": "Gérez-vous des locations ?",
+    "de": "Vermitteln Sie auch Mietobjekte?",
+    "nl": "Doen jullie ook verhuur?"
+   },
+   "respuesta": {
+    "es": "Sí, alquiler de todo el año y vacacional. Cuando no hay nada publicado, dinos qué buscas y te avisamos en cuanto entre.",
+    "en": "Yes, year-round and holiday rentals. When nothing is listed, tell us what you need and we will let you know as soon as something comes in.",
+    "fr": "Oui, à l'année et saisonnières. Quand rien n'est publié, dites-nous ce que vous cherchez et nous vous prévenons dès qu'un bien arrive.",
+    "de": "Ja, Ganzjahres- und Ferienvermietung. Wenn nichts gelistet ist, sagen Sie uns, was Sie suchen, und wir melden uns, sobald etwas hereinkommt.",
+    "nl": "Ja, jaar- en vakantieverhuur. Als er niets online staat, vertel ons wat u zoekt en we laten het weten zodra er iets binnenkomt."
+   }
+  },
+  {
+   "pregunta": {
+    "es": "¿Qué hago si quiero vender mi casa?",
+    "en": "What if I want to sell my home?",
+    "fr": "Que faire si je veux vendre ma maison ?",
+    "de": "Was tun, wenn ich mein Haus verkaufen möchte?",
+    "nl": "Wat als ik mijn huis wil verkopen?"
+   },
+   "respuesta": {
+    "es": "Rellena el formulario de «Publica tu inmueble» o llámanos. Vemos la propiedad, te orientamos sobre el precio y nos encargamos de fotos, publicación, visitas y papeleo hasta la notaría.",
+    "en": "Fill in the “List your property” form or call us. We visit the property, advise you on the price and take care of photos, listing, viewings and paperwork right up to the notary.",
+    "fr": "Remplissez le formulaire « Confiez-nous votre bien » ou appelez-nous. Nous visitons le bien, vous conseillons sur le prix et nous occupons des photos, de la publication, des visites et des démarches jusqu'au notaire.",
+    "de": "Füllen Sie das Formular „Immobilie anbieten“ aus oder rufen Sie uns an. Wir besichtigen die Immobilie, beraten Sie zum Preis und kümmern uns um Fotos, Veröffentlichung, Besichtigungen und Papierkram bis zum Notar.",
+    "nl": "Vul het formulier “Uw woning aanbieden” in of bel ons. We bekijken de woning, adviseren over de prijs en regelen foto's, publicatie, bezichtigingen en papierwerk tot aan de notaris."
+   }
+  },
+  {
+   "pregunta": {
+    "es": "¿También hacéis seguros?",
+    "en": "Do you also offer insurance?",
+    "fr": "Faites-vous aussi des assurances ?",
+    "de": "Bieten Sie auch Versicherungen an?",
+    "nl": "Doen jullie ook verzekeringen?"
+   },
+   "respuesta": {
+    "es": "Sí: hogar y comunidades, coche, negocios, embarcaciones, empresariales, personales y ahorro. Pide presupuesto sin compromiso.",
+    "en": "Yes: home and owners' associations, motor, business, boats, corporate, personal and savings. Ask for a no-obligation quote.",
+    "fr": "Oui : habitation et copropriétés, auto, commerces, bateaux, entreprises, personnelles et épargne. Demandez un devis sans engagement.",
+    "de": "Ja: Wohnen und Eigentümergemeinschaften, Kfz, Betriebe, Boote, Unternehmen, Privat und Sparen. Fordern Sie ein unverbindliches Angebot an.",
+    "nl": "Ja: woning en VvE's, auto, bedrijven, boten, zakelijk, persoonlijk en sparen. Vraag een vrijblijvende offerte aan."
+   }
+  },
+  {
+   "pregunta": {
+    "es": "¿Puedo escribiros en mi idioma?",
+    "en": "Can I write to you in my language?",
+    "fr": "Puis-je vous écrire dans ma langue ?",
+    "de": "Kann ich Ihnen in meiner Sprache schreiben?",
+    "nl": "Kan ik jullie in mijn eigen taal schrijven?"
+   },
+   "respuesta": {
+    "es": "Esta web está en español, inglés, francés, alemán y neerlandés. Escríbenos por WhatsApp o email en tu idioma y te contestamos.",
+    "en": "This website is in Spanish, English, French, German and Dutch. Message us on WhatsApp or by email in your language and we will reply.",
+    "fr": "Ce site est en espagnol, anglais, français, allemand et néerlandais. Écrivez-nous sur WhatsApp ou par e-mail dans votre langue et nous vous répondrons.",
+    "de": "Diese Website gibt es auf Spanisch, Englisch, Französisch, Deutsch und Niederländisch. Schreiben Sie uns per WhatsApp oder E-Mail in Ihrer Sprache, wir antworten.",
+    "nl": "Deze website is er in het Spaans, Engels, Frans, Duits en Nederlands. Schrijf ons via WhatsApp of e-mail in uw taal en we antwoorden."
+   }
+  }
+ ],
+ "sobre": {
+  "es": "Agencia inmobiliaria en Sanxenxo (Pontevedra), en el corazón de las Rías Baixas, con más de treinta años de experiencia. Venta y alquiler de pisos, áticos, chalets, casas de piedra, locales, negocios y terrenos en Sanxenxo, Portonovo, A Lanzada, Cambados y O Salnés, y seguros para el hogar, el coche, el negocio y la familia.",
+  "en": "Real estate agency in Sanxenxo (Pontevedra), in the heart of the Rías Baixas, with more than thirty years of experience. Sale and rental of apartments, penthouses, villas, stone houses, premises, businesses and plots in Sanxenxo, Portonovo, A Lanzada, Cambados and O Salnés, plus insurance for your home, car, business and family.",
+  "fr": "Agence immobilière à Sanxenxo (Pontevedra), au cœur des Rías Baixas, avec plus de trente ans d'expérience. Vente et location d'appartements, attiques, villas, maisons en pierre, locaux, commerces et terrains à Sanxenxo, Portonovo, A Lanzada, Cambados et O Salnés, et assurances pour la maison, la voiture, l'entreprise et la famille.",
+  "de": "Immobilienbüro in Sanxenxo (Pontevedra), im Herzen der Rías Baixas, mit mehr als dreißig Jahren Erfahrung. Verkauf und Vermietung von Wohnungen, Penthäusern, Villen, Steinhäusern, Gewerbeflächen, Betrieben und Grundstücken in Sanxenxo, Portonovo, A Lanzada, Cambados und O Salnés sowie Versicherungen für Haus, Auto, Betrieb und Familie.",
+  "nl": "Makelaarskantoor in Sanxenxo (Pontevedra), in het hart van de Rías Baixas, met meer dan dertig jaar ervaring. Verkoop en verhuur van appartementen, penthouses, villa's, natuurstenen huizen, bedrijfsruimtes, bedrijven en percelen in Sanxenxo, Portonovo, A Lanzada, Cambados en O Salnés, plus verzekeringen voor huis, auto, bedrijf en gezin."
+ },
+ "metaDescripcion": {
+  "es": "Inmobiliaria Zenit, en Sanxenxo (Rías Baixas): pisos, áticos, chalets, locales y solares en venta en Sanxenxo, Portonovo, A Lanzada, Cambados y O Salnés. Alquiler de todo el año y vacacional, seguros. Más de 30 años de experiencia.",
+  "en": "Inmobiliaria Zenit, Sanxenxo (Rías Baixas): apartments, penthouses, villas, premises and plots for sale in Sanxenxo, Portonovo, A Lanzada, Cambados and O Salnés. Year-round and holiday rentals, insurance. More than 30 years of experience.",
+  "fr": "Inmobiliaria Zenit, Sanxenxo (Rías Baixas) : appartements, attiques, villas, locaux et terrains à vendre à Sanxenxo, Portonovo, A Lanzada, Cambados et O Salnés. Location à l'année et saisonnière, assurances. Plus de 30 ans d'expérience.",
+  "de": "Inmobiliaria Zenit, Sanxenxo (Rías Baixas): Wohnungen, Penthäuser, Villen, Gewerbeflächen und Grundstücke zum Verkauf in Sanxenxo, Portonovo, A Lanzada, Cambados und O Salnés. Ganzjahres- und Ferienvermietung, Versicherungen. Mehr als 30 Jahre Erfahrung.",
+  "nl": "Inmobiliaria Zenit, Sanxenxo (Rías Baixas): appartementen, penthouses, villa's, bedrijfsruimtes en percelen te koop in Sanxenxo, Portonovo, A Lanzada, Cambados en O Salnés. Jaar- en vakantieverhuur, verzekeringen. Meer dan 30 jaar ervaring."
+ },
+ "avisoLegal": [
+  "NOMBRE EMPRESA. , con CIF número CIF, y con domicilio social en Sanxenxo (Pontevedra), DIRECCION figura inscrita en el Registro Mercantil de Pontevedra, Tomo 2487, Libro 2487, Folio 178, Hoja PO26087, Inscripción 3ª.",
+  "NOMBRE EMPRESA. es titular de un portal en Internet, accesible en la url: http://www.inmobiliariazenit.com/",
+  "La navegación, acceso y uso del sitio web http://www.inmobiliariazenit.com/ implica la aceptación, por el Usuario de todas las condiciones incluidas en este Aviso Legal.",
+  "1.- Condiciones de uso del portal",
+  "El acceso al Portal por parte de los Usuarios tiene carácter libre y gratuito. No obstante, la utilización, prestación y/o contratación de los servicios o productos que, en su caso, puedan ser ofrecidos por EMPRESA. puede estar sujeta a la cumplimentación previa del correspondiente formulario, previa aceptación de las condiciones particulares que resulten de aplicación a los mismos.",
+  "El mero acceso al Portal no implica, en sí mismo, el establecimiento de ningún tipo de vínculo o relación comercial entre EMPRESA. y el Usuario, salvo cuando se hayan establecido los medios oportunos para ello y el Usuario haya dado cumplimiento a los requisitos que, en su caso, sean establecidos.",
+  "La inclusión en el Portal de información relativa a servicios o productos ofrecidos por EMPRESA. tiene exclusivamente fines informativos y publicitarios, salvo que sea establecida expresamente otra finalidad.",
+  "Si para la utilización, prestación y/o contratación de algún servicio o producto ofrecido a través del Portal, el Usuario debiera proceder a su registro, éste será responsable de aportar información veraz y lícita, garantizando la autenticidad de todos aquellos datos que introduzca a la hora de cumplimentar los formularios preestablecidos para acceder a los servicios o productos de que se trate. Si como consecuencia del registro, se dotara al Usuario de una contraseña, éste se compromete a hacer un uso diligente y a mantener en secreto la misma. En consecuencia, los Usuarios son responsables de la adecuada custodia y confidencialidad de cualesquiera identificadores y/o contraseñas que le sean suministrados por EMPRESA., y se comprometen a no ceder su uso a terceros, ya sea de forma temporal o permanente, ni a permitir su acceso a personas ajenas.",
+  "Será responsabilidad exclusiva del Usuario la utilización y/o contratación de los servicios o productos por cualquier tercero ilegítimo que emplee a tal efecto la contraseña a causa de una actuación no diligente o de la pérdida de la misma por el Usuario.",
+  "Es obligación del Usuario notificar de forma inmediata a EMPRESA., cualquier hecho que permita el uso indebido de los identificadores y/o contraseñas, para que pueda proceder a su cancelación. Mientras no se comuniquen tales hechos, EMPRESA. quedará eximida de cualquier responsabilidad que pudiera derivarse del uso indebido de los identificadores o contraseñas por terceros no autorizados.",
+  "El acceso, navegación y uso del Portal y, en su caso, el uso o contratación de los servicios o productos que sean ofrecidos a través del mismo, se hace bajo la única y exclusiva responsabilidad del Usuario, por lo que éste se compromete a observar diligente y fielmente cualquier instrucción adicional, impartida por EMPRESA., o por personal autorizado de la misma, relativa al uso del Portal y sus contenidos.",
+  "Por lo tanto, el Usuario se obliga a usar los contenidos, servicios o productos de forma diligente, correcta y lícita, de conformidad con la legislación vigente.",
+  "Todos los contenidos de la Web, salvo que se indique lo contrario, son titularidad de EMPRESA . o de terceros que han autorizado su inclusión en la Web.",
+  "2.- Limitación de responsabilidad",
+  "Queda expresamente prohibido el uso de este portal con fines ilícitos, lesivos o contrarios al contenido del presente Aviso Legal, de forma que puedan dañar, inutilizar o deteriorar la Web o impedir un disfrute normal por otros Usuarios.",
+  "EMPRESA declina cualquier responsabilidad por los daños y perjuicios de cualquier naturaleza que pudieran deberse a la utilización de los servicios, por parte del Usuario, en contra de lo dispuesto en el presente Aviso Legal.",
+  "EMPRESA excluye toda responsabilidad que se pudiera derivar de circunstancias fuera del control razonable, tales como errores de los proveedores de servicio en Internet, ataques informáticos, etc.",
+  "EMPRESA . tampoco responderá por los posibles errores o deficiencias de seguridad que pudieran producirse por la utilización, por parte del Usuario, de medios técnicos (hardware/software) no actualizados o inseguros, así como de los daños, errores o inexactitudes que pudieran derivarse del mal funcionamiento del navegador.",
+  "3.- Protección de datos",
+  "Cuando sea necesario que el Usuario se registre o facilite datos personales para acceder a servicios, solicitar información y/o adquirir servicios o productos, la recogida y el tratamiento de los datos personales se llevará a cabo de conformidad y en cumplimiento con lo dispuesto en la Ley Orgánica 15/1999, de 13 de diciembre, de Protección de Datos de Carácter Personal (LOPD) y normativa de desarrollo, así como el Reglamento UE 2016/679 del Parlamento Europeo y del Consejo, de 27 de abril de 2016, relativo a la protección de las personas físicas en lo que respecta al tratamiento de datos personales y a la libre circulación de estos datos (RGPD).",
+  "El Usuario de este portal garantiza la autenticidad de todos aquellos datos que comunique y mantendrá la información facilitada perfectamente actualizada de forma que responda, en todo momento, a su situación real. En todo caso, el Usuario será el único responsable de las manifestaciones falsas o inexactas que realice y de los perjuicios que cause a EMPRESA o a terceros por la información que facilite.",
+  "En todo caso, los datos recabados pasarán a un fichero responsabilidad de EMPRESA . con la única finalidad de gestionar la relación con los Usuarios, así como la prestación de los servicios ofrecidos a través de la Web y, en general, la gestión, desarrollo y cumplimiento de la relación establecida entre EMPRESA . y quienes aporten sus datos personales a través del sitio Web.",
+  "El Usuario faculta expresamente a EMPRESA para que pueda remitirle a su dirección de correo electrónico, o medios de comunicación electrónica equivalentes, cuantas comunicaciones sean pertinentes para la prestación del servicio. En el momento de la recogida de datos, el Usuario tendrá la oportunidad de negarse a que sus datos sean utilizados para el envío de comunicaciones publicitarias o promocionales.",
+  "Cuando los datos personales sean recabados a través del formulario, será necesario que el Usuario aporte, al menos, aquellos marcados con un asterisco, ya que, si no se suministraran estos datos considerados necesarios, EMPRESA no podrá gestionar el servicio solicitado.",
+  "Para obtener más información acerca del tratamiento de sus datos personales, diríjase al apartado Política de Privacidad.",
+  "4.- Cookies",
+  "En cumplimiento de lo dispuesto en el artículo 22.2 de la LSSI, EMPRESA . podrá utilizar dispositivos de almacenamiento y recuperación de datos (“cookies”) siempre que el Usuario del portal haya dado su consentimiento previo para ello, de acuerdo con lo que se indica en la ventana emergente del navegador del Usuario cuando accede por primera vez al portal, y en los demás términos y condiciones que se indican en la Política de Cookies de EMPRESA",
+  "5.- Modificación del Aviso Legal",
+  "EMPRESA se reserva el derecho a modificar, en cualquier momento y sin preaviso, el presente Portal, o cualquier aspecto sustancial del mismo, así como las condiciones de operatividad, técnicas o de uso.",
+  "Asimismo, EMPRESA se reserva el derecho a modificar, en cualquier momento, los términos de este Aviso Legal. El Usuario quedará obligado automáticamente por el Aviso Legal que se halle vigente en el momento en que acceda a la Web, por lo que deberá revisar regularmente el referido Aviso Legal.",
+  "6.- Legislación",
+  "El presente Aviso Legal se rige en todos y cada uno de sus puntos por la legislación española."
+ ],
+ "empresa": {
+  "nombreFiscal": "",
+  "cif": "",
+  "direccionFiscal": ""
+ }
+}

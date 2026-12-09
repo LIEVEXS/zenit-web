@@ -1,0 +1,52 @@
+---
+import Logo from './Logo.astro';
+import { LANGS, TIPOS, TIPO_SLUG, type Ajustes, type Lang } from '../lib/types';
+import { getContenido, enVenta } from '../lib/cms';
+import { href, hrefTipo, switchLang, t } from '../lib/i18n';
+
+interface Props { lang: Lang; ajustes: Ajustes; activo?: string }
+const { lang, ajustes: aj, activo = '' } = Astro.props;
+const c = await getContenido();
+const venta = enVenta(c);
+const counts = Object.fromEntries(TIPOS.map((x) => [x, venta.filter((p) => p.tipo === x).length]));
+const path = Astro.url.pathname;
+const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
+const nav = [
+  ['comprar', t(lang, 'comprar'), href(lang, 'comprar')],
+  ['alquilar', t(lang, 'alquilar'), href(lang, 'alquiler')],
+  ['seguros', t(lang, 'seguros'), href(lang, 'seguros')],
+  ['blog', t(lang, 'blog'), href(lang, 'blog')],
+  ['contacto', t(lang, 'contacto'), href(lang, 'contacto')],
+];
+---
+<div class="topbar"><div class="wrap">
+  <a href={tel(aj.telefonos[0])}>{aj.telefonos[0]}</a>
+  {aj.telefonos[1] && <><span class="sep">·</span><a href={tel(aj.telefonos[1])}>{aj.telefonos[1]}</a></>}
+  <a class="mail" href={'mailto:' + aj.email}>{aj.email}</a>
+  <nav class="langs" aria-label="Idioma">{LANGS.map((l) => <a href={switchLang(path, l)} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}</nav>
+</div></div>
+<header class="top" id="top"><div class="wrap">
+  <a class="brandlink" href={href(lang)} aria-label={aj.nombre}><Logo kind="h" /></a>
+  <nav class="nav" aria-label="Principal">
+    {nav.map(([k, label, h]) => <a href={h} aria-current={activo === k ? 'page' : undefined}>{label}</a>)}
+    <a class="cta" href={href(lang, 'vender')}>{t(lang, 'publica')}</a>
+  </nav>
+  <a class="burger" href="#menu" aria-label={t(lang, 'abrir_menu')}>{t(lang, 'menu')} <i></i></a>
+</div></header>
+
+<div class="drawer" id="menu"><div class="dwrap">
+  <div class="dhead"><Logo kind="h" /><a class="close" href="#top">{t(lang, 'cerrar')}</a></div>
+  <nav class="dnav">
+    <a href={href(lang)}>{t(lang, 'inicio')}</a>
+    <a href={href(lang, 'comprar')}>{t(lang, 'comprar')}</a>
+    <div class="sub">{TIPOS.map((x) => <a href={hrefTipo(lang, x)}>{t(lang, TIPO_SLUG[x])} <i>{counts[x]}</i></a>)}</div>
+    <a href={href(lang, 'alquiler')}>{t(lang, 'alquilar')}</a>
+    <a href={href(lang, 'vender')} set:html={t(lang, 'publica_b')}></a>
+    <a href={href(lang, 'seguros')}>{t(lang, 'seguros')}</a>
+    <a href={href(lang, 'blog')}>{t(lang, 'blog')}</a>
+    <a href={href(lang, 'contacto')}>{t(lang, 'contacto')}</a>
+  </nav>
+  <form class="refsearch" action={href(lang, 'comprar')} method="get"><input name="ref" placeholder={t(lang, 'buscar_ph')} aria-label={t(lang, 'ref')}><button type="submit">{t(lang, 'buscar')}</button></form>
+  <div class="dlangs">{LANGS.map((l) => <a href={switchLang(path, l)} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}</div>
+  <div class="dfoot">{t(lang, 'llamanos')}{aj.telefonos.map((x) => <a href={tel(x)}>{x}</a>)}<a href={'mailto:' + aj.email} style="font-size:19px">{aj.email}</a></div>
+</div></div>

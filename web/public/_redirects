@@ -1,0 +1,45 @@
+# Redirecciones de Netlify. La raíz va al español; las URLs de la web antigua (ClickViviendas) van a la ficha nueva.
+/  /es/  302!
+/index.html  /es/  302!
+/index.php  /es/  301!
+/comprar_pisos.php  /es/comprar/pisos/  301!
+/comprar_casas.php  /es/comprar/casas/  301!
+/comprar_locales.php  /es/comprar/locales/  301!
+/comprar_negocios.php  /es/comprar/negocios/  301!
+/comprar_solares.php  /es/comprar/solares/  301!
+/alquilar_pisos.php  /es/alquiler/  301!
+/alquilar_locales.php  /es/alquiler/  301!
+/seguros.php  /es/seguros/  301!
+/contacto.php  /es/contacto/  301!
+/vender.php  /es/vender/  301!
+/aviso_legal.php  /es/aviso-legal/  301!
+/blog.php  /es/blog/  301!
+/ficha_casa.php  id_casa=38  /es/propiedad/C000038/  301!
+/ficha_casa.php  id_casa=41  /es/propiedad/C000041/  301!
+/ficha_casa.php  id_casa=51  /es/propiedad/C000051/  301!
+/ficha_casa.php  id_casa=59  /es/propiedad/C000059/  301!
+/ficha_casa.php  id_casa=60  /es/propiedad/C000060/  301!
+/ficha_casa.php  id_casa=64  /es/propiedad/C000064/  301!
+/ficha_casa.php  id_casa=65  /es/propiedad/C000065/  301!
+/ficha_casa.php  id_casa=66  /es/propiedad/C000066/  301!
+/ficha_casa.php  id_casa=67  /es/propiedad/C000067/  301!
+/ficha_local.php  id_local=13  /es/propiedad/L000013/  301!
+/ficha_local.php  id_local=15  /es/propiedad/L000015/  301!
+/ficha_local.php  id_local=16  /es/propiedad/L000016/  301!
+/ficha_negocio.php  id_negocio=1  /es/propiedad/N000001/  301!
+/ficha_negocio.php  id_negocio=2  /es/propiedad/N000002/  301!
+/ficha_piso.php  id_piso=158  /es/propiedad/P000158/  301!
+/ficha_piso.php  id_piso=329  /es/propiedad/P000329/  301!
+/ficha_piso.php  id_piso=333  /es/propiedad/P000333/  301!
+/ficha_piso.php  id_piso=337  /es/propiedad/P000337/  301!
+/ficha_piso.php  id_piso=338  /es/propiedad/P000338/  301!
+/ficha_piso.php  id_piso=341  /es/propiedad/P000341/  301!
+/ficha_piso.php  id_piso=345  /es/propiedad/P000345/  301!
+/ficha_piso.php  id_piso=346  /es/propiedad/P000346/  301!
+/ficha_solar.php  id_solar=13  /es/propiedad/S000013/  301!
+/ficha_solar.php  id_solar=15  /es/propiedad/S000015/  301!
+/ficha_solar.php  id_solar=16  /es/propiedad/S000016/  301!
+/ficha_solar.php  id_solar=17  /es/propiedad/S000017/  301!
+/ficha_solar.php  id_solar=18  /es/propiedad/S000018/  301!
+/ficha_solar.php  id_solar=19  /es/propiedad/S000019/  301!
+/ficha_solar.php  id_solar=8  /es/propiedad/S000008/  301!

@@ -1,0 +1,27 @@
+---
+// Reservar visita: formulario (Netlify Forms avisa por email a la oficina) + petición por WhatsApp + evento para el calendario del visitante.
+import type { Ajustes, Lang, Propiedad } from '../lib/types';
+import { fmt, ml, t, waUrl } from '../lib/i18n';
+interface Props { lang: Lang; p: Propiedad; ajustes: Ajustes; url: string }
+const { lang, p, ajustes: aj, url } = Astro.props;
+const horas = [10, 11, 12, 13, 16, 17, 18, 19];
+const titulo = ml(p.titulo, lang);
+const wa0 = waUrl(aj.whatsapp, fmt(t(lang, 'v_msg'), { ref: p.ref, t: titulo, d: '…', h: '…', n: '…' }));
+---
+<details class="book">
+  <summary class="btn ghost">{t(lang, 'visita')}</summary>
+  <form class="bookf" name="visita" method="POST" action={`/${lang}/gracias/`} data-netlify="true" netlify-honeypot="web" data-ref={p.ref} data-title={titulo} data-url={url}>
+    <input type="hidden" name="form-name" value="visita">
+    <input type="hidden" name="referencia" value={p.ref}>
+    <input type="hidden" name="propiedad" value={titulo}>
+    <input type="hidden" name="idioma" value={lang}>
+    <p class="hp"><label>Web<input name="web"></label></p>
+    <p class="bp">{t(lang, 'visita_p')}</p>
+    <div class="brow"><label>{t(lang, 'v_fecha')}<input type="date" name="d" required></label><label>{t(lang, 'v_hora')}<select name="h">{horas.map((h) => <option>{h}:00</option>)}</select></label></div>
+    <label>{t(lang, 'v_nombre')}<input name="n" required autocomplete="name"></label>
+    <label>{t(lang, 'f_tel')}<input name="telefono" type="tel" required autocomplete="tel"></label>
+    <button class="btn or" type="submit">{t(lang, 'v_confirmar_form')}</button>
+    <a class="btn ghost wabook" href={wa0}>{t(lang, 'v_confirmar')}</a>
+    <p class="calx"><span>{t(lang, 'v_cal')}:</span> <a class="gcal" target="_blank" rel="noopener" href="#">{t(lang, 'v_gcal')}</a> · <a class="ics" download={`visita-${p.ref}.ics`} href="#">{t(lang, 'v_ics')}</a></p>
+  </form>
+</details>

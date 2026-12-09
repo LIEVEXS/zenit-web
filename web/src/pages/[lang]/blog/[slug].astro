@@ -1,0 +1,37 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { LANGS, type Articulo, type Lang } from '../../../lib/types';
+import { getContenido } from '../../../lib/cms';
+import { href, ml, mlList, t } from '../../../lib/i18n';
+export async function getStaticPaths() {
+  const c = await getContenido();
+  return LANGS.flatMap((lang) => c.articulos.map((a) => ({ params: { lang, slug: a.slug }, props: { a } })));
+}
+const lang = Astro.params.lang as Lang;
+const a = Astro.props.a as Articulo;
+const c = await getContenido();
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const url = site + Astro.url.pathname;
+const cuerpo = mlList(a.cuerpo, lang);
+const otros = c.articulos.filter((x) => x.slug !== a.slug).slice(0, 3);
+const cat: Record<string, string> = { comprar: t(lang, 'comprar'), vender: t(lang, 'publica'), zona: t(lang, 'cat_zona'), seguros: t(lang, 'seguros'), noticias: 'Zenit' };
+const fecha = a.fecha ? new Date(a.fecha).toLocaleDateString({ es: 'es-ES', en: 'en-GB', fr: 'fr-FR', de: 'de-DE', nl: 'nl-NL' }[lang], { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+const ld = [{ '@context': 'https://schema.org', '@type': 'BlogPosting', headline: ml(a.titulo, lang), description: ml(a.extracto, lang), url, datePublished: a.fecha, inLanguage: lang,
+  image: a.portada ? (a.portada.big.startsWith('http') ? a.portada.big : site + a.portada.big) : undefined,
+  author: { '@type': 'Organization', name: c.ajustes.nombre }, publisher: { '@type': 'Organization', name: c.ajustes.nombre },
+  articleBody: cuerpo.map((x) => (x.startsWith('# ') ? x.slice(2) : x)).join(' ') }];
+---
+<Base lang={lang} title={`${ml(a.titulo, lang)} · Blog · Inmobiliaria Zenit`} description={ml(a.extracto, lang)} image={a.portada?.big ?? null} ld={ld} activo="blog">
+  <article class="wrap art">
+    <div class="crumbs"><a href={href(lang, 'blog')}>&larr; {t(lang, 'blog')}</a><span class="rf">{cat[a.categoria] ?? a.categoria}</span></div>
+    {a.portada && <div class="cover"><img src={a.portada.big} width={a.portada.w} height={a.portada.h} alt="" /></div>}
+    <div class="eyebrow">{cat[a.categoria] ?? a.categoria}</div>
+    <h1>{ml(a.titulo, lang)}</h1>
+    <p class="meta">{fecha} · {ml(a.lectura, lang)} · {c.ajustes.nombre}</p>
+    {cuerpo.map((x) => (x.startsWith('# ') ? <h2>{x.slice(2)}</h2> : <p>{x}</p>))}
+    <div class="more">
+      {otros.length > 0 && <><b class="deth">{t(lang, 'blog_more')}</b>{otros.map((o) => <a href={href(lang, 'blog', o.slug)}>{ml(o.titulo, lang)}</a>)}</>}
+      <p class="small"><a href={href(lang, 'contacto')}>{t(lang, 'blog_cta')}</a></p>
+    </div>
+  </article>
+</Base>

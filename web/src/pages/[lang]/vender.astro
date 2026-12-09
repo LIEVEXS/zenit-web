@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import { LANGS, type Lang } from '../../lib/types';
+import { getContenido } from '../../lib/cms';
+import { LOCALIDADES, TIPOS_PROP, WA_MSG, href, t, waUrl } from '../../lib/i18n';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const c = await getContenido();
+const aj = c.ajustes;
+const amb = c.propiedades.find((p) => p.ref === 'C000060')?.fotos[18] ?? c.propiedades.find((p) => p.fotos.length)?.fotos[0] ?? null;
+---
+<Base lang={lang} title={`${t(lang, 'ven_h2')} · ${t(lang, 'publica')} · Inmobiliaria Zenit`} description={t(lang, 'ven_lead')} activo="vender">
+  <section class="alt" id="vender"><div class="wrap">
+    <div class="vender">
+      <div>
+        <div class="eyebrow">{t(lang, 'ven_eyebrow')}</div>
+        <h1 class="pg">{t(lang, 'ven_h2')}</h1>
+        <p class="lead">{t(lang, 'ven_lead')}</p>
+        <div class="sell">
+          <div><b>{t(lang, 'ven_s1b')}</b><p>{t(lang, 'ven_s1p')}</p></div>
+          <div><b>{t(lang, 'ven_s2b')}</b><p>{t(lang, 'ven_s2p')}</p></div>
+          <div><b>{t(lang, 'ven_s3b')}</b><p>{t(lang, 'ven_s3p')}</p></div>
+        </div>
+        {amb && <div class="amb"><img src={amb.big} alt="" loading="lazy" /></div>}
+      </div>
+      <div>
+        <form class="form pubform" name="vender" method="POST" action={href(lang, 'gracias')} data-netlify="true" netlify-honeypot="web">
+          <input type="hidden" name="form-name" value="vender">
+          <input type="hidden" name="idioma" value={lang}>
+          <p class="hp"><label>Web<input name="web"></label></p>
+          <label>{t(lang, 'f_nombre')}<input name="nombre" required autocomplete="name"></label>
+          <label>{t(lang, 'f_tel')}<input name="telefono" type="tel" required autocomplete="tel"></label>
+          <label class="full">{t(lang, 'f_email')}<input name="email" type="email" autocomplete="email"></label>
+          <label>{t(lang, 'f_loc')}<select name="localidad"><option value="">{t(lang, 'f_loc_ph')}</option>{LOCALIDADES.map((x) => <option>{x}</option>)}</select></label>
+          <label>{t(lang, 'f_tipo')}<select name="tipo"><option value="">{t(lang, 'f_tipo_ph')}</option>{TIPOS_PROP[lang].map((x) => <option>{x}</option>)}</select></label>
+          <div class="op full"><label><input type="radio" name="operacion" value={t(lang, 'f_venta')} checked> {t(lang, 'f_venta')}</label><label><input type="radio" name="operacion" value={t(lang, 'f_alq')}> {t(lang, 'f_alq')}</label></div>
+          <label class="full">{t(lang, 'f_mas')}<textarea name="mensaje" placeholder={t(lang, 'f_mas_ph')}></textarea></label>
+          <label class="chk full"><input type="checkbox" name="acepto" required><span set:html={t(lang, 'f_acepto').replace('#aviso-legal', href(lang, 'aviso-legal'))}></span></label>
+          <div class="full btns"><button class="btn or" type="submit">{t(lang, 'f_enviar')}</button><a class="btn ghost wapub" href={waUrl(aj.whatsapp, WA_MSG[lang].form_intro)}>{t(lang, 'f_wa')}</a></div>
+          <p class="hint full">{t(lang, 'f_hint2')}</p>
+        </form>
+      </div>
+    </div>
+  </div></section>
+</Base>

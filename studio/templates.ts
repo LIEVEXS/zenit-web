@@ -1,0 +1,37 @@
+import type {Template} from 'sanity'
+import {createClient} from '@sanity/client'
+import {projectId, dataset, apiVersion} from './env'
+import {TIPOS, PREFIJO} from './schemaTypes/propiedad'
+
+// Plantillas "Nuevo piso", "Nueva casa"…: fijan el tipo y calculan la siguiente referencia libre (P000348, C000068…).
+const client = createClient({projectId, dataset, apiVersion, useCdn: false, withCredentials: true})
+
+async function siguienteRef(tipo: string): Promise<string> {
+  const pre = PREFIJO[tipo] || 'P'
+  try {
+    const ultima = await client.fetch<string | null>('*[_type == "propiedad" && ref match $pre] | order(ref desc)[0].ref', {pre: pre + '*'})
+    const n = ultima ? parseInt(ultima.slice(1), 10) + 1 : 1
+    return pre + String(n).padStart(6, '0')
+  } catch {
+    return ''
+  }
+}
+
+const hoy = () => new Date().toISOString().slice(0, 10)
+
+export const templates: Template[] = TIPOS.map((t) => ({
+  id: `propiedad-${t.value}`,
+  title: (t.value === 'casa' ? 'Nueva ' : 'Nuevo ') + t.title.toLowerCase(),
+  schemaType: 'propiedad',
+  value: async () => ({
+    tipo: t.value,
+    operacion: 'venta',
+    estado: 'disponible',
+    municipio: 'Sanxenxo',
+    provincia: 'Pontevedra',
+    fechaPublicacion: hoy(),
+    destacado: false,
+    orden: 99,
+    ref: await siguienteRef(t.value),
+  }),
+}))

@@ -1,0 +1,12 @@
+{
+  "name": "zenit-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Importación inicial del contenido a Sanity",
+  "scripts": {
+    "importar": "node --env-file=.env importar-a-sanity.mjs"
+  },
+  "dependencies": {
+    "@sanity/client": "^8"
+  }
+}

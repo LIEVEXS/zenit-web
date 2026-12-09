@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import PropRow from '../../components/PropRow.astro';
+import { LANGS, type Lang } from '../../lib/types';
+import { getContenido, enAlquiler } from '../../lib/cms';
+import { WA_MSG, t, waUrl } from '../../lib/i18n';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const c = await getContenido();
+const aj = c.ajustes;
+const alq = enAlquiler(c);
+const pisos = alq.filter((p) => p.tipo === 'piso' || p.tipo === 'casa'), locales = alq.filter((p) => p.tipo === 'local' || p.tipo === 'negocio');
+const disp = (n: number) => t(lang, 'alq_disp').replace('0', String(n));
+---
+<Base lang={lang} title={`${t(lang, 'alq_h2')} · Inmobiliaria Zenit Sanxenxo`} description={t(lang, 'alq_lead')} activo="alquilar">
+  <section id="alquilar"><div class="wrap">
+    <div class="eyebrow">{t(lang, 'alquilar')}</div>
+    <h1 class="pg">{t(lang, 'alq_h2')}</h1>
+    <p class="lead">{t(lang, 'alq_lead')}</p>
+    {alq.length > 0 ? (
+      <div class="rows">{alq.map((p) => <PropRow lang={lang} p={p} />)}</div>
+    ) : (
+      <div class="two">
+        <div class="box"><b>{t(lang, 'pisos')}</b><p>{t(lang, 'alq_pisos_p')}</p><span class="n">{disp(pisos.length)}</span></div>
+        <div class="box"><b>{t(lang, 'locales')}</b><p>{t(lang, 'alq_locales_p')}</p><span class="n">{disp(locales.length)}</span></div>
+      </div>
+    )}
+    <div class="ctas"><a class="btn or" href={waUrl(aj.whatsapp, WA_MSG[lang].alq)}>{t(lang, 'alq_cta')}</a></div>
+  </div></section>
+</Base>

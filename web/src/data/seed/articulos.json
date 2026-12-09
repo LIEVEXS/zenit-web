@@ -1,0 +1,300 @@
+[
+ {
+  "_id": "articulo-comprar-en-sanxenxo",
+  "_type": "articulo",
+  "slug": "comprar-en-sanxenxo",
+  "categoria": "comprar",
+  "fecha": "2026-12-04",
+  "lectura": {
+   "es": "4 min",
+   "en": "4 min",
+   "fr": "4 min",
+   "de": "4 Min.",
+   "nl": "4 min"
+  },
+  "titulo": {
+   "es": "Comprar en Sanxenxo: lo que conviene saber antes de la primera visita",
+   "en": "Buying in Sanxenxo: what to know before your first viewing",
+   "fr": "Acheter à Sanxenxo : ce qu'il faut savoir avant la première visite",
+   "de": "Kaufen in Sanxenxo: Was Sie vor der ersten Besichtigung wissen sollten",
+   "nl": "Kopen in Sanxenxo: wat u moet weten vóór de eerste bezichtiging"
+  },
+  "extracto": {
+   "es": "Zonas, verano e invierno, plazas de garaje, alquiler turístico y los gastos que hay que sumar al precio.",
+   "en": "Areas, summer vs winter, parking spaces, holiday rentals and the costs to add to the price.",
+   "fr": "Quartiers, été et hiver, places de garage, location touristique et les frais à ajouter au prix.",
+   "de": "Lagen, Sommer und Winter, Garagenplätze, Ferienvermietung und die Kosten, die zum Preis hinzukommen.",
+   "nl": "Wijken, zomer en winter, parkeerplaatsen, vakantieverhuur en de kosten die bij de prijs komen."
+  },
+  "cuerpo": {
+   "es": [
+    "Sanxenxo cambia de cara según la estación: en verano se multiplica la gente, los restaurantes y el tráfico; en invierno vuelve la calma y algunos negocios cierran. Antes de comprar, visita la zona en las dos épocas o pregúntanos qué servicios están abiertos todo el año cerca de la vivienda.",
+    "# Cada zona tiene su carácter",
+    "El centro y la playa de Silgar lo tienen todo a pie y por eso son los más cotizados. Portonovo conserva el ambiente de puerto pesquero y sus playas de Baltar y Caneliñas. Areas, Major y Montalvo son más residenciales y tranquilas. A Lanzada es naturaleza y una playa de kilómetros, con el coche como aliado. Hacia el interior, en Vilalonga, Dorrón o Bordóns, aparecen las casas de piedra con terreno a precios más suaves.",
+    "# El garaje vale más de lo que parece",
+    "Aparcar en julio y agosto en el centro es una tarea seria. Una plaza de garaje en el mismo edificio no solo suma valor a la vivienda: cambia el día a día en verano y facilita el alquiler.",
+    "# Si piensas en alquiler turístico",
+    "Comprueba antes de comprar que los estatutos de la comunidad lo permiten y en qué situación está la normativa de viviendas de uso turístico. Un piso que ya dispone de licencia, como algunos de nuestra cartera, ahorra meses de trámites.",
+    "# Suma los gastos al precio",
+    "Al precio hay que añadir el impuesto de transmisiones, la notaría, el registro y la gestoría. Como regla general, reserva en torno a un 10 % del precio; nosotros te hacemos el cálculo exacto para la vivienda que te interese.",
+    "# Lo que pedimos antes de cada visita",
+    "Certificado energético, cuota de comunidad y derramas previstas, IBI y, en edificios antiguos, el estado de la inspección técnica. Llegar a la visita con estos datos sobre la mesa evita sorpresas y acelera la decisión."
+   ],
+   "en": [
+    "Sanxenxo changes with the seasons: in summer the crowds, restaurants and traffic multiply; in winter calm returns and some businesses close. Before buying, visit in both seasons or ask us which services stay open all year near the property.",
+    "# Every area has its character",
+    "The centre and Silgar beach have everything within walking distance, which is why they are the most sought after. Portonovo keeps its fishing-port atmosphere and the beaches of Baltar and Caneliñas. Areas, Major and Montalvo are more residential and quiet. A Lanzada is nature and a beach that runs for kilometres, with the car as your ally. Inland, in Vilalonga, Dorrón or Bordóns, you find stone houses with land at gentler prices.",
+    "# The garage is worth more than it seems",
+    "Parking in the centre in July and August is serious work. A parking space in the same building not only adds value: it changes everyday life in summer and makes renting easier.",
+    "# If you're thinking of holiday rentals",
+    "Before buying, check that the community's rules allow it and where the tourist-housing regulations stand. A flat that already has a licence, like some in our portfolio, saves months of paperwork.",
+    "# Add the costs to the price",
+    "On top of the price come transfer tax, notary, land registry and administration fees. As a rule of thumb, set aside around 10% of the price; we'll give you the exact figure for the property you're interested in.",
+    "# What we ask for before every viewing",
+    "Energy certificate, community fees and planned levies, property tax (IBI) and, in older buildings, the status of the technical inspection. Arriving at the viewing with this on the table avoids surprises and speeds up the decision."
+   ],
+   "fr": [
+    "Sanxenxo change de visage selon la saison : en été, les gens, les restaurants et la circulation se multiplient ; en hiver, le calme revient et certains commerces ferment. Avant d'acheter, visitez le quartier aux deux saisons ou demandez-nous quels services restent ouverts toute l'année près du logement.",
+    "# Chaque quartier a son caractère",
+    "Le centre et la plage de Silgar ont tout à pied, c'est pourquoi ils sont les plus recherchés. Portonovo garde son ambiance de port de pêche et ses plages de Baltar et Caneliñas. Areas, Major et Montalvo sont plus résidentiels et tranquilles. A Lanzada, c'est la nature et une plage de plusieurs kilomètres, avec la voiture comme alliée. Vers l'intérieur, à Vilalonga, Dorrón ou Bordóns, on trouve des maisons en pierre avec terrain à des prix plus doux.",
+    "# Le garage vaut plus qu'il n'y paraît",
+    "Se garer dans le centre en juillet et août est une affaire sérieuse. Une place de garage dans l'immeuble n'ajoute pas seulement de la valeur : elle change le quotidien en été et facilite la location.",
+    "# Si vous pensez à la location touristique",
+    "Vérifiez avant d'acheter que le règlement de copropriété le permet et où en est la réglementation sur les logements à usage touristique. Un appartement disposant déjà d'une licence, comme certains de notre portefeuille, fait gagner des mois de démarches.",
+    "# Ajoutez les frais au prix",
+    "Au prix s'ajoutent les droits de mutation, le notaire, le registre et les frais de gestion. En règle générale, prévoyez environ 10 % du prix ; nous vous ferons le calcul exact pour le bien qui vous intéresse.",
+    "# Ce que nous demandons avant chaque visite",
+    "Certificat énergétique, charges de copropriété et appels de fonds prévus, taxe foncière (IBI) et, dans les immeubles anciens, l'état de l'inspection technique. Arriver à la visite avec ces données sur la table évite les surprises et accélère la décision."
+   ],
+   "de": [
+    "Sanxenxo wechselt mit der Jahreszeit sein Gesicht: Im Sommer vervielfachen sich Menschen, Restaurants und Verkehr; im Winter kehrt Ruhe ein und manche Geschäfte schließen. Besuchen Sie die Gegend vor dem Kauf in beiden Jahreszeiten oder fragen Sie uns, welche Dienstleistungen in der Nähe der Immobilie ganzjährig geöffnet sind.",
+    "# Jede Lage hat ihren Charakter",
+    "Das Zentrum und der Strand Silgar haben alles zu Fuß erreichbar und sind deshalb am begehrtesten. Portonovo bewahrt das Flair eines Fischerhafens und seine Strände Baltar und Caneliñas. Areas, Major und Montalvo sind ruhiger und eher Wohngebiete. A Lanzada bedeutet Natur und einen kilometerlangen Strand, mit dem Auto als Verbündetem. Im Landesinneren, in Vilalonga, Dorrón oder Bordóns, finden sich Steinhäuser mit Grundstück zu sanfteren Preisen.",
+    "# Die Garage ist mehr wert, als es scheint",
+    "Im Juli und August im Zentrum zu parken ist eine ernste Angelegenheit. Ein Stellplatz im selben Gebäude steigert nicht nur den Wert: Er verändert den Alltag im Sommer und erleichtert die Vermietung.",
+    "# Wenn Sie an Ferienvermietung denken",
+    "Prüfen Sie vor dem Kauf, ob die Gemeinschaftsordnung sie erlaubt und wie der Stand der Vorschriften für touristische Wohnungen ist. Eine Wohnung, die bereits eine Lizenz hat, wie einige in unserem Portfolio, spart Monate an Behördengängen.",
+    "# Rechnen Sie die Nebenkosten zum Preis",
+    "Zum Preis kommen Grunderwerbsteuer, Notar, Grundbuch und Verwaltungsgebühren. Als Faustregel sollten Sie rund 10 % des Preises einplanen; wir berechnen Ihnen die genaue Summe für die Immobilie, die Sie interessiert.",
+    "# Was wir vor jeder Besichtigung anfordern",
+    "Energieausweis, Gemeinschaftskosten und geplante Umlagen, Grundsteuer (IBI) und bei älteren Gebäuden den Stand der technischen Gebäudeprüfung. Mit diesen Daten zur Besichtigung zu kommen vermeidet Überraschungen und beschleunigt die Entscheidung."
+   ],
+   "nl": [
+    "Sanxenxo verandert met het seizoen: in de zomer vermenigvuldigen de mensen, restaurants en het verkeer zich; in de winter keert de rust terug en sluiten sommige zaken. Bezoek de buurt vóór de aankoop in beide seizoenen, of vraag ons welke voorzieningen het hele jaar open zijn in de buurt van de woning.",
+    "# Elke wijk heeft zijn karakter",
+    "Het centrum en het strand van Silgar hebben alles op loopafstand en zijn daarom het meest gewild. Portonovo behoudt de sfeer van een vissershaven en de stranden Baltar en Caneliñas. Areas, Major en Montalvo zijn rustiger en meer residentieel. A Lanzada is natuur en een strand van kilometers, met de auto als bondgenoot. Landinwaarts, in Vilalonga, Dorrón of Bordóns, vindt u stenen huizen met grond tegen zachtere prijzen.",
+    "# De garage is meer waard dan het lijkt",
+    "Parkeren in het centrum in juli en augustus is serieus werk. Een parkeerplaats in hetzelfde gebouw voegt niet alleen waarde toe: het verandert het dagelijks leven in de zomer en maakt verhuren makkelijker.",
+    "# Als u aan vakantieverhuur denkt",
+    "Controleer vóór de aankoop of het reglement van de vereniging van eigenaren het toestaat en hoe de regelgeving voor toeristische woningen ervoor staat. Een appartement dat al een vergunning heeft, zoals enkele uit ons aanbod, bespaart maanden aan formaliteiten.",
+    "# Tel de kosten bij de prijs op",
+    "Bovenop de prijs komen de overdrachtsbelasting, de notaris, het kadaster en administratiekosten. Als vuistregel: reserveer zo'n 10% van de prijs; wij maken de exacte berekening voor de woning die u interesseert.",
+    "# Wat wij vóór elke bezichtiging vragen",
+    "Energiecertificaat, bijdrage aan de VvE en geplande extra bijdragen, onroerendgoedbelasting (IBI) en, bij oudere gebouwen, de stand van de technische keuring. Met deze gegevens op tafel naar de bezichtiging komen voorkomt verrassingen en versnelt de beslissing."
+   ]
+  },
+  "portada": null
+ },
+ {
+  "_id": "articulo-preparar-tu-casa-para-vender",
+  "_type": "articulo",
+  "slug": "preparar-tu-casa-para-vender",
+  "categoria": "vender",
+  "fecha": "2026-12-04",
+  "lectura": {
+   "es": "4 min",
+   "en": "4 min",
+   "fr": "4 min",
+   "de": "4 Min.",
+   "nl": "4 min"
+  },
+  "titulo": {
+   "es": "Cómo preparar tu casa para venderla bien y rápido",
+   "en": "How to prepare your home to sell well and fast",
+   "fr": "Comment préparer votre maison pour bien la vendre, et vite",
+   "de": "So bereiten Sie Ihr Haus vor, um gut und schnell zu verkaufen",
+   "nl": "Zo maakt u uw huis klaar om goed en snel te verkopen"
+  },
+  "extracto": {
+   "es": "Precio de salida, fotos, documentación y visitas: lo que marca la diferencia en las primeras semanas.",
+   "en": "Asking price, photos, paperwork and viewings: what makes the difference in the first weeks.",
+   "fr": "Prix de départ, photos, documents et visites : ce qui fait la différence dans les premières semaines.",
+   "de": "Angebotspreis, Fotos, Unterlagen und Besichtigungen: Was in den ersten Wochen den Unterschied macht.",
+   "nl": "Vraagprijs, foto's, documenten en bezichtigingen: wat het verschil maakt in de eerste weken."
+  },
+  "cuerpo": {
+   "es": [
+    "Una vivienda se vende, sobre todo, en sus primeras semanas en el mercado. Es cuando más gente la ve y cuando llegan las mejores ofertas. Prepararla bien antes de publicarla merece la pena.",
+    "# El precio de salida lo decide casi todo",
+    "Salir por encima del mercado «para negociar» suele costar meses y acabar en un precio más bajo. Comparamos tu casa con lo que se ha vendido de verdad en la zona, no con lo que se anuncia, y fijamos un precio que atraiga visitas desde el primer día.",
+    "# Luz, orden y pequeños arreglos",
+    "Antes de las fotos: despejar, limpiar a fondo, reparar lo que esté roto, abrir ventanas y encender todas las luces. No hace falta reformar; hace falta que quien entre pueda imaginarse viviendo allí. De las fotos nos encargamos nosotros.",
+    "# Los papeles, listos antes de publicar",
+    "Escritura o nota simple, certificado energético (obligatorio para anunciar y vender), último recibo del IBI, certificado de la comunidad de estar al corriente de pagos y, si hay hipoteca, el certificado de deuda pendiente. Tenerlos preparados evita que una buena oferta se enfríe.",
+    "# Las visitas",
+    "Horarios flexibles, la casa ventilada y, si puede ser, sin el propietario presente: los compradores preguntan con más libertad y nosotros respondemos con los datos en la mano.",
+    "# De la oferta a la notaría",
+    "Cuando llega una oferta seria, firmamos un contrato de arras con una señal y una fecha, y preparamos la firma en notaría. Te acompañamos en cada paso hasta la entrega de llaves."
+   ],
+   "en": [
+    "A home sells, above all, in its first weeks on the market. That's when most people see it and when the best offers come in. Preparing it well before listing pays off.",
+    "# The asking price decides almost everything",
+    "Starting above the market 'to leave room to negotiate' usually costs months and ends in a lower price. We compare your home with what has actually sold in the area, not with what is advertised, and set a price that attracts viewings from day one.",
+    "# Light, order and small repairs",
+    "Before the photos: declutter, deep clean, fix what's broken, open the windows and switch on every light. No renovation needed; what's needed is for whoever walks in to picture themselves living there. We take care of the photos.",
+    "# Paperwork ready before listing",
+    "Title deed or land registry extract, energy certificate (compulsory to advertise and sell), latest property tax receipt, a certificate from the community that fees are up to date and, if there's a mortgage, the outstanding debt certificate. Having them ready stops a good offer from going cold.",
+    "# Viewings",
+    "Flexible times, the house aired and, if possible, without the owner present: buyers ask more freely and we answer with the facts to hand.",
+    "# From offer to notary",
+    "When a serious offer arrives, we sign a deposit contract (arras) with a sum and a date, and prepare the signing at the notary. We're with you every step until the keys are handed over."
+   ],
+   "fr": [
+    "Un logement se vend surtout pendant ses premières semaines sur le marché. C'est à ce moment-là que le plus de gens le voient et que les meilleures offres arrivent. Bien le préparer avant de le publier en vaut la peine.",
+    "# Le prix de départ décide presque tout",
+    "Démarrer au-dessus du marché « pour négocier » coûte en général des mois et se termine par un prix plus bas. Nous comparons votre maison avec ce qui s'est réellement vendu dans le quartier, pas avec ce qui est annoncé, et fixons un prix qui attire des visites dès le premier jour.",
+    "# Lumière, ordre et petites réparations",
+    "Avant les photos : désencombrer, nettoyer à fond, réparer ce qui est cassé, ouvrir les fenêtres et allumer toutes les lumières. Pas besoin de rénover ; il faut que la personne qui entre puisse s'imaginer y vivre. Les photos, nous nous en chargeons.",
+    "# Les papiers, prêts avant la publication",
+    "Acte de propriété ou extrait du registre, certificat énergétique (obligatoire pour annoncer et vendre), dernier avis de taxe foncière, attestation de la copropriété que les charges sont à jour et, s'il y a un prêt, l'attestation de dette restante. Les avoir prêts évite qu'une bonne offre ne se refroidisse.",
+    "# Les visites",
+    "Des horaires souples, la maison aérée et, si possible, sans le propriétaire : les acheteurs posent leurs questions plus librement et nous répondons avec les données en main.",
+    "# De l'offre au notaire",
+    "Quand une offre sérieuse arrive, nous signons un compromis (arras) avec un acompte et une date, et préparons la signature chez le notaire. Nous vous accompagnons à chaque étape jusqu'à la remise des clés."
+   ],
+   "de": [
+    "Eine Immobilie verkauft sich vor allem in ihren ersten Wochen auf dem Markt. Dann sehen sie die meisten Menschen, und dann kommen die besten Angebote. Sie vor der Veröffentlichung gut vorzubereiten lohnt sich.",
+    "# Der Angebotspreis entscheidet fast alles",
+    "Über dem Markt zu starten, „um Verhandlungsspielraum zu haben“, kostet meist Monate und endet in einem niedrigeren Preis. Wir vergleichen Ihr Haus mit dem, was in der Gegend tatsächlich verkauft wurde, nicht mit dem, was inseriert wird, und legen einen Preis fest, der vom ersten Tag an Besichtigungen anzieht.",
+    "# Licht, Ordnung und kleine Reparaturen",
+    "Vor den Fotos: aufräumen, gründlich putzen, Kaputtes reparieren, Fenster öffnen und alle Lichter einschalten. Eine Renovierung ist nicht nötig; nötig ist, dass sich jeder, der eintritt, vorstellen kann, dort zu leben. Um die Fotos kümmern wir uns.",
+    "# Die Unterlagen, fertig vor der Veröffentlichung",
+    "Kaufurkunde oder Grundbuchauszug, Energieausweis (Pflicht zum Inserieren und Verkaufen), letzter Grundsteuerbescheid, Bescheinigung der Eigentümergemeinschaft über bezahlte Umlagen und, falls eine Hypothek besteht, die Bescheinigung über die Restschuld. Sie bereitzuhalten verhindert, dass ein gutes Angebot abkühlt.",
+    "# Die Besichtigungen",
+    "Flexible Zeiten, das Haus gelüftet und, wenn möglich, ohne den Eigentümer: Käufer fragen freier, und wir antworten mit den Daten in der Hand.",
+    "# Vom Angebot zum Notar",
+    "Kommt ein ernsthaftes Angebot, unterzeichnen wir einen Vorvertrag (arras) mit Anzahlung und Termin und bereiten die Beurkundung beim Notar vor. Wir begleiten Sie bei jedem Schritt bis zur Schlüsselübergabe."
+   ],
+   "nl": [
+    "Een woning wordt vooral verkocht in de eerste weken op de markt. Dan zien de meeste mensen haar en dan komen de beste biedingen. Haar goed voorbereiden vóór publicatie loont.",
+    "# De vraagprijs bepaalt bijna alles",
+    "Boven de markt starten 'om te kunnen onderhandelen' kost meestal maanden en eindigt in een lagere prijs. Wij vergelijken uw huis met wat er in de buurt écht verkocht is, niet met wat er geadverteerd wordt, en bepalen een prijs die vanaf dag één bezichtigingen aantrekt.",
+    "# Licht, orde en kleine reparaties",
+    "Vóór de foto's: opruimen, grondig schoonmaken, repareren wat kapot is, ramen openen en alle lichten aandoen. Verbouwen is niet nodig; wel dat wie binnenkomt zich kan voorstellen daar te wonen. Voor de foto's zorgen wij.",
+    "# De papieren klaar vóór publicatie",
+    "Eigendomsakte of kadastraal uittreksel, energiecertificaat (verplicht om te adverteren en te verkopen), laatste aanslag onroerendgoedbelasting, verklaring van de VvE dat de bijdragen betaald zijn en, bij een hypotheek, de verklaring van de resterende schuld. Ze klaar hebben voorkomt dat een goed bod afkoelt.",
+    "# De bezichtigingen",
+    "Flexibele tijden, het huis gelucht en, als het kan, zonder de eigenaar erbij: kopers vragen vrijer en wij antwoorden met de gegevens bij de hand.",
+    "# Van bod tot notaris",
+    "Als een serieus bod binnenkomt, tekenen we een voorlopig koopcontract (arras) met een aanbetaling en een datum, en bereiden we de ondertekening bij de notaris voor. Wij begeleiden u bij elke stap tot de sleuteloverdracht."
+   ]
+  },
+  "portada": null
+ },
+ {
+  "_id": "articulo-segunda-residencia-rias-baixas",
+  "_type": "articulo",
+  "slug": "segunda-residencia-rias-baixas",
+  "categoria": "zona",
+  "fecha": "2026-12-04",
+  "lectura": {
+   "es": "5 min",
+   "en": "5 min",
+   "fr": "5 min",
+   "de": "5 Min.",
+   "nl": "5 min"
+  },
+  "titulo": {
+   "es": "Segunda residencia en las Rías Baixas: dónde y por qué",
+   "en": "A second home in the Rías Baixas: where and why",
+   "fr": "Résidence secondaire dans les Rías Baixas : où et pourquoi",
+   "de": "Zweitwohnsitz in den Rías Baixas: Wo und warum",
+   "nl": "Een tweede huis in de Rías Baixas: waar en waarom"
+  },
+  "extracto": {
+   "es": "Sanxenxo, Portonovo, A Lanzada, Cambados y O Grove, con lo bueno de cada uno.",
+   "en": "Sanxenxo, Portonovo, A Lanzada, Cambados and O Grove, and what's best about each.",
+   "fr": "Sanxenxo, Portonovo, A Lanzada, Cambados et O Grove, avec les atouts de chacun.",
+   "de": "Sanxenxo, Portonovo, A Lanzada, Cambados und O Grove, mit den Vorzügen jedes Ortes.",
+   "nl": "Sanxenxo, Portonovo, A Lanzada, Cambados en O Grove, met het beste van elk."
+  },
+  "cuerpo": {
+   "es": [
+    "Las Rías Baixas reúnen lo que se le pide a una segunda residencia: clima suave, playas de arena fina, buena mesa, vino albariño y dos aeropuertos, Vigo y Santiago, a menos de una hora. La pregunta es dónde.",
+    "# Sanxenxo",
+    "El destino más animado de la costa gallega. Playa de Silgar, puerto deportivo, paseo, restaurantes y servicios abiertos gran parte del año. Es la opción más cómoda y también la de precios más altos; los áticos con vistas y los pisos a pocos metros de la playa son los más buscados.",
+    "# Portonovo",
+    "A un paso de Sanxenxo pero con alma de puerto pesquero. Playas de Baltar y Caneliñas, pescado del día y mucho ambiente en verano. Buena relación entre precio y cercanía al mar.",
+    "# A Lanzada",
+    "Una de las grandes playas de Galicia, con dunas, viento para el surf y puestas de sol. Más tranquila y más natural; ideal para quien busca casa con terreno y no le importa moverse en coche.",
+    "# Cambados",
+    "Capital del albariño, casco histórico de piedra, pazos y bodegas. Más reposado que Sanxenxo y con casas de campo a buen precio a diez minutos de las playas.",
+    "# O Grove y A Toxa",
+    "Marisco, la isla de A Toxa y playas familiares. Un destino de toda la vida con mucha demanda de alquiler en temporada.",
+    "# El interior de O Salnés",
+    "Meaño, Meis o Ribadumia: casas de piedra con finca, viñedos y silencio, a diez o quince minutos de cualquier playa y con precios que permiten más metros. Cuéntanos qué buscas y te diremos dónde encaja mejor."
+   ],
+   "en": [
+    "The Rías Baixas offer what you want from a second home: a mild climate, fine sandy beaches, great food, Albariño wine and two airports, Vigo and Santiago, under an hour away. The question is where.",
+    "# Sanxenxo",
+    "The liveliest resort on the Galician coast. Silgar beach, marina, promenade, restaurants and services open most of the year. It's the most convenient option and also the priciest; penthouses with views and flats a few metres from the beach are the most sought after.",
+    "# Portonovo",
+    "A step from Sanxenxo but with the soul of a fishing port. Baltar and Caneliñas beaches, fish of the day and plenty of atmosphere in summer. A good balance between price and closeness to the sea.",
+    "# A Lanzada",
+    "One of Galicia's great beaches, with dunes, wind for surfing and sunsets. Quieter and more natural; ideal if you want a house with land and don't mind driving.",
+    "# Cambados",
+    "Capital of Albariño, a stone old town, manor houses and wineries. More relaxed than Sanxenxo, with country houses at good prices ten minutes from the beaches.",
+    "# O Grove and A Toxa",
+    "Seafood, A Toxa island and family beaches. A classic destination with strong seasonal rental demand.",
+    "# Inland O Salnés",
+    "Meaño, Meis or Ribadumia: stone houses with land, vineyards and silence, ten to fifteen minutes from any beach and with prices that buy more square metres. Tell us what you're looking for and we'll tell you where it fits best."
+   ],
+   "fr": [
+    "Les Rías Baixas réunissent ce qu'on attend d'une résidence secondaire : un climat doux, des plages de sable fin, une bonne table, le vin albariño et deux aéroports, Vigo et Saint-Jacques, à moins d'une heure. La question est : où ?",
+    "# Sanxenxo",
+    "La station la plus animée de la côte galicienne. Plage de Silgar, port de plaisance, promenade, restaurants et services ouverts une grande partie de l'année. C'est l'option la plus pratique et aussi la plus chère ; les attiques avec vue et les appartements à quelques mètres de la plage sont les plus recherchés.",
+    "# Portonovo",
+    "À deux pas de Sanxenxo, mais avec une âme de port de pêche. Plages de Baltar et Caneliñas, poisson du jour et beaucoup d'ambiance en été. Bon rapport entre prix et proximité de la mer.",
+    "# A Lanzada",
+    "L'une des grandes plages de Galice, avec dunes, vent pour le surf et couchers de soleil. Plus tranquille et plus nature ; idéale pour qui cherche une maison avec terrain et ne craint pas de prendre la voiture.",
+    "# Cambados",
+    "Capitale de l'albariño, vieille ville en pierre, pazos et caves. Plus reposé que Sanxenxo, avec des maisons de campagne à bon prix à dix minutes des plages.",
+    "# O Grove et A Toxa",
+    "Fruits de mer, l'île d'A Toxa et des plages familiales. Une destination de toujours, très demandée en location saisonnière.",
+    "# L'intérieur d'O Salnés",
+    "Meaño, Meis ou Ribadumia : maisons en pierre avec terrain, vignobles et silence, à dix ou quinze minutes de n'importe quelle plage et à des prix qui permettent plus de mètres carrés. Dites-nous ce que vous cherchez et nous vous dirons où cela convient le mieux."
+   ],
+   "de": [
+    "Die Rías Baixas vereinen, was man sich von einem Zweitwohnsitz wünscht: mildes Klima, feinsandige Strände, gute Küche, Albariño-Wein und zwei Flughäfen, Vigo und Santiago, in weniger als einer Stunde. Die Frage ist: wo?",
+    "# Sanxenxo",
+    "Der lebhafteste Ferienort der galicischen Küste. Strand Silgar, Yachthafen, Promenade, Restaurants und Dienstleistungen, die einen Großteil des Jahres geöffnet sind. Die bequemste Option und auch die mit den höchsten Preisen; Penthäuser mit Aussicht und Wohnungen wenige Meter vom Strand sind am gefragtesten.",
+    "# Portonovo",
+    "Einen Schritt von Sanxenxo, aber mit der Seele eines Fischerhafens. Strände Baltar und Caneliñas, Fisch des Tages und viel Leben im Sommer. Gutes Verhältnis zwischen Preis und Nähe zum Meer.",
+    "# A Lanzada",
+    "Einer der großen Strände Galiciens, mit Dünen, Wind zum Surfen und Sonnenuntergängen. Ruhiger und natürlicher; ideal für alle, die ein Haus mit Grundstück suchen und gern mit dem Auto unterwegs sind.",
+    "# Cambados",
+    "Hauptstadt des Albariño, steinerne Altstadt, Herrenhäuser und Weingüter. Beschaulicher als Sanxenxo, mit Landhäusern zu guten Preisen zehn Minuten von den Stränden.",
+    "# O Grove und A Toxa",
+    "Meeresfrüchte, die Insel A Toxa und familienfreundliche Strände. Ein Klassiker mit großer Nachfrage nach Saisonvermietung.",
+    "# Das Hinterland von O Salnés",
+    "Meaño, Meis oder Ribadumia: Steinhäuser mit Grundstück, Weinberge und Stille, zehn bis fünfzehn Minuten von jedem Strand und mit Preisen, die mehr Quadratmeter erlauben. Sagen Sie uns, was Sie suchen, und wir sagen Ihnen, wo es am besten passt."
+   ],
+   "nl": [
+    "De Rías Baixas bieden wat u van een tweede huis verwacht: een mild klimaat, fijne zandstranden, goed eten, albariño-wijn en twee luchthavens, Vigo en Santiago, op minder dan een uur. De vraag is: waar?",
+    "# Sanxenxo",
+    "De levendigste badplaats van de Galicische kust. Strand van Silgar, jachthaven, boulevard, restaurants en voorzieningen die een groot deel van het jaar open zijn. De handigste optie en ook die met de hoogste prijzen; penthouses met uitzicht en appartementen op enkele meters van het strand zijn het meest gezocht.",
+    "# Portonovo",
+    "Op een steenworp van Sanxenxo, maar met de ziel van een vissershaven. Stranden Baltar en Caneliñas, vis van de dag en veel sfeer in de zomer. Goede verhouding tussen prijs en nabijheid van de zee.",
+    "# A Lanzada",
+    "Een van de grote stranden van Galicië, met duinen, wind om te surfen en zonsondergangen. Rustiger en natuurlijker; ideaal voor wie een huis met grond zoekt en de auto niet erg vindt.",
+    "# Cambados",
+    "Hoofdstad van de albariño, stenen oude binnenstad, herenhuizen en wijnhuizen. Rustiger dan Sanxenxo, met landhuizen tegen goede prijzen op tien minuten van de stranden.",
+    "# O Grove en A Toxa",
+    "Zeevruchten, het eiland A Toxa en familiestranden. Een bestemming van altijd, met veel vraag naar seizoensverhuur.",
+    "# Het binnenland van O Salnés",
+    "Meaño, Meis of Ribadumia: stenen huizen met grond, wijngaarden en stilte, op tien tot vijftien minuten van elk strand en met prijzen die meer vierkante meters toelaten. Vertel ons wat u zoekt en wij zeggen waar het het beste past."
+   ]
+  },
+  "portada": null
+ }
+]

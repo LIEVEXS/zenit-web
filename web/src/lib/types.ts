@@ -1,0 +1,95 @@
+// Modelo de contenido de la web. Es el mismo tanto si los datos vienen del panel (Sanity) como de los datos semilla locales.
+export const LANGS = ['es', 'en', 'fr', 'de', 'nl'] as const;
+export type Lang = (typeof LANGS)[number];
+export type ML = Record<Lang, string>;
+export type MLList = Record<Lang, string[]>;
+
+export type Tipo = 'piso' | 'casa' | 'local' | 'negocio' | 'solar';
+export const TIPOS: Tipo[] = ['piso', 'casa', 'local', 'negocio', 'solar'];
+/** Segmento de URL por tipo (igual en todos los idiomas para que las URLs sean estables). */
+export const TIPO_SLUG: Record<Tipo, string> = { piso: 'pisos', casa: 'casas', local: 'locales', negocio: 'negocios', solar: 'solares' };
+
+export interface Foto {
+  /** URL para tarjetas y galería en móvil (~800 px de ancho) */
+  src: string;
+  /** URL grande (~1600 px) */
+  big: string;
+  w: number;
+  h: number;
+}
+
+export interface Propiedad {
+  ref: string;
+  tipo: Tipo;
+  operacion: 'venta' | 'alquiler';
+  estado: 'disponible' | 'reservado' | 'vendido';
+  destacado: boolean;
+  orden: number;
+  titulo: ML;
+  gancho: ML;
+  entradilla: ML;
+  lomejor: MLList;
+  descripcion: MLList;
+  lugar: string;
+  municipio: string;
+  provincia: string;
+  precio: number | null;
+  superficie: number | null;
+  superficieParcela?: number | null;
+  dormitorios: number | null;
+  banos: number | null;
+  caracteristicas: string[];
+  tipoNegocio: string | null;
+  energia: { consumo: number | null; emisiones: number | null; letra?: string | null } | null;
+  fotos: Foto[];
+  urlAnterior?: string | null;
+  fechaPublicacion: string;
+}
+
+export interface Articulo {
+  slug: string;
+  categoria: string;
+  fecha: string;
+  lectura: ML;
+  titulo: ML;
+  extracto: ML;
+  /** Párrafos; una línea que empieza por "# " es un subtítulo. */
+  cuerpo: MLList;
+  portada: Foto | null;
+}
+
+export interface Seguro {
+  orden: number;
+  titulo: ML;
+  descripcion: ML;
+  palabraWhatsApp: ML;
+  enlaceTipo: Tipo;
+  foto: Foto | null;
+}
+
+export interface Ajustes {
+  nombre: string;
+  telefonos: string[];
+  whatsapp: string;
+  email: string;
+  localidad: string;
+  direccion: string;
+  horario: string;
+  segurosNombre: string;
+  segurosWhatsapp: string;
+  faq: { pregunta: ML; respuesta: ML }[];
+  sobre: ML;
+  metaDescripcion: ML;
+  avisoLegal: string[];
+  empresa: { nombreFiscal: string; cif: string; direccionFiscal: string };
+  hero: Foto | null;
+}
+
+export interface Contenido {
+  propiedades: Propiedad[];
+  articulos: Articulo[];
+  seguros: Seguro[];
+  ajustes: Ajustes;
+  /** 'sanity' si los datos vienen del panel, 'semilla' si vienen de los JSON locales */
+  origen: 'sanity' | 'semilla';
+}

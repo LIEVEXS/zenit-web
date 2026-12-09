@@ -1,0 +1,19 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PostCard from '../../../components/PostCard.astro';
+import { LANGS, type Lang } from '../../../lib/types';
+import { getContenido } from '../../../lib/cms';
+import { href, t } from '../../../lib/i18n';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const c = await getContenido();
+---
+<Base lang={lang} title={`${t(lang, 'blog_h2')} · Blog · Inmobiliaria Zenit`} description={t(lang, 'blog_lead')} activo="blog">
+  <section class="alt" id="blog"><div class="wrap">
+    <div class="eyebrow">{t(lang, 'blog')}</div>
+    <h1 class="pg">{t(lang, 'blog_h2')}</h1>
+    <p class="lead">{t(lang, 'blog_lead')}</p>
+    <div class="posts">{c.articulos.map((a) => <PostCard lang={lang} a={a} />)}</div>
+    <p class="note"><a href={href(lang, 'contacto')}>{t(lang, 'blog_cta')}</a></p>
+  </div></section>
+</Base>

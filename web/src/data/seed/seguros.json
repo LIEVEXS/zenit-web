@@ -1,0 +1,188 @@
+[
+ {
+  "_id": "seguro-1",
+  "_type": "seguro",
+  "orden": 1,
+  "titulo": {
+   "es": "Autos",
+   "en": "Motor",
+   "fr": "Auto",
+   "de": "Kfz",
+   "nl": "Auto"
+  },
+  "descripcion": {
+   "es": "Coche, moto y furgoneta.",
+   "en": "Car, motorbike and van.",
+   "fr": "Voiture, moto et utilitaire.",
+   "de": "Auto, Motorrad und Transporter.",
+   "nl": "Auto, motor en bestelwagen."
+  },
+  "palabraWhatsApp": {
+   "es": "coche o moto",
+   "en": "car or motorbike",
+   "fr": "auto ou moto",
+   "de": "Auto oder Motorrad",
+   "nl": "auto of motor"
+  },
+  "enlaceTipo": "piso",
+  "foto": {
+   "ref": "P000337",
+   "n": 35
+  }
+ },
+ {
+  "_id": "seguro-2",
+  "_type": "seguro",
+  "orden": 2,
+  "titulo": {
+   "es": "Hogar y comunidades",
+   "en": "Home and communities",
+   "fr": "Habitation et copropriétés",
+   "de": "Wohnen und Eigentümergemeinschaften",
+   "nl": "Woning en VvE's"
+  },
+  "descripcion": {
+   "es": "Vivienda, segunda residencia y comunidades de propietarios.",
+   "en": "Main home, second home and owners' associations.",
+   "fr": "Résidence principale, résidence secondaire et copropriétés.",
+   "de": "Hauptwohnsitz, Zweitwohnsitz und Eigentümergemeinschaften.",
+   "nl": "Eerste woning, tweede woning en verenigingen van eigenaren."
+  },
+  "palabraWhatsApp": {
+   "es": "hogar o comunidad",
+   "en": "home or community",
+   "fr": "habitation ou copropriété",
+   "de": "Haus oder Eigentümergemeinschaft",
+   "nl": "woning of VvE"
+  },
+  "enlaceTipo": "casa",
+  "foto": {
+   "ref": "P000341",
+   "n": 1
+  }
+ },
+ {
+  "_id": "seguro-3",
+  "_type": "seguro",
+  "orden": 3,
+  "titulo": {
+   "es": "Negocios y embarcaciones",
+   "en": "Business and boats",
+   "fr": "Commerces et bateaux",
+   "de": "Betriebe und Boote",
+   "nl": "Bedrijven en boten"
+  },
+  "descripcion": {
+   "es": "Locales, negocios, barcos y más.",
+   "en": "Premises, businesses, boats and more.",
+   "fr": "Locaux, commerces, bateaux et plus encore.",
+   "de": "Gewerbeflächen, Betriebe, Boote und mehr.",
+   "nl": "Bedrijfsruimtes, bedrijven, boten en meer."
+  },
+  "palabraWhatsApp": {
+   "es": "negocio o embarcación",
+   "en": "business or boat",
+   "fr": "commerce ou bateau",
+   "de": "Geschäft oder Boot",
+   "nl": "bedrijf of boot"
+  },
+  "enlaceTipo": "local",
+  "foto": {
+   "ref": "L000015",
+   "n": 7
+  }
+ },
+ {
+  "_id": "seguro-4",
+  "_type": "seguro",
+  "orden": 4,
+  "titulo": {
+   "es": "Empresariales",
+   "en": "Corporate",
+   "fr": "Entreprises",
+   "de": "Unternehmen",
+   "nl": "Zakelijk"
+  },
+  "descripcion": {
+   "es": "Responsabilidad civil, accidentes, etc.",
+   "en": "Public liability, accidents, etc.",
+   "fr": "Responsabilité civile, accidents, etc.",
+   "de": "Haftpflicht, Unfall usw.",
+   "nl": "Aansprakelijkheid, ongevallen, enz."
+  },
+  "palabraWhatsApp": {
+   "es": "empresa",
+   "en": "company",
+   "fr": "entreprise",
+   "de": "Unternehmen",
+   "nl": "onderneming"
+  },
+  "enlaceTipo": "negocio",
+  "foto": {
+   "ref": "N000001",
+   "n": 3
+  }
+ },
+ {
+  "_id": "seguro-5",
+  "_type": "seguro",
+  "orden": 5,
+  "titulo": {
+   "es": "Personales",
+   "en": "Personal",
+   "fr": "Personnelles",
+   "de": "Privat",
+   "nl": "Persoonlijk"
+  },
+  "descripcion": {
+   "es": "Vida, salud y accidentes.",
+   "en": "Life, health and accidents.",
+   "fr": "Vie, santé et accidents.",
+   "de": "Leben, Gesundheit und Unfall.",
+   "nl": "Leven, gezondheid en ongevallen."
+  },
+  "palabraWhatsApp": {
+   "es": "vida, salud o accidentes",
+   "en": "life, health or accident",
+   "fr": "vie, santé ou accidents",
+   "de": "Leben, Gesundheit oder Unfall",
+   "nl": "leven, gezondheid of ongevallen"
+  },
+  "enlaceTipo": "casa",
+  "foto": {
+   "ref": "C000060",
+   "n": 19
+  }
+ },
+ {
+  "_id": "seguro-6",
+  "_type": "seguro",
+  "orden": 6,
+  "titulo": {
+   "es": "Ahorro",
+   "en": "Savings",
+   "fr": "Épargne",
+   "de": "Sparen",
+   "nl": "Sparen"
+  },
+  "descripcion": {
+   "es": "Planes, fondos, etc.",
+   "en": "Pension plans, funds, etc.",
+   "fr": "Plans, fonds, etc.",
+   "de": "Vorsorgepläne, Fonds usw.",
+   "nl": "Pensioenplannen, fondsen, enz."
+  },
+  "palabraWhatsApp": {
+   "es": "ahorro",
+   "en": "savings",
+   "fr": "épargne",
+   "de": "Sparen",
+   "nl": "sparen"
+  },
+  "enlaceTipo": "solar",
+  "foto": {
+   "ref": "C000041",
+   "n": 10
+  }
+ }
+]

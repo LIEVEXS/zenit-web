@@ -1,0 +1,111 @@
+import data from '../data/ui.json';
+import { LANGS, TIPO_SLUG, type Lang, type ML, type Tipo, type Propiedad } from './types';
+
+type Dict = Record<string, any>;
+const UI = data.ui as Record<Lang, Dict>;
+export const CAR = data.car as Record<string, ML>;
+export const WA_MSG = data.wa as Record<Lang, Record<string, string>>;
+export const TIPOS_PROP = data.tipos_prop as Record<Lang, string[]>;
+export const LOCALIDADES = data.localidades as string[];
+export const LANG_NAMES: Record<Lang, string> = { es: 'Español', en: 'English', fr: 'Français', de: 'Deutsch', nl: 'Nederlands' };
+export const OG_LOCALE: Record<Lang, string> = { es: 'es_ES', en: 'en_GB', fr: 'fr_FR', de: 'de_DE', nl: 'nl_NL' };
+
+export function isLang(x: unknown): x is Lang {
+  return typeof x === 'string' && (LANGS as readonly string[]).includes(x);
+}
+
+/** Texto de interfaz; si falta en un idioma, cae al español. */
+export function t(lang: Lang, key: string): string {
+  const v = UI[lang]?.[key] ?? UI.es[key];
+  return v === undefined ? key : String(v);
+}
+export function faqUI(lang: Lang): [string, string][] {
+  return (UI[lang]?.faq ?? UI.es.faq) as [string, string][];
+}
+/** Texto multilingüe de contenido; si falta la traducción, se muestra el español. */
+export function ml(v: ML | undefined | null, lang: Lang): string {
+  if (!v) return '';
+  return (v[lang] && v[lang].trim()) || v.es || '';
+}
+export function mlList(v: Record<Lang, string[]> | undefined | null, lang: Lang): string[] {
+  if (!v) return [];
+  return (v[lang] && v[lang].length ? v[lang] : v.es) || [];
+}
+export function fmt(s: string, o: Record<string, string | number | null | undefined>): string {
+  return s.replace(/\{(\w+)\}/g, (m, k) => (o[k] !== undefined && o[k] !== null ? String(o[k]) : m));
+}
+
+export function precio(n: number | null | undefined, lang: Lang): string {
+  if (!n) return t(lang, 'consultar');
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
+}
+export function num(n: number): string {
+  return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
+/** Ruta interna con prefijo de idioma y barra final: href('en', 'comprar', 'pisos') → /en/comprar/pisos/ */
+export function href(lang: Lang, ...segs: (string | undefined)[]): string {
+  const s = segs.filter(Boolean).join('/');
+  return `/${lang}/` + (s ? s + '/' : '');
+}
+export function hrefTipo(lang: Lang, tipo: Tipo): string {
+  return href(lang, 'comprar', TIPO_SLUG[tipo]);
+}
+export function hrefProp(lang: Lang, p: Pick<Propiedad, 'ref'>): string {
+  return href(lang, 'propiedad', p.ref);
+}
+/** La misma página en otro idioma. */
+export function switchLang(pathname: string, to: Lang): string {
+  const parts = pathname.split('/');
+  if (isLang(parts[1])) parts[1] = to;
+  else return href(to);
+  return parts.join('/');
+}
+
+export function lugar(p: Propiedad): string {
+  return p.lugar === p.municipio ? p.lugar : `${p.lugar}, ${p.municipio}`;
+}
+export function specs(p: Propiedad, lang: Lang): { v: string; u: string }[] {
+  const out: { v: string; u: string }[] = [];
+  if (p.superficie) out.push({ v: num(p.superficie), u: t(lang, 'm2') });
+  if (p.dormitorios) out.push({ v: String(p.dormitorios), u: t(lang, p.tipo === 'negocio' ? 'hab' : 'dorm') });
+  if (p.banos) out.push({ v: String(p.banos), u: t(lang, p.banos === 1 ? 'bano' : 'banos') });
+  return out;
+}
+export function tags(p: Propiedad, lang: Lang): string[] {
+  const out = p.caracteristicas.map((k) => (CAR[k] ? ml(CAR[k], lang) : k));
+  if (p.tipoNegocio) out.unshift(p.tipoNegocio);
+  return out;
+}
+export function slug(s: string): string {
+  return s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+/* ---------- WhatsApp y email ---------- */
+export function waUrl(num: string, text: string): string {
+  return `https://wa.me/${num}?text=${encodeURIComponent(text)}`;
+}
+export function mailUrl(to: string, subject: string, body: string): string {
+  return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+export function waProp(lang: Lang, num: string, p: Propiedad): string {
+  return waUrl(num, fmt(WA_MSG[lang].ficha, { ref: p.ref, t: ml(p.titulo, lang), p: precio(p.precio, lang) }));
+}
+export function waShare(lang: Lang, p: Propiedad, url: string): string {
+  return 'https://wa.me/?text=' + encodeURIComponent(fmt(WA_MSG[lang].share, { t: ml(p.titulo, lang), p: precio(p.precio, lang), url }));
+}
+export function mailProp(lang: Lang, to: string, p: Propiedad): string {
+  return mailUrl(to, fmt(t(lang, 'email_subject'), { ref: p.ref, t: ml(p.titulo, lang) }), fmt(t(lang, 'email_body'), { ref: p.ref, t: ml(p.titulo, lang), p: precio(p.precio, lang) }));
+}
+export function waSeguroProp(lang: Lang, num: string, p: Propiedad): string {
+  const neg = p.tipo === 'local' || p.tipo === 'negocio';
+  return waUrl(num, fmt(t(lang, neg ? 'wa_segp_neg' : 'wa_segp'), { ref: p.ref, t: ml(p.titulo, lang) }));
+}
+export function waSeguroCat(lang: Lang, num: string, palabra: string): string {
+  return waUrl(num, fmt(t(lang, 'wa_seg_cat'), { k: palabra }));
+}

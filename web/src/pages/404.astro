@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { href, t } from '../lib/i18n';
+const lang = 'es';
+---
+<Base lang={lang} title={`${t(lang, 'nf_h')} · Inmobiliaria Zenit`} description={t(lang, 'nf_p')} noindex={true}>
+  <section class="ok"><div class="wrap">
+    <div class="eyebrow" style="justify-content:center">404</div>
+    <h1>{t(lang, 'nf_h')}</h1>
+    <p class="lead" style="margin:16px auto 28px">{t(lang, 'nf_p')}</p>
+    <div class="ctas" style="justify-content:center"><a class="btn or" href={href(lang, 'comprar')}>{t(lang, 'ver_todas')}</a><a class="btn ghost" href={href(lang)}>{t(lang, 'gracias_back')}</a></div>
+  </div></section>
+</Base>

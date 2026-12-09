@@ -1,0 +1,11 @@
+---
+// Barra fija inferior (solo móvil): llamar, email y WhatsApp. En una ficha, los mensajes llevan la referencia.
+import type { Ajustes, Lang, Propiedad } from '../lib/types';
+import { WA_MSG, mailProp, mailUrl, t, waProp, waUrl } from '../lib/i18n';
+interface Props { lang: Lang; ajustes: Ajustes; prop?: Propiedad | null }
+const { lang, ajustes: aj, prop = null } = Astro.props;
+const tel = 'tel:+34' + aj.telefonos[0].replace(/\s/g, '');
+const wa = prop ? waProp(lang, aj.whatsapp, prop) : waUrl(aj.whatsapp, WA_MSG[lang].generic);
+const mail = prop ? mailProp(lang, aj.email, prop) : mailUrl(aj.email, t(lang, 'email_subject_gen'), t(lang, 'email_body_gen'));
+---
+<div class="bar"><a class="btn ghost" href={tel}>{t(lang, 'llamar')}</a><a class="btn ghost" href={mail}>{t(lang, 'email')}</a><a class="btn or" href={wa}>WhatsApp</a></div>

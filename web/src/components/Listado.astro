@@ -1,0 +1,28 @@
+---
+// Listado de propiedades en venta con filtros por tipo (enlaces a páginas) y por municipio (solo CSS, sin JavaScript).
+import PropRow from './PropRow.astro';
+import { TIPOS, TIPO_SLUG, type Lang, type Propiedad, type Tipo } from '../lib/types';
+import { municipios } from '../lib/cms';
+import { href, hrefTipo, slug, t } from '../lib/i18n';
+interface Props { lang: Lang; todas: Propiedad[]; tipo?: Tipo | null }
+const { lang, todas, tipo = null } = Astro.props;
+const lista = tipo ? todas.filter((p) => p.tipo === tipo) : todas;
+const counts = Object.fromEntries(TIPOS.map((x) => [x, todas.filter((p) => p.tipo === x).length]));
+const munis = municipios(lista);
+const zcss = munis.map((m) => `#z-${slug(m.nombre)}:checked~.rows .row:not(.z-${slug(m.nombre)}){display:none}#z-${slug(m.nombre)}:checked~.zfilters label[for=z-${slug(m.nombre)}]{background:var(--or);color:#fff;border-color:var(--or)}`).join('') +
+  '#z-todas:checked~.zfilters label[for=z-todas]{background:var(--or);color:#fff;border-color:var(--or)}';
+---
+<style set:html={zcss}></style>
+<div class="filters">
+  <a href={href(lang, 'comprar')} aria-current={tipo ? undefined : 'page'}>{t(lang, 'todas')} <i>{todas.length}</i></a>
+  {TIPOS.map((x) => <a href={hrefTipo(lang, x)} aria-current={tipo === x ? 'page' : undefined}>{t(lang, TIPO_SLUG[x])} <i>{counts[x]}</i></a>)}
+</div>
+<input class="f" type="radio" name="z" id="z-todas" checked>
+{munis.map((m) => <input class="f" type="radio" name="z" id={`z-${slug(m.nombre)}`} />)}
+<div class="zfilters">
+  <label for="z-todas">{t(lang, 'toda_zona')}</label>
+  {munis.map((m) => <label for={`z-${slug(m.nombre)}`}>{m.nombre} <i>{m.n}</i></label>)}
+</div>
+<div class="rows">
+  {lista.length ? lista.map((p) => <PropRow lang={lang} p={p} />) : <p class="empty">{t(lang, 'alq_disp')}</p>}
+</div>
