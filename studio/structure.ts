@@ -1,5 +1,10 @@
 import type {StructureResolver} from 'sanity/structure'
-import {HomeIcon, DocumentTextIcon, CheckmarkCircleIcon, CogIcon, StarIcon, ArchiveIcon} from '@sanity/icons'
+import {HomeIcon} from '@sanity/icons/Home'
+import {DocumentTextIcon} from '@sanity/icons/DocumentText'
+import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
+import {CogIcon} from '@sanity/icons/Cog'
+import {StarIcon} from '@sanity/icons/Star'
+import {ArchiveIcon} from '@sanity/icons/Archive'
 import {TIPOS} from './schemaTypes/propiedad'
 
 // Menú lateral del panel, pensado para el día a día de la oficina.

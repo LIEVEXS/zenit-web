@@ -8,3 +8,6 @@ dist/
 scripts/.assets-cache.json
 .DS_Store
 Thumbs.db
+
+# Local Netlify folder
+.netlify

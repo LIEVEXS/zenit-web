@@ -1,5 +1,5 @@
 import {defineField, defineType} from 'sanity'
-import {HomeIcon} from '@sanity/icons'
+import {HomeIcon} from '@sanity/icons/Home'
 import {apiVersion} from '../env'
 
 export const TIPOS = [
