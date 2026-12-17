@@ -124,6 +124,10 @@ footer .legal a{color:var(--on-ink)}
   .stats>div,.stats>div:nth-child(even){padding:var(--sp-4) var(--sp-3);border-left:1px solid var(--line)}
   .stats>div:first-child{padding-left:0;border-left:0}
   .tipos a{padding:var(--sp-3)}
+  /* Flechas del carrusel abajo a la derecha, para no pisar el texto en pantallas medianas */
+  .car-btn{top:auto;bottom:var(--sp-3);transform:none}
+  .car-btn.prev{left:auto;right:calc(var(--sp-3) + 56px)}
+  .car-btn.next{right:var(--sp-3)}
 }
 
 /* ---------- Movimiento reducido: todo quieto y visible ---------- */
