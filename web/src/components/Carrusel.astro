@@ -1,62 +1,45 @@
 ---
-// Portada (rediseño 17/12/2026): titular y carrusel en la primera pantalla. El carrusel es lo que le gustaba a tu padre de la web antigua.
-// Las fotos van LIMPIAS (orden de Rafa: nada de precios ni textos encima): el texto de cada diapositiva va al lado (en móvil, debajo).
-// Sin JavaScript se pasa deslizando; con JavaScript avanza solo cada 6 segundos, con zoom lento en la foto activa,
-// el pie cambia con la foto y una barra marca el avance (todo se apaga con movimiento reducido).
+// Carrusel de fotos de la portada (lo que le gustaba a tu padre de la web antigua): una diapositiva por propiedad destacada,
+// sin precio encima de la foto (orden de Rafa, 17/12/2026) y con un botón a la ficha. Sin JavaScript se pasa deslizando; con JavaScript avanza solo cada 6 segundos,
+// con zoom lento en la foto activa, entrada del texto y una barra que marca el avance (todo se apaga con movimiento reducido).
 import Icon from './Icon.astro';
 import type { Lang, Propiedad } from '../lib/types';
 import { hrefProp, lugar, ml, t } from '../lib/i18n';
 interface Props { lang: Lang; props: Propiedad[] }
 const { lang, props } = Astro.props;
 const slides = props.filter((p) => p.fotos.length).slice(0, 7);
-const n2 = (i: number) => String(i).padStart(2, '0');
 ---
-<section class="carrusel hero2" aria-roledescription="carousel" aria-label={t(lang, 'dest_h')}>
-  <div class="wrap h2grid">
-    <div class="h2txt">
-      <slot />
+{slides.length > 0 && (
+  <section class="carrusel" aria-roledescription="carousel" aria-label={t(lang, 'dest_h')}>
+    <div class="car-track">
+      {slides.map((p, i) => (
+        <a class={i === 0 ? 'car-slide on' : 'car-slide'} href={hrefProp(lang, p)} aria-roledescription="slide" aria-label={`${i + 1} / ${slides.length}`}>
+          <img src={p.fotos[0].big} alt={`${ml(p.titulo, lang)} · Inmobiliaria Zenit`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+          <div class="car-txt">
+            <div class="wrap">
+              <div class="eyebrow">{t(lang, p.tipo)} · {lugar(p)}</div>
+              <p class="car-t">{ml(p.gancho, lang) || ml(p.titulo, lang)}</p>
+              <div class="car-pie"><span class="btn light">{t(lang, 'ver_prop')}</span></div>
+            </div>
+          </div>
+        </a>
+      ))}
     </div>
-    {slides.length > 0 && (
-      <div class="h2media">
-        <div class="car-track">
-          {slides.map((p, i) => (
-            <a class={i === 0 ? 'car-slide on' : 'car-slide'} href={hrefProp(lang, p)} aria-roledescription="slide" aria-label={`${i + 1} / ${slides.length} · ${ml(p.gancho, lang) || ml(p.titulo, lang)}`}>
-              <img src={p.fotos[0].big} alt={`${ml(p.titulo, lang)} · Inmobiliaria Zenit`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
-            </a>
-          ))}
-        </div>
-        <span class="h2ref" aria-hidden="true">{slides.map((p, i) => <b class={i === 0 ? 'on' : ''}>REF · {p.ref}</b>)}</span>
-        {slides.length > 1 && (
-          <>
-            <button class="car-btn prev" type="button" aria-label={t(lang, 'anterior')}><Icon name="prev" size={20} /></button>
-            <button class="car-btn next" type="button" aria-label={t(lang, 'siguiente')}><Icon name="next" size={20} /></button>
-            <div class="car-prog" aria-hidden="true"><i></i></div>
-            <div class="car-dots">{slides.map((_, i) => <button type="button" aria-label={`${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>)}</div>
-          </>
-        )}
-      </div>
+    {slides.length > 1 && (
+      <>
+        <button class="car-btn prev" type="button" aria-label={t(lang, 'anterior')}><Icon name="prev" size={22} /></button>
+        <button class="car-btn next" type="button" aria-label={t(lang, 'siguiente')}><Icon name="next" size={22} /></button>
+        <div class="car-prog" aria-hidden="true"><i></i></div>
+        <div class="car-dots">{slides.map((_, i) => <button type="button" aria-label={`${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>)}</div>
+      </>
     )}
-    {slides.length > 0 && (
-      <div class="car-caps" aria-live="polite">
-        {slides.map((p, i) => (
-          <a class={i === 0 ? 'car-cap on' : 'car-cap'} href={hrefProp(lang, p)} aria-hidden={i === 0 ? undefined : 'true'} tabindex={i === 0 ? undefined : -1}>
-            <span class="cap-k"><b>{n2(i + 1)}</b>&nbsp;/&nbsp;{n2(slides.length)}<i></i>{t(lang, p.tipo)} · {lugar(p)}</span>
-            <span class="cap-t">{ml(p.gancho, lang) || ml(p.titulo, lang)}</span>
-            <span class="cap-go">{t(lang, 'ver_prop')} <Icon name="next" size={14} /></span>
-          </a>
-        ))}
-      </div>
-    )}
-  </div>
-</section>
+  </section>
+)}
 
 <script>
   document.querySelectorAll<HTMLElement>('.carrusel').forEach((car) => {
-    const track = car.querySelector<HTMLElement>('.car-track');
-    if (!track) return;
+    const track = car.querySelector<HTMLElement>('.car-track')!;
     const slides = [...track.children] as HTMLElement[];
-    const caps = [...car.querySelectorAll<HTMLAnchorElement>('.car-cap')];
-    const refs = [...car.querySelectorAll<HTMLElement>('.h2ref b')];
     const dots = [...car.querySelectorAll<HTMLButtonElement>('.car-dots button')];
     if (slides.length < 2) return;
     const actual = () => Math.round(track.scrollLeft / track.clientWidth);
@@ -69,12 +52,6 @@ const n2 = (i: number) => String(i).padStart(2, '0');
     const marcar = (i: number) => {
       dots.forEach((d, j) => (j === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
       slides.forEach((s, j) => s.classList.toggle('on', j === i));
-      refs.forEach((s, j) => s.classList.toggle('on', j === i));
-      caps.forEach((c, j) => {
-        c.classList.toggle('on', j === i);
-        if (j === i) { c.removeAttribute('aria-hidden'); c.removeAttribute('tabindex'); }
-        else { c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; }
-      });
       // Reinicia la barra de progreso en cada diapositiva
       if (prog) { prog.classList.remove('run'); void prog.offsetWidth; prog.classList.add('run'); }
     };
@@ -83,11 +60,11 @@ const n2 = (i: number) => String(i).padStart(2, '0');
       if (i !== cur) { cur = i; marcar(i); }
     }, { passive: true });
     // Avance automático, salvo si el visitante prefiere menos movimiento, está tocando el carrusel o la pestaña no se ve.
+    // La barra de progreso marca el tiempo: al terminar su animación pasa a la siguiente.
     if (matchMedia('(prefers-reduced-motion: reduce)').matches || !prog) return;
-    const zona = car.querySelector<HTMLElement>('.h2media')!;
     const pausar = (v: boolean) => car.classList.toggle('pausa', v);
-    ['mouseenter', 'touchstart', 'focusin'].forEach((e) => zona.addEventListener(e, () => pausar(true), { passive: true }));
-    ['mouseleave', 'focusout'].forEach((e) => zona.addEventListener(e, () => pausar(false)));
+    ['mouseenter', 'touchstart', 'focusin'].forEach((e) => car.addEventListener(e, () => pausar(true), { passive: true }));
+    ['mouseleave', 'focusout'].forEach((e) => car.addEventListener(e, () => pausar(false)));
     document.addEventListener('visibilitychange', () => pausar(document.hidden));
     prog.addEventListener('animationend', () => ir(actual() + 1));
     prog.classList.add('run');

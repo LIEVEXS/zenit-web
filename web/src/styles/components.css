@@ -142,62 +142,122 @@ footer .legal a{color:var(--on-ink)}
   .card:hover .ph img,.row:hover .ph img{transform:none}
 }
 
-/* ---------- Portada 2 (17/12/2026): titular + carrusel en la primera pantalla ----------
-   Fondo tinta con cuadrícula y brillo; las fotos van limpias, el pie de cada foto va al lado. */
-.hero2{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);color:var(--on-ink)}
-.hero2:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background-image:linear-gradient(var(--on-ink-grid) 1px,transparent 1px),linear-gradient(90deg,var(--on-ink-grid) 1px,transparent 1px);background-size:var(--grid) var(--grid);
-  -webkit-mask-image:radial-gradient(120% 90% at 20% 40%,#000 30%,transparent 85%);mask-image:radial-gradient(120% 90% at 20% 40%,#000 30%,transparent 85%)}
-.hero2:after{content:"";position:absolute;z-index:-1;left:-25%;top:-35%;width:min(900px,150vw);aspect-ratio:1;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(255,72,0,.22),transparent 72%);pointer-events:none;animation:zGlow 14s var(--ease) infinite alternate}
-@keyframes zGlow{to{transform:translate3d(8%,10%,0) scale(1.08)}}
-.h2grid{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--sp-3);padding-top:var(--sp-4);padding-bottom:var(--sp-4)}
-.h2txt{min-width:0;display:flex;flex-direction:column}
-.h2txt .eyebrow{color:var(--on-ink)}
-.h2txt h1{font-size:clamp(42px,4.9vw,76px);line-height:var(--lh-tight);letter-spacing:-.014em;color:var(--on-ink);max-width:12ch;margin-bottom:var(--sp-3)}
-.h2txt h1 em{font-style:italic;color:var(--or)}
-.h2txt .lead{color:var(--on-ink-mut);max-width:42ch}
-.h2txt .ctas{margin-top:var(--sp-3)}
-.h2txt .ctas .btn{min-width:0;padding-left:22px;padding-right:22px}
-.btn.ghost.onink{color:var(--on-ink);border-color:var(--on-ink-line)}
-@media (hover:hover){.btn.ghost.onink:hover{border-color:var(--or);color:var(--or)}}
-/* Pie de la foto activa */
-.car-caps{display:grid;min-width:0}
-.car-cap{grid-area:1/1;display:flex;flex-direction:column;gap:10px;color:var(--on-ink);opacity:0;visibility:hidden;transform:translate3d(0,10px,0);
-  transition:opacity var(--dur-2) var(--ease),transform var(--dur-3) var(--ease),visibility 0s linear var(--dur-2)}
-.car-cap.on{opacity:1;visibility:visible;transform:none;transition-delay:.12s,.12s,0s}
-.cap-k{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--on-ink-mut);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.cap-k b{color:var(--or);font-weight:600}
-.cap-k i{display:block;width:24px;height:1px;background:var(--on-ink-line)}
-.cap-t{font-family:var(--serif);font-size:clamp(22px,2.1vw,30px);line-height:1.15;max-width:26ch}
-.cap-go{font-family:var(--mono);font-size:var(--fs-label);letter-spacing:var(--track-label);text-transform:uppercase;color:var(--or);display:inline-flex;align-items:center;gap:8px}
-@media (hover:hover){.car-cap:hover .cap-go svg{transform:translateX(4px)}}
-.cap-go svg{transition:transform var(--dur-1) var(--ease)}
-/* Marco de la foto */
-.h2media{position:relative;min-width:0;border-radius:var(--r-2);overflow:hidden;border:1px solid var(--on-ink-line);background:#000}
-.hero2 .car-slide{height:auto;min-height:0;max-height:none;aspect-ratio:4/3}
-.hero2 .car-slide:after{background:linear-gradient(180deg,transparent 70%,rgba(0,0,0,.45) 100%)}
-.h2ref{position:absolute;left:14px;top:14px;z-index:2;display:grid;pointer-events:none}
-.h2ref b{grid-area:1/1;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;font-weight:500;color:var(--on-ink);background:rgba(17,17,17,.55);
-  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:6px 9px;border-radius:var(--r-1);opacity:0;transition:opacity var(--dur-1) var(--ease)}
-.h2ref b.on{opacity:1}
-.hero2 .car-dots{bottom:14px}
-.hero2 .car-btn{width:40px;height:40px}
-/* La sección de cifras va justo debajo, sin repetir el titular */
-.intro{padding-top:var(--sp-4)}
-.intro .stats{margin-top:0;border-top:0}
+
+/* =====================================================================
+   Capa cálida (17/12/2026, tarde) — tras la revisión de Rafa:
+   «sosa, fragmentada, poco acogedora, letra pequeña, títulos que no destacan, mucho espacio,
+   propiedades poco resaltadas, cuesta saber a dónde ir». Se mantiene el estilo (serif grande,
+   naranja Zenit, fotos limpias, movimiento suave) pero se lee como una web de personas.
+   ===================================================================== */
+body{font-size:var(--fs-body);line-height:1.65;color:var(--txt);background:var(--bg)}
+section{padding:44px 0}
+section.tight{padding:36px 0}
+section.alt{background:var(--bg2)}
+
+/* Títulos: más gruesos, más oscuros y con un subrayado naranja */
+h1,h2,h3{color:var(--ink)}
+h1{font-weight:600;letter-spacing:-.01em}
+h2{font-size:var(--fs-h2);font-weight:600;line-height:1.08;margin-bottom:14px}
+h2:after{content:"";display:block;width:56px;height:3px;border-radius:3px;background:var(--or);margin-top:14px}
+.lead{font-size:var(--fs-lead);color:var(--mut);line-height:1.6;max-width:56ch}
+
+/* Etiquetas: letra normal, sin numerar, con el sol naranja del logo */
+.eyebrow,.home .eyebrow{font-family:var(--sans);font-size:var(--fs-label);letter-spacing:var(--track-label);font-weight:600;color:var(--or-d);text-transform:uppercase;gap:10px;margin-bottom:12px}
+.eyebrow:before,.home .eyebrow:before{content:"";order:0;width:10px;height:10px;border-radius:50%;background:var(--or);box-shadow:0 0 0 4px var(--or-soft)}
+.home .eyebrow:after{display:none}
+
+/* Menú y botones: más grandes, en minúscula, fáciles de leer */
+.topbar{font-size:14px}
+.btn{height:52px;padding:0 26px;border-radius:var(--r-1);font-size:16px;letter-spacing:.01em;text-transform:none;font-weight:600;gap:8px}
+.btn.ghost{border-color:var(--line);background:#fff}
+.ctas{margin-top:24px}
+
+/* Carrusel: texto más grande y degradado cálido */
+.car-slide:after{background:linear-gradient(180deg,rgba(31,26,21,0) 40%,rgba(31,26,21,.72) 100%)}
+.car-t{font-weight:600;text-shadow:0 2px 18px rgba(0,0,0,.25)}
+.car-txt .eyebrow{color:#fff}
+.car-txt .eyebrow:before{box-shadow:0 0 0 4px rgba(255,255,255,.18)}
+.car-pie .btn.light{border-radius:var(--r-1)}
+
+/* Accesos rápidos: «¿a dónde voy?» */
+.accesos{position:relative;z-index:3;padding:18px 0 6px}
+.accesos .wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.accesos a{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:var(--r-2);padding:18px 16px;box-shadow:var(--sh-1);
+  transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease)}
+.accesos .ico{width:52px;height:52px;padding:11px;border-radius:50%;background:var(--or-soft);color:var(--or);margin-bottom:6px;box-sizing:border-box}
+.accesos b{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.1;color:var(--ink)}
+.accesos span{font-size:15px;line-height:1.4;color:var(--mut)}
+@media (hover:hover){.accesos a:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:var(--or)}}
+
+/* Bienvenida: texto, vídeo de ambiente y cifras en un solo bloque */
+.bienvenida .wrap{display:grid;gap:28px}
+.bienvenida h1{font-size:var(--fs-display);line-height:1.04;max-width:14ch;margin-bottom:16px}
+.bienvenida h1 em{font-style:italic;color:var(--or)}
+.bienvenida .btn .ico{flex:none}
+.bv-media{position:relative;border-radius:18px;overflow:hidden;box-shadow:var(--sh-2);aspect-ratio:16/10;background:var(--bg2)}
+.bv-media video{display:block;width:100%;height:100%;object-fit:cover}
+.bv-media:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);pointer-events:none}
+.bienvenida .stats{margin:0;border:0;background:#fff;border-radius:var(--r-2);box-shadow:var(--sh-1);border:1px solid var(--line)}
+.bienvenida .stats>div{border-color:var(--line);padding:18px 16px;gap:4px}
+.stats dd{font-weight:600;color:var(--ink)}
+.stats dt{font-size:14px;letter-spacing:.02em;text-transform:none;color:var(--mut)}
+
+/* Tarjetas de propiedad: blancas, con sombra, precio grande */
+.cards{gap:22px;margin-top:26px}
+.card{background:#fff;border-radius:var(--r-2);overflow:hidden;box-shadow:var(--sh-1);border:1px solid var(--line);display:flex;flex-direction:column;
+  transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-1) var(--ease)}
+.card .ph{border-radius:0}
+.card .ph:after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(180deg,transparent,rgba(31,26,21,.18));pointer-events:none}
+.badge{border-radius:var(--r-pill);font-size:12px;letter-spacing:.06em;padding:6px 12px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.card .price{font-size:30px;font-weight:700;margin:16px 18px 0}
+.card .price:after{display:none}
+.card .ti{font-size:22px;font-weight:600;line-height:1.2;margin:6px 18px 0;color:var(--ink)}
+.card .dets{margin:auto 18px 0;padding:14px 0 16px;border-top:1px solid var(--line);margin-top:14px}
+.dets{font-size:15px;letter-spacing:0;gap:6px 16px}
+.dets .ico{color:var(--or)}
+@media (hover:hover){
+  .card:hover{transform:translateY(-6px);box-shadow:var(--sh-2)}
+  .card:hover .ph img{transform:scale(1.05)}
+  .card:hover .ti{color:var(--or-d)}
+}
+/* Listados (comprar, alquilar) también resaltados */
+.row .pr{font-weight:700}
+.row .ti{font-size:16.5px}
+.row .me,.row .tp{font-size:14px;letter-spacing:.04em}
+.filters a,.zfilters label{font-size:14px;letter-spacing:.02em;text-transform:none;font-weight:500}
+
+/* Resto de bloques con el mismo aire */
+.sell b,.box b,.tipos a b{font-weight:600}
+.sell p,.box p{font-size:16.5px}
+.box,.post{border-radius:var(--r-2);box-shadow:var(--sh-1)}
+
+/* Escritorio */
 @media (min-width:900px){
-  .h2grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:'txt media' 'cap media';grid-template-rows:auto auto;align-content:center;column-gap:var(--sp-5);row-gap:var(--sp-4);min-height:calc(100svh - 118px);padding-top:var(--sp-5);padding-bottom:var(--sp-5)}
-  .h2txt{grid-area:txt;align-self:end}.h2media{grid-area:media;align-self:center}
-  .car-caps{grid-area:cap;align-self:start;padding-top:var(--sp-3);border-top:1px solid var(--on-ink-line)}
-  .hero2 .car-slide{aspect-ratio:auto;height:min(72vh,720px);min-height:440px}
-  .hero2 .car-btn{display:flex;top:auto;bottom:18px;transform:none}
-  .hero2 .car-btn.prev{left:auto;right:70px}
-  .hero2 .car-btn.next{right:18px}
-  .hero2 .car-dots{justify-content:flex-start;left:18px;bottom:30px}
-  .intro{padding-top:var(--sp-5)}
+  section{padding:68px 0}
+  section.tight{padding:48px 0}
+  h2{font-size:var(--fs-h2)}
+  .lead{font-size:var(--fs-lead)}
+  .nav{font-size:15px;letter-spacing:.01em;text-transform:none;font-weight:500;gap:26px}
+  .nav a.cta{border-radius:var(--r-1);padding:12px 20px}
+  .ctas .btn{min-width:0}
+  .accesos{margin-top:-46px;padding:0}
+  .accesos .wrap{grid-template-columns:repeat(4,1fr);gap:18px}
+  .accesos a{padding:24px 22px}
+  .bienvenida{padding-top:64px}
+  .bienvenida .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:28px 56px;align-items:center}
+  .bienvenida .stats{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .bienvenida .stats>div,.bienvenida .stats>div:nth-child(even){padding:22px 26px;border-left:1px solid var(--line)}
+  .bienvenida .stats>div:first-child{border-left:0}
+  .cards{grid-template-columns:repeat(3,1fr);gap:28px;margin-top:32px}
+  .card .price{font-size:32px}
+  .car-slide{height:78vh;max-height:820px}
 }
+@media (min-width:900px) and (max-width:1100px){.nav{font-size:14px;gap:16px}}
 @media (prefers-reduced-motion:reduce){
-  .hero2:after{animation:none}
-  .car-cap,.h2ref b,.cap-go svg{transition:none;transform:none}
+  .accesos a,.card{transition:none}
+  .card:hover,.accesos a:hover{transform:none}
+  .bv-media video{display:none}
+  .bv-media{background:url(/ambiente/rias-baixas.jpg) center/cover}
 }
+.bv-tag{position:absolute;left:16px;bottom:16px;z-index:1;font-size:14px;font-weight:600;color:var(--ink);background:rgba(255,253,249,.92);padding:7px 14px 7px 28px;border-radius:var(--r-pill);box-shadow:var(--sh-1)}
+.bv-tag:before{content:"";position:absolute;left:12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--or)}
