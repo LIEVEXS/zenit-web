@@ -1,13 +1,15 @@
 ---
 import Logo from './Logo.astro';
 import { LANGS, TIPOS, TIPO_SLUG, type Ajustes, type Lang } from '../lib/types';
-import { getContenido, enVenta } from '../lib/cms';
+import { getContenido, enVenta, enAlquiler } from '../lib/cms';
 import { href, hrefTipo, switchLang, t } from '../lib/i18n';
 
 interface Props { lang: Lang; ajustes: Ajustes; activo?: string }
 const { lang, ajustes: aj, activo = '' } = Astro.props;
 const c = await getContenido();
 const venta = enVenta(c);
+// Sin propiedades en alquiler, «Alquilar» no sale en el menú (orden de Rafa, 17/12/2026: queda cutre).
+const hayAlq = enAlquiler(c).length > 0;
 const counts = Object.fromEntries(TIPOS.map((x) => [x, venta.filter((p) => p.tipo === x).length]));
 const path = Astro.url.pathname;
 const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
@@ -17,9 +19,9 @@ const nav = [
   ['mapa', t(lang, 'mapa'), href(lang, 'mapa')],
   ['alquilar', t(lang, 'alquilar'), href(lang, 'alquiler')],
   ['seguros', t(lang, 'seguros'), href(lang, 'seguros')],
-  ['blog', t(lang, 'blog'), href(lang, 'blog')],
   ['contacto', t(lang, 'contacto'), href(lang, 'contacto')],
-];
+  ['blog', t(lang, 'blog'), href(lang, 'blog')],
+].filter(([k]) => k !== 'alquilar' || hayAlq);
 ---
 <div class="topbar"><div class="wrap">
   <a href={tel(aj.telefonos[0])}>{aj.telefonos[0]}</a>
@@ -44,11 +46,11 @@ const nav = [
     <div class="sub">{TIPOS.map((x) => <a href={hrefTipo(lang, x)}>{t(lang, TIPO_SLUG[x])} <i>{counts[x]}</i></a>)}</div>
     <a href={href(lang, 'destacados')}>{t(lang, 'destacados')}</a>
     <a href={href(lang, 'mapa')}>{t(lang, 'mapa')}</a>
-    <a href={href(lang, 'alquiler')}>{t(lang, 'alquilar')}</a>
+    {hayAlq && <a href={href(lang, 'alquiler')}>{t(lang, 'alquilar')}</a>}
     <a href={href(lang, 'vender')} set:html={t(lang, 'publica_b')}></a>
     <a href={href(lang, 'seguros')}>{t(lang, 'seguros')}</a>
-    <a href={href(lang, 'blog')}>{t(lang, 'blog')}</a>
     <a href={href(lang, 'contacto')}>{t(lang, 'contacto')}</a>
+    <a href={href(lang, 'blog')}>{t(lang, 'blog')}</a>
   </nav>
   <form class="refsearch" action={href(lang, 'comprar')} method="get"><input name="ref" placeholder={t(lang, 'buscar_ph')} aria-label={t(lang, 'ref')}><button type="submit">{t(lang, 'buscar')}</button></form>
   <div class="dlangs">{LANGS.map((l) => <a href={switchLang(path, l)} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}</div>

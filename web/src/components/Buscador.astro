@@ -1,0 +1,66 @@
+---
+// Todas las propiedades en la portada (orden de Rafa, 17/12/2026: «la landing es donde irán todas y deben ser visibles»),
+// con un filtro sencillo: tipo, zona, precio máximo y orden. Las destacadas salen primero.
+// Sin JavaScript se ven todas; con JavaScript se filtra al momento, sin recargar.
+import PropCard from './PropCard.astro';
+import { TIPOS, TIPO_SLUG, type Lang, type Propiedad } from '../lib/types';
+import { municipios } from '../lib/cms';
+import { num, t } from '../lib/i18n';
+interface Props { lang: Lang; props: Propiedad[] }
+const { lang, props } = Astro.props;
+const lista = [...props].sort((a, b) => Number(!!b.destacado) - Number(!!a.destacado) || (a.orden ?? 99) - (b.orden ?? 99));
+const tipos = TIPOS.filter((x) => lista.some((p) => p.tipo === x));
+const munis = municipios(lista);
+const topes = [100000, 200000, 300000, 500000, 750000, 1000000];
+const m2 = (p: Propiedad) => p.superficie || p.superficieParcela || 0;
+---
+<form class="bfil" id="filtro" aria-label={t(lang, 'f_titulo')} onsubmit="return false">
+  <label><span>{t(lang, 'f_tipo')}</span>
+    <select name="tipo"><option value="">{t(lang, 'f_todos')}</option>{tipos.map((x) => <option value={x}>{t(lang, TIPO_SLUG[x])}</option>)}</select></label>
+  <label><span>{t(lang, 'f_zona')}</span>
+    <select name="zona"><option value="">{t(lang, 'toda_zona')}</option>{munis.map((m) => <option value={m.nombre}>{m.nombre} ({m.n})</option>)}</select></label>
+  <label><span>{t(lang, 'f_precio')}</span>
+    <select name="precio"><option value="">{t(lang, 'f_sinlimite')}</option>{topes.map((x) => <option value={x}>{num(x)} €</option>)}</select></label>
+  <label><span>{t(lang, 'f_orden')}</span>
+    <select name="orden"><option value="dest">{t(lang, 'o_dest')}</option><option value="pasc">{t(lang, 'o_pasc')}</option><option value="pdesc">{t(lang, 'o_pdesc')}</option><option value="m2">{t(lang, 'o_m2')}</option></select></label>
+</form>
+<p class="bcount" aria-live="polite"><b data-n>{lista.length}</b> <span data-de hidden>/ {lista.length}</span> {t(lang, 'f_props')} <button type="button" class="blimpia" hidden>{t(lang, 'f_limpiar')}</button></p>
+<div class="cards todas">
+  {lista.map((p, i) => (
+    <div class="bk" data-tipo={p.tipo} data-zona={p.municipio} data-precio={p.precio ?? 0} data-m2={m2(p)} data-i={i}><PropCard lang={lang} p={p} /></div>
+  ))}
+</div>
+<p class="bnada" hidden>{t(lang, 'f_nada')}</p>
+
+<script>
+  const f = document.getElementById('filtro') as HTMLFormElement | null;
+  if (f) {
+    const grid = document.querySelector<HTMLElement>('.cards.todas')!;
+    const items = [...grid.querySelectorAll<HTMLElement>('.bk')];
+    const n = document.querySelector<HTMLElement>('[data-n]')!;
+    const de = document.querySelector<HTMLElement>('[data-de]')!;
+    const limpia = document.querySelector<HTMLButtonElement>('.blimpia')!;
+    const nada = document.querySelector<HTMLElement>('.bnada')!;
+    const aplicar = () => {
+      const v = Object.fromEntries(new FormData(f)) as Record<string, string>;
+      const tope = Number(v.precio) || Infinity;
+      let vis = 0;
+      for (const el of items) {
+        const ok = (!v.tipo || el.dataset.tipo === v.tipo) && (!v.zona || el.dataset.zona === v.zona) && (Number(el.dataset.precio) || 0) <= tope;
+        el.hidden = !ok;
+        if (ok) vis++;
+      }
+      const key = (el: HTMLElement) => {
+        const p = Number(el.dataset.precio) || 0, m = Number(el.dataset.m2) || 0, i = Number(el.dataset.i);
+        return v.orden === 'pasc' ? (p || Infinity) : v.orden === 'pdesc' ? -p : v.orden === 'm2' ? -m : i;
+      };
+      [...items].sort((a, b) => key(a) - key(b)).forEach((el) => grid.appendChild(el));
+      n.textContent = String(vis);
+      const filtrado = !!(v.tipo || v.zona || v.precio);
+      de.hidden = !filtrado; limpia.hidden = !(filtrado || v.orden !== 'dest');
+      nada.hidden = vis > 0;
+    };
+    f.addEventListener('change', aplicar);
+    limpia.addEventListener('click', () => { f.reset(); aplicar(); });
+  }
+</script>

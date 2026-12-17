@@ -257,7 +257,101 @@ h2:after{content:"";display:block;width:56px;height:3px;border-radius:3px;backgr
   .accesos a,.card{transition:none}
   .card:hover,.accesos a:hover{transform:none}
   .bv-media video{display:none}
-  .bv-media{background:url(/ambiente/rias-baixas.jpg) center/cover}
+
 }
 .bv-tag{position:absolute;left:16px;bottom:16px;z-index:1;font-size:14px;font-weight:600;color:var(--ink);background:rgba(255,253,249,.92);padding:7px 14px 7px 28px;border-radius:var(--r-pill);box-shadow:var(--sh-1)}
 .bv-tag:before{content:"";position:absolute;left:12px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--or)}
+
+/* =====================================================================
+   Paso 2 (17/12/2026, noche): vídeo de Sanxenxo en la portada, todas las propiedades con filtro,
+   carrusel con fotos más altas, contacto siempre visible y menos scroll en el PC.
+   ===================================================================== */
+/* Portada con vídeo */
+.hvid{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:#2a2420;padding:0;min-height:560px;height:72vh;max-height:760px;display:flex;align-items:flex-end}
+.hvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hvid:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(31,26,21,.15) 0%,rgba(31,26,21,.25) 45%,rgba(31,26,21,.72) 100%)}
+.hv-txt{width:100%;padding-bottom:84px}
+.hvid .eyebrow{color:#fff}
+.hvid .eyebrow:before{box-shadow:0 0 0 4px rgba(255,255,255,.2)}
+.hvid h1{color:#fff;font-size:clamp(40px,5.4vw,74px);line-height:1.02;max-width:15ch;text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.hvid h1 em{font-style:italic;color:#FFB48A}
+.hvid .lead{color:rgba(255,255,255,.92);max-width:52ch;margin-top:12px}
+.hvid .ctas{margin-top:22px;gap:10px}
+.btn.wa{background:#1FAF55;border-color:#1FAF55;color:#fff}
+@media (hover:hover){.btn.wa:hover{background:#178f45;border-color:#178f45}}
+.btn.ghost.onvid{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+@media (hover:hover){.btn.ghost.onvid:hover{background:#fff;color:var(--ink);border-color:#fff}}
+.hvid .ctas .btn{flex:1 1 auto}
+
+/* Carrusel de destacadas dentro de la página, con fotos altas */
+.destc .carrusel{border-radius:var(--r-2);overflow:hidden;box-shadow:var(--sh-2);margin-top:22px}
+.destc .car-slide{height:auto;min-height:0;max-height:none;aspect-ratio:4/3}
+.destc .car-txt{padding-bottom:46px}
+.destc .car-txt .wrap{padding:0 20px}
+.destc .car-t{font-size:clamp(24px,3vw,40px)}
+
+/* Filtro sencillo */
+.bfil{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:var(--r-2);padding:14px;box-shadow:var(--sh-1)}
+.bfil label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--mut);min-width:0}
+.bfil select{height:48px;border:1px solid var(--line);border-radius:var(--r-1);padding:0 34px 0 12px;font:500 16px var(--sans);color:var(--ink);background:#FFFDF9 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FF4800' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 12px center;-webkit-appearance:none;appearance:none;cursor:pointer;width:100%}
+.bfil select:focus{outline:2px solid var(--or);outline-offset:1px}
+.bcount{margin-top:16px;font-size:16px;color:var(--mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bcount b{color:var(--ink);font-size:18px}
+.blimpia{margin-left:auto;border:0;background:none;color:var(--or-d);font:600 15px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.cards.todas{margin-top:14px}
+.bk{display:flex}.bk>.card{flex:1}
+.bk[hidden]{display:none}
+.bnada{margin-top:20px;font-family:var(--serif);font-size:22px;color:var(--mut)}
+
+/* Quiénes somos + cifras, compacto */
+.quienes .wrap{display:grid;gap:22px}
+.quienes .stats{margin:0;border:1px solid var(--line);background:#fff;border-radius:var(--r-2);box-shadow:var(--sh-1)}
+.quienes .stats>div{border-color:var(--line);padding:16px;gap:4px}
+
+/* Contacto: iconos en la barra */
+.bar .btn{gap:8px;font-size:15px}
+.bar .btn .ico{flex:none}
+
+/* Escritorio: menos aire, 4 columnas, contacto flotante */
+@media (min-width:900px){
+  section{padding:52px 0}
+  h2{font-size:clamp(30px,3vw,44px);margin-bottom:8px}
+  h2:after{margin-top:10px}
+  .hv-txt{padding-bottom:96px}
+  .hvid .ctas .btn{flex:none}
+  .accesos{margin-top:-52px}
+  .accesos a{padding:18px 20px;flex-direction:row;align-items:center;gap:14px}
+  .accesos .ico{margin:0;flex:none}
+  .accesos a>b,.accesos a>span{display:block}
+  .accesos a{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:14px;row-gap:2px}
+  .accesos .ico{grid-row:1/3}
+  .accesos b{font-size:22px;align-self:end}
+  .accesos span{font-size:14px;align-self:start}
+  .destc{padding-top:44px}
+  .destc .car-slide{aspect-ratio:16/9}
+  .destc .car-txt{padding-bottom:56px}
+  .destc .car-txt .wrap{padding:0 40px}
+  .bfil{grid-template-columns:repeat(4,1fr);gap:14px;padding:16px 18px}
+  .cards.todas{grid-template-columns:repeat(3,1fr);gap:22px}
+  .quienes .wrap{grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+  .quienes .stats{grid-template-columns:1fr 1fr}
+  .quienes .stats>div,.quienes .stats>div:nth-child(even){padding:20px 24px}
+  .quienes .stats>div:nth-child(even){border-left:1px solid var(--line)}
+  .quienes .stats>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .quienes .stats>div:nth-child(n+3){border-bottom:0}
+  /* Botones de contacto flotantes */
+  .bar{display:flex;flex-direction:column;align-items:flex-end;gap:10px;left:auto;right:22px;bottom:84px;top:auto;padding:0;background:none;border:0}
+  .bar .btn{flex:none;height:50px;padding:0 20px;border-radius:var(--r-pill);box-shadow:var(--sh-2);background:#fff;border-color:var(--line);color:var(--ink)}
+  .bar .btn.wa{background:#1FAF55;border-color:#1FAF55;color:#fff;height:56px;font-size:16px}
+  .bar .b-tel,.bar .b-mail{width:50px;padding:0;justify-content:center;overflow:hidden;white-space:nowrap;transition:width var(--dur-1) var(--ease)}
+  .bar .b-tel span,.bar .b-mail span{display:none}
+  .bar .b-tel:hover,.bar .b-mail:hover{width:auto;padding:0 18px}
+  .bar .b-tel:hover span,.bar .b-mail:hover span{display:inline}
+}
+@media (min-width:1280px){.cards.todas{grid-template-columns:repeat(4,1fr)}.cards.todas .card .ti{font-size:20px}.cards.todas .card .price{font-size:28px}}
+@media (prefers-reduced-motion:reduce){.hvid video{display:none}.hvid{background:#2a2420 url(/ambiente/sanxenxo.jpg) center/cover}}
+.accesos .wrap[style*="--n:3"]>a:last-child{grid-column:1/-1}
+@media (min-width:900px){.accesos .wrap{grid-template-columns:repeat(var(--n,4),1fr)}.accesos .wrap[style*="--n:3"]>a:last-child{grid-column:auto}}
+.cards.todas .dets{gap:4px 12px;font-size:14px}
+.destc .car-slide img{object-position:center 62%}
+@media (max-width:899px){.destc .car-t{font-size:21px}.destc .car-pie{display:none}.destc .car-txt{padding-bottom:34px}.destc .car-txt .eyebrow{font-size:12px;margin-bottom:6px}}

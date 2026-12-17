@@ -7,15 +7,17 @@ import Faq from '../../components/Faq.astro';
 import Carrusel from '../../components/Carrusel.astro';
 import Mapa from '../../components/Mapa.astro';
 import Icon from '../../components/Icon.astro';
+import Buscador from '../../components/Buscador.astro';
 import { LANGS, TIPOS, TIPO_SLUG, type Lang } from '../../lib/types';
-import { getContenido, destacadas, enVenta, municipios } from '../../lib/cms';
-import { href, hrefProp, hrefTipo, ml, precio, t } from '../../lib/i18n';
+import { getContenido, destacadas, enVenta, enAlquiler, municipios } from '../../lib/cms';
+import { href, hrefProp, hrefTipo, ml, precio, t, waUrl, mailUrl, WA_MSG } from '../../lib/i18n';
 
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const c = await getContenido();
 const aj = c.ajustes;
 const venta = enVenta(c);
+const hayAlq = enAlquiler(c).length > 0;
 const dest = destacadas(c, 7);
 const rejilla = dest.slice(0, 6); // múltiplo de 2 y de 3: sin tarjetas sueltas
 const munis = municipios(venta);
@@ -38,46 +40,58 @@ const ld = [
 ];
 ---
 <Base lang={lang} title={t(lang, 'title').replace(' · Propuesta web', '').replace(' · Website-Vorschlag', '').replace(' · Website proposal', '').replace(' · Proposition de site', '').replace(' · Websitevoorstel', '')} description={ml(aj.metaDescripcion, lang)} ld={ld} activo="inicio">
-  <Carrusel lang={lang} props={dest} />
+  <section class="hvid" id="inicio">
+    <video autoplay muted loop playsinline preload="auto" poster="/ambiente/sanxenxo.jpg" aria-hidden="true"><source src="/ambiente/sanxenxo.mp4" type="video/mp4"></video>
+    <div class="wrap hv-txt">
+      <div class="eyebrow">{t(lang, 'hero_eyebrow')}</div>
+      <h1>{h1a}{h1b !== null && <><em>Rías Baixas</em>{h1b}</>}</h1>
+      <p class="lead">{t(lang, hayAlq ? 'hero_p' : 'hero_p_venta')}</p>
+      <div class="ctas">
+        <a class="btn or" href="#propiedades">{t(lang, 'hero_cta')} ({venta.length})</a>
+        <a class="btn wa" href={waUrl(aj.whatsapp, WA_MSG[lang].generic)}><Icon name="wa" size={19} /> WhatsApp</a>
+        <a class="btn ghost onvid" href={mailUrl(aj.email, t(lang, 'email_subject_gen'), t(lang, 'email_body_gen'))}><Icon name="mail" size={18} /> {t(lang, 'escribenos')}</a>
+        <a class="btn ghost onvid" href={'tel:+34' + aj.telefonos[0].replace(/\s/g, '')}><Icon name="tel" size={18} /> {aj.telefonos[0]}</a>
+      </div>
+    </div>
+  </section>
 
   <div class="home">
-  <nav class="accesos" aria-label={t(lang, 'acc_h')}><div class="wrap">
-    <a href={href(lang, 'comprar')}><Icon name="casa" size={30} /><b>{t(lang, 'comprar')}</b><span>{venta.length} {t(lang, 'acc_comprar')}</span></a>
-    <a href={href(lang, 'alquiler')}><Icon name="llave" size={30} /><b>{t(lang, 'alquilar')}</b><span>{t(lang, 'acc_alquilar')}</span></a>
+  <nav class="accesos" aria-label={t(lang, 'acc_h')}><div class="wrap" style={`--n:${hayAlq ? 4 : 3}`}>
+    <a href="#propiedades"><Icon name="casa" size={30} /><b>{t(lang, 'comprar')}</b><span>{venta.length} {t(lang, 'acc_comprar')}</span></a>
+    {hayAlq && <a href={href(lang, 'alquiler')}><Icon name="llave" size={30} /><b>{t(lang, 'alquilar')}</b><span>{t(lang, 'acc_alquilar')}</span></a>}
     <a href={href(lang, 'vender')}><Icon name="cartel" size={30} /><b>{t(lang, 'publica')}</b><span>{t(lang, 'acc_vender')}</span></a>
     <a href={href(lang, 'seguros')}><Icon name="escudo" size={30} /><b>{t(lang, 'seguros')}</b><span>{t(lang, 'acc_seguros')}</span></a>
   </div></nav>
 
-  <section class="bienvenida" id="inicio"><div class="wrap">
-    <div class="bv-txt">
-      <div class="eyebrow">{t(lang, 'hero_eyebrow')}</div>
-      <h1>{h1a}{h1b !== null && <><em>Rías Baixas</em>{h1b}</>}</h1>
-      <p class="lead">{ml(aj.sobre, lang)}</p>
-      <div class="ctas"><a class="btn or" href={href(lang, 'comprar')}>{t(lang, 'hero_cta')}</a><a class="btn ghost" href={'tel:+34' + aj.telefonos[0].replace(/\s/g, '')}><Icon name="tel" size={18} /> {aj.telefonos[0]}</a></div>
-    </div>
-    <div class="bv-media">
-      <video autoplay muted loop playsinline preload="metadata" poster="/ambiente/rias-baixas.jpg" aria-hidden="true"><source src="/ambiente/rias-baixas.mp4" type="video/mp4"></video>
-      <span class="bv-tag">Rías Baixas</span>
-    </div>
-    <dl class="stats">{cifras.map((x) => <div><dt>{t(lang, x.k)}</dt><dd><span data-count={x.n}>{x.n}</span>{x.suf && <i>{x.suf}</i>}</dd></div>)}</dl>
+  <section class="destc" id="seleccion"><div class="wrap">
+    <div class="eyebrow">{t(lang, 'dest_corto')}</div>
+    <h2>{t(lang, 'sel_h2')}</h2>
+    <Carrusel lang={lang} props={dest} />
   </div></section>
 
-  <section class="alt destacadas" id="seleccion"><div class="wrap">
-    <div class="eyebrow">{t(lang, 'sel_eyebrow')}</div>
-    <h2>{t(lang, 'sel_h2')}</h2>
-    <p class="lead">{t(lang, 'sel_lead')}</p>
-    <div class="cards">{rejilla.map((p) => <PropCard lang={lang} p={p} />)}</div>
-    <div class="ctas"><a class="btn or" href={href(lang, 'comprar')}>{t(lang, 'ver_todas')} ({venta.length})</a><a class="btn ghost" href={href(lang, 'destacados')}>{t(lang, 'dest_h')}</a></div>
+  <section class="alt" id="propiedades"><div class="wrap">
+    <div class="eyebrow">{t(lang, 'comprar')}</div>
+    <h2>{t(lang, 'todas_h')}</h2>
+    <Buscador lang={lang} props={venta} />
   </div></section>
 
   <section id="mapa"><div class="wrap">
     <div class="eyebrow">{t(lang, 'mapa')}</div>
     <h2>{t(lang, 'mapa_h')}</h2>
     <p class="lead">{t(lang, 'mapa_lead')}</p>
-    <Mapa lang={lang} props={venta} alto="min(60vh, 520px)" clase="mapa-home" />
+    <Mapa lang={lang} props={venta} alto="min(56vh, 480px)" clase="mapa-home" />
   </div></section>
 
-  <section class="alt" id="vender"><div class="wrap">
+  <section class="alt quienes"><div class="wrap">
+    <div class="qs-txt">
+      <div class="eyebrow">{t(lang, 'quienes_h')}</div>
+      <h2>{aj.nombre}</h2>
+      <p class="lead">{ml(aj.sobre, lang)}</p>
+    </div>
+    <dl class="stats">{cifras.map((x) => <div><dt>{t(lang, x.k)}</dt><dd><span data-count={x.n}>{x.n}</span>{x.suf && <i>{x.suf}</i>}</dd></div>)}</dl>
+  </div></section>
+
+  <section id="vender"><div class="wrap">
     <div class="eyebrow">{t(lang, 'ven_eyebrow')}</div>
     <h2>{t(lang, 'ven_h2')}</h2>
     <p class="lead">{t(lang, 'ven_lead')}</p>
@@ -89,7 +103,7 @@ const ld = [
     <div class="ctas"><a class="btn or" href={href(lang, 'vender')}>{t(lang, 'publica')}</a></div>
   </div></section>
 
-  <section id="seguros"><div class="wrap">
+  <section class="alt" id="seguros"><div class="wrap">
     <div class="eyebrow">{t(lang, 'seguros')}</div>
     <h2>{t(lang, 'seg_h2')}</h2>
     <p class="lead">{t(lang, 'seg_lead')}</p>
@@ -97,14 +111,6 @@ const ld = [
     <div class="ctas"><a class="btn" href={href(lang, 'seguros')}>{t(lang, 'seguros')} →</a></div>
   </div></section>
 
-  {c.articulos.length > 0 && (
-    <section class="alt" id="blog"><div class="wrap">
-      <div class="eyebrow">{t(lang, 'blog')}</div>
-      <h2>{t(lang, 'blog_h2')}</h2>
-      <p class="lead">{t(lang, 'blog_lead')}</p>
-      <div class="posts">{c.articulos.slice(0, 3).map((a) => <PostCard lang={lang} a={a} />)}</div>
-    </div></section>
-  )}
 
   <Faq lang={lang} ajustes={aj} />
 
@@ -114,5 +120,13 @@ const ld = [
     <p class="lead">{t(lang, 'con_lead')}</p>
     <div class="ctas"><a class="btn or" href={href(lang, 'contacto')}>{t(lang, 'contacto')}</a><a class="btn ghost" href={'tel:+34' + aj.telefonos[0].replace(/\s/g, '')}>{aj.telefonos[0]}</a></div>
   </div></section>
+  {c.articulos.length > 0 && (
+    <section id="blog"><div class="wrap">
+      <div class="eyebrow">{t(lang, 'blog')}</div>
+      <h2>{t(lang, 'blog_h2')}</h2>
+      <p class="lead">{t(lang, 'blog_lead')}</p>
+      <div class="posts">{c.articulos.slice(0, 3).map((a) => <PostCard lang={lang} a={a} />)}</div>
+    </div></section>
+  )}
   </div>
 </Base>
