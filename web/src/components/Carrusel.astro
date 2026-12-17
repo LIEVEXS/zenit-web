@@ -1,6 +1,7 @@
 ---
 // Carrusel de fotos de la portada (lo que le gustaba a tu padre de la web antigua): una diapositiva por propiedad destacada,
-// sin precio encima de la foto (orden de Rafa, 17/12/2026) y con un botón a la ficha. Sin JavaScript se pasa deslizando; con JavaScript avanza solo cada 5 segundos.
+// sin precio encima de la foto (orden de Rafa, 17/12/2026) y con un botón a la ficha. Sin JavaScript se pasa deslizando; con JavaScript avanza solo cada 6 segundos,
+// con zoom lento en la foto activa, entrada del texto y una barra que marca el avance (todo se apaga con movimiento reducido).
 import Icon from './Icon.astro';
 import type { Lang, Propiedad } from '../lib/types';
 import { hrefProp, lugar, ml, t } from '../lib/i18n';
@@ -12,7 +13,7 @@ const slides = props.filter((p) => p.fotos.length).slice(0, 7);
   <section class="carrusel" aria-roledescription="carousel" aria-label={t(lang, 'dest_h')}>
     <div class="car-track">
       {slides.map((p, i) => (
-        <a class="car-slide" href={hrefProp(lang, p)} aria-roledescription="slide" aria-label={`${i + 1} / ${slides.length}`}>
+        <a class={i === 0 ? 'car-slide on' : 'car-slide'} href={hrefProp(lang, p)} aria-roledescription="slide" aria-label={`${i + 1} / ${slides.length}`}>
           <img src={p.fotos[0].big} alt={`${ml(p.titulo, lang)} · Inmobiliaria Zenit`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
           <div class="car-txt">
             <div class="wrap">
@@ -28,6 +29,7 @@ const slides = props.filter((p) => p.fotos.length).slice(0, 7);
       <>
         <button class="car-btn prev" type="button" aria-label={t(lang, 'anterior')}><Icon name="prev" size={22} /></button>
         <button class="car-btn next" type="button" aria-label={t(lang, 'siguiente')}><Icon name="next" size={22} /></button>
+        <div class="car-prog" aria-hidden="true"><i></i></div>
         <div class="car-dots">{slides.map((_, i) => <button type="button" aria-label={`${i + 1}`} aria-current={i === 0 ? 'true' : undefined}></button>)}</div>
       </>
     )}
@@ -45,15 +47,26 @@ const slides = props.filter((p) => p.fotos.length).slice(0, 7);
     car.querySelector('.prev')?.addEventListener('click', () => ir(actual() - 1));
     car.querySelector('.next')?.addEventListener('click', () => ir(actual() + 1));
     dots.forEach((d, i) => d.addEventListener('click', () => ir(i)));
+    const prog = car.querySelector<HTMLElement>('.car-prog');
+    let cur = 0;
+    const marcar = (i: number) => {
+      dots.forEach((d, j) => (j === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+      slides.forEach((s, j) => s.classList.toggle('on', j === i));
+      // Reinicia la barra de progreso en cada diapositiva
+      if (prog) { prog.classList.remove('run'); void prog.offsetWidth; prog.classList.add('run'); }
+    };
     track.addEventListener('scroll', () => {
       const i = actual();
-      dots.forEach((d, j) => (j === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
+      if (i !== cur) { cur = i; marcar(i); }
     }, { passive: true });
     // Avance automático, salvo si el visitante prefiere menos movimiento, está tocando el carrusel o la pestaña no se ve.
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    let pausa = false;
-    ['mouseenter', 'touchstart', 'focusin'].forEach((e) => car.addEventListener(e, () => (pausa = true), { passive: true }));
-    ['mouseleave', 'focusout'].forEach((e) => car.addEventListener(e, () => (pausa = false)));
-    setInterval(() => { if (!pausa && !document.hidden) ir(actual() + 1); }, 5000);
+    // La barra de progreso marca el tiempo: al terminar su animación pasa a la siguiente.
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || !prog) return;
+    const pausar = (v: boolean) => car.classList.toggle('pausa', v);
+    ['mouseenter', 'touchstart', 'focusin'].forEach((e) => car.addEventListener(e, () => pausar(true), { passive: true }));
+    ['mouseleave', 'focusout'].forEach((e) => car.addEventListener(e, () => pausar(false)));
+    document.addEventListener('visibilitychange', () => pausar(document.hidden));
+    prog.addEventListener('animationend', () => ir(actual() + 1));
+    prog.classList.add('run');
   });
 </script>

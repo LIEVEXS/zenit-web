@@ -9,6 +9,53 @@ const pad = (x: number) => (x < 10 ? '0' : '') + x;
 
 document.documentElement.classList.add('js');
 
+// Entradas al hacer scroll [17/12/2026]. Solo se ocultan (clase .rv) los elementos que aún no se ven al cargar,
+// así nada parpadea arriba y sin JavaScript o con movimiento reducido todo se ve tal cual.
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RV = [
+  'section .eyebrow', 'section h2', 'section .lead', 'section .ctas', '.intro h1', '.stats>div', '.about',
+  '.cards>*', '.rows>*', '.grid3>*', '.posts>*', '.tipos>*', '.sell>*', '.two>*', '.contact>*', '.faq details',
+  'footer .cols>div', '.casillas li', '.best li', '.specs',
+].join(',');
+if (!REDUCE && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  const vh = innerHeight;
+  const orden = new Map<Element, number>();
+  document.querySelectorAll<HTMLElement>(RV).forEach((el) => {
+    if (el.closest('.carrusel, .mapa-wrap, .drawer, .gx') || el.getBoundingClientRect().top < vh) return;
+    // Escalonado: cada hermano entra 70 ms después del anterior (máximo 6 pasos)
+    const p = el.parentElement!;
+    const k = orden.get(p) ?? 0;
+    orden.set(p, k + 1);
+    el.style.setProperty('--rv-d', Math.min(k, 6) * 70 + 'ms');
+    el.classList.add('rv');
+    io.observe(el);
+  });
+}
+
+// Contadores de las cifras: suben desde 0 cuando entran en pantalla. El número real ya está en el HTML.
+document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+  const n = parseInt(el.dataset.count || '0', 10);
+  if (REDUCE || !n || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    const t0 = performance.now(), dur = 1300;
+    const paso = (t: number) => {
+      const k = Math.min((t - t0) / dur, 1);
+      el.textContent = String(Math.round(n * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(paso);
+    };
+    el.textContent = '0';
+    requestAnimationFrame(paso);
+  }, { threshold: 0.6 });
+  io.observe(el);
+});
+
 // Galerías: contador "n / total"
 document.querySelectorAll<HTMLElement>('.gal').forEach((g) => {
   const n = g.children.length;

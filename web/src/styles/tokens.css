@@ -1,0 +1,47 @@
+/* Inmobiliaria Zenit · sistema de diseño (tokens) [17/12/2026]
+   Paleta corta: dominante negro tinta, apoyo blanco cálido, UN acento naranja Zenit (#FF4800, el de la marca).
+   Toda regla de estilo usa estas variables; nada de colores sueltos. */
+:root{
+  /* Color */
+  --ink:#111;            /* dominante: texto fuerte, fondos oscuros */
+  --txt:#222;            /* texto de lectura */
+  --mut:#6a6d72;         /* texto secundario (contraste AA sobre blanco) */
+  --bg:#fff;             /* fondo */
+  --bg2:#F5F4F1;         /* apoyo: blanco cálido de secciones alternas */
+  --line:#E6E4E0;        /* bordes de 1 px */
+  --line-a:rgba(17,17,17,.07);   /* cuadrícula de fondo */
+  --grid-dot:rgba(17,17,17,.18); /* cruces de la cuadrícula */
+  --grid:64px;           /* paso de la cuadrícula */
+  --or:#FF4800;          /* acento único */
+  --or-d:#E04000;        /* acento al pasar el ratón */
+  --or-glow:rgba(255,72,0,.16);  /* brillo difuminado */
+  /* Sobre fondo oscuro */
+  --on-ink:#fff;
+  --on-ink-mut:rgba(255,255,255,.62);
+  --on-ink-line:rgba(255,255,255,.14);
+  --on-ink-grid:rgba(255,255,255,.045);
+
+  /* Tipografía */
+  --serif:"Cormorant Garamond",Didot,Baskerville,"Palatino Linotype",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SFMono-Regular","Cascadia Mono","Segoe UI Mono",Menlo,Consolas,monospace;
+  --fs-display:clamp(46px,7.4vw,96px);
+  --fs-h2:clamp(36px,4.6vw,62px);
+  --fs-h3:clamp(24px,2.2vw,30px);
+  --fs-lead:clamp(15.5px,1.25vw,18px);
+  --fs-body:16px;
+  --fs-label:11px;
+  --fs-num:clamp(54px,7vw,104px);
+  --lh-tight:1.02;
+  --track-label:.16em;
+
+  /* Espacios */
+  --sp-1:8px;--sp-2:16px;--sp-3:24px;--sp-4:40px;--sp-5:64px;--sp-6:104px;
+
+  /* Radios */
+  --r-1:3px;--r-2:4px;--r-pill:999px;
+
+  /* Movimiento */
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --dur-1:.4s;--dur-2:.7s;--dur-3:.9s;
+}

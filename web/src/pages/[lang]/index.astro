@@ -18,6 +18,16 @@ const venta = enVenta(c);
 const dest = destacadas(c, 7);
 const munis = municipios(venta);
 const counts = Object.fromEntries(TIPOS.map((x) => [x, venta.filter((p) => p.tipo === x).length]));
+// Titular en dos tonos: «Rías Baixas» va en el acento (el nombre es igual en los 5 idiomas).
+const h1 = t(lang, 'hero_h1');
+const [h1a, h1b] = h1.includes('Rías Baixas') ? h1.split('Rías Baixas') : [h1, null];
+// Cifras: solo datos reales que ya salen en la web (30+ años del lema, propiedades y municipios del CMS, idiomas de la web).
+const cifras = [
+  { n: 30, suf: '+', k: 'st_anos' },
+  { n: venta.length, suf: '', k: 'st_venta' },
+  { n: munis.length, suf: '', k: 'st_munis' },
+  { n: LANGS.length, suf: '', k: 'st_idiomas' },
+];
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const ld = [
   { '@context': 'https://schema.org', '@type': 'ItemList', name: t(lang, 'sel_h2'), numberOfItems: dest.length,
@@ -28,11 +38,13 @@ const ld = [
 <Base lang={lang} title={t(lang, 'title').replace(' · Propuesta web', '').replace(' · Website-Vorschlag', '').replace(' · Website proposal', '').replace(' · Proposition de site', '').replace(' · Websitevoorstel', '')} description={ml(aj.metaDescripcion, lang)} ld={ld} activo="inicio">
   <Carrusel lang={lang} props={dest} />
 
+  <div class="home">
   <section class="intro" id="inicio"><div class="wrap">
     <div class="eyebrow">{t(lang, 'hero_eyebrow')}</div>
-    <h1>{t(lang, 'hero_h1')}</h1>
+    <h1>{h1a}{h1b !== null && <><em>Rías Baixas</em>{h1b}</>}</h1>
     <p class="lead">{t(lang, 'hero_p')}</p>
     <div class="ctas"><a class="btn or" href={href(lang, 'comprar')}>{t(lang, 'hero_cta')}</a><a class="btn ghost" href={href(lang, 'mapa')}>{t(lang, 'ver_mapa')}</a></div>
+    <dl class="stats">{cifras.map((x) => <div><dt>{t(lang, x.k)}</dt><dd><span data-count={x.n}>{x.n}</span>{x.suf && <i>{x.suf}</i>}</dd></div>)}</dl>
   </div></section>
 
   <div class="zonas"><div class="wrap">{munis.map((m) => <a href={href(lang, 'comprar')}>{m.nombre}<i>{m.n}</i></a>)}</div></div>
@@ -97,4 +109,5 @@ const ld = [
     <div class="ctas"><a class="btn or" href={href(lang, 'contacto')}>{t(lang, 'contacto')}</a><a class="btn ghost" href={'tel:+34' + aj.telefonos[0].replace(/\s/g, '')}>{aj.telefonos[0]}</a></div>
     <div class="about"><h3>{t(lang, 'about_h')}</h3><p>{ml(aj.sobre, lang)}</p></div>
   </div></section>
+  </div>
 </Base>

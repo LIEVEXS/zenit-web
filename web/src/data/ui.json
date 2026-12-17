@@ -242,7 +242,11 @@
    "siguiente": "Siguiente",
    "cerrar": "Cerrar",
    "ampliar": "Ver en grande",
-   "zona_aprox": "Zona aproximada"
+   "zona_aprox": "Zona aproximada",
+   "st_anos": "años de experiencia",
+   "st_venta": "propiedades en venta",
+   "st_munis": "municipios",
+   "st_idiomas": "idiomas de atención"
   },
   "en": {
    "title": "Zenit Real Estate · Sanxenxo · Website proposal",
@@ -479,7 +483,11 @@
    "siguiente": "Next",
    "cerrar": "Close",
    "ampliar": "View larger",
-   "zona_aprox": "Approximate area"
+   "zona_aprox": "Approximate area",
+   "st_anos": "years of experience",
+   "st_venta": "properties for sale",
+   "st_munis": "municipalities",
+   "st_idiomas": "languages spoken"
   },
   "fr": {
    "title": "Zenit Immobilier · Sanxenxo · Proposition de site web",
@@ -716,7 +724,11 @@
    "siguiente": "Suivant",
    "cerrar": "Fermer",
    "ampliar": "Agrandir",
-   "zona_aprox": "Zone approximative"
+   "zona_aprox": "Zone approximative",
+   "st_anos": "ans d'expérience",
+   "st_venta": "biens à vendre",
+   "st_munis": "communes",
+   "st_idiomas": "langues parlées"
   },
   "de": {
    "title": "Zenit Immobilien · Sanxenxo · Website-Vorschlag",
@@ -953,7 +965,11 @@
    "siguiente": "Weiter",
    "cerrar": "Schließen",
    "ampliar": "Vergrößern",
-   "zona_aprox": "Ungefähre Lage"
+   "zona_aprox": "Ungefähre Lage",
+   "st_anos": "Jahre Erfahrung",
+   "st_venta": "Immobilien zum Verkauf",
+   "st_munis": "Gemeinden",
+   "st_idiomas": "Sprachen"
   },
   "nl": {
    "title": "Zenit Makelaardij · Sanxenxo · Websitevoorstel",
@@ -1190,7 +1206,11 @@
    "siguiente": "Volgende",
    "cerrar": "Sluiten",
    "ampliar": "Vergroten",
-   "zona_aprox": "Ongeveer ligging"
+   "zona_aprox": "Ongeveer ligging",
+   "st_anos": "jaar ervaring",
+   "st_venta": "woningen te koop",
+   "st_munis": "gemeenten",
+   "st_idiomas": "talen"
   }
  },
  "car": {
