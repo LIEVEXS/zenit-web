@@ -53,7 +53,7 @@ async function desdeSanity(): Promise<Contenido> {
     return { src: b.width(800).url(), big: b.width(1600).url(), w: dims.width, h: dims.height };
   };
   const q = `{
-    "propiedades": *[_type == "propiedad" && !(_id in path("drafts.**"))] | order(orden asc, fechaPublicacion desc) {
+    "propiedades": *[_type == "propiedad" && publicado != false && !(_id in path("drafts.**"))] | order(orden asc, fechaPublicacion desc) {
       ref, tipo, operacion, estado, destacado, orden, titulo, gancho, entradilla, lomejor, descripcion, lugar, municipio, provincia,
       precio, superficie, superficieParcela, dormitorios, banos, caracteristicas, tipoNegocio, energia, urlAnterior, fechaPublicacion, ubicacion,
       "fotos": fotos[]{ ..., asset->{ _id, url, metadata { dimensions } } }

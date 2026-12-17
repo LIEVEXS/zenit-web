@@ -111,6 +111,7 @@ export const propiedad = defineType({
       of: [{type: 'image', options: {hotspot: true}}],
       validation: (Rule) => Rule.max(100),
     }),
+    defineField({name: 'publicado', title: 'Publicado en la web', type: 'boolean', group: 'basico', initialValue: true, description: 'Como en el panel antiguo: No = la propiedad se guarda pero no sale en la web. Se puede volver a publicar cuando se quiera.'}),
     defineField({name: 'destacado', title: 'Destacar en portada', type: 'boolean', group: 'web', initialValue: false, description: 'En la portada salen hasta 7 destacadas, por el orden de abajo.'}),
     defineField({name: 'orden', title: 'Orden en portada', type: 'number', group: 'web', initialValue: 99, description: '1 = la primera'}),
     defineField({name: 'fechaPublicacion', title: 'Fecha de publicación', type: 'date', group: 'web', initialValue: () => new Date().toISOString().slice(0, 10)}),
