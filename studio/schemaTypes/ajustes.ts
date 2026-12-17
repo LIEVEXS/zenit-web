@@ -3,7 +3,7 @@ import {CogIcon} from '@sanity/icons/Cog'
 
 export const ajustes = defineType({
   name: 'ajustes',
-  title: 'Ajustes de la web',
+  title: 'Configuración de la web',
   type: 'document',
   icon: CogIcon,
   groups: [

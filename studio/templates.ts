@@ -30,6 +30,7 @@ export const templates: Template[] = TIPOS.map((t) => ({
     municipio: 'Sanxenxo',
     provincia: 'Pontevedra',
     fechaPublicacion: hoy(),
+    publicado: true,
     destacado: false,
     orden: 99,
     ref: await siguienteRef(t.value),

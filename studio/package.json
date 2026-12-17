@@ -14,6 +14,7 @@
     "@sanity/client": "^8",
     "@sanity/icons": "^5",
     "@sanity/locale-es-es": "^1",
+    "@sanity/ui": "^4.4.16",
     "@sanity/vision": "^6.27.0",
     "react": "^19",
     "react-dom": "^19",

@@ -11,27 +11,28 @@ export const TIPOS = [
 ]
 export const PREFIJO: Record<string, string> = {piso: 'P', casa: 'C', local: 'L', negocio: 'N', solar: 'S'}
 
+// Las primeras, en el mismo orden que los Sí/No del panel antiguo (garaje, terraza, amueblado, animales, vistas, piscina, playa, vacacional).
 export const CARACTERISTICAS = [
   {value: 'garaje', title: 'Garaje'},
-  {value: 'trastero', title: 'Trastero'},
   {value: 'terraza', title: 'Terraza'},
-  {value: 'jardin', title: 'Jardín'},
-  {value: 'piscina', title: 'Piscina'},
-  {value: 'vistas', title: 'Vistas'},
-  {value: 'primeraLinea', title: 'Primera línea de playa'},
   {value: 'amueblado', title: 'Amueblado'},
+  {value: 'admiteAnimales', title: 'Admite animales'},
+  {value: 'vistas', title: 'Vistas'},
+  {value: 'piscina', title: 'Piscina'},
+  {value: 'primeraLinea', title: 'Primera línea de playa'},
+  {value: 'licenciaTuristica', title: 'Licencia turística / alquiler vacacional'},
+  {value: 'trastero', title: 'Trastero'},
+  {value: 'jardin', title: 'Jardín'},
+  {value: 'ascensor', title: 'Ascensor'},
   {value: 'luminoso', title: 'Luminoso'},
   {value: 'exterior', title: 'Exterior'},
-  {value: 'ascensor', title: 'Ascensor'},
   {value: 'calefaccion', title: 'Calefacción'},
   {value: 'aireAcondicionado', title: 'Aire acondicionado'},
   {value: 'chimenea', title: 'Chimenea'},
-  {value: 'licenciaTuristica', title: 'Licencia turística / alquiler vacacional'},
   {value: 'almacen', title: 'Almacén'},
   {value: 'acondicionado', title: 'Acondicionado'},
   {value: 'accesible', title: 'Accesible'},
   {value: 'salidaHumos', title: 'Salida de humos'},
-  {value: 'admiteAnimales', title: 'Admite animales'},
 ]
 
 export const MUNICIPIOS = [
@@ -40,21 +41,34 @@ export const MUNICIPIOS = [
   'Teo', 'Santiago de Compostela', 'Padrón', 'Baiona', 'Nigrán', 'Tui', 'A Estrada', 'Lalín', 'Silleda', 'Otro',
 ]
 
+const miles = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
+
+// Ficha de la propiedad, ordenada como en el panel antiguo: pestañas "Información", "Descripción" y "Fotos",
+// y los datos en dos columnas. Los nombres internos de los campos no se cambian: la web los lee tal cual.
 export const propiedad = defineType({
   name: 'propiedad',
   title: 'Propiedad',
   type: 'document',
   icon: HomeIcon,
   groups: [
-    {name: 'basico', title: 'Datos', default: true},
-    {name: 'textos', title: 'Textos del anuncio'},
+    {name: 'basico', title: 'Información', default: true},
+    {name: 'textos', title: 'Descripción'},
     {name: 'fotos', title: 'Fotos'},
-    {name: 'web', title: 'Web'},
+  ],
+  fieldsets: [
+    {name: 'principal', title: 'Datos principales', options: {columns: 2}},
+    {name: 'medidas', title: 'Precio y medidas', options: {columns: 2}},
+    {name: 'situacion', title: 'Dirección y zona', options: {columns: 2}},
+    {name: 'multimedia', title: 'Vídeo y visita virtual 360°', options: {columns: 2, collapsible: true, collapsed: false}},
   ],
   fields: [
+    // Sale arriba en "Información" (como en el panel antiguo) y también en "Descripción".
+    defineField({name: 'titulo', title: 'Título', type: 'textoML', group: ['basico', 'textos'], description: 'Corto y literal: "Ático en primera línea Playa de Silgar, Sanxenxo"', validation: (Rule) => Rule.required()}),
+
+    // --- Datos principales (dos columnas) ---
     defineField({
-      name: 'ref', title: 'Referencia', type: 'string', group: 'basico',
-      description: 'Se rellena sola al crear la propiedad (P = piso, C = casa, L = local, N = negocio, S = solar). Tiene que ser única.',
+      name: 'ref', title: 'Referencia', type: 'string', group: 'basico', fieldset: 'principal',
+      description: 'Se rellena sola al crear (P = piso, C = casa, L = local, N = negocio, S = solar). Tiene que ser única.',
       validation: (Rule) =>
         Rule.required()
           .regex(/^[PCLNS]\d{6}$/, {name: 'referencia', invert: false})
@@ -67,67 +81,111 @@ export const propiedad = defineType({
             return n > 0 ? 'Ya hay otra propiedad con esta referencia' : true
           }),
     }),
-    defineField({name: 'tipo', title: 'Tipo', type: 'string', group: 'basico', options: {list: TIPOS, layout: 'radio', direction: 'horizontal'}, validation: (Rule) => Rule.required()}),
-    defineField({name: 'operacion', title: 'Operación', type: 'string', group: 'basico', initialValue: 'venta', options: {list: [{value: 'venta', title: 'Venta'}, {value: 'alquiler', title: 'Alquiler'}], layout: 'radio', direction: 'horizontal'}}),
+    defineField({name: 'tipo', title: 'Tipo de inmueble', type: 'string', group: 'basico', fieldset: 'principal', options: {list: TIPOS, layout: 'dropdown'}, validation: (Rule) => Rule.required()}),
+    defineField({name: 'operacion', title: 'Operación', type: 'string', group: 'basico', fieldset: 'principal', initialValue: 'venta', options: {list: [{value: 'venta', title: 'Venta'}, {value: 'alquiler', title: 'Alquiler'}], layout: 'radio', direction: 'horizontal'}}),
     defineField({
-      name: 'estado', title: 'Estado', type: 'string', group: 'basico', initialValue: 'disponible',
+      name: 'estado', title: 'Estado', type: 'string', group: 'basico', fieldset: 'principal', initialValue: 'disponible',
       description: 'Vendido: desaparece de los listados y la ficha muestra "Vendido". Reservado: sigue visible.',
-      options: {list: [{value: 'disponible', title: 'Disponible'}, {value: 'reservado', title: 'Reservado'}, {value: 'vendido', title: 'Vendido / alquilado'}], layout: 'radio', direction: 'horizontal'},
+      options: {list: [{value: 'disponible', title: 'Disponible'}, {value: 'reservado', title: 'Reservado'}, {value: 'vendido', title: 'Vendido / alquilado'}], layout: 'dropdown'},
     }),
-    defineField({name: 'precio', title: 'Precio (€)', type: 'number', group: 'basico', description: 'Solo el número, sin puntos: 365000. Vacío = "Consultar precio".', validation: (Rule) => Rule.min(0)}),
-    defineField({name: 'lugar', title: 'Zona o parroquia', type: 'string', group: 'basico', description: 'Lo que ve el cliente: Portonovo, A Lanzada, Bordóns, Rúa de Madrid…', validation: (Rule) => Rule.required()}),
-    defineField({name: 'municipio', title: 'Municipio', type: 'string', group: 'basico', initialValue: 'Sanxenxo', options: {list: MUNICIPIOS}, validation: (Rule) => Rule.required()}),
-    defineField({name: 'provincia', title: 'Provincia', type: 'string', group: 'basico', initialValue: 'Pontevedra', options: {list: ['Pontevedra', 'A Coruña', 'Lugo', 'Ourense']}}),
     defineField({
-      name: 'ubicacion', title: 'Ubicación en el mapa (opcional)', type: 'object', group: 'basico', options: {collapsible: true, collapsed: true},
+      name: 'publicado', title: 'Publicado en la web', type: 'boolean', group: 'basico', fieldset: 'principal', initialValue: true,
+      description: 'Encendido = sale en la web. Apagado = se guarda pero no sale (como el "No" del panel antiguo). Si aparece a medias, cuenta como publicado.',
+    }),
+    defineField({name: 'destacado', title: 'Destacado en portada', type: 'boolean', group: 'basico', fieldset: 'principal', initialValue: false, description: 'En la portada salen hasta 7 destacadas. Se ordenan en "Gestionar destacados".'}),
+    defineField({name: 'fechaPublicacion', title: 'Fecha de publicación', type: 'date', group: 'basico', fieldset: 'principal', initialValue: () => new Date().toISOString().slice(0, 10)}),
+    defineField({name: 'orden', title: 'Orden en portada', type: 'number', group: 'basico', fieldset: 'principal', initialValue: 99, description: '1 = la primera', hidden: ({document}) => !document?.destacado}),
+
+    // --- Precio y medidas (dos columnas) ---
+    defineField({
+      name: 'precio', title: 'Precio (€)', type: 'number', group: 'basico', fieldset: 'medidas',
+      description: 'De venta o de alquiler, según la operación. Solo el número, sin puntos: 365000. Vacío = la web pone "Consultar precio" (por eso no hace falta "Ocultar precio").',
+      validation: (Rule) => Rule.min(0),
+    }),
+    defineField({name: 'superficie', title: 'Superficie construida (m²)', type: 'number', group: 'basico', fieldset: 'medidas'}),
+    defineField({name: 'dormitorios', title: 'Dormitorios', type: 'number', group: 'basico', fieldset: 'medidas', description: 'En un hotel o negocio: número de habitaciones'}),
+    defineField({name: 'banos', title: 'Baños', type: 'number', group: 'basico', fieldset: 'medidas'}),
+    defineField({name: 'superficieParcela', title: 'Superficie del terreno (m²)', type: 'number', group: 'basico', fieldset: 'medidas'}),
+    defineField({name: 'tipoNegocio', title: 'Tipo de negocio', type: 'string', group: 'basico', fieldset: 'medidas', description: 'Hotel, Restaurante, Nave, Cafetería…', hidden: ({document}) => document?.tipo !== 'negocio'}),
+
+    defineField({
+      name: 'caracteristicas', title: 'Características', type: 'array', group: 'basico', of: [{type: 'string'}], options: {list: CARACTERISTICAS, layout: 'grid'},
+      description: 'Marca las que tenga (equivale a los "Sí" del panel antiguo: garaje, terraza, amueblado, piscina…). Lo que no se marca cuenta como "No".',
+    }),
+
+    // --- Dirección y zona (dos columnas) ---
+    defineField({
+      name: 'direccion', title: 'Dirección (uso interno, no sale en la web)', type: 'string', group: 'basico', fieldset: 'situacion',
+      description: 'Calle y número, para la oficina. La web nunca la muestra.',
+    }),
+    defineField({name: 'provincia', title: 'Provincia', type: 'string', group: 'basico', fieldset: 'situacion', initialValue: 'Pontevedra', options: {list: ['Pontevedra', 'A Coruña', 'Lugo', 'Ourense']}}),
+    defineField({name: 'municipio', title: 'Municipio', type: 'string', group: 'basico', fieldset: 'situacion', initialValue: 'Sanxenxo', options: {list: MUNICIPIOS}, validation: (Rule) => Rule.required()}),
+    defineField({name: 'lugar', title: 'Zona o parroquia', type: 'string', group: 'basico', fieldset: 'situacion', description: 'Lo que ve el cliente: Portonovo, A Lanzada, Bordóns…', validation: (Rule) => Rule.required()}),
+    defineField({
+      name: 'ubicacion', title: 'Ubicación en el mapa (opcional)', type: 'object', group: 'basico', options: {collapsible: true, collapsed: true, columns: 2},
       description: 'La web nunca enseña el punto exacto: lo mueve unos cientos de metros y dibuja un círculo de zona. Si se deja vacío, usa la zona o el municipio. Para sacar las coordenadas: Google Maps, clic derecho sobre el sitio y copiar los dos números.',
       fields: [
         defineField({name: 'lat', title: 'Latitud (p. ej. 42.401)', type: 'number', validation: (Rule) => Rule.min(41).max(44)}),
         defineField({name: 'lng', title: 'Longitud (p. ej. -8.806)', type: 'number', validation: (Rule) => Rule.min(-10).max(-6)}),
       ],
     }),
-    defineField({name: 'superficie', title: 'Superficie construida (m²)', type: 'number', group: 'basico'}),
-    defineField({name: 'superficieParcela', title: 'Superficie del terreno (m²)', type: 'number', group: 'basico'}),
-    defineField({name: 'dormitorios', title: 'Dormitorios', type: 'number', group: 'basico', description: 'En un hotel o negocio: número de habitaciones'}),
-    defineField({name: 'banos', title: 'Baños', type: 'number', group: 'basico'}),
-    defineField({name: 'caracteristicas', title: 'Características', type: 'array', group: 'basico', of: [{type: 'string'}], options: {list: CARACTERISTICAS, layout: 'grid'}}),
-    defineField({name: 'tipoNegocio', title: 'Tipo de negocio', type: 'string', group: 'basico', description: 'Hotel, Restaurante, Nave, Cafetería…', hidden: ({document}) => document?.tipo !== 'negocio'}),
+
+    // --- Certificado energético ---
     defineField({
-      name: 'energia', title: 'Certificado energético', type: 'object', group: 'basico', options: {collapsible: true, collapsed: true},
+      name: 'energia', title: 'Certificado energético', type: 'object', group: 'basico', options: {collapsible: true, collapsed: false, columns: 3},
       fields: [
-        defineField({name: 'letra', title: 'Letra', type: 'string', options: {list: ['A', 'B', 'C', 'D', 'E', 'F', 'G'], layout: 'radio', direction: 'horizontal'}}),
+        defineField({name: 'letra', title: 'Letra', type: 'string', options: {list: ['A', 'B', 'C', 'D', 'E', 'F', 'G'], layout: 'dropdown'}}),
         defineField({name: 'consumo', title: 'Consumo (kWh/m²·año)', type: 'number'}),
         defineField({name: 'emisiones', title: 'Emisiones (kg CO₂/m²·año)', type: 'number'}),
       ],
     }),
-    defineField({name: 'titulo', title: 'Título', type: 'textoML', group: 'textos', description: 'Corto y literal: "Ático en primera línea Playa de Silgar, Sanxenxo"', validation: (Rule) => Rule.required()}),
+
+    // --- Vídeo y 360° (campos nuevos, opcionales) ---
+    defineField({name: 'video', title: 'URL del vídeo', type: 'url', group: 'basico', fieldset: 'multimedia', description: 'Enlace de YouTube o similar. La web lo mostrará más adelante.'}),
+    defineField({name: 'tour360', title: 'URL del tour 360°', type: 'url', group: 'basico', fieldset: 'multimedia', description: 'Enlace de la visita virtual. La web lo mostrará más adelante.'}),
+
+    defineField({name: 'urlAnterior', title: 'URL en la web antigua', type: 'string', group: 'basico', readOnly: true, hidden: ({value}) => !value, description: 'Solo para redirigir los enlaces antiguos. No tocar.'}),
+
+    // --- Descripción ---
     defineField({name: 'gancho', title: 'Titular comercial', type: 'textoML', group: 'textos', description: 'Es lo primero que se lee en el listado: "Primera línea de Silgar: la playa desde tu terraza". Si se deja vacío se usa el título.'}),
     defineField({name: 'entradilla', title: 'Entradilla', type: 'textoLargoML', group: 'textos', description: 'Dos o tres frases que cuenten por qué merece la pena esta propiedad.'}),
     defineField({name: 'lomejor', title: 'Lo mejor (3 puntos)', type: 'listaML', group: 'textos', description: 'Tres ventajas concretas, una por línea: "Garaje y trastero en el edificio".'}),
     defineField({name: 'descripcion', title: 'Descripción completa', type: 'textoLargoML', group: 'textos', description: 'Los detalles: distribución, superficies, situación… Un párrafo por línea.', validation: (Rule) => Rule.required()}),
+
+    // --- Fotos ---
     defineField({
       name: 'fotos', title: 'Fotos', type: 'array', group: 'fotos',
       description: 'Arrastra aquí todas las fotos de golpe (se pueden seleccionar varias). La primera es la portada; para cambiar el orden, arrastra.',
       of: [{type: 'image', options: {hotspot: true}}],
       validation: (Rule) => Rule.max(100),
     }),
-    defineField({name: 'publicado', title: 'Publicado en la web', type: 'boolean', group: 'basico', initialValue: true, description: 'Como en el panel antiguo: No = la propiedad se guarda pero no sale en la web. Se puede volver a publicar cuando se quiera.'}),
-    defineField({name: 'destacado', title: 'Destacar en portada', type: 'boolean', group: 'web', initialValue: false, description: 'En la portada salen hasta 7 destacadas, por el orden de abajo.'}),
-    defineField({name: 'orden', title: 'Orden en portada', type: 'number', group: 'web', initialValue: 99, description: '1 = la primera'}),
-    defineField({name: 'fechaPublicacion', title: 'Fecha de publicación', type: 'date', group: 'web', initialValue: () => new Date().toISOString().slice(0, 10)}),
-    defineField({name: 'urlAnterior', title: 'URL en la web antigua', type: 'string', group: 'web', readOnly: true, description: 'Solo para redirigir los enlaces antiguos. No tocar.'}),
   ],
   orderings: [
     {title: 'Más recientes', name: 'fecha', by: [{field: 'fechaPublicacion', direction: 'desc'}]},
-    {title: 'Precio (mayor a menor)', name: 'precio', by: [{field: 'precio', direction: 'desc'}]},
     {title: 'Referencia', name: 'ref', by: [{field: 'ref', direction: 'asc'}]},
+    {title: 'Precio (mayor a menor)', name: 'precio', by: [{field: 'precio', direction: 'desc'}]},
+    {title: 'Precio (menor a mayor)', name: 'precioAsc', by: [{field: 'precio', direction: 'asc'}]},
+    {title: 'Orden en portada', name: 'orden', by: [{field: 'orden', direction: 'asc'}]},
   ],
+  // En las listas se lee como la tabla del panel antiguo: referencia y título; debajo avisos, precio, m², dormitorios y zona.
   preview: {
-    select: {ref: 'ref', gancho: 'gancho.es', titulo: 'titulo.es', precio: 'precio', estado: 'estado', media: 'fotos.0', lugar: 'lugar'},
-    prepare({ref, gancho, titulo, precio, estado, media, lugar}) {
-      const p = precio ? String(precio).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €' : 'Consultar'
-      const e = estado === 'vendido' ? ' · VENDIDO' : estado === 'reservado' ? ' · Reservado' : ''
-      return {title: `${ref || '—'} · ${gancho || titulo || 'Sin título'}`, subtitle: `${p} · ${lugar || ''}${e}`, media}
+    select: {
+      ref: 'ref', titulo: 'titulo.es', gancho: 'gancho.es', precio: 'precio', operacion: 'operacion', estado: 'estado', publicado: 'publicado',
+      superficie: 'superficie', dormitorios: 'dormitorios', lugar: 'lugar', municipio: 'municipio', media: 'fotos.0',
+    },
+    prepare({ref, titulo, gancho, precio, operacion, estado, publicado, superficie, dormitorios, lugar, municipio, media}) {
+      const avisos: string[] = []
+      if (publicado === false) avisos.push('NO PUBLICADA')
+      if (estado === 'vendido') avisos.push(operacion === 'alquiler' ? 'ALQUILADO' : 'VENDIDO')
+      if (estado === 'reservado') avisos.push('Reservado')
+      const p = typeof precio === 'number' && precio > 0 ? `${miles(precio)} €` : 'Consultar precio'
+      const datos = [
+        operacion === 'alquiler' ? `${p} (alquiler)` : p,
+        superficie ? `${miles(superficie)} m²` : '',
+        dormitorios ? `${dormitorios} dorm.` : '',
+        lugar || municipio || '',
+      ].filter(Boolean)
+      return {title: `${ref || '—'} · ${titulo || gancho || 'Sin título'}`, subtitle: [...avisos, ...datos].join(' · '), media}
     },
   },
 })
