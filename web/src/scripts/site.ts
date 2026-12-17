@@ -111,6 +111,30 @@ document.querySelectorAll<HTMLFormElement>('form.pubform').forEach((f) => {
   upd(); f.addEventListener('input', upd);
 });
 
+// Formularios (contacto, vender, visita): al pulsar «Enviar» se abre el email del visitante dirigido a la oficina
+// con todos los datos ya escritos (17/12/2026: la web ya no usa Netlify Forms). Sin JavaScript, el navegador hace lo mismo.
+document.querySelectorAll<HTMLFormElement>('form.pubform, form.bookf').forEach((f) => {
+  f.addEventListener('submit', (e) => {
+    if (!f.action.startsWith('mailto:')) return;
+    e.preventDefault();
+    if (((f.elements.namedItem('web') as HTMLInputElement | null)?.value || '').trim()) return; // trampa para robots
+    const lines: string[] = [];
+    f.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea').forEach((el) => {
+      if (!el.name || ['web', 'idioma', 'acepto'].includes(el.name) || el.type === 'hidden' && el.name !== 'referencia' && el.name !== 'propiedad') return;
+      if ((el.type === 'radio' || el.type === 'checkbox') && !(el as HTMLInputElement).checked) return;
+      const v = (el.value || '').trim();
+      if (!v) return;
+      const lab = el.closest('label')?.childNodes[0]?.textContent?.trim() || el.name;
+      lines.push(lab + ': ' + (el.type === 'date' ? v.split('-').reverse().join('/') : v));
+    });
+    const to = f.action.replace('mailto:', '').split('?')[0];
+    location.href = 'mailto:' + to + '?subject=' + enc(f.dataset.asunto || 'Web') + '&body=' + enc(lines.join('\n'));
+    let ok = f.querySelector<HTMLElement>('.fok');
+    if (!ok) { ok = document.createElement('p'); ok.className = 'fok full'; f.appendChild(ok); }
+    ok.textContent = CFG.ui.f_ok_mail || '';
+  });
+});
+
 // Buscar por referencia (menú)
 document.querySelectorAll<HTMLFormElement>('form.refsearch').forEach((rs) => {
   rs.addEventListener('submit', (e) => {

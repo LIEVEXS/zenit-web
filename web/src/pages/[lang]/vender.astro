@@ -24,8 +24,7 @@ const amb = c.propiedades.find((p) => p.ref === 'C000060')?.fotos[18] ?? c.propi
         {amb && <div class="amb"><img src={amb.big} alt="" loading="lazy" /></div>}
       </div>
       <div>
-        <form class="form pubform" name="vender" method="POST" action={href(lang, 'gracias')} data-netlify="true" netlify-honeypot="web">
-          <input type="hidden" name="form-name" value="vender">
+        <form class="form pubform" name="vender" method="post" enctype="text/plain" action={`mailto:${aj.email}`} data-asunto="Quiero vender o alquilar mi inmueble">
           <input type="hidden" name="idioma" value={lang}>
           <p class="hp"><label>Web<input name="web"></label></p>
           <label>{t(lang, 'f_nombre')}<input name="nombre" required autocomplete="name"></label>

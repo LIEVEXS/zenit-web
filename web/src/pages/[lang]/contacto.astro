@@ -25,8 +25,7 @@ const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
     {!aj.direccion && <p class="note">{t(lang, 'con_note')}</p>}
 
     <div class="about"><h3>{t(lang, 'con_form_h')}</h3><p>{t(lang, 'con_form_p')}</p></div>
-    <form class="form pubform" name="contacto" method="POST" action={href(lang, 'gracias')} data-netlify="true" netlify-honeypot="web" style="margin-top:22px">
-      <input type="hidden" name="form-name" value="contacto">
+    <form class="form pubform" name="contacto" method="post" enctype="text/plain" action={`mailto:${aj.email}`} data-asunto="Contacto desde la web" style="margin-top:22px">
       <input type="hidden" name="idioma" value={lang}>
       <p class="hp"><label>Web<input name="web"></label></p>
       <label>{t(lang, 'f_nombre')}<input name="nombre" required autocomplete="name"></label>

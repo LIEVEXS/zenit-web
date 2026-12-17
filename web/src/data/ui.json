@@ -269,7 +269,8 @@
    "dest_corto": "Destacadas",
    "quienes_h": "Quiénes somos",
    "escribenos": "Escríbenos",
-   "hero_p_venta": "Pisos, casas, locales y solares en venta en Sanxenxo y su entorno, y seguros para tu casa, tu coche y tu negocio."
+   "hero_p_venta": "Pisos, casas, locales y solares en venta en Sanxenxo y su entorno, y seguros para tu casa, tu coche y tu negocio.",
+   "f_ok_mail": "Se ha abierto tu correo con el mensaje ya escrito para info@inmobiliariazenit.com: solo tienes que darle a enviar. Si no se abre, escríbenos por WhatsApp o llámanos."
   },
   "en": {
    "title": "Zenit Real Estate · Sanxenxo · Website proposal",
@@ -533,7 +534,8 @@
    "dest_corto": "Featured",
    "quienes_h": "About us",
    "escribenos": "Email us",
-   "hero_p_venta": "Flats, houses, premises and plots for sale in Sanxenxo and the surrounding area, plus insurance for your home, car and business."
+   "hero_p_venta": "Flats, houses, premises and plots for sale in Sanxenxo and the surrounding area, plus insurance for your home, car and business.",
+   "f_ok_mail": "Your email app has opened with the message ready for info@inmobiliariazenit.com: just press send. If it did not open, message us on WhatsApp or call us."
   },
   "fr": {
    "title": "Zenit Immobilier · Sanxenxo · Proposition de site web",
@@ -797,7 +799,8 @@
    "dest_corto": "En vedette",
    "quienes_h": "Qui sommes-nous",
    "escribenos": "Écrivez-nous",
-   "hero_p_venta": "Appartements, maisons, locaux et terrains à vendre à Sanxenxo et alentours, et des assurances pour votre maison, votre voiture et votre entreprise."
+   "hero_p_venta": "Appartements, maisons, locaux et terrains à vendre à Sanxenxo et alentours, et des assurances pour votre maison, votre voiture et votre entreprise.",
+   "f_ok_mail": "Votre messagerie s’est ouverte avec le message prêt pour info@inmobiliariazenit.com : il suffit d’envoyer. Sinon, écrivez-nous sur WhatsApp ou appelez-nous."
   },
   "de": {
    "title": "Zenit Immobilien · Sanxenxo · Website-Vorschlag",
@@ -1061,7 +1064,8 @@
    "dest_corto": "Empfohlen",
    "quienes_h": "Über uns",
    "escribenos": "Schreiben Sie uns",
-   "hero_p_venta": "Wohnungen, Häuser, Gewerbeflächen und Grundstücke zum Verkauf in Sanxenxo und Umgebung, dazu Versicherungen für Haus, Auto und Betrieb."
+   "hero_p_venta": "Wohnungen, Häuser, Gewerbeflächen und Grundstücke zum Verkauf in Sanxenxo und Umgebung, dazu Versicherungen für Haus, Auto und Betrieb.",
+   "f_ok_mail": "Ihr E-Mail-Programm hat sich mit der fertigen Nachricht an info@inmobiliariazenit.com geöffnet: einfach senden. Falls nicht, schreiben Sie uns per WhatsApp oder rufen Sie an."
   },
   "nl": {
    "title": "Zenit Makelaardij · Sanxenxo · Websitevoorstel",
@@ -1325,7 +1329,8 @@
    "dest_corto": "Uitgelicht",
    "quienes_h": "Over ons",
    "escribenos": "Mail ons",
-   "hero_p_venta": "Appartementen, huizen, bedrijfsruimtes en percelen te koop in Sanxenxo en omgeving, plus verzekeringen voor uw huis, auto en bedrijf."
+   "hero_p_venta": "Appartementen, huizen, bedrijfsruimtes en percelen te koop in Sanxenxo en omgeving, plus verzekeringen voor uw huis, auto en bedrijf.",
+   "f_ok_mail": "Uw e-mail is geopend met het bericht klaar voor info@inmobiliariazenit.com: druk op verzenden. Lukt dat niet, stuur ons een WhatsApp of bel ons."
   }
  },
  "car": {

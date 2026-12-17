@@ -1,5 +1,5 @@
 ---
-// Reservar visita: formulario (Netlify Forms avisa por email a la oficina) + petición por WhatsApp + evento para el calendario del visitante.
+// Reservar visita: formulario que abre un email a la oficina con los datos (desde 17/12/2026, sin Netlify Forms) + petición por WhatsApp + evento para el calendario del visitante.
 import type { Ajustes, Lang, Propiedad } from '../lib/types';
 import { fmt, ml, t, waUrl } from '../lib/i18n';
 interface Props { lang: Lang; p: Propiedad; ajustes: Ajustes; url: string }
@@ -10,8 +10,7 @@ const wa0 = waUrl(aj.whatsapp, fmt(t(lang, 'v_msg'), { ref: p.ref, t: titulo, d:
 ---
 <details class="book">
   <summary class="btn ghost">{t(lang, 'visita')}</summary>
-  <form class="bookf" name="visita" method="POST" action={`/${lang}/gracias/`} data-netlify="true" netlify-honeypot="web" data-ref={p.ref} data-title={titulo} data-url={url}>
-    <input type="hidden" name="form-name" value="visita">
+  <form class="bookf" name="visita" method="post" enctype="text/plain" action={`mailto:${aj.email}`} data-asunto={`Visita · ${p.ref}`} data-ref={p.ref} data-title={titulo} data-url={url}>
     <input type="hidden" name="referencia" value={p.ref}>
     <input type="hidden" name="propiedad" value={titulo}>
     <input type="hidden" name="idioma" value={lang}>
