@@ -1,4 +1,5 @@
 ---
+// Tarjeta de propiedad. La foto va limpia (solo la etiqueta del tipo); el precio va debajo, nunca encima de la foto.
 import Detalles from './Detalles.astro';
 import type { Lang, Propiedad } from '../lib/types';
 import { hrefProp, ml, precio, t } from '../lib/i18n';
@@ -9,10 +10,11 @@ const alt = `${ml(p.titulo, lang)} · ${precio(p.precio, lang)} · Inmobiliaria 
 ---
 <a class="card" href={hrefProp(lang, p)}>
   {f ? (
-    <div class="ph"><img src={f.src} width={f.w} height={f.h} alt={alt} loading="lazy"><b class="badge">{t(lang, p.tipo)}</b><b class="price">{precio(p.precio, lang)}</b></div>
+    <div class="ph"><img src={f.src} width={f.w} height={f.h} alt={alt} loading="lazy"><b class="badge">{t(lang, p.tipo)}</b></div>
   ) : (
-    <div class="ph nop"><span>{t(lang, 'fotos_prox')}</span><b class="badge">{t(lang, p.tipo)}</b><b class="price">{precio(p.precio, lang)}</b></div>
+    <div class="ph nop"><span>{t(lang, 'fotos_prox')}</span><b class="badge">{t(lang, p.tipo)}</b></div>
   )}
+  <div class="price">{precio(p.precio, lang)}</div>
   <div class="ti">{ml(p.gancho, lang) || ml(p.titulo, lang)}</div>
   <Detalles lang={lang} p={p} />
 </a>

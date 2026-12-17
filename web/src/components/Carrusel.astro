@@ -1,9 +1,9 @@
 ---
 // Carrusel de fotos de la portada (lo que le gustaba a tu padre de la web antigua): una diapositiva por propiedad destacada,
-// con su precio y un botón a la ficha. Sin JavaScript se pasa deslizando; con JavaScript avanza solo cada 5 segundos.
+// sin precio encima de la foto (orden de Rafa, 17/12/2026) y con un botón a la ficha. Sin JavaScript se pasa deslizando; con JavaScript avanza solo cada 5 segundos.
 import Icon from './Icon.astro';
 import type { Lang, Propiedad } from '../lib/types';
-import { hrefProp, lugar, ml, precio, t } from '../lib/i18n';
+import { hrefProp, lugar, ml, t } from '../lib/i18n';
 interface Props { lang: Lang; props: Propiedad[] }
 const { lang, props } = Astro.props;
 const slides = props.filter((p) => p.fotos.length).slice(0, 7);
@@ -18,7 +18,7 @@ const slides = props.filter((p) => p.fotos.length).slice(0, 7);
             <div class="wrap">
               <div class="eyebrow">{t(lang, p.tipo)} · {lugar(p)}</div>
               <p class="car-t">{ml(p.gancho, lang) || ml(p.titulo, lang)}</p>
-              <div class="car-pie"><b class="car-pr">{precio(p.precio, lang)}</b><span class="btn light">{t(lang, 'ver_prop')}</span></div>
+              <div class="car-pie"><span class="btn light">{t(lang, 'ver_prop')}</span></div>
             </div>
           </div>
         </a>

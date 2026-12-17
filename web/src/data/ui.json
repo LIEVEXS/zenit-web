@@ -240,6 +240,8 @@
    "ver_prop": "Ver propiedad",
    "anterior": "Anterior",
    "siguiente": "Siguiente",
+   "cerrar": "Cerrar",
+   "ampliar": "Ver en grande",
    "zona_aprox": "Zona aproximada"
   },
   "en": {
@@ -475,6 +477,8 @@
    "ver_prop": "View property",
    "anterior": "Previous",
    "siguiente": "Next",
+   "cerrar": "Close",
+   "ampliar": "View larger",
    "zona_aprox": "Approximate area"
   },
   "fr": {
@@ -710,6 +714,8 @@
    "ver_prop": "Voir le bien",
    "anterior": "Précédent",
    "siguiente": "Suivant",
+   "cerrar": "Fermer",
+   "ampliar": "Agrandir",
    "zona_aprox": "Zone approximative"
   },
   "de": {
@@ -945,6 +951,8 @@
    "ver_prop": "Immobilie ansehen",
    "anterior": "Zurück",
    "siguiente": "Weiter",
+   "cerrar": "Schließen",
+   "ampliar": "Vergrößern",
    "zona_aprox": "Ungefähre Lage"
   },
   "nl": {
@@ -1180,6 +1188,8 @@
    "ver_prop": "Bekijk woning",
    "anterior": "Vorige",
    "siguiente": "Volgende",
+   "cerrar": "Sluiten",
+   "ampliar": "Vergroten",
    "zona_aprox": "Ongeveer ligging"
   }
  },

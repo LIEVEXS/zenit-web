@@ -1,0 +1,139 @@
+---
+// Galería de la ficha: slider con flechas, contador y miniaturas. Al pulsar una foto se abre a pantalla completa
+// (flechas, teclado, deslizar con el dedo, Esc para cerrar) y otro clic la amplía para ver el detalle.
+// Sin JavaScript sigue funcionando como un carrusel que se desliza.
+import Icon from './Icon.astro';
+import type { Foto, Lang } from '../lib/types';
+import { t } from '../lib/i18n';
+interface Props { lang: Lang; fotos: Foto[]; titulo: string }
+const { lang, fotos, titulo } = Astro.props;
+const n = fotos.length;
+---
+{n === 0 ? (
+  <div class="gx"><div class="gx-main"><div class="gx-nop">{t(lang, 'fotos_prox')}</div></div></div>
+) : (
+  <div class="gx" data-n={n}>
+    <div class="gx-main">
+      <div class="gx-track" tabindex="0" aria-roledescription="carousel" aria-label={titulo}>
+        {fotos.map((f, i) => (
+          <button class="gx-s" type="button" aria-label={`${t(lang, 'ampliar')} · ${i + 1}/${n}`} data-i={i}>
+            <img src={i === 0 ? f.big : f.src} srcset={`${f.src} 800w, ${f.big} 1600w`} sizes="(min-width:900px) 55vw, 100vw" width={f.w} height={f.h} alt={`${titulo} · ${i + 1}/${n}`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+          </button>
+        ))}
+      </div>
+      {n > 1 && (
+        <>
+          <button class="gx-btn prev" type="button" aria-label={t(lang, 'anterior')}><Icon name="prev" size={22} /></button>
+          <button class="gx-btn next" type="button" aria-label={t(lang, 'siguiente')}><Icon name="next" size={22} /></button>
+        </>
+      )}
+      <span class="gx-cnt" aria-live="polite"><b>1</b> / {n}</span>
+      <span class="gx-hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>{t(lang, 'ampliar')}</span>
+    </div>
+    {n > 1 && (
+      <div class="gx-thumbs">
+        {fotos.map((f, i) => (
+          <button type="button" data-i={i} aria-label={`${i + 1}/${n}`} aria-current={i === 0 ? 'true' : undefined}>
+            <img src={f.src} width="120" height="90" alt="" loading="lazy" />
+          </button>
+        ))}
+      </div>
+    )}
+    <dialog class="gx-lb" aria-label={titulo}>
+      <div class="gx-lbtrack">
+        {fotos.map((f, i) => (
+          <figure class="gx-lbs"><img src={f.big} width={f.w} height={f.h} alt={`${titulo} · ${i + 1}/${n}`} loading="lazy" /></figure>
+        ))}
+      </div>
+      <div class="gx-lbbar">
+        <span class="gx-lbcnt"><b>1</b> / {n}</span>
+        <button class="gx-close" type="button" aria-label={t(lang, 'cerrar')}><Icon name="x" size={22} /></button>
+      </div>
+      {n > 1 && (
+        <>
+          <button class="gx-btn prev lb" type="button" aria-label={t(lang, 'anterior')}><Icon name="prev" size={24} /></button>
+          <button class="gx-btn next lb" type="button" aria-label={t(lang, 'siguiente')}><Icon name="next" size={24} /></button>
+        </>
+      )}
+    </dialog>
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>('.gx[data-n]').forEach((gx) => {
+    const n = Number(gx.dataset.n);
+    const main = gx.querySelector<HTMLElement>('.gx-main')!;
+    const track = gx.querySelector<HTMLElement>('.gx-track')!;
+    const cnt = gx.querySelector('.gx-cnt b')!;
+    const thumbs = [...gx.querySelectorAll<HTMLButtonElement>('.gx-thumbs button')];
+    const thumbBox = gx.querySelector<HTMLElement>('.gx-thumbs');
+    const lb = gx.querySelector<HTMLDialogElement>('.gx-lb')!;
+    const lbTrack = gx.querySelector<HTMLElement>('.gx-lbtrack')!;
+    const lbCnt = gx.querySelector('.gx-lbcnt b')!;
+    const suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+    const idx = (el: HTMLElement) => Math.max(0, Math.min(n - 1, Math.round(el.scrollLeft / el.clientWidth)));
+    const ir = (el: HTMLElement, i: number, behavior: ScrollBehavior = suave as ScrollBehavior) =>
+      el.scrollTo({ left: ((i + n) % n) * el.clientWidth, behavior });
+
+    // Slider de la ficha
+    const marcar = () => {
+      const i = idx(track);
+      cnt.textContent = String(i + 1);
+      thumbs.forEach((b, j) => (j === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+      const tb = thumbs[i];
+      if (thumbBox && tb) thumbBox.scrollTo({ left: tb.offsetLeft - thumbBox.clientWidth / 2 + tb.clientWidth / 2, behavior: 'auto' });
+    };
+    track.addEventListener('scroll', () => requestAnimationFrame(marcar), { passive: true });
+    main.querySelector('.gx-btn.prev')?.addEventListener('click', () => ir(track, idx(track) - 1));
+    main.querySelector('.gx-btn.next')?.addEventListener('click', () => ir(track, idx(track) + 1));
+    thumbs.forEach((b, i) => b.addEventListener('click', () => ir(track, i)));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); ir(track, idx(track) - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); ir(track, idx(track) + 1); }
+    });
+
+    // Pantalla completa
+    const quitarZoom = () => lbTrack.querySelectorAll('.zoom').forEach((f) => f.classList.remove('zoom'));
+    let lbI = 0; // la foto que se ve en pantalla completa (al cerrar, el diálogo ya no tiene medidas)
+    const marcarLb = () => { if (!lb.open) return; lbI = idx(lbTrack); lbCnt.textContent = String(lbI + 1); };
+    lbTrack.addEventListener('scroll', () => requestAnimationFrame(marcarLb), { passive: true });
+    lbTrack.addEventListener('scrollend', quitarZoom);
+    const abrir = (i: number) => {
+      lb.showModal();
+      document.documentElement.classList.add('gx-open');
+      ir(lbTrack, i, 'auto');
+      lbI = i;
+      lbCnt.textContent = String(i + 1);
+    };
+    lb.addEventListener('close', () => {
+      document.documentElement.classList.remove('gx-open');
+      quitarZoom();
+      ir(track, lbI, 'auto');
+    });
+    gx.querySelectorAll<HTMLButtonElement>('.gx-s').forEach((b) => b.addEventListener('click', () => abrir(Number(b.dataset.i))));
+    lb.querySelector('.gx-close')!.addEventListener('click', () => lb.close());
+    lb.querySelector('.gx-btn.prev')?.addEventListener('click', () => { quitarZoom(); ir(lbTrack, idx(lbTrack) - 1); });
+    lb.querySelector('.gx-btn.next')?.addEventListener('click', () => { quitarZoom(); ir(lbTrack, idx(lbTrack) + 1); });
+    lb.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); quitarZoom(); ir(lbTrack, idx(lbTrack) - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); quitarZoom(); ir(lbTrack, idx(lbTrack) + 1); }
+    });
+
+    // Clic en la foto ampliada: zoom x2 centrado donde se pulsa; con el ratón se recorre la foto moviéndolo.
+    const origen = (fig: HTMLElement, x: number, y: number) => {
+      const img = fig.querySelector('img')!;
+      const r = img.getBoundingClientRect();
+      img.style.transformOrigin = `${((x - r.left) / r.width) * 100}% ${((y - r.top) / r.height) * 100}%`;
+    };
+    lbTrack.querySelectorAll<HTMLElement>('.gx-lbs').forEach((fig) => {
+      const img = fig.querySelector('img')!;
+      img.addEventListener('click', (e) => {
+        if (!fig.classList.contains('zoom')) origen(fig, e.clientX, e.clientY);
+        fig.classList.toggle('zoom');
+      });
+      fig.addEventListener('mousemove', (e) => { if (fig.classList.contains('zoom')) origen(fig, e.clientX, e.clientY); });
+      fig.addEventListener('click', (e) => { if (e.target === fig) lb.close(); });
+    });
+  });
+</script>

@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Booking from '../../../components/Booking.astro';
 import Caracteristicas from '../../../components/Caracteristicas.astro';
+import Galeria from '../../../components/Galeria.astro';
 import Mapa from '../../../components/Mapa.astro';
 import Icon from '../../../components/Icon.astro';
 import { LANGS, TIPO_SLUG, type Lang, type Propiedad } from '../../../lib/types';
@@ -48,12 +49,7 @@ const metaDesc = `${precio(p.precio, lang)} · ${lugar(p)}${sp.length ? ' · ' +
   <div class="wrap fpage">
     <div class="crumbs"><a href={hrefTipo(lang, p.tipo)}>&larr; {t(lang, TIPO_SLUG[p.tipo])}</a><span class="rf">{t(lang, 'ref')} {p.ref}</span></div>
     <div class="galw">
-      <div class={`gal${p.fotos.length > 6 ? ' many' : ''}`}>
-        {p.fotos.length ? p.fotos.map((f, i) => (
-          <div class="g"><img src={i === 0 ? f.big : f.src} srcset={`${f.src} 800w, ${f.big} 1600w`} sizes="(min-width:900px) 40vw, 100vw" width={f.w} height={f.h} alt={`${titulo} · ${i + 1}/${p.fotos.length}`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} /></div>
-        )) : <div class="g nop"><span>{t(lang, 'fotos_prox')}</span></div>}
-      </div>
-      <span class="cnt"></span>
+      <Galeria lang={lang} fotos={p.fotos} titulo={titulo} />
     </div>
     <div class="fbody">
       <div class="eyebrow">{t(lang, p.tipo)} · {lugar(p)}{p.operacion === 'alquiler' ? ' · ' + t(lang, 'alquilar') : ''}</div>
