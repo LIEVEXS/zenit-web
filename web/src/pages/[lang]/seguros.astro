@@ -1,23 +1,248 @@
 ---
+// Seguros · landing de Zenit Gestión dentro de la web de Inmobiliaria Zenit (17/12/2026).
+// Rafa: «el apartado seguros no podría estar peor explicado… sustituye la página entera por la landing de Zenit Gestión».
+// Se mantiene la cabecera normal de la web y, debajo, una barra fina para volver a la inmobiliaria.
+// Textos de la página: src/data/seguros-landing.json (5 idiomas). Categorías, nombre y WhatsApp de Rosa: del panel (getContenido).
 import Base from '../../layouts/Base.astro';
-import SeguroCard from '../../components/SeguroCard.astro';
+import Icon from '../../components/Icon.astro';
 import { LANGS, type Lang } from '../../lib/types';
 import { getContenido } from '../../lib/cms';
-import { WA_MSG, ml, t, waUrl } from '../../lib/i18n';
+import { WA_MSG, fmt, href, mailUrl, ml, t, waSeguroCat, waUrl } from '../../lib/i18n';
+import TXT from '../../data/seguros-landing.json';
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const c = await getContenido();
 const aj = c.ajustes;
+const L = (TXT as Record<Lang, typeof TXT.es>)[lang] ?? TXT.es;
+const n = aj.segurosNombre;
+const f = (s: string) => fmt(s, { n, t: aj.telefonos[0] });
 const wa = waUrl(aj.segurosWhatsapp, WA_MSG[lang].seg);
+const tel = 'tel:+34' + aj.telefonos[0].replace(/\s/g, '');
+const mail = mailUrl(aj.email, L.mail_subject, f(L.mail_body));
+// 34696994676 → 696 994 676
+const waNum = aj.segurosWhatsapp.replace(/^34/, '').replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3');
+const [mailUser, mailDom] = aj.email.split('@');
+const iniciales = n.split(/\s+/).filter(Boolean).slice(0, 2).map((x) => x[0].toUpperCase()).join('');
+const ICO: Record<number, string> = { 1: 'coche', 2: 'casa', 3: 'barco', 4: 'maletin', 5: 'corazon', 6: 'hucha' };
+const seguros = [...c.seguros].sort((a, b) => a.orden - b.orden);
+const PASOS = ['charla', 'documento', 'escudo'];
+const PORQUE = ['pin', 'persona', 'globo'];
 const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: t(lang, 'seg_h1'), itemListElement: c.seguros.map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: ml(s.titulo, lang), description: ml(s.descripcion, lang), provider: { '@type': 'Organization', name: aj.nombre } } })) }];
 ---
-<Base lang={lang} title={`${t(lang, 'seg_h1')} · ${t(lang, 'seg_h2')} · Inmobiliaria Zenit`} description={t(lang, 'seg_lead')} ld={ld} activo="seguros">
-  <section id="seguros"><div class="wrap">
-    <div class="eyebrow">{t(lang, 'seguros')}</div>
-    <h1 class="pg">{t(lang, 'seg_h2')}</h1>
-    <p class="lead">{t(lang, 'seg_lead')}</p>
-    <div class="grid3">{c.seguros.map((s) => <SeguroCard lang={lang} s={s} ajustes={aj} />)}</div>
-    <div class="ctas"><a class="btn" href={wa}>{t(lang, 'seg_cta')}</a></div>
-    <p class="note"><a href={wa}>{t(lang, 'seg_rosa').replace('Rosa Telmo', aj.segurosNombre)}</a></p>
+<Base lang={lang} title={`${L.meta_title} · Inmobiliaria Zenit`} description={f(L.meta_desc)} ld={ld} activo="seguros">
+  <!-- Barra de Zenit Gestión: dónde estás y cómo volver a la inmobiliaria -->
+  <div class="zg-bar"><div class="wrap">
+    <span class="zg-brand"><span class="zg-bico"><Icon name="escudo" size={18} /></span><b>{L.bar_brand}</b><span class="zg-sep">·</span>{L.bar_sub}</span>
+    <nav class="zg-barnav" aria-label="Inmobiliaria Zenit">
+      <a class="zg-props" href={href(lang, 'comprar')}>{L.bar_props}</a>
+      <a class="zg-back" href={href(lang)}><Icon name="flechaIzq" size={18} />{L.bar_back}</a>
+    </nav>
+  </div></div>
+
+  <!-- Portada -->
+  <section class="zg-hero"><div class="wrap zg-hero-in">
+    <div class="zg-hero-txt">
+      <div class="eyebrow">{L.eyebrow}</div>
+      <h1>{L.h1}</h1>
+      <p class="lead">{L.lead}</p>
+      <div class="zg-btns">
+        <a class="btn wa" href={wa}><Icon name="wa" size={20} />{f(L.btn_wa)}</a>
+        <a class="btn ghost" href={tel}><Icon name="tel" size={20} />{f(L.btn_tel)}</a>
+        <a class="btn ghost" href={mail}><Icon name="mail" size={20} />{L.btn_mail}</a>
+      </div>
+    </div>
+    <aside class="zg-card" aria-label={`${L.card_k} ${n}`}>
+      <div class="zg-who">
+        <span class="zg-av" aria-hidden="true">{iniciales}</span>
+        <div><span class="zg-k">{L.card_k}</span><b>{n}</b><span class="zg-role">{L.card_role}</span></div>
+      </div>
+      <p class="zg-cardp">{L.card_p}</p>
+      <ul class="zg-ways">
+        <li><a class="zg-w-wa" href={wa}><span class="zg-wic"><Icon name="wa" size={22} /></span><span><span class="zg-wl">{L.card_wa}</span><b>{waNum}</b></span></a></li>
+        <li><a href={tel}><span class="zg-wic"><Icon name="tel" size={22} /></span><span><span class="zg-wl">{L.card_tel}</span><b>{aj.telefonos[0]}</b></span></a></li>
+        <li><a href={mail}><span class="zg-wic"><Icon name="mail" size={22} /></span><span><span class="zg-wl">{L.card_mail}</span><b class="zg-mail">{mailUser}@<wbr />{mailDom}</b></span></a></li>
+      </ul>
+    </aside>
+  </div></section>
+
+  <!-- Categorías -->
+  <section class="zg-cats" id="seguros"><div class="wrap">
+    <div class="eyebrow">{L.cats_eyebrow}</div>
+    <h2>{L.cats_h2}</h2>
+    <p class="lead">{L.cats_lead}</p>
+    <div class="zg-grid">
+      {seguros.map((s) => (
+        <article class="zg-cat">
+          <div class="zg-cath">
+            <span class="zg-ic"><Icon name={ICO[s.orden] ?? 'escudo'} size={26} /></span>
+            <div><h3>{ml(s.titulo, lang)}</h3><p class="zg-short">{ml(s.descripcion, lang)}</p></div>
+          </div>
+          {L.cat[s.orden - 1] && <p class="zg-catp">{L.cat[s.orden - 1]}</p>}
+          <a class="zg-go" href={waSeguroCat(lang, aj.segurosWhatsapp, ml(s.palabraWhatsApp, lang))}><Icon name="wa" size={20} /><span>{L.cat_cta}</span><Icon name="flechaDer" size={18} /></a>
+        </article>
+      ))}
+    </div>
+  </div></section>
+
+  <!-- Así de fácil -->
+  <section class="zg-steps"><div class="wrap">
+    <div class="eyebrow">{L.steps_eyebrow}</div>
+    <h2>{L.steps_h2}</h2>
+    <ol class="zg-pasos">
+      {L.steps.map((p, i) => (
+        <li>
+          <span class="zg-pic"><Icon name={PASOS[i]} size={28} /><i aria-hidden="true">{i + 1}</i></span>
+          <div><h3>{p.t}</h3><p>{f(p.p)}</p></div>
+        </li>
+      ))}
+    </ol>
+  </div></section>
+
+  <!-- Por qué con nosotros -->
+  <section class="zg-why"><div class="wrap">
+    <div class="eyebrow">{L.why_eyebrow}</div>
+    <h2>{L.why_h2}</h2>
+    <ul class="zg-porque">
+      {L.why.map((p, i) => (
+        <li>
+          <span class="zg-ic"><Icon name={PORQUE[i]} size={26} /></span>
+          <div><h3>{p.t}</h3><p>{f(p.p)}</p></div>
+        </li>
+      ))}
+    </ul>
+  </div></section>
+
+  <!-- Cierre -->
+  <section class="zg-end"><div class="wrap">
+    <div class="eyebrow">{L.eyebrow}</div>
+    <h2>{L.end_h2}</h2>
+    <p class="lead">{f(L.end_p)}</p>
+    <div class="zg-btns zg-endbtns">
+      <a class="btn wa" href={wa}><Icon name="wa" size={20} />{f(L.end_wa)}</a>
+      <a class="btn ghost" href={href(lang)}><Icon name="flechaIzq" size={20} />{L.end_back}</a>
+    </div>
   </div></section>
 </Base>
+
+<style>
+  /* Solo variables de tokens.css. Móvil primero; escritorio a partir de 900 px (como el resto de la web). */
+
+  /* ---------- Barra de Zenit Gestión ---------- */
+  .zg-bar{background:var(--or-soft);border-bottom:1px solid var(--line);color:var(--ink);font-size:16px}
+  .zg-bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 18px;padding-top:10px;padding-bottom:10px}
+  .zg-brand{display:inline-flex;align-items:center;gap:8px;min-width:0}
+  .zg-brand b{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1}
+  .zg-sep{color:var(--or)}
+  .zg-bico{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:50%;background:var(--bg);color:var(--or);flex:none}
+  .zg-barnav{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap}
+  .zg-barnav a{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--ink);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:color var(--dur-1) var(--ease),text-decoration-color var(--dur-1) var(--ease)}
+  .zg-barnav .zg-back{color:var(--or-d)}
+  .zg-barnav .zg-props{display:none}
+  @media (hover:hover){.zg-barnav a:hover{color:var(--or-d);text-decoration-color:currentColor}}
+
+  /* ---------- Portada ---------- */
+  .zg-hero{background:var(--bg2);padding:30px 0 40px}
+  .zg-hero-in{display:grid;gap:26px}
+  .zg-hero h1{font-size:clamp(36px,5vw,60px);line-height:1.06;max-width:17ch;margin:0 0 14px}
+  .zg-hero .lead{color:var(--txt);max-width:52ch}
+  .zg-btns{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+  .zg-btns .btn{width:100%;height:auto;min-height:54px;padding:12px 22px;white-space:normal;text-align:center;line-height:1.25}
+  .zg-btns .btn.ghost{background:var(--bg);border-color:var(--line);color:var(--ink)}
+  /* En el móvil la tarjeta de Rosa va justo debajo con teléfono y email: en la portada basta el WhatsApp */
+  .zg-hero-txt .btn.ghost{display:none}
+  @media (hover:hover){.zg-btns .btn.ghost:hover{border-color:var(--or);color:var(--or-d)}}
+
+  /* Tarjeta «Te atiende Rosa Telmo» */
+  .zg-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-2);box-shadow:var(--sh-2);padding:22px 20px}
+  .zg-who{display:flex;align-items:center;gap:14px}
+  .zg-av{flex:none;display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--or-soft);color:var(--or-d);font-family:var(--serif);font-size:28px;font-weight:600;box-shadow:0 0 0 4px var(--bg)}
+  .zg-who div{display:flex;flex-direction:column;min-width:0}
+  .zg-k,.zg-role{font-size:16px;color:var(--mut);line-height:1.3}
+  .zg-who b{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.1;color:var(--ink)}
+  .zg-cardp{margin:14px 0 6px;font-size:17px;color:var(--txt)}
+  .zg-ways{list-style:none;margin:0;padding:0}
+  .zg-ways li+li{border-top:1px solid var(--line)}
+  .zg-ways a{display:flex;align-items:center;gap:14px;padding:14px 0;color:var(--ink);min-width:0}
+  .zg-ways a>span:last-child{display:flex;flex-direction:column;min-width:0}
+  .zg-wic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;background:var(--or-soft);color:var(--or)}
+  .zg-w-wa .zg-wic{background:var(--or);color:#fff}
+  .zg-wl{font-size:16px;color:var(--mut);line-height:1.3}
+  .zg-ways b{font-size:clamp(18px,5vw,22px);font-weight:700;line-height:1.25;overflow-wrap:anywhere;transition:color var(--dur-1) var(--ease)}
+  .zg-ways b.zg-mail{font-size:clamp(16px,4.4vw,19px);overflow-wrap:normal}
+  @media (hover:hover){.zg-ways a:hover b{color:var(--or-d)}}
+
+  /* ---------- Iconos en círculo ---------- */
+  .zg-ic{flex:none;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:50%;background:var(--or-soft);color:var(--or)}
+
+  /* ---------- Categorías ---------- */
+  .zg-cats{background:var(--bg);padding:44px 0}
+  .zg-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:24px}
+  .zg-cat{display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r-2);box-shadow:var(--sh-1);padding:20px;
+    transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease)}
+  .zg-cath{display:flex;align-items:center;gap:14px}
+  .zg-cat h3{font-family:var(--serif);font-size:27px;font-weight:600;line-height:1.1;color:var(--ink)}
+  .zg-short{font-size:16px;font-weight:600;color:var(--mut);margin-top:2px;line-height:1.35}
+  .zg-catp{font-size:17px;line-height:1.55;color:var(--txt);margin:0}
+  .zg-go{margin-top:auto;display:flex;align-items:center;gap:8px;padding-top:14px;border-top:1px solid var(--line);font-size:16px;font-weight:700;color:var(--ink);transition:color var(--dur-1) var(--ease)}
+  .zg-go span{flex:1}
+  .zg-go :global(svg:first-child){color:var(--or)}
+  .zg-go :global(svg:last-child){color:var(--or);transition:transform var(--dur-1) var(--ease)}
+  @media (hover:hover){
+    .zg-cat:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:var(--or)}
+    .zg-go:hover{color:var(--or-d)}
+    .zg-go:hover :global(svg:last-child){transform:translateX(4px)}
+  }
+
+  /* ---------- Así de fácil ---------- */
+  .zg-steps{background:var(--bg2);padding:44px 0}
+  .zg-pasos{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:18px}
+  .zg-pasos li{display:flex;align-items:flex-start;gap:16px}
+  .zg-pic{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#fff;color:var(--or);box-shadow:var(--sh-1)}
+  .zg-pic i{position:absolute;top:-4px;right:-6px;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--or);color:#fff;font-family:var(--serif);font-style:normal;font-size:19px;font-weight:600;line-height:1}
+  .zg-pasos h3,.zg-porque h3{font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.15;color:var(--ink);margin-bottom:4px}
+  .zg-pasos p,.zg-porque p{font-size:17px;line-height:1.55;color:var(--txt)}
+
+  /* ---------- Por qué con nosotros ---------- */
+  .zg-why{background:var(--bg);padding:44px 0}
+  .zg-porque{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:18px}
+  .zg-porque li{display:flex;align-items:flex-start;gap:16px}
+
+  /* ---------- Cierre ---------- */
+  .zg-end{background:var(--or-soft);padding:44px 0;text-align:center;border-top:1px solid var(--line)}
+  .zg-end .eyebrow{justify-content:center}
+  .zg-end h2:after{margin-left:auto;margin-right:auto}
+  .zg-end .lead{margin:0 auto;color:var(--txt)}
+  .zg-endbtns{max-width:560px;margin-left:auto;margin-right:auto}
+
+  /* ---------- Tableta ---------- */
+  @media (min-width:600px){
+    .zg-barnav .zg-props{display:inline-flex}
+    .zg-hero-txt .btn.ghost{display:inline-flex}
+    .zg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .zg-btns{flex-direction:row;flex-wrap:wrap}
+    .zg-btns .btn{width:auto;flex:1 1 auto}
+  }
+
+  /* ---------- Escritorio ---------- */
+  @media (min-width:900px){
+    .zg-bar .wrap{padding-top:12px;padding-bottom:12px}
+    .zg-hero{padding:52px 0 56px}
+    .zg-hero-in{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+    .zg-btns .btn{flex:none}
+    .zg-card{padding:28px 28px 18px}
+    .zg-cats,.zg-steps,.zg-why,.zg-end{padding:56px 0}
+    .zg-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
+    .zg-cat{padding:24px}
+    .zg-cath{flex-direction:column;align-items:flex-start;gap:12px}
+    .zg-pic{background:var(--or-soft);box-shadow:none}
+    .zg-pasos,.zg-porque{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+    .zg-pasos li{flex-direction:column;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r-2);box-shadow:var(--sh-1);padding:24px}
+    .zg-porque li{flex-direction:column;gap:12px}
+    .zg-endbtns{justify-content:center}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .zg-cat,.zg-go,.zg-barnav a,.zg-ways b{transition:none}
+    .zg-cat:hover{transform:none}
+  }
+</style>

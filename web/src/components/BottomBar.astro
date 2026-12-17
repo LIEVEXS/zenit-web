@@ -3,10 +3,11 @@
 import Icon from './Icon.astro';
 import type { Ajustes, Lang, Propiedad } from '../lib/types';
 import { WA_MSG, mailProp, mailUrl, t, waProp, waUrl } from '../lib/i18n';
-interface Props { lang: Lang; ajustes: Ajustes; prop?: Propiedad | null }
-const { lang, ajustes: aj, prop = null } = Astro.props;
+interface Props { lang: Lang; ajustes: Ajustes; prop?: Propiedad | null; seguros?: boolean }
+const { lang, ajustes: aj, prop = null, seguros = false } = Astro.props;
 const tel = 'tel:+34' + aj.telefonos[0].replace(/\s/g, '');
-const wa = prop ? waProp(lang, aj.whatsapp, prop) : waUrl(aj.whatsapp, WA_MSG[lang].generic);
+// En la página de seguros, el WhatsApp va a Rosa (seguros); en el resto, a la inmobiliaria.
+const wa = seguros ? waUrl(aj.segurosWhatsapp, WA_MSG[lang].seg) : prop ? waProp(lang, aj.whatsapp, prop) : waUrl(aj.whatsapp, WA_MSG[lang].generic);
 const mail = prop ? mailProp(lang, aj.email, prop) : mailUrl(aj.email, t(lang, 'email_subject_gen'), t(lang, 'email_body_gen'));
 ---
 <div class="bar"><a class="btn ghost b-tel" href={tel}><Icon name="tel" size={18} /><span>{t(lang, 'llamar')}</span></a><a class="btn ghost b-mail" href={mail}><Icon name="mail" size={18} /><span>{t(lang, 'email')}</span></a><a class="btn wa b-wa" href={wa}><Icon name="wa" size={20} /><span>WhatsApp</span></a></div>

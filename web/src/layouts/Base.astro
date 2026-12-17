@@ -74,7 +74,7 @@ const ldAll = [
 <Header lang={lang} ajustes={aj} activo={activo} />
 <slot />
 <Footer lang={lang} ajustes={aj} />
-<BottomBar lang={lang} ajustes={aj} prop={prop} />
+<BottomBar lang={lang} ajustes={aj} prop={prop} seguros={activo === 'seguros'} />
 <script src="../scripts/site.ts"></script>
 </body>
 </html>
