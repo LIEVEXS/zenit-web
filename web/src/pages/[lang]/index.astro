@@ -16,6 +16,7 @@ const c = await getContenido();
 const aj = c.ajustes;
 const venta = enVenta(c);
 const dest = destacadas(c, 7);
+const rejilla = dest.slice(0, 6); // múltiplo de 2 y de 3: sin tarjetas sueltas
 const munis = municipios(venta);
 const counts = Object.fromEntries(TIPOS.map((x) => [x, venta.filter((p) => p.tipo === x).length]));
 // Titular en dos tonos: «Rías Baixas» va en el acento (el nombre es igual en los 5 idiomas).
@@ -36,14 +37,15 @@ const ld = [
 ];
 ---
 <Base lang={lang} title={t(lang, 'title').replace(' · Propuesta web', '').replace(' · Website-Vorschlag', '').replace(' · Website proposal', '').replace(' · Proposition de site', '').replace(' · Websitevoorstel', '')} description={ml(aj.metaDescripcion, lang)} ld={ld} activo="inicio">
-  <Carrusel lang={lang} props={dest} />
-
-  <div class="home">
-  <section class="intro" id="inicio"><div class="wrap">
+  <Carrusel lang={lang} props={dest}>
     <div class="eyebrow">{t(lang, 'hero_eyebrow')}</div>
     <h1>{h1a}{h1b !== null && <><em>Rías Baixas</em>{h1b}</>}</h1>
     <p class="lead">{t(lang, 'hero_p')}</p>
-    <div class="ctas"><a class="btn or" href={href(lang, 'comprar')}>{t(lang, 'hero_cta')}</a><a class="btn ghost" href={href(lang, 'mapa')}>{t(lang, 'ver_mapa')}</a></div>
+    <div class="ctas"><a class="btn or" href={href(lang, 'comprar')}>{t(lang, 'hero_cta')}</a><a class="btn ghost onink" href={href(lang, 'mapa')}>{t(lang, 'ver_mapa')}</a></div>
+  </Carrusel>
+
+  <div class="home">
+  <section class="intro" id="inicio"><div class="wrap">
     <dl class="stats">{cifras.map((x) => <div><dt>{t(lang, x.k)}</dt><dd><span data-count={x.n}>{x.n}</span>{x.suf && <i>{x.suf}</i>}</dd></div>)}</dl>
   </div></section>
 
@@ -53,7 +55,7 @@ const ld = [
     <div class="eyebrow">{t(lang, 'sel_eyebrow')}</div>
     <h2>{t(lang, 'sel_h2')}</h2>
     <p class="lead">{t(lang, 'sel_lead')}</p>
-    <div class="cards">{dest.map((p) => <PropCard lang={lang} p={p} />)}</div>
+    <div class="cards">{rejilla.map((p) => <PropCard lang={lang} p={p} />)}</div>
     <div class="ctas"><a class="btn" href={href(lang, 'destacados')}>{t(lang, 'dest_h')}</a><a class="btn ghost" href={href(lang, 'comprar')}>{t(lang, 'ver_todas')} ({venta.length})</a></div>
   </div></section>
 

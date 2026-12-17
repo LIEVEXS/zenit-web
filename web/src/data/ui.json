@@ -246,7 +246,7 @@
    "st_anos": "años de experiencia",
    "st_venta": "propiedades en venta",
    "st_munis": "municipios",
-   "st_idiomas": "idiomas de atención"
+   "st_idiomas": "idiomas en la web"
   },
   "en": {
    "title": "Zenit Real Estate · Sanxenxo · Website proposal",
@@ -487,7 +487,7 @@
    "st_anos": "years of experience",
    "st_venta": "properties for sale",
    "st_munis": "municipalities",
-   "st_idiomas": "languages spoken"
+   "st_idiomas": "languages on this site"
   },
   "fr": {
    "title": "Zenit Immobilier · Sanxenxo · Proposition de site web",
@@ -728,7 +728,7 @@
    "st_anos": "ans d'expérience",
    "st_venta": "biens à vendre",
    "st_munis": "communes",
-   "st_idiomas": "langues parlées"
+   "st_idiomas": "langues sur le site"
   },
   "de": {
    "title": "Zenit Immobilien · Sanxenxo · Website-Vorschlag",
@@ -969,7 +969,7 @@
    "st_anos": "Jahre Erfahrung",
    "st_venta": "Immobilien zum Verkauf",
    "st_munis": "Gemeinden",
-   "st_idiomas": "Sprachen"
+   "st_idiomas": "Sprachen auf der Website"
   },
   "nl": {
    "title": "Zenit Makelaardij · Sanxenxo · Websitevoorstel",
@@ -1210,7 +1210,7 @@
    "st_anos": "jaar ervaring",
    "st_venta": "woningen te koop",
    "st_munis": "gemeenten",
-   "st_idiomas": "talen"
+   "st_idiomas": "talen op de website"
   }
  },
  "car": {
