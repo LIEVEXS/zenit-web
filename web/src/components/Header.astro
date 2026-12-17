@@ -18,7 +18,7 @@ const nav = [
   ['destacados', t(lang, 'destacados'), href(lang, 'destacados')],
   ['mapa', t(lang, 'mapa'), href(lang, 'mapa')],
   ['alquilar', t(lang, 'alquilar'), href(lang, 'alquiler')],
-  ['seguros', t(lang, 'seguros'), href(lang, 'seguros')],
+  ['servicios', t(lang, 'servicios'), href(lang, 'servicios')],
   ['contacto', t(lang, 'contacto'), href(lang, 'contacto')],
   ['blog', t(lang, 'blog'), href(lang, 'blog')],
 ].filter(([k]) => k !== 'alquilar' || hayAlq);
@@ -48,7 +48,7 @@ const nav = [
     <a href={href(lang, 'mapa')}>{t(lang, 'mapa')}</a>
     {hayAlq && <a href={href(lang, 'alquiler')}>{t(lang, 'alquilar')}</a>}
     <a href={href(lang, 'vender')} set:html={t(lang, 'publica_b')}></a>
-    <a href={href(lang, 'seguros')}>{t(lang, 'seguros')}</a>
+    <a href={href(lang, 'servicios')}>{t(lang, 'servicios')}</a>
     <a href={href(lang, 'contacto')}>{t(lang, 'contacto')}</a>
     <a href={href(lang, 'blog')}>{t(lang, 'blog')}</a>
   </nav>

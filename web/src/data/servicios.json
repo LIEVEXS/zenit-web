@@ -1,0 +1,407 @@
+{
+ "es": {
+  "meta_title": "Más servicios para tu casa en Sanxenxo",
+  "meta_desc": "Valora tu casa, seguros, fotografía, vaciados y cuidado de casas: servicios de confianza alrededor de Inmobiliaria Zenit, en Sanxenxo y O Salnés.",
+  "eyebrow": "Más servicios",
+  "h1": "Todo lo que rodea a tu casa, en un solo sitio",
+  "lead": "Además de comprar, vender o alquilar con nosotros, tienes a mano servicios de confianza de la zona para valorar, asegurar, fotografiar, vaciar o cuidar tu casa.",
+  "ext": "Se abre en otra pestaña: la web de Zenit sigue abierta.",
+  "end_h": "¿No sabes por dónde empezar?",
+  "end_p": "Escríbenos y te decimos qué servicio te conviene.",
+  "end_wa": "Escribir por WhatsApp",
+  "items": [
+   {
+    "id": "valora",
+    "ico": "grafica",
+    "k": "Valoración",
+    "n": "Valora tu casa",
+    "p": "¿Cuánto vale tu piso, tu casa, tu local o tu terreno? Rellenas un formulario de una sola pantalla y un experto te envía la valoración por WhatsApp o email en unas 2 horas.",
+    "pts": [
+     "Viviendas, locales y terrenos",
+     "Respuesta por WhatsApp o email"
+    ],
+    "cta": "Valorar mi casa",
+    "url": "https://valoradordepropiedades.com"
+   },
+   {
+    "id": "seguros",
+    "ico": "escudo",
+    "k": "Seguros",
+    "n": "Zenit Gestión",
+    "p": "Al comprar tu casa o tu local te preparamos el seguro que necesitas sin ir de un sitio a otro: hogar, comunidad, negocio, coche, vida, salud y ahorro.",
+    "pts": [
+     "Hogar y comunidades",
+     "Negocios y embarcaciones",
+     "Coche, vida y salud"
+    ],
+    "cta": "Ver los seguros",
+    "url": ""
+   },
+   {
+    "id": "nadir",
+    "ico": "camara",
+    "k": "Fotografía",
+    "n": "Estudio Nadir",
+    "p": "Fotografía inmobiliaria y náutica para que cada casa o barco se vea en su mejor luz. Es el estudio que hace las fotos de Inmobiliaria Zenit.",
+    "pts": [
+     "Fotografía inmobiliaria",
+     "Fotografía náutica"
+    ],
+    "cta": "Ver el estudio",
+    "url": "https://estudionadir.com"
+   },
+   {
+    "id": "vaciados",
+    "ico": "caja",
+    "k": "Vaciados",
+    "n": "Vaciados Pontevedra",
+    "p": "Vaciado de pisos, casas y trasteros. Con unas fotos te dan precio en 24 horas, y si hay cosas de valor se descuentan del precio.",
+    "pts": [
+     "Pisos, casas y trasteros",
+     "Precio en 24 h con fotos",
+     "Limpieza final, aparte"
+    ],
+    "cta": "Pedir precio",
+    "url": "https://vaciadospontevedra.com"
+   },
+   {
+    "id": "mne",
+    "ico": "llave",
+    "k": "Cuidado de casas",
+    "n": "Mientras No Estás",
+    "p": "Para casas de Sanxenxo y O Salnés que pasan tiempo vacías: visitas con informe y fotos, apertura y cierre de temporada, jardín, piscina y limpieza.",
+    "pts": [
+     "Visitas con informe y fotos",
+     "Apertura y cierre de temporada",
+     "Llaves y atención a técnicos"
+    ],
+    "cta": "Conocer el servicio",
+    "url": "https://mientrasnoestas.com"
+   }
+  ]
+ },
+ "en": {
+  "meta_title": "More services for your home in Sanxenxo",
+  "meta_desc": "Property valuation, insurance, photography, house clearance and home watching: trusted services around Inmobiliaria Zenit in Sanxenxo and O Salnés.",
+  "eyebrow": "More services",
+  "h1": "Everything around your home, in one place",
+  "lead": "Besides buying, selling or renting with us, you have trusted local services at hand to value, insure, photograph, clear or look after your home.",
+  "ext": "Opens in a new tab: the Zenit website stays open.",
+  "end_h": "Not sure where to start?",
+  "end_p": "Message us and we will tell you which service suits you.",
+  "end_wa": "Message us on WhatsApp",
+  "items": [
+   {
+    "k": "Valuation",
+    "n": "Valora tu casa",
+    "p": "How much is your flat, house, premises or plot worth? Fill in a one-screen form and an expert sends you the valuation by WhatsApp or email in about 2 hours.",
+    "pts": [
+     "Homes, premises and plots",
+     "Answer by WhatsApp or email"
+    ],
+    "cta": "Value my home",
+    "id": "valora",
+    "ico": "grafica",
+    "url": "https://valoradordepropiedades.com"
+   },
+   {
+    "k": "Insurance",
+    "n": "Zenit Gestión",
+    "p": "When you buy your home or premises, we prepare the insurance you need with no running around: home, community, business, car, life, health and savings.",
+    "pts": [
+     "Home and communities",
+     "Businesses and boats",
+     "Car, life and health"
+    ],
+    "cta": "See insurance",
+    "id": "seguros",
+    "ico": "escudo",
+    "url": ""
+   },
+   {
+    "k": "Photography",
+    "n": "Estudio Nadir",
+    "p": "Real-estate and nautical photography so every home or boat is shown in its best light. It is the studio that takes Inmobiliaria Zenit’s photos.",
+    "pts": [
+     "Real-estate photography",
+     "Nautical photography"
+    ],
+    "cta": "See the studio",
+    "id": "nadir",
+    "ico": "camara",
+    "url": "https://estudionadir.com"
+   },
+   {
+    "k": "House clearance",
+    "n": "Vaciados Pontevedra",
+    "p": "Clearing out flats, houses and storage rooms. Send a few photos and you get a price within 24 hours; anything of value is taken off the price.",
+    "pts": [
+     "Flats, houses and storage rooms",
+     "Price in 24 h from photos",
+     "Final cleaning, separate"
+    ],
+    "cta": "Ask for a price",
+    "id": "vaciados",
+    "ico": "caja",
+    "url": "https://vaciadospontevedra.com"
+   },
+   {
+    "k": "Home watching",
+    "n": "Mientras No Estás",
+    "p": "For homes in Sanxenxo and O Salnés that stand empty part of the year: visits with a report and photos, opening and closing for the season, garden, pool and cleaning.",
+    "pts": [
+     "Visits with report and photos",
+     "Season opening and closing",
+     "Keys and letting in tradespeople"
+    ],
+    "cta": "Discover the service",
+    "id": "mne",
+    "ico": "llave",
+    "url": "https://mientrasnoestas.com"
+   }
+  ]
+ },
+ "fr": {
+  "meta_title": "Plus de services pour votre maison à Sanxenxo",
+  "meta_desc": "Estimation, assurances, photographie, débarras et gardiennage : des services de confiance autour d’Inmobiliaria Zenit, à Sanxenxo et O Salnés.",
+  "eyebrow": "Plus de services",
+  "h1": "Tout ce qui entoure votre maison, au même endroit",
+  "lead": "En plus d’acheter, vendre ou louer avec nous, vous avez sous la main des services locaux de confiance pour estimer, assurer, photographier, débarrasser ou surveiller votre maison.",
+  "ext": "S’ouvre dans un nouvel onglet : le site de Zenit reste ouvert.",
+  "end_h": "Vous ne savez pas par où commencer ?",
+  "end_p": "Écrivez-nous et nous vous dirons quel service vous convient.",
+  "end_wa": "Écrire sur WhatsApp",
+  "items": [
+   {
+    "k": "Estimation",
+    "n": "Valora tu casa",
+    "p": "Combien vaut votre appartement, maison, local ou terrain ? Remplissez un formulaire d’un seul écran et un expert vous envoie l’estimation par WhatsApp ou e-mail en 2 heures environ.",
+    "pts": [
+     "Logements, locaux et terrains",
+     "Réponse par WhatsApp ou e-mail"
+    ],
+    "cta": "Estimer ma maison",
+    "id": "valora",
+    "ico": "grafica",
+    "url": "https://valoradordepropiedades.com"
+   },
+   {
+    "k": "Assurances",
+    "n": "Zenit Gestión",
+    "p": "Quand vous achetez votre maison ou votre local, nous vous préparons l’assurance qu’il vous faut sans courir partout : habitation, copropriété, commerce, auto, vie, santé et épargne.",
+    "pts": [
+     "Habitation et copropriétés",
+     "Commerces et bateaux",
+     "Auto, vie et santé"
+    ],
+    "cta": "Voir les assurances",
+    "id": "seguros",
+    "ico": "escudo",
+    "url": ""
+   },
+   {
+    "k": "Photographie",
+    "n": "Estudio Nadir",
+    "p": "Photographie immobilière et nautique pour montrer chaque maison ou bateau sous son meilleur jour. C’est le studio qui fait les photos d’Inmobiliaria Zenit.",
+    "pts": [
+     "Photographie immobilière",
+     "Photographie nautique"
+    ],
+    "cta": "Voir le studio",
+    "id": "nadir",
+    "ico": "camara",
+    "url": "https://estudionadir.com"
+   },
+   {
+    "k": "Débarras",
+    "n": "Vaciados Pontevedra",
+    "p": "Débarras d’appartements, maisons et caves. Avec quelques photos, vous avez un prix en 24 heures, et les objets de valeur sont déduits du prix.",
+    "pts": [
+     "Appartements, maisons et caves",
+     "Prix en 24 h sur photos",
+     "Nettoyage final, à part"
+    ],
+    "cta": "Demander un prix",
+    "id": "vaciados",
+    "ico": "caja",
+    "url": "https://vaciadospontevedra.com"
+   },
+   {
+    "k": "Gardiennage",
+    "n": "Mientras No Estás",
+    "p": "Pour les maisons de Sanxenxo et O Salnés vides une partie de l’année : visites avec rapport et photos, ouverture et fermeture de saison, jardin, piscine et ménage.",
+    "pts": [
+     "Visites avec rapport et photos",
+     "Ouverture et fermeture de saison",
+     "Clés et accueil des artisans"
+    ],
+    "cta": "Découvrir le service",
+    "id": "mne",
+    "ico": "llave",
+    "url": "https://mientrasnoestas.com"
+   }
+  ]
+ },
+ "de": {
+  "meta_title": "Weitere Services für Ihr Haus in Sanxenxo",
+  "meta_desc": "Bewertung, Versicherungen, Fotografie, Entrümpelung und Hausbetreuung: vertrauenswürdige Services rund um Inmobiliaria Zenit in Sanxenxo und O Salnés.",
+  "eyebrow": "Weitere Services",
+  "h1": "Alles rund um Ihr Zuhause, an einem Ort",
+  "lead": "Neben Kauf, Verkauf oder Miete bei uns haben Sie vertrauenswürdige Services aus der Region zur Hand, um Ihr Haus zu bewerten, zu versichern, zu fotografieren, zu entrümpeln oder betreuen zu lassen.",
+  "ext": "Öffnet sich in einem neuen Tab: die Zenit-Website bleibt offen.",
+  "end_h": "Sie wissen nicht, wo Sie anfangen sollen?",
+  "end_p": "Schreiben Sie uns, und wir sagen Ihnen, welcher Service passt.",
+  "end_wa": "Per WhatsApp schreiben",
+  "items": [
+   {
+    "k": "Bewertung",
+    "n": "Valora tu casa",
+    "p": "Was ist Ihre Wohnung, Ihr Haus, Lokal oder Grundstück wert? Sie füllen ein Formular auf einer Seite aus und ein Experte schickt Ihnen die Bewertung in etwa 2 Stunden per WhatsApp oder E-Mail.",
+    "pts": [
+     "Wohnungen, Lokale und Grundstücke",
+     "Antwort per WhatsApp oder E-Mail"
+    ],
+    "cta": "Mein Haus bewerten",
+    "id": "valora",
+    "ico": "grafica",
+    "url": "https://valoradordepropiedades.com"
+   },
+   {
+    "k": "Versicherungen",
+    "n": "Zenit Gestión",
+    "p": "Wenn Sie Ihr Haus oder Lokal kaufen, bereiten wir die passende Versicherung vor – ohne Laufereien: Haus, Gemeinschaft, Geschäft, Auto, Leben, Gesundheit und Sparen.",
+    "pts": [
+     "Haus und Gemeinschaften",
+     "Geschäfte und Boote",
+     "Auto, Leben und Gesundheit"
+    ],
+    "cta": "Versicherungen ansehen",
+    "id": "seguros",
+    "ico": "escudo",
+    "url": ""
+   },
+   {
+    "k": "Fotografie",
+    "n": "Estudio Nadir",
+    "p": "Immobilien- und Nautikfotografie, damit jedes Haus und jedes Boot im besten Licht erscheint. Das Studio fotografiert auch für Inmobiliaria Zenit.",
+    "pts": [
+     "Immobilienfotografie",
+     "Nautikfotografie"
+    ],
+    "cta": "Zum Studio",
+    "id": "nadir",
+    "ico": "camara",
+    "url": "https://estudionadir.com"
+   },
+   {
+    "k": "Entrümpelung",
+    "n": "Vaciados Pontevedra",
+    "p": "Entrümpelung von Wohnungen, Häusern und Abstellräumen. Mit ein paar Fotos bekommen Sie in 24 Stunden einen Preis; Wertvolles wird vom Preis abgezogen.",
+    "pts": [
+     "Wohnungen, Häuser und Abstellräume",
+     "Preis in 24 h per Foto",
+     "Endreinigung separat"
+    ],
+    "cta": "Preis anfragen",
+    "id": "vaciados",
+    "ico": "caja",
+    "url": "https://vaciadospontevedra.com"
+   },
+   {
+    "k": "Hausbetreuung",
+    "n": "Mientras No Estás",
+    "p": "Für Häuser in Sanxenxo und O Salnés, die zeitweise leer stehen: Besuche mit Bericht und Fotos, Öffnen und Schließen zur Saison, Garten, Pool und Reinigung.",
+    "pts": [
+     "Besuche mit Bericht und Fotos",
+     "Saisonöffnung und -schließung",
+     "Schlüssel und Handwerkereinlass"
+    ],
+    "cta": "Service entdecken",
+    "id": "mne",
+    "ico": "llave",
+    "url": "https://mientrasnoestas.com"
+   }
+  ]
+ },
+ "nl": {
+  "meta_title": "Meer diensten voor uw huis in Sanxenxo",
+  "meta_desc": "Waardebepaling, verzekeringen, fotografie, ontruiming en huisbewaking: vertrouwde diensten rond Inmobiliaria Zenit in Sanxenxo en O Salnés.",
+  "eyebrow": "Meer diensten",
+  "h1": "Alles rond uw huis, op één plek",
+  "lead": "Naast kopen, verkopen of huren bij ons heeft u vertrouwde lokale diensten bij de hand om uw huis te laten taxeren, verzekeren, fotograferen, ontruimen of bewaken.",
+  "ext": "Opent in een nieuw tabblad: de Zenit-website blijft open.",
+  "end_h": "Weet u niet waar te beginnen?",
+  "end_p": "Stuur ons een bericht en we zeggen welke dienst bij u past.",
+  "end_wa": "Stuur een WhatsApp",
+  "items": [
+   {
+    "k": "Waardebepaling",
+    "n": "Valora tu casa",
+    "p": "Wat is uw appartement, huis, bedrijfsruimte of perceel waard? U vult één scherm in en een expert stuurt de waardering binnen ongeveer 2 uur via WhatsApp of e-mail.",
+    "pts": [
+     "Woningen, bedrijfsruimtes en percelen",
+     "Antwoord via WhatsApp of e-mail"
+    ],
+    "cta": "Mijn huis waarderen",
+    "id": "valora",
+    "ico": "grafica",
+    "url": "https://valoradordepropiedades.com"
+   },
+   {
+    "k": "Verzekeringen",
+    "n": "Zenit Gestión",
+    "p": "Koopt u uw huis of bedrijfsruimte, dan regelen wij de verzekering die u nodig heeft zonder gedoe: woning, VvE, bedrijf, auto, leven, gezondheid en sparen.",
+    "pts": [
+     "Woning en VvE",
+     "Bedrijven en boten",
+     "Auto, leven en gezondheid"
+    ],
+    "cta": "Verzekeringen bekijken",
+    "id": "seguros",
+    "ico": "escudo",
+    "url": ""
+   },
+   {
+    "k": "Fotografie",
+    "n": "Estudio Nadir",
+    "p": "Vastgoed- en nautische fotografie zodat elk huis of elke boot op zijn mooist te zien is. Het is de studio die de foto’s van Inmobiliaria Zenit maakt.",
+    "pts": [
+     "Vastgoedfotografie",
+     "Nautische fotografie"
+    ],
+    "cta": "Bekijk de studio",
+    "id": "nadir",
+    "ico": "camara",
+    "url": "https://estudionadir.com"
+   },
+   {
+    "k": "Ontruiming",
+    "n": "Vaciados Pontevedra",
+    "p": "Ontruiming van appartementen, huizen en bergingen. Met een paar foto’s krijgt u binnen 24 uur een prijs; waardevolle spullen gaan van de prijs af.",
+    "pts": [
+     "Appartementen, huizen en bergingen",
+     "Prijs binnen 24 u via foto’s",
+     "Eindschoonmaak apart"
+    ],
+    "cta": "Prijs aanvragen",
+    "id": "vaciados",
+    "ico": "caja",
+    "url": "https://vaciadospontevedra.com"
+   },
+   {
+    "k": "Huisbewaking",
+    "n": "Mientras No Estás",
+    "p": "Voor huizen in Sanxenxo en O Salnés die een deel van het jaar leeg staan: bezoeken met verslag en foto’s, openen en sluiten voor het seizoen, tuin, zwembad en schoonmaak.",
+    "pts": [
+     "Bezoeken met verslag en foto’s",
+     "Seizoen openen en sluiten",
+     "Sleutels en vaklui binnenlaten"
+    ],
+    "cta": "Ontdek de dienst",
+    "id": "mne",
+    "ico": "llave",
+    "url": "https://mientrasnoestas.com"
+   }
+  ]
+ }
+}

@@ -14,7 +14,7 @@ const hayAlq = enAlquiler(await getContenido()).length > 0;
   <div class="cols">
     <div><b>{t(lang, 'ft_c1t')}</b><span set:html={t(lang, 'ft_c1p')}></span><br>{aj.telefonos.map((x) => <a href={tel(x)}>{x}</a>)}<a href={'mailto:' + aj.email}>{aj.email}</a></div>
     <div><b>{t(lang, 'ft_c2t')}</b>{TIPOS.map((x) => <a href={hrefTipo(lang, x)}>{t(lang, TIPO_SLUG[x])}</a>)}</div>
-    <div>{hayAlq && <><b>{t(lang, 'ft_c3t')}</b><a href={href(lang, 'alquiler')}>{t(lang, 'pisos')}</a><a href={href(lang, 'alquiler')}>{t(lang, 'locales')}</a></>}<b style={hayAlq ? 'margin-top:14px' : undefined}>{t(lang, 'ft_c3bt')}</b><a href={href(lang, 'vender')}>{t(lang, 'publica')}</a><a href={href(lang, 'seguros')}>{t(lang, 'seguros')}</a></div>
+    <div>{hayAlq && <><b>{t(lang, 'ft_c3t')}</b><a href={href(lang, 'alquiler')}>{t(lang, 'pisos')}</a><a href={href(lang, 'alquiler')}>{t(lang, 'locales')}</a></>}<b style={hayAlq ? 'margin-top:14px' : undefined}>{t(lang, 'ft_c3bt')}</b><a href={href(lang, 'vender')}>{t(lang, 'publica')}</a><a href={href(lang, 'servicios')}>{t(lang, 'mas_servicios')}</a><a href={href(lang, 'seguros')}>{t(lang, 'seguros')}</a></div>
     <div><b>{t(lang, 'ft_c4t')}</b><a href={href(lang)}>{t(lang, 'inicio')}</a><a href={href(lang, 'destacados')}>{t(lang, 'destacados')}</a><a href={href(lang, 'mapa')}>{t(lang, 'mapa')}</a><a href={href(lang, 'contacto')}>{t(lang, 'contacto')}</a><a href={href(lang, 'blog')}>{t(lang, 'blog')}</a><a href={href(lang, 'aviso-legal')}>{t(lang, 'aviso')}</a></div>
   </div>
   <div class="legal">© {year} {aj.nombre} · Sanxenxo · <a href={href(lang, 'aviso-legal')}>{t(lang, 'aviso')}</a></div>

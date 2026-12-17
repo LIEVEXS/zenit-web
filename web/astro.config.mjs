@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// Sitio estático: cada publicación en el panel (Sanity) lanza una reconstrucción en Netlify y la web se regenera entera.
+// Sitio estático: cada publicación en el panel (Sanity) lanza una reconstrucción en Cloudflare Pages y la web se regenera entera.
 export default defineConfig({
   site: 'https://www.inmobiliariazenit.com',
   output: 'static',

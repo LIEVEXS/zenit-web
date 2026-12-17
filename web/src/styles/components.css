@@ -356,3 +356,26 @@ h2:after{content:"";display:block;width:56px;height:3px;border-radius:3px;backgr
 .destc .car-slide img{object-position:center 62%}
 @media (max-width:899px){.destc .car-t{font-size:21px}.destc .car-pie{display:none}.destc .car-txt{padding-bottom:34px}.destc .car-txt .eyebrow{font-size:12px;margin-bottom:6px}}
 .fok{margin-top:12px;padding:12px 16px;border-radius:var(--r-1);background:var(--or-soft);color:var(--ink);font-size:16px;line-height:1.5}
+/* 17/12 noche: sin hueco entre el vídeo y las propiedades. Los accesos y las propiedades comparten fondo arena. */
+.accesos{background:var(--bg2);padding-bottom:0}
+#propiedades{padding-top:26px}
+@media (min-width:900px){
+  .accesos{background:linear-gradient(180deg,transparent 52px,var(--bg2) 52px)}
+  #propiedades{padding-top:30px}
+}
+/* Seguros como servicio de la inmobiliaria (17/12 noche): una tarjeta con un botón grande a Zenit Gestión */
+.srv{display:grid;gap:18px;background:#fff;border:1px solid var(--line);border-radius:var(--r-2);box-shadow:var(--sh-1);padding:24px 20px;position:relative;overflow:hidden}
+.srv:before{content:"";position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(closest-side,var(--or-soft),transparent 72%);pointer-events:none}
+.srv-ico{width:76px;height:76px;border-radius:50%;background:var(--or-soft);color:var(--or);display:flex;align-items:center;justify-content:center}
+.srv .lead{max-width:60ch}
+.srv-list{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:16px;font-weight:500;color:var(--ink)}
+.srv-list li{display:flex;align-items:center;gap:8px}
+.srv-list .ico{color:var(--or)}
+.srv-btn{height:64px;font-size:19px;padding:0 34px;justify-self:start;box-shadow:0 10px 24px rgba(255,72,0,.25)}
+.srv-btn .ico{transition:transform var(--dur-1) var(--ease)}
+@media (hover:hover){.srv-btn:hover .ico{transform:translateX(5px)}}
+@media (max-width:899px){.srv-btn{width:100%}}
+@media (min-width:900px){
+  .srv{grid-template-columns:auto 1fr auto;align-items:center;gap:32px;padding:34px 38px}
+  .srv-btn{justify-self:end}
+}

@@ -7,13 +7,13 @@ zenit-web/
 ├─ web/      La web (Astro). Se genera como páginas estáticas en 5 idiomas: rápida, segura y buena para Google.
 ├─ studio/   El panel de administración (Sanity Studio), en español.
 ├─ scripts/  Importación inicial del contenido (las 29 propiedades con sus fotos, el blog, los seguros).
-└─ netlify.toml  Configuración de publicación en Netlify.
+└─ netlify.toml  Configuración antigua de Netlify (ya no se usa: desde el 17/12/2026 la web está en Cloudflare Pages).
 ```
 
 ## Cómo funciona
 
 1. Tu padre entra en el panel (`https://zenit-inmobiliaria.sanity.studio`, o el nombre que elijamos), añade o edita una propiedad, sube las fotos y pulsa **Publicar**.
-2. Sanity avisa a Netlify (webhook) y Netlify vuelve a generar la web entera en 1–2 minutos.
+2. Sanity avisa a Cloudflare Pages (webhook) y Cloudflare vuelve a generar la web entera en 1–2 minutos.
 3. La web que ve el público son páginas estáticas: no hay base de datos expuesta, nada que hackear, nada que mantener.
 
 Sin panel configurado, la web se construye con los datos semilla de `web/src/data/seed` (la cartera actual), así que se puede ver y desplegar desde el primer día.
@@ -54,25 +54,24 @@ Abre http://localhost:4321/es/ . Para ver la versión final: `npm run build` y `
 
 La web antigua no se toca hasta que la nueva esté probada. El plan:
 
-1. **Web nueva en dirección de prueba.** Netlify la publica gratis en `https://<nombre>.netlify.app` con la variable `MODO_PRUEBAS=true`: lleva una franja naranja «Versión de pruebas» y Google no la indexa. La antigua sigue igual en inmobiliariazenit.com, con ClickViviendas y el mismo correo.
+1. **Web nueva en dirección de prueba.** Cloudflare Pages la publica gratis en `https://zenit-inmobiliaria.pages.dev` con la variable `MODO_PRUEBAS=true`: lleva una franja naranja «Versión de pruebas» y Google no la indexa. La antigua sigue igual en inmobiliariazenit.com, con ClickViviendas y el mismo correo.
 2. **Tu padre la usa en paralelo** unas semanas: sube propiedades en el panel nuevo y comprueba que todo va bien.
-3. **Día del cambio:** solo se cambia en IONOS el registro de la web (A/CNAME de `www` y la raíz) para que apunte a Netlify, y se quita `MODO_PRUEBAS`. El correo (MX) no se toca: info@ sigue funcionando igual.
+3. **Día del cambio:** solo se cambia en IONOS el registro de la web (A/CNAME de `www` y la raíz) para que apunte a Cloudflare Pages (dominio personalizado del proyecto), y se quita `MODO_PRUEBAS`. El correo (MX) no se toca: info@ sigue funcionando igual.
 4. **Marcha atrás en minutos:** si algo falla, se vuelve a poner el registro anterior y aparece de nuevo la web de ClickViviendas.
 5. **ClickViviendas se mantiene pagado 1 o 2 meses** después del cambio, como red de seguridad. Solo entonces se da de baja.
 
-No hace falta comprar otro dominio para probar: la dirección de Netlify es gratis y no compite con el dominio real en Google. Si se quiere una dirección más presentable, vale un subdominio del actual (`nueva.inmobiliariazenit.com`). Comprar `inmobiliariazenit.es` sí merece la pena, pero como protección de marca, no como web de pruebas.
+No hace falta comprar otro dominio para probar: la dirección `pages.dev` es gratis y no compite con el dominio real en Google. Si se quiere una dirección más presentable, vale un subdominio del actual (`nueva.inmobiliariazenit.com`). Comprar `inmobiliariazenit.es` sí merece la pena, pero como protección de marca, no como web de pruebas.
 
-## Publicar la web (Netlify, gratis)
+## Publicar la web (Cloudflare Pages, gratis)
 
-1. Sube esta carpeta a un repositorio de GitHub (privado).
-2. En https://app.netlify.com → "Add new site" → "Import from Git" → elige el repositorio. Netlify lee `netlify.toml` y ya sabe construir.
-3. En Site configuration → Environment variables añade `SANITY_PROJECT_ID` (y `SANITY_DATASET=production`). Sin ellas publica los datos semilla.
-4. En Site configuration → Build & deploy → Build hooks crea uno llamado "Sanity" y copia su URL.
-5. En sanity.io/manage → el proyecto → API → Webhooks → "Create webhook": URL = la del paso anterior, dataset production, trigger on create/update/delete. Así cada "Publicar" en el panel actualiza la web.
-6. Formularios: Netlify detecta los formularios `vender`, `contacto` y `visita` al publicar. En Forms → Notifications añade el email de la oficina para recibir cada petición.
-7. Dominio: en Domain management añade `inmobiliariazenit.com` y sigue las instrucciones de DNS en el registrador actual del dominio. Netlify pone el certificado HTTPS solo.
-
-`web/public/_redirects` ya redirige las URLs de la web antigua (`ficha_pisos.php?id_pisos=337` → `/es/propiedad/P000337/`) para no perder posicionamiento.
+Desde el 17/12/2026 la web está en Cloudflare Pages (en Netlify se agotaron los créditos gratuitos). Proyecto `zenit-inmobiliaria`, conectado a este repositorio (solo este):
+- Directorio raíz `web`, comando `npm run build`, salida `dist`.
+- Variables: `SANITY_PROJECT_ID`, `SANITY_DATASET`, `MODO_PRUEBAS=true` (quitar el día del cambio), `NODE_VERSION=22`.
+- Cada push a `main` publica. **Norma: subir solo la versión definitiva de cada tanda**, revisada antes en local.
+- Webhook de Sanity → «enlace de implementación» del proyecto (Configuración → Compilaciones).
+- Redirecciones en `web/public/_redirects`; las fichas antiguas con `?id_…` las resuelve `web/functions/`.
+- Formularios: abren un email a info@ con los datos ya escritos. Cuando el dominio pase a Cloudflare, se puede activar el envío automático con Email Routing.
+- Dominio: en el proyecto → Dominios personalizados → `inmobiliariazenit.com` y `www`.
 
 ## Idiomas y textos
 
@@ -87,4 +86,4 @@ El botón "Reservar visita" de cada ficha envía la petición por formulario (av
 
 ## Costes
 
-Sanity (plan gratuito: 20 usuarios, 100 GB de fotos) + Netlify (plan gratuito: 100 GB de tráfico al mes) = 0 €/mes. Solo se paga el dominio, como ahora.
+Sanity (plan gratuito) + Cloudflare Pages (plan gratuito, sin límite de tráfico) = 0 €/mes. Solo se paga el dominio, como ahora.

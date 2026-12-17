@@ -6,7 +6,7 @@ import { WA_MSG, mailProp, mailUrl, t, waProp, waUrl } from '../lib/i18n';
 interface Props { lang: Lang; ajustes: Ajustes; prop?: Propiedad | null; seguros?: boolean }
 const { lang, ajustes: aj, prop = null, seguros = false } = Astro.props;
 const tel = 'tel:+34' + aj.telefonos[0].replace(/\s/g, '');
-// En la página de seguros, el WhatsApp va a Rosa (seguros); en el resto, a la inmobiliaria.
+// En la página de seguros, el WhatsApp va al móvil de seguros; en el resto, a la inmobiliaria.
 const wa = seguros ? waUrl(aj.segurosWhatsapp, WA_MSG[lang].seg) : prop ? waProp(lang, aj.whatsapp, prop) : waUrl(aj.whatsapp, WA_MSG[lang].generic);
 const mail = prop ? mailProp(lang, aj.email, prop) : mailUrl(aj.email, t(lang, 'email_subject_gen'), t(lang, 'email_body_gen'));
 ---

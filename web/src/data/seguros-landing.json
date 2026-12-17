@@ -1,262 +1,352 @@
 {
-  "es": {
-    "meta_title": "Seguros en Sanxenxo · Zenit Gestión",
-    "meta_desc": "Seguros de coche, hogar y comunidades, negocios y embarcaciones, empresas, vida, salud y ahorro. Te atiende {n} por WhatsApp, teléfono o email. Presupuesto sin compromiso.",
-    "bar_brand": "Zenit Gestión",
-    "bar_sub": "Seguros",
-    "bar_props": "Ver propiedades",
-    "bar_back": "Volver a Inmobiliaria Zenit",
-    "eyebrow": "Zenit Gestión · Seguros",
-    "h1": "Seguros para tu casa, tu coche, tu negocio y tu familia",
-    "lead": "Cuéntanos qué quieres asegurar y te preparamos un presupuesto sin compromiso. Te lo explicamos con palabras sencillas, para que sepas qué contratas y elijas con calma.",
-    "btn_wa": "WhatsApp a {n}",
-    "btn_tel": "Llamar al {t}",
-    "btn_mail": "Escribir un email",
-    "card_k": "Te atiende",
-    "card_role": "Seguros en Zenit Gestión",
-    "card_p": "Escríbele, llámanos o mándanos un email: como te resulte más cómodo.",
-    "card_wa": "WhatsApp",
-    "card_tel": "Teléfono",
-    "card_mail": "Email",
-    "mail_subject": "Seguros · Zenit Gestión",
-    "mail_body": "Hola {n}, quería información sobre un seguro de: ",
-    "cats_eyebrow": "Nuestros seguros",
-    "cats_h2": "¿Qué seguro necesitas?",
-    "cats_lead": "Elige el tuyo y pide presupuesto por WhatsApp. ¿No sabes cuál te conviene? Pregúntanos y lo vemos contigo.",
-    "cat": [
-      "Para el coche, la moto o la furgoneta que usas a diario. Te explicamos las opciones y te preparamos un presupuesto.",
-      "Para tu vivienda, tu casa de verano o el edificio de tu comunidad. Si acabas de comprar o alquilar, es buen momento para revisarlo.",
-      "Para tu local, tu negocio o tu barco. Cuéntanos a qué te dedicas o qué embarcación tienes y te preparamos un presupuesto.",
-      "Para empresas y autónomos: responsabilidad civil, accidentes y otros seguros de tu actividad. Lo vemos contigo paso a paso.",
-      "Para ti y los tuyos: vida, salud y accidentes. Te contamos las diferencias con calma para que elijas con tranquilidad.",
-      "Para ir guardando pensando en el futuro, con planes y fondos. Te lo contamos de forma sencilla, sin tecnicismos."
-    ],
-    "cat_cta": "Pedir presupuesto por WhatsApp",
-    "steps_eyebrow": "Cómo funciona",
-    "steps_h2": "Así de fácil",
-    "steps": [
-      { "t": "Cuéntanos qué necesitas", "p": "Por WhatsApp, por teléfono o por email. Con unos pocos datos es suficiente para empezar." },
-      { "t": "Te preparamos un presupuesto", "p": "{n} te prepara un presupuesto sin compromiso a partir de lo que nos has contado." },
-      { "t": "Te lo explicamos sin letra pequeña", "p": "Repasamos juntos qué incluye y resolvemos tus dudas. Después decides tú, con calma." }
-    ],
-    "why_eyebrow": "Zenit Gestión",
-    "why_h2": "¿Por qué con nosotros?",
-    "why": [
-      { "t": "La misma familia, en Sanxenxo", "p": "Detrás de Zenit Gestión está Inmobiliaria Zenit: una agencia familiar con más de treinta años de experiencia en Sanxenxo." },
-      { "t": "Una persona que te conoce", "p": "{n} se encarga de los seguros. Sabes con quién hablas y a quién escribir si tienes cualquier duda." },
-      { "t": "Como te sea más cómodo", "p": "WhatsApp, teléfono o email. Y esta web está en español, inglés, francés, alemán y neerlandés." }
-    ],
-    "end_h2": "¿Hablamos de tu seguro?",
-    "end_p": "Cuéntale a {n} qué necesitas y te prepara un presupuesto sin compromiso.",
-    "end_wa": "Escribir a {n} por WhatsApp",
-    "end_back": "Volver a Inmobiliaria Zenit"
-  },
-  "en": {
-    "meta_title": "Insurance in Sanxenxo · Zenit Gestión",
-    "meta_desc": "Car, home and community, business and boat, company, life, health and savings insurance. {n} will help you by WhatsApp, phone or email. No-obligation quote.",
-    "bar_brand": "Zenit Gestión",
-    "bar_sub": "Insurance",
-    "bar_props": "View properties",
-    "bar_back": "Back to Inmobiliaria Zenit",
-    "eyebrow": "Zenit Gestión · Insurance",
-    "h1": "Insurance for your home, your car, your business and your family",
-    "lead": "Tell us what you want to insure and we will prepare a no-obligation quote. We explain it in plain words, so you know what you are signing up for and can choose without any rush.",
-    "btn_wa": "WhatsApp {n}",
-    "btn_tel": "Call {t}",
-    "btn_mail": "Send an email",
-    "card_k": "Your contact",
-    "card_role": "Insurance at Zenit Gestión",
-    "card_p": "Send her a message, call us or email us: whatever suits you best.",
-    "card_wa": "WhatsApp",
-    "card_tel": "Phone",
-    "card_mail": "Email",
-    "mail_subject": "Insurance · Zenit Gestión",
-    "mail_body": "Hello {n}, I would like information about insurance for: ",
-    "cats_eyebrow": "Our insurance",
-    "cats_h2": "Which insurance do you need?",
-    "cats_lead": "Choose yours and ask for a quote on WhatsApp. Not sure which one suits you? Ask us and we will look at it together.",
-    "cat": [
-      "For the car, motorbike or van you use every day. We explain the options and prepare a quote for you.",
-      "For your home, your holiday house or your owners' community building. If you have just bought or rented, it is a good moment to review it.",
-      "For your shop, your business or your boat. Tell us what you do or what boat you have and we will prepare a quote.",
-      "For companies and the self-employed: liability, accidents and other insurance for your activity. We go through it with you step by step.",
-      "For you and your loved ones: life, health and accident. We calmly explain the differences so you can choose with peace of mind.",
-      "For putting money aside for the future, with plans and funds. We explain it simply, without jargon."
-    ],
-    "cat_cta": "Ask for a quote on WhatsApp",
-    "steps_eyebrow": "How it works",
-    "steps_h2": "As easy as this",
-    "steps": [
-      { "t": "Tell us what you need", "p": "By WhatsApp, phone or email. A few details are enough to get started." },
-      { "t": "We prepare a quote", "p": "{n} prepares a no-obligation quote based on what you have told us." },
-      { "t": "We explain it, no small print", "p": "We go through what it includes together and answer your questions. Then you decide, in your own time." }
-    ],
-    "why_eyebrow": "Zenit Gestión",
-    "why_h2": "Why choose us?",
-    "why": [
-      { "t": "The same family, in Sanxenxo", "p": "Behind Zenit Gestión is Inmobiliaria Zenit: a family agency with more than thirty years of experience in Sanxenxo." },
-      { "t": "Someone who knows you", "p": "{n} looks after insurance. You know who you are talking to and who to write to with any question." },
-      { "t": "However suits you", "p": "WhatsApp, phone or email. And this website is in Spanish, English, French, German and Dutch." }
-    ],
-    "end_h2": "Shall we talk about your insurance?",
-    "end_p": "Tell {n} what you need and she will prepare a no-obligation quote.",
-    "end_wa": "Message {n} on WhatsApp",
-    "end_back": "Back to Inmobiliaria Zenit"
-  },
-  "fr": {
-    "meta_title": "Assurances à Sanxenxo · Zenit Gestión",
-    "meta_desc": "Assurances auto, habitation et copropriété, commerces et bateaux, entreprises, vie, santé et épargne. {n} vous accompagne par WhatsApp, téléphone ou e-mail. Devis sans engagement.",
-    "bar_brand": "Zenit Gestión",
-    "bar_sub": "Assurances",
-    "bar_props": "Voir les biens",
-    "bar_back": "Retour à Inmobiliaria Zenit",
-    "eyebrow": "Zenit Gestión · Assurances",
-    "h1": "Des assurances pour votre maison, votre voiture, votre commerce et votre famille",
-    "lead": "Dites-nous ce que vous souhaitez assurer et nous vous préparons un devis sans engagement. Nous vous l'expliquons avec des mots simples, pour que vous sachiez ce que vous signez et choisissiez sans vous presser.",
-    "btn_wa": "WhatsApp à {n}",
-    "btn_tel": "Appeler le {t}",
-    "btn_mail": "Envoyer un e-mail",
-    "card_k": "Votre interlocutrice",
-    "card_role": "Assurances chez Zenit Gestión",
-    "card_p": "Écrivez-lui, appelez-nous ou envoyez-nous un e-mail : comme vous préférez.",
-    "card_wa": "WhatsApp",
-    "card_tel": "Téléphone",
-    "card_mail": "E-mail",
-    "mail_subject": "Assurances · Zenit Gestión",
-    "mail_body": "Bonjour {n}, je souhaiterais des informations sur une assurance pour : ",
-    "cats_eyebrow": "Nos assurances",
-    "cats_h2": "De quelle assurance avez-vous besoin ?",
-    "cats_lead": "Choisissez la vôtre et demandez un devis par WhatsApp. Vous hésitez ? Posez-nous la question et nous regardons ensemble.",
-    "cat": [
-      "Pour la voiture, la moto ou la camionnette que vous utilisez au quotidien. Nous vous expliquons les options et vous préparons un devis.",
-      "Pour votre logement, votre maison de vacances ou l'immeuble de votre copropriété. Si vous venez d'acheter ou de louer, c'est le bon moment pour y penser.",
-      "Pour votre local, votre commerce ou votre bateau. Dites-nous quelle est votre activité ou quel bateau vous avez, et nous vous préparons un devis.",
-      "Pour les entreprises et les indépendants : responsabilité civile, accidents et autres assurances liées à votre activité. Nous voyons tout avec vous, étape par étape.",
-      "Pour vous et vos proches : vie, santé et accidents. Nous vous expliquons les différences calmement, pour que vous choisissiez en toute tranquillité.",
-      "Pour mettre de l'argent de côté pour l'avenir, avec des plans et des fonds. Nous vous l'expliquons simplement, sans jargon."
-    ],
-    "cat_cta": "Demander un devis par WhatsApp",
-    "steps_eyebrow": "Comment ça marche",
-    "steps_h2": "Tout simplement",
-    "steps": [
-      { "t": "Dites-nous ce dont vous avez besoin", "p": "Par WhatsApp, par téléphone ou par e-mail. Quelques informations suffisent pour commencer." },
-      { "t": "Nous préparons un devis", "p": "{n} prépare un devis sans engagement selon ce que vous nous avez expliqué." },
-      { "t": "Nous vous l'expliquons, sans petits caractères", "p": "Nous passons en revue ensemble ce qu'il comprend et répondons à vos questions. Ensuite, vous décidez à votre rythme." }
-    ],
-    "why_eyebrow": "Zenit Gestión",
-    "why_h2": "Pourquoi nous choisir ?",
-    "why": [
-      { "t": "La même famille, à Sanxenxo", "p": "Derrière Zenit Gestión, il y a Inmobiliaria Zenit : une agence familiale avec plus de trente ans d'expérience à Sanxenxo." },
-      { "t": "Une personne qui vous connaît", "p": "{n} s'occupe des assurances. Vous savez à qui vous parlez et à qui écrire en cas de question." },
-      { "t": "Comme vous préférez", "p": "WhatsApp, téléphone ou e-mail. Et ce site est disponible en espagnol, anglais, français, allemand et néerlandais." }
-    ],
-    "end_h2": "On parle de votre assurance ?",
-    "end_p": "Dites à {n} ce dont vous avez besoin et elle vous prépare un devis sans engagement.",
-    "end_wa": "Écrire à {n} sur WhatsApp",
-    "end_back": "Retour à Inmobiliaria Zenit"
-  },
-  "de": {
-    "meta_title": "Versicherungen in Sanxenxo · Zenit Gestión",
-    "meta_desc": "Versicherungen für Auto, Haus und Eigentümergemeinschaft, Geschäft und Boot, Unternehmen, Leben, Gesundheit und Sparen. {n} berät Sie per WhatsApp, Telefon oder E-Mail. Unverbindliches Angebot.",
-    "bar_brand": "Zenit Gestión",
-    "bar_sub": "Versicherungen",
-    "bar_props": "Immobilien ansehen",
-    "bar_back": "Zurück zu Inmobiliaria Zenit",
-    "eyebrow": "Zenit Gestión · Versicherungen",
-    "h1": "Versicherungen für Ihr Zuhause, Ihr Auto, Ihr Geschäft und Ihre Familie",
-    "lead": "Sagen Sie uns, was Sie versichern möchten, und wir erstellen Ihnen ein unverbindliches Angebot. Wir erklären es in einfachen Worten, damit Sie wissen, was Sie abschließen, und in Ruhe entscheiden können.",
-    "btn_wa": "WhatsApp an {n}",
-    "btn_tel": "{t} anrufen",
-    "btn_mail": "E-Mail schreiben",
-    "card_k": "Ihre Ansprechpartnerin",
-    "card_role": "Versicherungen bei Zenit Gestión",
-    "card_p": "Schreiben Sie ihr, rufen Sie uns an oder senden Sie uns eine E-Mail – ganz wie es Ihnen lieber ist.",
-    "card_wa": "WhatsApp",
-    "card_tel": "Telefon",
-    "card_mail": "E-Mail",
-    "mail_subject": "Versicherungen · Zenit Gestión",
-    "mail_body": "Hallo {n}, ich hätte gern Informationen zu einer Versicherung für: ",
-    "cats_eyebrow": "Unsere Versicherungen",
-    "cats_h2": "Welche Versicherung brauchen Sie?",
-    "cats_lead": "Wählen Sie Ihre aus und fragen Sie per WhatsApp ein Angebot an. Nicht sicher, welche passt? Fragen Sie uns, wir schauen es uns gemeinsam an.",
-    "cat": [
-      "Für das Auto, das Motorrad oder den Transporter, den Sie täglich nutzen. Wir erklären Ihnen die Möglichkeiten und erstellen Ihnen ein Angebot.",
-      "Für Ihre Wohnung, Ihr Ferienhaus oder das Gebäude Ihrer Eigentümergemeinschaft. Wenn Sie gerade gekauft oder gemietet haben, ist ein guter Zeitpunkt, es zu prüfen.",
-      "Für Ihr Ladenlokal, Ihr Geschäft oder Ihr Boot. Erzählen Sie uns, was Sie machen oder welches Boot Sie haben, und wir erstellen Ihnen ein Angebot.",
-      "Für Unternehmen und Selbstständige: Haftpflicht, Unfall und weitere Versicherungen für Ihre Tätigkeit. Wir gehen es Schritt für Schritt mit Ihnen durch.",
-      "Für Sie und Ihre Liebsten: Leben, Gesundheit und Unfall. Wir erklären Ihnen die Unterschiede in Ruhe, damit Sie entspannt wählen können.",
-      "Um für die Zukunft vorzusorgen, mit Plänen und Fonds. Wir erklären es Ihnen einfach und ohne Fachchinesisch."
-    ],
-    "cat_cta": "Angebot per WhatsApp anfragen",
-    "steps_eyebrow": "So funktioniert es",
-    "steps_h2": "Ganz einfach",
-    "steps": [
-      { "t": "Sagen Sie uns, was Sie brauchen", "p": "Per WhatsApp, Telefon oder E-Mail. Ein paar Angaben genügen für den Anfang." },
-      { "t": "Wir erstellen ein Angebot", "p": "{n} erstellt Ihnen nach Ihren Angaben ein unverbindliches Angebot." },
-      { "t": "Wir erklären es, ohne Kleingedrucktes", "p": "Wir gehen gemeinsam durch, was enthalten ist, und beantworten Ihre Fragen. Dann entscheiden Sie in Ruhe." }
-    ],
-    "why_eyebrow": "Zenit Gestión",
-    "why_h2": "Warum mit uns?",
-    "why": [
-      { "t": "Dieselbe Familie, in Sanxenxo", "p": "Hinter Zenit Gestión steht Inmobiliaria Zenit: ein Familienunternehmen mit mehr als dreißig Jahren Erfahrung in Sanxenxo." },
-      { "t": "Jemand, der Sie kennt", "p": "{n} kümmert sich um die Versicherungen. Sie wissen, mit wem Sie sprechen und an wen Sie sich bei Fragen wenden." },
-      { "t": "Wie es Ihnen lieber ist", "p": "WhatsApp, Telefon oder E-Mail. Und diese Website gibt es auf Spanisch, Englisch, Französisch, Deutsch und Niederländisch." }
-    ],
-    "end_h2": "Sprechen wir über Ihre Versicherung?",
-    "end_p": "Sagen Sie {n}, was Sie brauchen, und sie erstellt Ihnen ein unverbindliches Angebot.",
-    "end_wa": "{n} per WhatsApp schreiben",
-    "end_back": "Zurück zu Inmobiliaria Zenit"
-  },
-  "nl": {
-    "meta_title": "Verzekeringen in Sanxenxo · Zenit Gestión",
-    "meta_desc": "Verzekeringen voor auto, woning en VvE, bedrijf en boot, onderneming, leven, gezondheid en sparen. {n} helpt u via WhatsApp, telefoon of e-mail. Vrijblijvende offerte.",
-    "bar_brand": "Zenit Gestión",
-    "bar_sub": "Verzekeringen",
-    "bar_props": "Woningen bekijken",
-    "bar_back": "Terug naar Inmobiliaria Zenit",
-    "eyebrow": "Zenit Gestión · Verzekeringen",
-    "h1": "Verzekeringen voor uw huis, uw auto, uw bedrijf en uw gezin",
-    "lead": "Vertel ons wat u wilt verzekeren en wij maken een vrijblijvende offerte. We leggen het uit in eenvoudige woorden, zodat u weet wat u afsluit en rustig kunt kiezen.",
-    "btn_wa": "WhatsApp naar {n}",
-    "btn_tel": "Bel {t}",
-    "btn_mail": "Stuur een e-mail",
-    "card_k": "Uw contactpersoon",
-    "card_role": "Verzekeringen bij Zenit Gestión",
-    "card_p": "Stuur haar een bericht, bel ons of mail ons: wat u het prettigst vindt.",
-    "card_wa": "WhatsApp",
-    "card_tel": "Telefoon",
-    "card_mail": "E-mail",
-    "mail_subject": "Verzekeringen · Zenit Gestión",
-    "mail_body": "Hallo {n}, ik wil graag informatie over een verzekering voor: ",
-    "cats_eyebrow": "Onze verzekeringen",
-    "cats_h2": "Welke verzekering heeft u nodig?",
-    "cats_lead": "Kies de uwe en vraag een offerte aan via WhatsApp. Weet u niet welke bij u past? Vraag het ons, dan bekijken we het samen.",
-    "cat": [
-      "Voor de auto, motor of bestelwagen die u dagelijks gebruikt. We leggen de mogelijkheden uit en maken een offerte voor u.",
-      "Voor uw woning, uw vakantiehuis of het gebouw van uw VvE. Heeft u net gekocht of gehuurd? Dan is het een goed moment om ernaar te kijken.",
-      "Voor uw winkel, uw bedrijf of uw boot. Vertel ons wat u doet of welke boot u heeft, dan maken we een offerte voor u.",
-      "Voor ondernemingen en zzp'ers: aansprakelijkheid, ongevallen en andere verzekeringen voor uw activiteit. We nemen het stap voor stap met u door.",
-      "Voor u en uw dierbaren: leven, gezondheid en ongevallen. We leggen de verschillen rustig uit, zodat u met een gerust hart kiest.",
-      "Om te sparen voor later, met plannen en fondsen. We leggen het eenvoudig uit, zonder vaktaal."
-    ],
-    "cat_cta": "Offerte aanvragen via WhatsApp",
-    "steps_eyebrow": "Hoe het werkt",
-    "steps_h2": "Zo eenvoudig is het",
-    "steps": [
-      { "t": "Vertel ons wat u nodig heeft", "p": "Via WhatsApp, telefoon of e-mail. Een paar gegevens zijn genoeg om te beginnen." },
-      { "t": "Wij maken een offerte", "p": "{n} maakt een vrijblijvende offerte op basis van wat u ons heeft verteld." },
-      { "t": "We leggen het uit, zonder kleine lettertjes", "p": "We nemen samen door wat erin zit en beantwoorden uw vragen. Daarna beslist u, in alle rust." }
-    ],
-    "why_eyebrow": "Zenit Gestión",
-    "why_h2": "Waarom bij ons?",
-    "why": [
-      { "t": "Dezelfde familie, in Sanxenxo", "p": "Achter Zenit Gestión staat Inmobiliaria Zenit: een familiebedrijf met meer dan dertig jaar ervaring in Sanxenxo." },
-      { "t": "Iemand die u kent", "p": "{n} zorgt voor de verzekeringen. U weet met wie u praat en bij wie u terecht kunt met vragen." },
-      { "t": "Zoals het u uitkomt", "p": "WhatsApp, telefoon of e-mail. En deze website is beschikbaar in het Spaans, Engels, Frans, Duits en Nederlands." }
-    ],
-    "end_h2": "Zullen we het over uw verzekering hebben?",
-    "end_p": "Vertel {n} wat u nodig heeft en zij maakt een vrijblijvende offerte.",
-    "end_wa": "{n} een WhatsApp sturen",
-    "end_back": "Terug naar Inmobiliaria Zenit"
-  }
+ "es": {
+  "meta_title": "Seguros en Sanxenxo · Zenit Gestión",
+  "meta_desc": "Seguros de coche, hogar y comunidades, negocios y embarcaciones, empresas, vida, salud y ahorro. Te atendemos por WhatsApp, teléfono o email. Presupuesto sin compromiso.",
+  "bar_brand": "Zenit Gestión",
+  "bar_sub": "Seguros",
+  "bar_props": "Ver propiedades",
+  "bar_back": "Volver a Inmobiliaria Zenit",
+  "eyebrow": "Zenit Gestión · Seguros",
+  "h1": "Seguros para tu casa, tu coche, tu negocio y tu familia",
+  "lead": "Cuéntanos qué quieres asegurar y te preparamos un presupuesto sin compromiso. Te lo explicamos con palabras sencillas, para que sepas qué contratas y elijas con calma.",
+  "btn_wa": "WhatsApp de seguros",
+  "btn_tel": "Llamar al {t}",
+  "btn_mail": "Escribir un email",
+  "card_k": "Seguros",
+  "card_role": "Zenit Gestión",
+  "card_p": "Escríbenos, llámanos o mándanos un email: como te resulte más cómodo.",
+  "card_wa": "WhatsApp",
+  "card_tel": "Teléfono",
+  "card_mail": "Email",
+  "mail_subject": "Seguros · Zenit Gestión",
+  "mail_body": "Hola, quería información sobre un seguro de: ",
+  "cats_eyebrow": "Nuestros seguros",
+  "cats_h2": "¿Qué seguro necesitas?",
+  "cats_lead": "Elige el tuyo y pide presupuesto por WhatsApp. ¿No sabes cuál te conviene? Pregúntanos y lo vemos contigo.",
+  "cat": [
+   "Para el coche, la moto o la furgoneta que usas a diario. Te explicamos las opciones y te preparamos un presupuesto.",
+   "Para tu vivienda, tu casa de verano o el edificio de tu comunidad. Si acabas de comprar o alquilar, es buen momento para revisarlo.",
+   "Para tu local, tu negocio o tu barco. Cuéntanos a qué te dedicas o qué embarcación tienes y te preparamos un presupuesto.",
+   "Para empresas y autónomos: responsabilidad civil, accidentes y otros seguros de tu actividad. Lo vemos contigo paso a paso.",
+   "Para ti y los tuyos: vida, salud y accidentes. Te contamos las diferencias con calma para que elijas con tranquilidad.",
+   "Para ir guardando pensando en el futuro, con planes y fondos. Te lo contamos de forma sencilla, sin tecnicismos."
+  ],
+  "cat_cta": "Pedir presupuesto por WhatsApp",
+  "steps_eyebrow": "Cómo funciona",
+  "steps_h2": "Así de fácil",
+  "steps": [
+   {
+    "t": "Cuéntanos qué necesitas",
+    "p": "Por WhatsApp, por teléfono o por email. Con unos pocos datos es suficiente para empezar."
+   },
+   {
+    "t": "Te preparamos un presupuesto",
+    "p": "Te preparamos un presupuesto sin compromiso a partir de lo que nos has contado."
+   },
+   {
+    "t": "Te lo explicamos sin letra pequeña",
+    "p": "Repasamos juntos qué incluye y resolvemos tus dudas. Después decides tú, con calma."
+   }
+  ],
+  "why_eyebrow": "Zenit Gestión",
+  "why_h2": "¿Por qué con nosotros?",
+  "why": [
+   {
+    "t": "La misma familia, en Sanxenxo",
+    "p": "Detrás de Zenit Gestión está Inmobiliaria Zenit: una agencia familiar con más de treinta años de experiencia en Sanxenxo."
+   },
+   {
+    "t": "Siempre la misma persona",
+    "p": "En seguros te atiende siempre la misma persona. Sabes a quién escribir si tienes cualquier duda."
+   },
+   {
+    "t": "Como te sea más cómodo",
+    "p": "WhatsApp, teléfono o email. Y esta web está en español, inglés, francés, alemán y neerlandés."
+   }
+  ],
+  "end_h2": "¿Hablamos de tu seguro?",
+  "end_p": "Cuéntanos qué necesitas y te preparamos un presupuesto sin compromiso.",
+  "end_wa": "Escribir por WhatsApp",
+  "end_back": "Volver a Inmobiliaria Zenit"
+ },
+ "en": {
+  "meta_title": "Insurance in Sanxenxo · Zenit Gestión",
+  "meta_desc": "Car, home and community, business and boat, company, life, health and savings insurance. We help you by WhatsApp, phone or email. No-obligation quote.",
+  "bar_brand": "Zenit Gestión",
+  "bar_sub": "Insurance",
+  "bar_props": "View properties",
+  "bar_back": "Back to Inmobiliaria Zenit",
+  "eyebrow": "Zenit Gestión · Insurance",
+  "h1": "Insurance for your home, your car, your business and your family",
+  "lead": "Tell us what you want to insure and we will prepare a no-obligation quote. We explain it in plain words, so you know what you are signing up for and can choose without any rush.",
+  "btn_wa": "Insurance WhatsApp",
+  "btn_tel": "Call {t}",
+  "btn_mail": "Send an email",
+  "card_k": "Insurance",
+  "card_role": "Zenit Gestión",
+  "card_p": "Message us, call us or email us: whatever suits you best.",
+  "card_wa": "WhatsApp",
+  "card_tel": "Phone",
+  "card_mail": "Email",
+  "mail_subject": "Insurance · Zenit Gestión",
+  "mail_body": "Hello, I would like information about insurance for: ",
+  "cats_eyebrow": "Our insurance",
+  "cats_h2": "Which insurance do you need?",
+  "cats_lead": "Choose yours and ask for a quote on WhatsApp. Not sure which one suits you? Ask us and we will look at it together.",
+  "cat": [
+   "For the car, motorbike or van you use every day. We explain the options and prepare a quote for you.",
+   "For your home, your holiday house or your owners' community building. If you have just bought or rented, it is a good moment to review it.",
+   "For your shop, your business or your boat. Tell us what you do or what boat you have and we will prepare a quote.",
+   "For companies and the self-employed: liability, accidents and other insurance for your activity. We go through it with you step by step.",
+   "For you and your loved ones: life, health and accident. We calmly explain the differences so you can choose with peace of mind.",
+   "For putting money aside for the future, with plans and funds. We explain it simply, without jargon."
+  ],
+  "cat_cta": "Ask for a quote on WhatsApp",
+  "steps_eyebrow": "How it works",
+  "steps_h2": "As easy as this",
+  "steps": [
+   {
+    "t": "Tell us what you need",
+    "p": "By WhatsApp, phone or email. A few details are enough to get started."
+   },
+   {
+    "t": "We prepare a quote",
+    "p": "We prepare a no-obligation quote based on what you have told us."
+   },
+   {
+    "t": "We explain it, no small print",
+    "p": "We go through what it includes together and answer your questions. Then you decide, in your own time."
+   }
+  ],
+  "why_eyebrow": "Zenit Gestión",
+  "why_h2": "Why choose us?",
+  "why": [
+   {
+    "t": "The same family, in Sanxenxo",
+    "p": "Behind Zenit Gestión is Inmobiliaria Zenit: a family agency with more than thirty years of experience in Sanxenxo."
+   },
+   {
+    "t": "Always the same person",
+    "p": "The same person always handles your insurance. You know who to write to with any question."
+   },
+   {
+    "t": "However suits you",
+    "p": "WhatsApp, phone or email. And this website is in Spanish, English, French, German and Dutch."
+   }
+  ],
+  "end_h2": "Shall we talk about your insurance?",
+  "end_p": "Tell us what you need and we will prepare a no-obligation quote.",
+  "end_wa": "Message us on WhatsApp",
+  "end_back": "Back to Inmobiliaria Zenit"
+ },
+ "fr": {
+  "meta_title": "Assurances à Sanxenxo · Zenit Gestión",
+  "meta_desc": "Assurances auto, habitation et copropriété, commerces et bateaux, entreprises, vie, santé et épargne. Nous vous accompagnons par WhatsApp, téléphone ou e-mail. Devis sans engagement.",
+  "bar_brand": "Zenit Gestión",
+  "bar_sub": "Assurances",
+  "bar_props": "Voir les biens",
+  "bar_back": "Retour à Inmobiliaria Zenit",
+  "eyebrow": "Zenit Gestión · Assurances",
+  "h1": "Des assurances pour votre maison, votre voiture, votre commerce et votre famille",
+  "lead": "Dites-nous ce que vous souhaitez assurer et nous vous préparons un devis sans engagement. Nous vous l'expliquons avec des mots simples, pour que vous sachiez ce que vous signez et choisissiez sans vous presser.",
+  "btn_wa": "WhatsApp assurances",
+  "btn_tel": "Appeler le {t}",
+  "btn_mail": "Envoyer un e-mail",
+  "card_k": "Assurances",
+  "card_role": "Zenit Gestión",
+  "card_p": "Écrivez-nous, appelez-nous ou envoyez-nous un e-mail : comme vous préférez.",
+  "card_wa": "WhatsApp",
+  "card_tel": "Téléphone",
+  "card_mail": "E-mail",
+  "mail_subject": "Assurances · Zenit Gestión",
+  "mail_body": "Bonjour, je souhaiterais des informations sur une assurance pour : ",
+  "cats_eyebrow": "Nos assurances",
+  "cats_h2": "De quelle assurance avez-vous besoin ?",
+  "cats_lead": "Choisissez la vôtre et demandez un devis par WhatsApp. Vous hésitez ? Posez-nous la question et nous regardons ensemble.",
+  "cat": [
+   "Pour la voiture, la moto ou la camionnette que vous utilisez au quotidien. Nous vous expliquons les options et vous préparons un devis.",
+   "Pour votre logement, votre maison de vacances ou l'immeuble de votre copropriété. Si vous venez d'acheter ou de louer, c'est le bon moment pour y penser.",
+   "Pour votre local, votre commerce ou votre bateau. Dites-nous quelle est votre activité ou quel bateau vous avez, et nous vous préparons un devis.",
+   "Pour les entreprises et les indépendants : responsabilité civile, accidents et autres assurances liées à votre activité. Nous voyons tout avec vous, étape par étape.",
+   "Pour vous et vos proches : vie, santé et accidents. Nous vous expliquons les différences calmement, pour que vous choisissiez en toute tranquillité.",
+   "Pour mettre de l'argent de côté pour l'avenir, avec des plans et des fonds. Nous vous l'expliquons simplement, sans jargon."
+  ],
+  "cat_cta": "Demander un devis par WhatsApp",
+  "steps_eyebrow": "Comment ça marche",
+  "steps_h2": "Tout simplement",
+  "steps": [
+   {
+    "t": "Dites-nous ce dont vous avez besoin",
+    "p": "Par WhatsApp, par téléphone ou par e-mail. Quelques informations suffisent pour commencer."
+   },
+   {
+    "t": "Nous préparons un devis",
+    "p": "Nous préparons un devis sans engagement selon ce que vous nous avez expliqué."
+   },
+   {
+    "t": "Nous vous l'expliquons, sans petits caractères",
+    "p": "Nous passons en revue ensemble ce qu'il comprend et répondons à vos questions. Ensuite, vous décidez à votre rythme."
+   }
+  ],
+  "why_eyebrow": "Zenit Gestión",
+  "why_h2": "Pourquoi nous choisir ?",
+  "why": [
+   {
+    "t": "La même famille, à Sanxenxo",
+    "p": "Derrière Zenit Gestión, il y a Inmobiliaria Zenit : une agence familiale avec plus de trente ans d'expérience à Sanxenxo."
+   },
+   {
+    "t": "Toujours la même personne",
+    "p": "La même personne s'occupe toujours de vos assurances. Vous savez à qui écrire en cas de question."
+   },
+   {
+    "t": "Comme vous préférez",
+    "p": "WhatsApp, téléphone ou e-mail. Et ce site est disponible en espagnol, anglais, français, allemand et néerlandais."
+   }
+  ],
+  "end_h2": "On parle de votre assurance ?",
+  "end_p": "Dites-nous ce dont vous avez besoin et nous vous préparons un devis sans engagement.",
+  "end_wa": "Écrire sur WhatsApp",
+  "end_back": "Retour à Inmobiliaria Zenit"
+ },
+ "de": {
+  "meta_title": "Versicherungen in Sanxenxo · Zenit Gestión",
+  "meta_desc": "Versicherungen für Auto, Haus und Eigentümergemeinschaft, Geschäft und Boot, Unternehmen, Leben, Gesundheit und Sparen. Wir beraten Sie per WhatsApp, Telefon oder E-Mail. Unverbindliches Angebot.",
+  "bar_brand": "Zenit Gestión",
+  "bar_sub": "Versicherungen",
+  "bar_props": "Immobilien ansehen",
+  "bar_back": "Zurück zu Inmobiliaria Zenit",
+  "eyebrow": "Zenit Gestión · Versicherungen",
+  "h1": "Versicherungen für Ihr Zuhause, Ihr Auto, Ihr Geschäft und Ihre Familie",
+  "lead": "Sagen Sie uns, was Sie versichern möchten, und wir erstellen Ihnen ein unverbindliches Angebot. Wir erklären es in einfachen Worten, damit Sie wissen, was Sie abschließen, und in Ruhe entscheiden können.",
+  "btn_wa": "WhatsApp Versicherungen",
+  "btn_tel": "{t} anrufen",
+  "btn_mail": "E-Mail schreiben",
+  "card_k": "Versicherungen",
+  "card_role": "Zenit Gestión",
+  "card_p": "Schreiben Sie uns, rufen Sie an oder senden Sie eine E-Mail – ganz wie es Ihnen lieber ist.",
+  "card_wa": "WhatsApp",
+  "card_tel": "Telefon",
+  "card_mail": "E-Mail",
+  "mail_subject": "Versicherungen · Zenit Gestión",
+  "mail_body": "Hallo, ich hätte gern Informationen zu einer Versicherung für: ",
+  "cats_eyebrow": "Unsere Versicherungen",
+  "cats_h2": "Welche Versicherung brauchen Sie?",
+  "cats_lead": "Wählen Sie Ihre aus und fragen Sie per WhatsApp ein Angebot an. Nicht sicher, welche passt? Fragen Sie uns, wir schauen es uns gemeinsam an.",
+  "cat": [
+   "Für das Auto, das Motorrad oder den Transporter, den Sie täglich nutzen. Wir erklären Ihnen die Möglichkeiten und erstellen Ihnen ein Angebot.",
+   "Für Ihre Wohnung, Ihr Ferienhaus oder das Gebäude Ihrer Eigentümergemeinschaft. Wenn Sie gerade gekauft oder gemietet haben, ist ein guter Zeitpunkt, es zu prüfen.",
+   "Für Ihr Ladenlokal, Ihr Geschäft oder Ihr Boot. Erzählen Sie uns, was Sie machen oder welches Boot Sie haben, und wir erstellen Ihnen ein Angebot.",
+   "Für Unternehmen und Selbstständige: Haftpflicht, Unfall und weitere Versicherungen für Ihre Tätigkeit. Wir gehen es Schritt für Schritt mit Ihnen durch.",
+   "Für Sie und Ihre Liebsten: Leben, Gesundheit und Unfall. Wir erklären Ihnen die Unterschiede in Ruhe, damit Sie entspannt wählen können.",
+   "Um für die Zukunft vorzusorgen, mit Plänen und Fonds. Wir erklären es Ihnen einfach und ohne Fachchinesisch."
+  ],
+  "cat_cta": "Angebot per WhatsApp anfragen",
+  "steps_eyebrow": "So funktioniert es",
+  "steps_h2": "Ganz einfach",
+  "steps": [
+   {
+    "t": "Sagen Sie uns, was Sie brauchen",
+    "p": "Per WhatsApp, Telefon oder E-Mail. Ein paar Angaben genügen für den Anfang."
+   },
+   {
+    "t": "Wir erstellen ein Angebot",
+    "p": "Wir erstellen Ihnen nach Ihren Angaben ein unverbindliches Angebot."
+   },
+   {
+    "t": "Wir erklären es, ohne Kleingedrucktes",
+    "p": "Wir gehen gemeinsam durch, was enthalten ist, und beantworten Ihre Fragen. Dann entscheiden Sie in Ruhe."
+   }
+  ],
+  "why_eyebrow": "Zenit Gestión",
+  "why_h2": "Warum mit uns?",
+  "why": [
+   {
+    "t": "Dieselbe Familie, in Sanxenxo",
+    "p": "Hinter Zenit Gestión steht Inmobiliaria Zenit: ein Familienunternehmen mit mehr als dreißig Jahren Erfahrung in Sanxenxo."
+   },
+   {
+    "t": "Immer dieselbe Person",
+    "p": "Um Ihre Versicherungen kümmert sich immer dieselbe Person. Sie wissen, an wen Sie sich bei Fragen wenden."
+   },
+   {
+    "t": "Wie es Ihnen lieber ist",
+    "p": "WhatsApp, Telefon oder E-Mail. Und diese Website gibt es auf Spanisch, Englisch, Französisch, Deutsch und Niederländisch."
+   }
+  ],
+  "end_h2": "Sprechen wir über Ihre Versicherung?",
+  "end_p": "Sagen Sie uns, was Sie brauchen, und wir erstellen Ihnen ein unverbindliches Angebot.",
+  "end_wa": "Per WhatsApp schreiben",
+  "end_back": "Zurück zu Inmobiliaria Zenit"
+ },
+ "nl": {
+  "meta_title": "Verzekeringen in Sanxenxo · Zenit Gestión",
+  "meta_desc": "Verzekeringen voor auto, woning en VvE, bedrijf en boot, onderneming, leven, gezondheid en sparen. Wij helpen u via WhatsApp, telefoon of e-mail. Vrijblijvende offerte.",
+  "bar_brand": "Zenit Gestión",
+  "bar_sub": "Verzekeringen",
+  "bar_props": "Woningen bekijken",
+  "bar_back": "Terug naar Inmobiliaria Zenit",
+  "eyebrow": "Zenit Gestión · Verzekeringen",
+  "h1": "Verzekeringen voor uw huis, uw auto, uw bedrijf en uw gezin",
+  "lead": "Vertel ons wat u wilt verzekeren en wij maken een vrijblijvende offerte. We leggen het uit in eenvoudige woorden, zodat u weet wat u afsluit en rustig kunt kiezen.",
+  "btn_wa": "WhatsApp verzekeringen",
+  "btn_tel": "Bel {t}",
+  "btn_mail": "Stuur een e-mail",
+  "card_k": "Verzekeringen",
+  "card_role": "Zenit Gestión",
+  "card_p": "Stuur ons een bericht, bel of mail ons: wat u het prettigst vindt.",
+  "card_wa": "WhatsApp",
+  "card_tel": "Telefoon",
+  "card_mail": "E-mail",
+  "mail_subject": "Verzekeringen · Zenit Gestión",
+  "mail_body": "Hallo, ik wil graag informatie over een verzekering voor: ",
+  "cats_eyebrow": "Onze verzekeringen",
+  "cats_h2": "Welke verzekering heeft u nodig?",
+  "cats_lead": "Kies de uwe en vraag een offerte aan via WhatsApp. Weet u niet welke bij u past? Vraag het ons, dan bekijken we het samen.",
+  "cat": [
+   "Voor de auto, motor of bestelwagen die u dagelijks gebruikt. We leggen de mogelijkheden uit en maken een offerte voor u.",
+   "Voor uw woning, uw vakantiehuis of het gebouw van uw VvE. Heeft u net gekocht of gehuurd? Dan is het een goed moment om ernaar te kijken.",
+   "Voor uw winkel, uw bedrijf of uw boot. Vertel ons wat u doet of welke boot u heeft, dan maken we een offerte voor u.",
+   "Voor ondernemingen en zzp'ers: aansprakelijkheid, ongevallen en andere verzekeringen voor uw activiteit. We nemen het stap voor stap met u door.",
+   "Voor u en uw dierbaren: leven, gezondheid en ongevallen. We leggen de verschillen rustig uit, zodat u met een gerust hart kiest.",
+   "Om te sparen voor later, met plannen en fondsen. We leggen het eenvoudig uit, zonder vaktaal."
+  ],
+  "cat_cta": "Offerte aanvragen via WhatsApp",
+  "steps_eyebrow": "Hoe het werkt",
+  "steps_h2": "Zo eenvoudig is het",
+  "steps": [
+   {
+    "t": "Vertel ons wat u nodig heeft",
+    "p": "Via WhatsApp, telefoon of e-mail. Een paar gegevens zijn genoeg om te beginnen."
+   },
+   {
+    "t": "Wij maken een offerte",
+    "p": "Wij maken een vrijblijvende offerte op basis van wat u ons heeft verteld."
+   },
+   {
+    "t": "We leggen het uit, zonder kleine lettertjes",
+    "p": "We nemen samen door wat erin zit en beantwoorden uw vragen. Daarna beslist u, in alle rust."
+   }
+  ],
+  "why_eyebrow": "Zenit Gestión",
+  "why_h2": "Waarom bij ons?",
+  "why": [
+   {
+    "t": "Dezelfde familie, in Sanxenxo",
+    "p": "Achter Zenit Gestión staat Inmobiliaria Zenit: een familiebedrijf met meer dan dertig jaar ervaring in Sanxenxo."
+   },
+   {
+    "t": "Altijd dezelfde persoon",
+    "p": "Altijd dezelfde persoon zorgt voor uw verzekeringen. U weet bij wie u terecht kunt met vragen."
+   },
+   {
+    "t": "Zoals het u uitkomt",
+    "p": "WhatsApp, telefoon of e-mail. En deze website is beschikbaar in het Spaans, Engels, Frans, Duits en Nederlands."
+   }
+  ],
+  "end_h2": "Zullen we het over uw verzekering hebben?",
+  "end_p": "Vertel ons wat u nodig heeft en wij maken een vrijblijvende offerte.",
+  "end_wa": "Stuur een WhatsApp",
+  "end_back": "Terug naar Inmobiliaria Zenit"
+ }
 }

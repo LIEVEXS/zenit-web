@@ -20,7 +20,7 @@ const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
       {aj.telefonos.map((x) => <a href={tel(x)}><small>{t(lang, 'l_tel')}</small><span>{x}</span></a>)}
       <a href={mailUrl(aj.email, t(lang, 'email_subject_gen'), t(lang, 'email_body_gen'))}><small>{t(lang, 'l_mail')}</small><span>{aj.email}</span></a>
       <address><small>{t(lang, 'l_of')}</small><span>{aj.direccion ? aj.direccion + ', ' : ''}{aj.localidad || t(lang, 'of_v')}</span>{aj.horario && <><br /><small style="margin-top:8px">{aj.horario}</small></>}</address>
-      <a href={waUrl(aj.segurosWhatsapp, WA_MSG[lang].seg)}><small>{t(lang, 'seguros')} · {aj.segurosNombre}</small><span>{aj.segurosWhatsapp.replace(/^34/, '').replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3')}</span></a>
+      <a href={waUrl(aj.segurosWhatsapp, WA_MSG[lang].seg)}><small>{t(lang, 'seguros')}</small><span>WhatsApp</span></a>
     </div>
     {!aj.direccion && <p class="note">{t(lang, 'con_note')}</p>}
 

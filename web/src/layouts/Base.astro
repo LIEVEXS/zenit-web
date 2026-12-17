@@ -22,7 +22,7 @@ interface Props {
   activo?: string;
 }
 const { lang, title, description, image = null, ld = [], prop = null, noindex = false, activo = '' } = Astro.props;
-// Modo pruebas (MODO_PRUEBAS=true en Netlify): la web nueva funciona en su dirección de prueba sin que Google la indexe,
+// Modo pruebas (MODO_PRUEBAS=true en Cloudflare Pages): la web nueva funciona en su dirección de prueba sin que Google la indexe,
 // mientras la web antigua sigue en el dominio real. El día del cambio se quita la variable y se vuelve a publicar.
 const pruebas = import.meta.env.MODO_PRUEBAS === 'true';
 const ocultar = noindex || pruebas;
@@ -74,7 +74,7 @@ const ldAll = [
 <Header lang={lang} ajustes={aj} activo={activo} />
 <slot />
 <Footer lang={lang} ajustes={aj} />
-<BottomBar lang={lang} ajustes={aj} prop={prop} seguros={activo === 'seguros'} />
+<BottomBar lang={lang} ajustes={aj} prop={prop} seguros={Astro.url.pathname.includes('/seguros/')} />
 <script src="../scripts/site.ts"></script>
 </body>
 </html>

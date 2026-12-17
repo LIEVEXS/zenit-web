@@ -2,7 +2,7 @@
 // Seguros · landing de Zenit Gestión dentro de la web de Inmobiliaria Zenit (17/12/2026).
 // Rafa: «el apartado seguros no podría estar peor explicado… sustituye la página entera por la landing de Zenit Gestión».
 // Se mantiene la cabecera normal de la web y, debajo, una barra fina para volver a la inmobiliaria.
-// Textos de la página: src/data/seguros-landing.json (5 idiomas). Categorías, nombre y WhatsApp de Rosa: del panel (getContenido).
+// Textos de la página: src/data/seguros-landing.json (5 idiomas). Categorías y WhatsApp de seguros: del panel (getContenido).
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import { LANGS, type Lang } from '../../lib/types';
@@ -14,22 +14,19 @@ const lang = Astro.params.lang as Lang;
 const c = await getContenido();
 const aj = c.ajustes;
 const L = (TXT as Record<Lang, typeof TXT.es>)[lang] ?? TXT.es;
-const n = aj.segurosNombre;
-const f = (s: string) => fmt(s, { n, t: aj.telefonos[0] });
+// 17/12/2026: sin el nombre de la persona de seguros en la web (orden de Rafa); su móvil solo va dentro de los botones de WhatsApp.
+const f = (s: string) => fmt(s, { t: aj.telefonos[0] });
 const wa = waUrl(aj.segurosWhatsapp, WA_MSG[lang].seg);
 const tel = 'tel:+34' + aj.telefonos[0].replace(/\s/g, '');
 const mail = mailUrl(aj.email, L.mail_subject, f(L.mail_body));
-// 34696994676 → 696 994 676
-const waNum = aj.segurosWhatsapp.replace(/^34/, '').replace(/(\d{3})(\d{3})(\d{3})/, '$1 $2 $3');
 const [mailUser, mailDom] = aj.email.split('@');
-const iniciales = n.split(/\s+/).filter(Boolean).slice(0, 2).map((x) => x[0].toUpperCase()).join('');
 const ICO: Record<number, string> = { 1: 'coche', 2: 'casa', 3: 'barco', 4: 'maletin', 5: 'corazon', 6: 'hucha' };
 const seguros = [...c.seguros].sort((a, b) => a.orden - b.orden);
 const PASOS = ['charla', 'documento', 'escudo'];
 const PORQUE = ['pin', 'persona', 'globo'];
 const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: t(lang, 'seg_h1'), itemListElement: c.seguros.map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: ml(s.titulo, lang), description: ml(s.descripcion, lang), provider: { '@type': 'Organization', name: aj.nombre } } })) }];
 ---
-<Base lang={lang} title={`${L.meta_title} · Inmobiliaria Zenit`} description={f(L.meta_desc)} ld={ld} activo="seguros">
+<Base lang={lang} title={`${L.meta_title} · Inmobiliaria Zenit`} description={f(L.meta_desc)} ld={ld} activo="servicios">
   <!-- Barra de Zenit Gestión: dónde estás y cómo volver a la inmobiliaria -->
   <div class="zg-bar"><div class="wrap">
     <span class="zg-brand"><span class="zg-bico"><Icon name="escudo" size={18} /></span><b>{L.bar_brand}</b><span class="zg-sep">·</span>{L.bar_sub}</span>
@@ -51,14 +48,14 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: t(lan
         <a class="btn ghost" href={mail}><Icon name="mail" size={20} />{L.btn_mail}</a>
       </div>
     </div>
-    <aside class="zg-card" aria-label={`${L.card_k} ${n}`}>
+    <aside class="zg-card" aria-label={L.card_k}>
       <div class="zg-who">
-        <span class="zg-av" aria-hidden="true">{iniciales}</span>
-        <div><span class="zg-k">{L.card_k}</span><b>{n}</b><span class="zg-role">{L.card_role}</span></div>
+        <span class="zg-av" aria-hidden="true"><Icon name="escudo" size={26} /></span>
+        <div><b>{L.card_k}</b><span class="zg-role">{L.card_role}</span></div>
       </div>
       <p class="zg-cardp">{L.card_p}</p>
       <ul class="zg-ways">
-        <li><a class="zg-w-wa" href={wa}><span class="zg-wic"><Icon name="wa" size={22} /></span><span><span class="zg-wl">{L.card_wa}</span><b>{waNum}</b></span></a></li>
+        <li><a class="zg-w-wa" href={wa}><span class="zg-wic"><Icon name="wa" size={22} /></span><span><b>{L.card_wa}</b><span class="zg-wl">{f(L.btn_wa)}</span></span></a></li>
         <li><a href={tel}><span class="zg-wic"><Icon name="tel" size={22} /></span><span><span class="zg-wl">{L.card_tel}</span><b>{aj.telefonos[0]}</b></span></a></li>
         <li><a href={mail}><span class="zg-wic"><Icon name="mail" size={22} /></span><span><span class="zg-wl">{L.card_mail}</span><b class="zg-mail">{mailUser}@<wbr />{mailDom}</b></span></a></li>
       </ul>
