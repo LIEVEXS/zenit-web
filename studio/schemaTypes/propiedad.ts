@@ -201,7 +201,7 @@ export const propiedad = defineType({
     defineField({name: 'urlAnterior', title: 'URL en la web antigua', type: 'string', group: 'basico', readOnly: true, hidden: ({value}) => !value, description: 'Solo para redirigir los enlaces antiguos. No tocar.'}),
 
     // --- Descripción ---
-    defineField({name: 'gancho', title: 'Titular comercial', type: 'textoML', group: 'textos', description: 'Es lo primero que se lee en el listado: "Primera línea de Silgar: la playa desde tu terraza". Si se deja vacío se usa el título.'}),
+    defineField({name: 'gancho', title: 'Titular comercial', type: 'textoML', group: 'textos', description: 'Es lo primero que se lee en el listado y en la ficha. Siempre así: TIPO + ZONA + ADJETIVO POSITIVO. Ejemplos: "Ático en Silgar, luminoso y con terraza al mar", "Chalet en Portonovo, exclusivo y con vistas al mar", "Terreno en Samieira, llano y soleado". Si se deja vacío se usa el título.'}),
     defineField({name: 'entradilla', title: 'Entradilla', type: 'textoLargoML', group: 'textos', description: 'Dos o tres frases que cuenten por qué merece la pena esta propiedad.'}),
     defineField({name: 'lomejor', title: 'Lo mejor (3 puntos)', type: 'listaML', group: 'textos', description: 'Tres ventajas concretas, una por línea: "Garaje y trastero en el edificio".'}),
     defineField({name: 'descripcion', title: 'Descripción completa', type: 'textoLargoML', group: 'textos', description: 'Los detalles: distribución, superficies, situación… Un párrafo por línea.', validation: (Rule) => Rule.required()}),
