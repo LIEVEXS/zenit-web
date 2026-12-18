@@ -124,7 +124,9 @@ document.querySelectorAll<HTMLFormElement>('form.pubform, form.bookf').forEach((
       if ((el.type === 'radio' || el.type === 'checkbox') && !(el as HTMLInputElement).checked) return;
       const v = (el.value || '').trim();
       if (!v) return;
-      const lab = el.closest('label')?.childNodes[0]?.textContent?.trim() || el.name;
+      // Nombre legible del campo: radios y campos ocultos no tienen una etiqueta propia que leer
+      const fijo: Record<string, string> = { referencia: CFG.ui.referencia, propiedad: CFG.ui.propiedad, operacion: CFG.msg.form_op };
+      const lab = fijo[el.name] || el.closest('label')?.childNodes[0]?.textContent?.trim() || el.name;
       lines.push(lab + ': ' + (el.type === 'date' ? v.split('-').reverse().join('/') : v));
     });
     const to = f.action.replace('mailto:', '').split('?')[0];
@@ -140,7 +142,10 @@ document.querySelectorAll<HTMLFormElement>('form.refsearch').forEach((rs) => {
   rs.addEventListener('submit', (e) => {
     e.preventDefault();
     const inp = rs.elements.namedItem('ref') as HTMLInputElement;
-    const v = (inp.value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    let v = (inp.value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    // «P337» o «p-337» → «P000337», el formato de las referencias
+    const m = v.match(/^([A-Z])0*(\d{1,6})$/);
+    if (m) v = m[1] + m[2].padStart(6, '0');
     if (v) location.href = CFG.base + 'propiedad/' + v + '/';
   });
 });

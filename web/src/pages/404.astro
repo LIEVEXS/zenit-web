@@ -10,4 +10,13 @@ const lang = 'es';
     <p class="lead" style="margin:16px auto 28px">{t(lang, 'nf_p')}</p>
     <div class="ctas" style="justify-content:center"><a class="btn or" href={href(lang, 'comprar')}>{t(lang, 'ver_todas')}</a><a class="btn ghost" href={href(lang)}>{t(lang, 'gracias_back')}</a></div>
   </div></section>
+  <script is:inline>
+    // Referencias mal escritas en la dirección (/es/propiedad/p337/ → /es/propiedad/P000337/): se corrigen y se reintenta
+    (function () {
+      var m = location.pathname.match(/^\/(es|en|fr|de|nl)\/propiedad\/([a-z])-?0*(\d{1,6})\/?$/i);
+      if (!m) return;
+      var ok = '/' + m[1] + '/propiedad/' + m[2].toUpperCase() + ('000000' + m[3]).slice(-6) + '/';
+      if (ok !== location.pathname) location.replace(ok);
+    })();
+  </script>
 </Base>

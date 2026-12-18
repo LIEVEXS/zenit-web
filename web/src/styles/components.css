@@ -388,3 +388,6 @@ h2:after{content:"";display:block;width:56px;height:3px;border-radius:3px;backgr
 .art p{font-size:var(--fs-body);line-height:1.7}
 .art h2{font-size:clamp(24px,2.4vw,30px);font-weight:600;color:var(--ink);margin:30px 0 8px}
 .art h2:after{width:40px;margin-top:8px}
+
+/* Pruebas 18/12/2026: el titular de los artículos del blog usaba el ancho de los titulares de portada (13ch) y quedaba en una columna estrecha */
+.art h1{max-width:24ch}
