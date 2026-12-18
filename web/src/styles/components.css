@@ -393,3 +393,6 @@ h2:after{content:"";display:block;width:56px;height:3px;border-radius:3px;backgr
 
 /* Pruebas 18/12/2026: el titular de los artículos del blog usaba el ancho de los titulares de portada (13ch) y quedaba en una columna estrecha */
 .art h1{max-width:24ch}
+/* Portales donde estamos (idealista) dentro de «Quiénes somos» [18/12/2026] */
+.qs-portales{margin-top:22px}
+.pz-portales{margin-top:24px}

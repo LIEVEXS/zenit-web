@@ -3,6 +3,7 @@
 // Sin año de fundación, sin nombres de personas, sin dirección: no hay oficina abierta al público.
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
+import Portales from '../../components/Portales.astro';
 import TXT from '../../data/paginas.json';
 import { LANGS, type Lang } from '../../lib/types';
 import { getContenido, enVenta, municipios } from '../../lib/cms';
@@ -33,6 +34,7 @@ const ld = [{
     <h1>{L.h1}</h1>
     <p class="lead">{L.lead}</p>
     <dl class="stats">{cifras.map((x) => <div><dt>{t(lang, x.k)}</dt><dd><span data-count={x.n}>{x.n}</span>{x.suf && <i>{x.suf}</i>}</dd></div>)}</dl>
+    <Portales lang={lang} clase="pz-portales" />
   </div></section>
 
   <section class="alt"><div class="wrap">

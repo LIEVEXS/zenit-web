@@ -284,7 +284,8 @@
    "f_propiedad": "Propiedad",
    "legal_desc": "Aviso legal y política de privacidad de Inmobiliaria Zenit, inmobiliaria en Sanxenxo (Pontevedra).",
    "zona_portonovo": "Casas en Portonovo",
-   "conocenos": "Conócenos"
+   "conocenos": "Conócenos",
+   "portales_h": "También nos encontrarás en"
   },
   "en": {
    "title": "Zenit Real Estate · Sanxenxo · Website proposal",
@@ -563,7 +564,8 @@
    "f_propiedad": "Property",
    "legal_desc": "Legal notice and privacy policy of Inmobiliaria Zenit, estate agency in Sanxenxo (Pontevedra).",
    "zona_portonovo": "Homes in Portonovo",
-   "conocenos": "Get to know us"
+   "conocenos": "Get to know us",
+   "portales_h": "You can also find us on"
   },
   "fr": {
    "title": "Zenit Immobilier · Sanxenxo · Proposition de site web",
@@ -842,7 +844,8 @@
    "f_propiedad": "Bien",
    "legal_desc": "Mentions légales et politique de confidentialité d’Inmobiliaria Zenit, agence immobilière à Sanxenxo (Pontevedra).",
    "zona_portonovo": "Maisons à Portonovo",
-   "conocenos": "Qui sommes-nous"
+   "conocenos": "Qui sommes-nous",
+   "portales_h": "Retrouvez-nous aussi sur"
   },
   "de": {
    "title": "Zenit Immobilien · Sanxenxo · Website-Vorschlag",
@@ -1121,7 +1124,8 @@
    "f_propiedad": "Immobilie",
    "legal_desc": "Impressum und Datenschutzerklärung von Inmobiliaria Zenit, Immobilienagentur in Sanxenxo (Pontevedra).",
    "zona_portonovo": "Häuser in Portonovo",
-   "conocenos": "Mehr über uns"
+   "conocenos": "Mehr über uns",
+   "portales_h": "Sie finden uns auch auf"
   },
   "nl": {
    "title": "Zenit Makelaardij · Sanxenxo · Websitevoorstel",
@@ -1400,7 +1404,8 @@
    "f_propiedad": "Woning",
    "legal_desc": "Juridische kennisgeving en privacybeleid van Inmobiliaria Zenit, makelaar in Sanxenxo (Pontevedra).",
    "zona_portonovo": "Huizen in Portonovo",
-   "conocenos": "Leer ons kennen"
+   "conocenos": "Leer ons kennen",
+   "portales_h": "U vindt ons ook op"
   }
  },
  "car": {
