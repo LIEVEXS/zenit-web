@@ -43,12 +43,13 @@ const nav = [
   <nav class="dnav">
     <a href={href(lang)}>{t(lang, 'inicio')}</a>
     <a href={href(lang, 'comprar')}>{t(lang, 'comprar')}</a>
-    <div class="sub">{TIPOS.map((x) => <a href={hrefTipo(lang, x)}>{t(lang, TIPO_SLUG[x])} <i>{counts[x]}</i></a>)}</div>
+    <div class="sub">{TIPOS.map((x) => <a href={hrefTipo(lang, x)}>{t(lang, TIPO_SLUG[x])} <i>{counts[x]}</i></a>)}<a href={href(lang, 'zonas', 'portonovo')}>{t(lang, 'zona_portonovo')}</a></div>
     <a href={href(lang, 'destacados')}>{t(lang, 'destacados')}</a>
     <a href={href(lang, 'mapa')}>{t(lang, 'mapa')}</a>
     {hayAlq && <a href={href(lang, 'alquiler')}>{t(lang, 'alquilar')}</a>}
     <a href={href(lang, 'vender')} set:html={t(lang, 'publica_b')}></a>
     <a href={href(lang, 'servicios')}>{t(lang, 'servicios')}</a>
+    <a href={href(lang, 'quienes-somos')}>{t(lang, 'quienes_h')}</a>
     <a href={href(lang, 'contacto')}>{t(lang, 'contacto')}</a>
     <a href={href(lang, 'blog')}>{t(lang, 'blog')}</a>
   </nav>

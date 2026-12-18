@@ -80,6 +80,7 @@ const ld = [
       <div class="eyebrow">{t(lang, 'quienes_h')}</div>
       <h2>{aj.nombre}</h2>
       <p class="lead">{ml(aj.sobre, lang)}</p>
+      <div class="ctas"><a class="btn ghost" href={href(lang, 'quienes-somos')}>{t(lang, 'conocenos')}</a><a class="btn ghost" href={href(lang, 'zonas', 'portonovo')}>{t(lang, 'zona_portonovo')}</a></div>
     </div>
     <dl class="stats">{cifras.map((x) => <div><dt>{t(lang, x.k)}</dt><dd><span data-count={x.n}>{x.n}</span>{x.suf && <i>{x.suf}</i>}</dd></div>)}</dl>
   </div></section>

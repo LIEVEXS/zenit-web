@@ -1,0 +1,94 @@
+---
+// Página de zona: Portonovo [18/12/2026] (pasos 6 del plan GEO; OSINT: no salíamos en «inmobiliaria Portonovo»).
+// Propiedades: las de Portonovo y las que están a menos de 3 km (punto aproximado del mapa) o en lugares pegados
+// (Adina, Montalvo). Datos del lugar solo comprobables: villa marinera de Sanxenxo, puerto y lonja, playas.
+import Base from '../../../layouts/Base.astro';
+import PropRow from '../../../components/PropRow.astro';
+import Mapa from '../../../components/Mapa.astro';
+import Icon from '../../../components/Icon.astro';
+import TXT from '../../../data/paginas.json';
+import { LANGS, type Lang, type Propiedad } from '../../../lib/types';
+import { getContenido, enVenta } from '../../../lib/cms';
+import { WA_MSG, href, hrefProp, ml, t, waUrl } from '../../../lib/i18n';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const c = await getContenido();
+const aj = c.ajustes;
+const L = (TXT.portonovo as Record<string, typeof TXT.portonovo.es>)[lang] ?? TXT.portonovo.es;
+
+const CENTRO: [number, number] = [42.3937, -8.8255];
+const PEGADOS = ['portonovo', 'adina', 'montalvo'];
+const km = (p: Propiedad) => {
+  if (!p.coords) return 99;
+  const dy = (p.coords[0] - CENTRO[0]) * 111.3, dx = (p.coords[1] - CENTRO[1]) * 111.3 * Math.cos((CENTRO[0] * Math.PI) / 180);
+  return Math.hypot(dx, dy);
+};
+const enPorto = (p: Propiedad) => (p.lugar || '').toLowerCase().includes('portonovo');
+const lista = enVenta(c)
+  .filter((p) => PEGADOS.includes((p.lugar || '').trim().toLowerCase()) || km(p) <= 3)
+  .sort((a, b) => Number(enPorto(b)) - Number(enPorto(a)) || km(a) - km(b));
+
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'CollectionPage', name: L.meta_title, description: L.meta_desc, url: site + href(lang, 'zonas', 'portonovo'), inLanguage: lang,
+    about: { '@type': 'Place', name: 'Portonovo', geo: { '@type': 'GeoCoordinates', latitude: CENTRO[0], longitude: CENTRO[1] }, containedInPlace: { '@type': 'City', name: 'Sanxenxo' } } },
+  { '@context': 'https://schema.org', '@type': 'ItemList', name: L.props_h, numberOfItems: lista.length,
+    itemListElement: lista.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: site + hrefProp(lang, p), name: ml(p.gancho, lang) || ml(p.titulo, lang) })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: L.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
+];
+---
+<Base lang={lang} title={L.meta_title} description={L.meta_desc} ld={ld} activo="zonas">
+  <section class="pz-hero"><div class="wrap">
+    <div class="eyebrow">{L.eyebrow}</div>
+    <h1>{L.h1}</h1>
+    <p class="lead">{L.lead}</p>
+    <div class="ctas">
+      <a class="btn or" href="#propiedades">{L.props_h} ({lista.length})</a>
+      <a class="btn wa" href={waUrl(aj.whatsapp, L.wa_msg)}><Icon name="wa" size={19} /> WhatsApp</a>
+    </div>
+  </div></section>
+
+  <section class="alt"><div class="wrap">
+    <h2>{L.como_h}</h2>
+    <div class="sell">{L.como.map(([b, p]) => <div><b>{b}</b><p>{p}</p></div>)}</div>
+  </div></section>
+
+  <section id="propiedades"><div class="wrap">
+    <h2>{L.props_h}</h2>
+    <p class="lead">{L.props_p}</p>
+    {lista.length > 0 ? (
+      <>
+        <Mapa lang={lang} props={lista} alto="min(56vh, 460px)" clase="pz-mapa" />
+        <div class="rows">{lista.map((p) => <PropRow lang={lang} p={p} />)}</div>
+      </>
+    ) : <p class="empty">{L.vacio}</p>}
+  </div></section>
+
+  <section class="alt"><div class="wrap">
+    <h2>{L.aviso_h}</h2>
+    <p class="lead">{L.aviso_p}</p>
+    <div class="ctas">
+      <a class="btn wa" href={waUrl(aj.whatsapp, L.wa_msg)}><Icon name="wa" size={20} /> {L.aviso_btn}</a>
+      <a class="btn ghost" href={href(lang, 'vender')}>{L.vender_btn}</a>
+    </div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>{L.por_h}</h2>
+    <div class="sell">{L.por.map(([b, p]) => <div><b>{b}</b><p>{p}</p></div>)}</div>
+    <div class="ctas"><a class="btn ghost" href={href(lang, 'quienes-somos')}>{L.quienes_btn} <Icon name="next" size={18} /></a></div>
+  </div></section>
+
+  <section class="alt" id="faq"><div class="wrap">
+    <h2>{L.faq_h}</h2>
+    <div class="faq">{L.faq.map(([q, a]) => <details><summary>{q}</summary><div class="a">{a}</div></details>)}</div>
+  </div></section>
+</Base>
+
+<style>
+  .pz-hero{padding:40px 0 34px}
+  .pz-hero h1{font-size:clamp(36px,4.6vw,60px);line-height:1.05;max-width:18ch;margin-bottom:12px}
+  #propiedades :global(.pz-mapa){margin:18px 0 22px}
+  #propiedades :global(.mapa){border-radius:var(--r-2)}
+  @media (min-width:900px){.pz-hero{padding:56px 0 40px}}
+</style>

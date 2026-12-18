@@ -1,0 +1,302 @@
+{
+  "_nota": "Textos de «Quiénes somos» y de la página de Portonovo [18/12/2026]. Solo hechos comprobados: más de 30 años, Sanxenxo y O Salnés, sin oficina abierta al público (visitas con cita), servicios que ya salen en la web. Sin año de fundación, sin nombres de personas, sin cifras de mercado ni precios.",
+  "quienes": {
+    "es": {
+      "meta_title": "Quiénes somos · Inmobiliaria Zenit Sanxenxo",
+      "meta_desc": "Inmobiliaria Zenit: empresa familiar de Sanxenxo con más de treinta años vendiendo casas, pisos, locales y solares en Sanxenxo, Portonovo y O Salnés.",
+      "eyebrow": "Quiénes somos",
+      "h1": "Más de treinta años vendiendo casas en Sanxenxo",
+      "lead": "Inmobiliaria Zenit es una empresa familiar de Sanxenxo. Llevamos más de treinta años ayudando a vecinos y a gente de fuera a comprar y vender pisos, casas, locales, negocios y solares en Sanxenxo, Portonovo y el resto de O Salnés.",
+      "como_h": "Cómo trabajamos",
+      "como": [
+        ["Trato directo", "Hablas siempre con nosotros, por teléfono, WhatsApp o email. Sin centralitas ni intermediarios."],
+        ["Visitas con cita previa", "No tenemos oficina abierta al público: quedamos contigo en la propiedad el día y la hora que te vengan bien."],
+        ["Conocemos cada zona", "Sabemos cómo es cada calle y cada parroquia, qué se vende y a qué precio. Te lo contamos sin rodeos."],
+        ["Hasta la notaría", "Fotos, publicación, visitas, negociación y papeleo. Te acompañamos hasta el día de la firma."]
+      ],
+      "zonas_h": "Dónde trabajamos",
+      "zonas_p": "Sobre todo en Sanxenxo y Portonovo, y en el resto de O Salnés y las Rías Baixas.",
+      "ver_portonovo": "Casas y pisos en Portonovo",
+      "ver_todas": "Ver todas las propiedades",
+      "mas_h": "Además de comprar y vender",
+      "mas_p": "Seguros para tu casa, tu coche y tu negocio con Zenit Gestión, valoración online de tu casa y otros servicios de confianza alrededor de la compraventa.",
+      "mas_btn": "Ver más servicios",
+      "end_h": "¿Hablamos?",
+      "end_p": "Cuéntanos qué buscas o qué quieres vender. Te contestamos enseguida.",
+      "end_wa": "Escríbenos por WhatsApp"
+    },
+    "en": {
+      "meta_title": "About us · Inmobiliaria Zenit Sanxenxo",
+      "meta_desc": "Inmobiliaria Zenit: a family business from Sanxenxo with more than thirty years selling houses, apartments, premises and plots in Sanxenxo, Portonovo and O Salnés.",
+      "eyebrow": "About us",
+      "h1": "More than thirty years selling homes in Sanxenxo",
+      "lead": "Inmobiliaria Zenit is a family business from Sanxenxo. For more than thirty years we have been helping locals and people from elsewhere buy and sell apartments, houses, premises, businesses and plots in Sanxenxo, Portonovo and the rest of O Salnés.",
+      "como_h": "How we work",
+      "como": [
+        ["Direct contact", "You always talk to us, by phone, WhatsApp or email. No call centres, no middlemen."],
+        ["Viewings by appointment", "We have no office open to the public: we meet you at the property on the day and time that suit you."],
+        ["We know every area", "We know every street and every parish, what sells and at what price. We tell you straight."],
+        ["All the way to the notary", "Photos, listing, viewings, negotiation and paperwork. We stay with you until signing day."]
+      ],
+      "zonas_h": "Where we work",
+      "zonas_p": "Mainly in Sanxenxo and Portonovo, and across the rest of O Salnés and the Rías Baixas.",
+      "ver_portonovo": "Houses and apartments in Portonovo",
+      "ver_todas": "See all properties",
+      "mas_h": "Beyond buying and selling",
+      "mas_p": "Insurance for your home, car and business with Zenit Gestión, an online valuation of your home and other trusted services around buying and selling.",
+      "mas_btn": "See more services",
+      "end_h": "Shall we talk?",
+      "end_p": "Tell us what you are looking for or what you want to sell. We will reply quickly.",
+      "end_wa": "Message us on WhatsApp"
+    },
+    "fr": {
+      "meta_title": "Qui sommes-nous · Inmobiliaria Zenit Sanxenxo",
+      "meta_desc": "Inmobiliaria Zenit : entreprise familiale de Sanxenxo avec plus de trente ans d'expérience dans la vente de maisons, appartements, locaux et terrains à Sanxenxo, Portonovo et O Salnés.",
+      "eyebrow": "Qui sommes-nous",
+      "h1": "Plus de trente ans à vendre des maisons à Sanxenxo",
+      "lead": "Inmobiliaria Zenit est une entreprise familiale de Sanxenxo. Depuis plus de trente ans, nous aidons les habitants et les gens venus d'ailleurs à acheter et vendre appartements, maisons, locaux, commerces et terrains à Sanxenxo, Portonovo et dans le reste d'O Salnés.",
+      "como_h": "Notre façon de travailler",
+      "como": [
+        ["Contact direct", "Vous parlez toujours avec nous, par téléphone, WhatsApp ou e-mail. Sans standard ni intermédiaire."],
+        ["Visites sur rendez-vous", "Nous n'avons pas de bureau ouvert au public : nous vous retrouvons sur place, le jour et à l'heure qui vous conviennent."],
+        ["Nous connaissons chaque quartier", "Nous savons comment est chaque rue et chaque paroisse, ce qui se vend et à quel prix. Nous vous le disons franchement."],
+        ["Jusqu'au notaire", "Photos, annonces, visites, négociation et démarches. Nous vous accompagnons jusqu'au jour de la signature."]
+      ],
+      "zonas_h": "Où nous travaillons",
+      "zonas_p": "Surtout à Sanxenxo et Portonovo, et dans le reste d'O Salnés et des Rías Baixas.",
+      "ver_portonovo": "Maisons et appartements à Portonovo",
+      "ver_todas": "Voir tous les biens",
+      "mas_h": "Au-delà de l'achat et de la vente",
+      "mas_p": "Assurances pour votre maison, votre voiture et votre entreprise avec Zenit Gestión, estimation en ligne de votre maison et d'autres services de confiance autour de la vente.",
+      "mas_btn": "Voir plus de services",
+      "end_h": "On en parle ?",
+      "end_p": "Dites-nous ce que vous cherchez ou ce que vous voulez vendre. Nous vous répondons rapidement.",
+      "end_wa": "Écrivez-nous sur WhatsApp"
+    },
+    "de": {
+      "meta_title": "Über uns · Inmobiliaria Zenit Sanxenxo",
+      "meta_desc": "Inmobiliaria Zenit: Familienunternehmen aus Sanxenxo mit mehr als dreißig Jahren Erfahrung im Verkauf von Häusern, Wohnungen, Gewerbeflächen und Grundstücken in Sanxenxo, Portonovo und O Salnés.",
+      "eyebrow": "Über uns",
+      "h1": "Seit mehr als dreißig Jahren verkaufen wir Häuser in Sanxenxo",
+      "lead": "Inmobiliaria Zenit ist ein Familienunternehmen aus Sanxenxo. Seit mehr als dreißig Jahren helfen wir Einheimischen und Zugezogenen beim Kauf und Verkauf von Wohnungen, Häusern, Gewerbeflächen, Betrieben und Grundstücken in Sanxenxo, Portonovo und im übrigen O Salnés.",
+      "como_h": "So arbeiten wir",
+      "como": [
+        ["Direkter Kontakt", "Sie sprechen immer mit uns, per Telefon, WhatsApp oder E-Mail. Ohne Callcenter und ohne Zwischenhändler."],
+        ["Besichtigung nach Termin", "Wir haben kein Büro mit Publikumsverkehr: Wir treffen Sie direkt an der Immobilie, an dem Tag und zu der Uhrzeit, die Ihnen passen."],
+        ["Wir kennen jede Gegend", "Wir kennen jede Straße und jede Gemeinde, wissen, was sich verkauft und zu welchem Preis. Wir sagen es Ihnen offen."],
+        ["Bis zum Notar", "Fotos, Inserate, Besichtigungen, Verhandlung und Papierkram. Wir begleiten Sie bis zum Tag der Unterschrift."]
+      ],
+      "zonas_h": "Wo wir arbeiten",
+      "zonas_p": "Vor allem in Sanxenxo und Portonovo, aber auch im übrigen O Salnés und in den Rías Baixas.",
+      "ver_portonovo": "Häuser und Wohnungen in Portonovo",
+      "ver_todas": "Alle Immobilien ansehen",
+      "mas_h": "Mehr als Kaufen und Verkaufen",
+      "mas_p": "Versicherungen für Haus, Auto und Betrieb mit Zenit Gestión, eine Online-Bewertung Ihres Hauses und weitere vertrauenswürdige Dienste rund um den Immobilienkauf.",
+      "mas_btn": "Weitere Dienste ansehen",
+      "end_h": "Sollen wir sprechen?",
+      "end_p": "Sagen Sie uns, was Sie suchen oder verkaufen möchten. Wir antworten schnell.",
+      "end_wa": "Schreiben Sie uns per WhatsApp"
+    },
+    "nl": {
+      "meta_title": "Over ons · Inmobiliaria Zenit Sanxenxo",
+      "meta_desc": "Inmobiliaria Zenit: familiebedrijf uit Sanxenxo met meer dan dertig jaar ervaring in de verkoop van huizen, appartementen, bedrijfsruimtes en percelen in Sanxenxo, Portonovo en O Salnés.",
+      "eyebrow": "Over ons",
+      "h1": "Al meer dan dertig jaar verkopen we huizen in Sanxenxo",
+      "lead": "Inmobiliaria Zenit is een familiebedrijf uit Sanxenxo. Al meer dan dertig jaar helpen we inwoners en mensen van elders bij het kopen en verkopen van appartementen, huizen, bedrijfsruimtes, bedrijven en percelen in Sanxenxo, Portonovo en de rest van O Salnés.",
+      "como_h": "Zo werken we",
+      "como": [
+        ["Direct contact", "U praat altijd met ons, via telefoon, WhatsApp of e-mail. Geen callcenter, geen tussenpersonen."],
+        ["Bezichtiging op afspraak", "We hebben geen kantoor dat open is voor publiek: we spreken met u af bij de woning, op de dag en het tijdstip dat u uitkomt."],
+        ["We kennen elke buurt", "We weten hoe elke straat en elke parochie is, wat er verkoopt en voor welke prijs. Dat vertellen we u eerlijk."],
+        ["Tot bij de notaris", "Foto's, advertenties, bezichtigingen, onderhandeling en papierwerk. We begeleiden u tot de dag van ondertekening."]
+      ],
+      "zonas_h": "Waar we werken",
+      "zonas_p": "Vooral in Sanxenxo en Portonovo, en in de rest van O Salnés en de Rías Baixas.",
+      "ver_portonovo": "Huizen en appartementen in Portonovo",
+      "ver_todas": "Alle woningen bekijken",
+      "mas_h": "Meer dan kopen en verkopen",
+      "mas_p": "Verzekeringen voor uw huis, auto en bedrijf met Zenit Gestión, een online waardebepaling van uw huis en andere betrouwbare diensten rond de koop en verkoop.",
+      "mas_btn": "Meer diensten bekijken",
+      "end_h": "Zullen we praten?",
+      "end_p": "Vertel ons wat u zoekt of wat u wilt verkopen. We antwoorden snel.",
+      "end_wa": "Stuur ons een WhatsApp"
+    }
+  },
+  "portonovo": {
+    "es": {
+      "meta_title": "Casas y pisos en venta en Portonovo (Sanxenxo) · Inmobiliaria Zenit",
+      "meta_desc": "Casas, pisos y solares en venta en Portonovo y alrededores, en Sanxenxo (Pontevedra). Inmobiliaria Zenit, más de treinta años en la zona. Visitas con cita previa.",
+      "eyebrow": "Zonas · Sanxenxo",
+      "h1": "Casas y pisos en venta en Portonovo",
+      "lead": "Portonovo es la villa marinera de Sanxenxo, a unos dos kilómetros de su centro. Aquí tienes lo que vendemos en Portonovo y alrededores, con la misma atención de siempre.",
+      "como_h": "Cómo es vivir en Portonovo",
+      "como": [
+        ["Villa marinera", "Un pueblo con puerto pesquero y lonja, que mantiene la vida del mar todo el año."],
+        ["Playas a un paseo", "Baltar, Canelas y Caneliñas están en el propio Portonovo, y A Lanzada queda muy cerca."],
+        ["Junto a Sanxenxo", "Pertenece al municipio de Sanxenxo: tienes a mano los servicios del centro sin estar en lo más concurrido."]
+      ],
+      "props_h": "Propiedades en Portonovo y alrededores",
+      "props_p": "En Portonovo y a menos de tres kilómetros. La ubicación del mapa es aproximada.",
+      "vacio": "Ahora mismo no tenemos nada publicado en Portonovo. Dinos qué buscas y te avisamos en cuanto entre.",
+      "aviso_h": "¿Buscas algo concreto en Portonovo?",
+      "aviso_p": "Muchas casas se venden antes de publicarse. Cuéntanos qué buscas y te avisamos.",
+      "aviso_btn": "Avísame por WhatsApp",
+      "wa_msg": "Hola, busco una propiedad en Portonovo. ",
+      "por_h": "Por qué con Inmobiliaria Zenit",
+      "por": [
+        ["Más de treinta años en la zona", "Vendemos y alquilamos en Sanxenxo y Portonovo desde hace más de tres décadas."],
+        ["Visitas con cita previa", "Quedamos contigo en la propiedad cuando te venga bien."],
+        ["Hasta la notaría", "Negociación y papeleo incluidos. Te acompañamos hasta la firma."]
+      ],
+      "faq_h": "Preguntas sobre Portonovo",
+      "faq": [
+        ["¿Portonovo es parte de Sanxenxo?", "Sí. Portonovo pertenece al municipio de Sanxenxo (Pontevedra) y está a unos dos kilómetros de su centro."],
+        ["¿Tenéis oficina en Portonovo?", "No tenemos oficina abierta al público. Te atendemos por teléfono, WhatsApp o email y quedamos contigo en la propiedad con cita previa."],
+        ["¿Puedo vender mi casa de Portonovo con vosotros?", "Sí. Rellena el formulario de «Publica tu inmueble» o llámanos: vemos la propiedad, te orientamos sobre el precio y nos encargamos de todo hasta la notaría."],
+        ["¿Qué pasa si no encuentro lo que busco?", "Escríbenos con lo que buscas (tipo, zona y presupuesto). Te avisamos en cuanto entre algo que encaje."]
+      ],
+      "vender_btn": "Vender mi casa en Portonovo",
+      "quienes_btn": "Quiénes somos"
+    },
+    "en": {
+      "meta_title": "Houses and apartments for sale in Portonovo (Sanxenxo) · Inmobiliaria Zenit",
+      "meta_desc": "Houses, apartments and plots for sale in and around Portonovo, Sanxenxo (Pontevedra). Inmobiliaria Zenit, more than thirty years in the area. Viewings by appointment.",
+      "eyebrow": "Areas · Sanxenxo",
+      "h1": "Houses and apartments for sale in Portonovo",
+      "lead": "Portonovo is the fishing village of Sanxenxo, about two kilometres from the town centre. Here is what we have for sale in and around Portonovo, with the same personal service as always.",
+      "como_h": "What living in Portonovo is like",
+      "como": [
+        ["A fishing village", "A town with a fishing port and fish market that keeps its seafaring life all year round."],
+        ["Beaches within a stroll", "Baltar, Canelas and Caneliñas are in Portonovo itself, and A Lanzada is very close."],
+        ["Next to Sanxenxo", "It belongs to the municipality of Sanxenxo: the services of the centre are close by, without the busiest streets."]
+      ],
+      "props_h": "Properties in and around Portonovo",
+      "props_p": "In Portonovo and within three kilometres. Map locations are approximate.",
+      "vacio": "We have nothing listed in Portonovo right now. Tell us what you are looking for and we will let you know as soon as something comes in.",
+      "aviso_h": "Looking for something specific in Portonovo?",
+      "aviso_p": "Many houses sell before they are listed. Tell us what you are looking for and we will let you know.",
+      "aviso_btn": "Notify me on WhatsApp",
+      "wa_msg": "Hello, I am looking for a property in Portonovo. ",
+      "por_h": "Why Inmobiliaria Zenit",
+      "por": [
+        ["More than thirty years in the area", "We have been selling and renting in Sanxenxo and Portonovo for more than three decades."],
+        ["Viewings by appointment", "We meet you at the property whenever suits you."],
+        ["All the way to the notary", "Negotiation and paperwork included. We stay with you until signing."]
+      ],
+      "faq_h": "Questions about Portonovo",
+      "faq": [
+        ["Is Portonovo part of Sanxenxo?", "Yes. Portonovo belongs to the municipality of Sanxenxo (Pontevedra) and is about two kilometres from the town centre."],
+        ["Do you have an office in Portonovo?", "We have no office open to the public. We help you by phone, WhatsApp or email and meet you at the property by appointment."],
+        ["Can I sell my house in Portonovo with you?", "Yes. Fill in the «List your property» form or call us: we visit the property, advise you on the price and take care of everything up to the notary."],
+        ["What if I cannot find what I am looking for?", "Write to us with what you are looking for (type, area and budget). We will let you know as soon as something suitable comes in."]
+      ],
+      "vender_btn": "Sell my house in Portonovo",
+      "quienes_btn": "About us"
+    },
+    "fr": {
+      "meta_title": "Maisons et appartements à vendre à Portonovo (Sanxenxo) · Inmobiliaria Zenit",
+      "meta_desc": "Maisons, appartements et terrains à vendre à Portonovo et alentours, à Sanxenxo (Pontevedra). Inmobiliaria Zenit, plus de trente ans dans la région. Visites sur rendez-vous.",
+      "eyebrow": "Quartiers · Sanxenxo",
+      "h1": "Maisons et appartements à vendre à Portonovo",
+      "lead": "Portonovo est le village de pêcheurs de Sanxenxo, à environ deux kilomètres du centre. Voici ce que nous vendons à Portonovo et aux alentours, avec le même accompagnement que toujours.",
+      "como_h": "Vivre à Portonovo",
+      "como": [
+        ["Village de pêcheurs", "Un bourg avec port de pêche et criée, qui garde la vie de la mer toute l'année."],
+        ["Plages à deux pas", "Baltar, Canelas et Caneliñas sont à Portonovo même, et A Lanzada est tout près."],
+        ["À côté de Sanxenxo", "Il fait partie de la commune de Sanxenxo : les services du centre sont à portée de main, sans l'agitation."]
+      ],
+      "props_h": "Biens à Portonovo et alentours",
+      "props_p": "À Portonovo et à moins de trois kilomètres. L'emplacement sur la carte est approximatif.",
+      "vacio": "Nous n'avons rien de publié à Portonovo pour le moment. Dites-nous ce que vous cherchez et nous vous préviendrons dès qu'un bien arrive.",
+      "aviso_h": "Vous cherchez quelque chose de précis à Portonovo ?",
+      "aviso_p": "Beaucoup de maisons se vendent avant d'être publiées. Dites-nous ce que vous cherchez et nous vous préviendrons.",
+      "aviso_btn": "Prévenez-moi sur WhatsApp",
+      "wa_msg": "Bonjour, je cherche un bien à Portonovo. ",
+      "por_h": "Pourquoi Inmobiliaria Zenit",
+      "por": [
+        ["Plus de trente ans dans la région", "Nous vendons et louons à Sanxenxo et Portonovo depuis plus de trois décennies."],
+        ["Visites sur rendez-vous", "Nous vous retrouvons sur place quand cela vous arrange."],
+        ["Jusqu'au notaire", "Négociation et démarches comprises. Nous vous accompagnons jusqu'à la signature."]
+      ],
+      "faq_h": "Questions sur Portonovo",
+      "faq": [
+        ["Portonovo fait-il partie de Sanxenxo ?", "Oui. Portonovo appartient à la commune de Sanxenxo (Pontevedra) et se trouve à environ deux kilomètres du centre."],
+        ["Avez-vous un bureau à Portonovo ?", "Nous n'avons pas de bureau ouvert au public. Nous vous répondons par téléphone, WhatsApp ou e-mail et vous retrouvons sur place sur rendez-vous."],
+        ["Puis-je vendre ma maison de Portonovo avec vous ?", "Oui. Remplissez le formulaire « Confiez-nous votre bien » ou appelez-nous : nous visitons le bien, vous conseillons sur le prix et nous occupons de tout jusqu'au notaire."],
+        ["Et si je ne trouve pas ce que je cherche ?", "Écrivez-nous avec ce que vous cherchez (type, quartier et budget). Nous vous préviendrons dès qu'un bien correspond."]
+      ],
+      "vender_btn": "Vendre ma maison à Portonovo",
+      "quienes_btn": "Qui sommes-nous"
+    },
+    "de": {
+      "meta_title": "Häuser und Wohnungen zu verkaufen in Portonovo (Sanxenxo) · Inmobiliaria Zenit",
+      "meta_desc": "Häuser, Wohnungen und Grundstücke zu verkaufen in und um Portonovo, Sanxenxo (Pontevedra). Inmobiliaria Zenit, seit mehr als dreißig Jahren vor Ort. Besichtigung nach Termin.",
+      "eyebrow": "Gegenden · Sanxenxo",
+      "h1": "Häuser und Wohnungen zu verkaufen in Portonovo",
+      "lead": "Portonovo ist das Fischerdorf von Sanxenxo, etwa zwei Kilometer vom Zentrum entfernt. Hier finden Sie, was wir in und um Portonovo verkaufen, mit der gewohnten persönlichen Betreuung.",
+      "como_h": "So lebt es sich in Portonovo",
+      "como": [
+        ["Fischerdorf", "Ein Ort mit Fischereihafen und Fischmarkt, der das Leben am Meer das ganze Jahr bewahrt."],
+        ["Strände zu Fuß", "Baltar, Canelas und Caneliñas liegen direkt in Portonovo, und A Lanzada ist ganz nah."],
+        ["Neben Sanxenxo", "Es gehört zur Gemeinde Sanxenxo: Die Einrichtungen des Zentrums sind nah, ohne den größten Trubel."]
+      ],
+      "props_h": "Immobilien in und um Portonovo",
+      "props_p": "In Portonovo und im Umkreis von drei Kilometern. Die Lage auf der Karte ist ungefähr.",
+      "vacio": "Derzeit haben wir in Portonovo nichts inseriert. Sagen Sie uns, was Sie suchen, und wir melden uns, sobald etwas hereinkommt.",
+      "aviso_h": "Suchen Sie etwas Bestimmtes in Portonovo?",
+      "aviso_p": "Viele Häuser werden verkauft, bevor sie inseriert sind. Sagen Sie uns, was Sie suchen, und wir melden uns.",
+      "aviso_btn": "Per WhatsApp benachrichtigen",
+      "wa_msg": "Hallo, ich suche eine Immobilie in Portonovo. ",
+      "por_h": "Warum Inmobiliaria Zenit",
+      "por": [
+        ["Mehr als dreißig Jahre vor Ort", "Wir verkaufen und vermieten in Sanxenxo und Portonovo seit mehr als drei Jahrzehnten."],
+        ["Besichtigung nach Termin", "Wir treffen Sie an der Immobilie, wann es Ihnen passt."],
+        ["Bis zum Notar", "Verhandlung und Papierkram inklusive. Wir begleiten Sie bis zur Unterschrift."]
+      ],
+      "faq_h": "Fragen zu Portonovo",
+      "faq": [
+        ["Gehört Portonovo zu Sanxenxo?", "Ja. Portonovo gehört zur Gemeinde Sanxenxo (Pontevedra) und liegt etwa zwei Kilometer vom Zentrum entfernt."],
+        ["Haben Sie ein Büro in Portonovo?", "Wir haben kein Büro mit Publikumsverkehr. Wir helfen Ihnen per Telefon, WhatsApp oder E-Mail und treffen Sie nach Termin an der Immobilie."],
+        ["Kann ich mein Haus in Portonovo über Sie verkaufen?", "Ja. Füllen Sie das Formular „Immobilie anbieten“ aus oder rufen Sie uns an: Wir besichtigen die Immobilie, beraten Sie zum Preis und kümmern uns um alles bis zum Notar."],
+        ["Was, wenn ich nicht finde, was ich suche?", "Schreiben Sie uns, was Sie suchen (Art, Gegend und Budget). Wir melden uns, sobald etwas Passendes hereinkommt."]
+      ],
+      "vender_btn": "Mein Haus in Portonovo verkaufen",
+      "quienes_btn": "Über uns"
+    },
+    "nl": {
+      "meta_title": "Huizen en appartementen te koop in Portonovo (Sanxenxo) · Inmobiliaria Zenit",
+      "meta_desc": "Huizen, appartementen en percelen te koop in en rond Portonovo, Sanxenxo (Pontevedra). Inmobiliaria Zenit, al meer dan dertig jaar in de streek. Bezichtiging op afspraak.",
+      "eyebrow": "Gebieden · Sanxenxo",
+      "h1": "Huizen en appartementen te koop in Portonovo",
+      "lead": "Portonovo is het vissersdorp van Sanxenxo, op zo'n twee kilometer van het centrum. Hier ziet u wat we verkopen in en rond Portonovo, met dezelfde persoonlijke aandacht als altijd.",
+      "como_h": "Zo woont u in Portonovo",
+      "como": [
+        ["Vissersdorp", "Een dorp met vissershaven en visafslag, dat het hele jaar het leven van de zee bewaart."],
+        ["Stranden op loopafstand", "Baltar, Canelas en Caneliñas liggen in Portonovo zelf, en A Lanzada is heel dichtbij."],
+        ["Naast Sanxenxo", "Het hoort bij de gemeente Sanxenxo: de voorzieningen van het centrum zijn dichtbij, zonder de grootste drukte."]
+      ],
+      "props_h": "Woningen in en rond Portonovo",
+      "props_p": "In Portonovo en binnen drie kilometer. De locatie op de kaart is bij benadering.",
+      "vacio": "Op dit moment hebben we niets in Portonovo aangeboden. Vertel ons wat u zoekt en we laten het u weten zodra er iets binnenkomt.",
+      "aviso_h": "Zoekt u iets specifieks in Portonovo?",
+      "aviso_p": "Veel huizen worden verkocht voordat ze online staan. Vertel ons wat u zoekt en we laten het u weten.",
+      "aviso_btn": "Laat het me weten via WhatsApp",
+      "wa_msg": "Hallo, ik zoek een woning in Portonovo. ",
+      "por_h": "Waarom Inmobiliaria Zenit",
+      "por": [
+        ["Meer dan dertig jaar in de streek", "We verkopen en verhuren in Sanxenxo en Portonovo al meer dan drie decennia."],
+        ["Bezichtiging op afspraak", "We spreken met u af bij de woning wanneer het u uitkomt."],
+        ["Tot bij de notaris", "Onderhandeling en papierwerk inbegrepen. We begeleiden u tot de ondertekening."]
+      ],
+      "faq_h": "Vragen over Portonovo",
+      "faq": [
+        ["Hoort Portonovo bij Sanxenxo?", "Ja. Portonovo hoort bij de gemeente Sanxenxo (Pontevedra) en ligt op zo'n twee kilometer van het centrum."],
+        ["Hebben jullie een kantoor in Portonovo?", "We hebben geen kantoor dat open is voor publiek. We helpen u via telefoon, WhatsApp of e-mail en spreken op afspraak met u af bij de woning."],
+        ["Kan ik mijn huis in Portonovo via jullie verkopen?", "Ja. Vul het formulier „Uw woning aanbieden” in of bel ons: we bekijken de woning, adviseren u over de prijs en regelen alles tot bij de notaris."],
+        ["Wat als ik niet vind wat ik zoek?", "Schrijf ons wat u zoekt (type, gebied en budget). We laten het u weten zodra er iets passends binnenkomt."]
+      ],
+      "vender_btn": "Mijn huis in Portonovo verkopen",
+      "quienes_btn": "Over ons"
+    }
+  }
+}

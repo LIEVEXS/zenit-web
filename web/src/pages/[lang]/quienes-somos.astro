@@ -1,0 +1,82 @@
+---
+// Quiénes somos [18/12/2026] (paso 5 del plan GEO): hechos comprobables para Google y las IA.
+// Sin año de fundación, sin nombres de personas, sin dirección: no hay oficina abierta al público.
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import TXT from '../../data/paginas.json';
+import { LANGS, type Lang } from '../../lib/types';
+import { getContenido, enVenta, municipios } from '../../lib/cms';
+import { WA_MSG, href, mailUrl, t, waUrl } from '../../lib/i18n';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const c = await getContenido();
+const aj = c.ajustes;
+const L = (TXT.quienes as Record<string, typeof TXT.quienes.es>)[lang] ?? TXT.quienes.es;
+const venta = enVenta(c);
+const munis = municipios(venta);
+const cifras = [
+  { n: 30, suf: '+', k: 'st_anos' },
+  { n: venta.length, suf: '', k: 'st_venta' },
+  { n: munis.length, suf: '', k: 'st_munis' },
+  { n: LANGS.length, suf: '', k: 'st_idiomas' },
+];
+const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const ld = [{
+  '@context': 'https://schema.org', '@type': 'AboutPage', name: L.meta_title, description: L.meta_desc, url: site + href(lang, 'quienes-somos'), inLanguage: lang,
+  about: { '@type': 'RealEstateAgent', name: aj.nombre, url: site + '/', areaServed: ['Sanxenxo', 'Portonovo', 'O Salnés', 'Rías Baixas'].map((name) => ({ '@type': 'Place', name })) },
+}];
+---
+<Base lang={lang} title={L.meta_title} description={L.meta_desc} ld={ld} activo="quienes">
+  <section class="pz-hero"><div class="wrap">
+    <div class="eyebrow">{L.eyebrow}</div>
+    <h1>{L.h1}</h1>
+    <p class="lead">{L.lead}</p>
+    <dl class="stats">{cifras.map((x) => <div><dt>{t(lang, x.k)}</dt><dd><span data-count={x.n}>{x.n}</span>{x.suf && <i>{x.suf}</i>}</dd></div>)}</dl>
+  </div></section>
+
+  <section class="alt"><div class="wrap">
+    <h2>{L.como_h}</h2>
+    <div class="sell pz-4">{L.como.map(([b, p]) => <div><b>{b}</b><p>{p}</p></div>)}</div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>{L.zonas_h}</h2>
+    <p class="lead">{L.zonas_p}</p>
+    <ul class="pz-zonas">{munis.map((m) => <li>{m.nombre} <i>{m.n}</i></li>)}</ul>
+    <div class="ctas">
+      <a class="btn or" href={href(lang, 'zonas', 'portonovo')}>{L.ver_portonovo} <Icon name="next" size={18} /></a>
+      <a class="btn ghost" href={href(lang, 'comprar')}>{L.ver_todas}</a>
+    </div>
+  </div></section>
+
+  <section class="alt"><div class="wrap">
+    <h2>{L.mas_h}</h2>
+    <p class="lead">{L.mas_p}</p>
+    <div class="ctas"><a class="btn ghost" href={href(lang, 'servicios')}>{L.mas_btn} <Icon name="next" size={18} /></a></div>
+  </div></section>
+
+  <section><div class="wrap">
+    <h2>{L.end_h}</h2>
+    <p class="lead">{L.end_p}</p>
+    <div class="ctas">
+      <a class="btn wa" href={waUrl(aj.whatsapp, WA_MSG[lang].generic)}><Icon name="wa" size={20} /> {L.end_wa}</a>
+      {aj.telefonos.map((x) => <a class="btn ghost" href={tel(x)}><Icon name="tel" size={18} /> {x}</a>)}
+      <a class="btn ghost" href={mailUrl(aj.email, t(lang, 'email_subject_gen'), t(lang, 'email_body_gen'))}><Icon name="mail" size={18} /> {aj.email}</a>
+    </div>
+  </div></section>
+</Base>
+
+<style>
+  .pz-hero{padding:40px 0 34px}
+  .pz-hero h1{font-size:clamp(36px,4.6vw,60px);line-height:1.05;max-width:18ch;margin-bottom:12px}
+  .pz-hero .stats{margin-top:26px}
+  .pz-zonas{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+  .pz-zonas li{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:16px;font-weight:500;color:var(--ink)}
+  .pz-zonas i{font-style:normal;color:var(--or-d);margin-left:4px}
+  .sell.pz-4{display:grid;gap:22px;margin-top:18px}
+  @media (min-width:900px){
+    .pz-hero{padding:56px 0 40px}
+    .sell.pz-4{grid-template-columns:repeat(4,1fr)}
+  }
+</style>

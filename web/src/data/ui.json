@@ -282,7 +282,9 @@
    "acc_servicios": "Valoración, seguros, fotos, vaciados y cuidado de casas",
    "mas_servicios": "Más servicios",
    "f_propiedad": "Propiedad",
-   "legal_desc": "Aviso legal y política de privacidad de Inmobiliaria Zenit, inmobiliaria en Sanxenxo (Pontevedra)."
+   "legal_desc": "Aviso legal y política de privacidad de Inmobiliaria Zenit, inmobiliaria en Sanxenxo (Pontevedra).",
+   "zona_portonovo": "Casas en Portonovo",
+   "conocenos": "Conócenos"
   },
   "en": {
    "title": "Zenit Real Estate · Sanxenxo · Website proposal",
@@ -559,7 +561,9 @@
    "acc_servicios": "Valuation, insurance, photos, clearances and home watching",
    "mas_servicios": "More services",
    "f_propiedad": "Property",
-   "legal_desc": "Legal notice and privacy policy of Inmobiliaria Zenit, estate agency in Sanxenxo (Pontevedra)."
+   "legal_desc": "Legal notice and privacy policy of Inmobiliaria Zenit, estate agency in Sanxenxo (Pontevedra).",
+   "zona_portonovo": "Homes in Portonovo",
+   "conocenos": "Get to know us"
   },
   "fr": {
    "title": "Zenit Immobilier · Sanxenxo · Proposition de site web",
@@ -836,7 +840,9 @@
    "acc_servicios": "Estimation, assurances, photos, débarras et gardiennage",
    "mas_servicios": "Plus de services",
    "f_propiedad": "Bien",
-   "legal_desc": "Mentions légales et politique de confidentialité d’Inmobiliaria Zenit, agence immobilière à Sanxenxo (Pontevedra)."
+   "legal_desc": "Mentions légales et politique de confidentialité d’Inmobiliaria Zenit, agence immobilière à Sanxenxo (Pontevedra).",
+   "zona_portonovo": "Maisons à Portonovo",
+   "conocenos": "Qui sommes-nous"
   },
   "de": {
    "title": "Zenit Immobilien · Sanxenxo · Website-Vorschlag",
@@ -1113,7 +1119,9 @@
    "acc_servicios": "Bewertung, Versicherungen, Fotos, Entrümpelung und Hausbetreuung",
    "mas_servicios": "Weitere Services",
    "f_propiedad": "Immobilie",
-   "legal_desc": "Impressum und Datenschutzerklärung von Inmobiliaria Zenit, Immobilienagentur in Sanxenxo (Pontevedra)."
+   "legal_desc": "Impressum und Datenschutzerklärung von Inmobiliaria Zenit, Immobilienagentur in Sanxenxo (Pontevedra).",
+   "zona_portonovo": "Häuser in Portonovo",
+   "conocenos": "Mehr über uns"
   },
   "nl": {
    "title": "Zenit Makelaardij · Sanxenxo · Websitevoorstel",
@@ -1390,7 +1398,9 @@
    "acc_servicios": "Waardebepaling, verzekeringen, foto’s, ontruiming en huisbewaking",
    "mas_servicios": "Meer diensten",
    "f_propiedad": "Woning",
-   "legal_desc": "Juridische kennisgeving en privacybeleid van Inmobiliaria Zenit, makelaar in Sanxenxo (Pontevedra)."
+   "legal_desc": "Juridische kennisgeving en privacybeleid van Inmobiliaria Zenit, makelaar in Sanxenxo (Pontevedra).",
+   "zona_portonovo": "Huizen in Portonovo",
+   "conocenos": "Leer ons kennen"
   }
  },
  "car": {
