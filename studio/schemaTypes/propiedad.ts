@@ -1,5 +1,7 @@
-import {defineField, defineType} from 'sanity'
+import {defineArrayMember, defineField, defineType} from 'sanity'
 import {HomeIcon} from '@sanity/icons/Home'
+import {LinkIcon} from '@sanity/icons/Link'
+import {PlayIcon} from '@sanity/icons/Play'
 import {apiVersion} from '../env'
 
 export const TIPOS = [
@@ -53,7 +55,7 @@ export const propiedad = defineType({
   groups: [
     {name: 'basico', title: 'Información', default: true},
     {name: 'textos', title: 'Descripción'},
-    {name: 'fotos', title: 'Fotos'},
+    {name: 'fotos', title: 'Fotos y vídeos'},
   ],
   fieldsets: [
     {name: 'principal', title: 'Datos principales', options: {columns: 2}},
@@ -141,7 +143,8 @@ export const propiedad = defineType({
     }),
 
     // --- Vídeo y 360° (campos nuevos, opcionales) ---
-    defineField({name: 'video', title: 'URL del vídeo', type: 'url', group: 'basico', fieldset: 'multimedia', description: 'Enlace de YouTube o similar. La web lo mostrará más adelante.'}),
+    // Campo antiguo de un solo enlace: se oculta si está vacío (los vídeos nuevos van en la pestaña "Fotos y vídeos"). La web lo sigue leyendo.
+    defineField({name: 'video', title: 'URL del vídeo (antiguo)', type: 'url', group: 'basico', fieldset: 'multimedia', hidden: ({value}) => !value, description: 'Mejor añade los vídeos en la pestaña "Fotos y vídeos". Este enlace también se muestra en la web.'}),
     defineField({name: 'tour360', title: 'URL del tour 360°', type: 'url', group: 'basico', fieldset: 'multimedia', description: 'Enlace de la visita virtual. La web lo mostrará más adelante.'}),
 
     defineField({name: 'urlAnterior', title: 'URL en la web antigua', type: 'string', group: 'basico', readOnly: true, hidden: ({value}) => !value, description: 'Solo para redirigir los enlaces antiguos. No tocar.'}),
@@ -158,6 +161,33 @@ export const propiedad = defineType({
       description: 'Arrastra aquí todas las fotos de golpe (se pueden seleccionar varias). La primera es la portada; para cambiar el orden, arrastra.',
       of: [{type: 'image', options: {hotspot: true}}],
       validation: (Rule) => Rule.max(100),
+    }),
+
+    // --- Vídeos: enlace de YouTube/Vimeo o archivo subido ---
+    defineField({
+      name: 'videos', title: 'Vídeos', type: 'array', group: 'fotos',
+      description: 'Pulsa "Añadir" y elige: "Enlace de YouTube o Vimeo" (lo mejor para vídeos largos) o "Subir vídeo" (un archivo MP4 del móvil, mejor de menos de 1 minuto). Salen en la ficha debajo de las fotos, en este orden.',
+      of: [
+        defineArrayMember({
+          name: 'videoEnlace', title: 'Enlace de YouTube o Vimeo', type: 'object', icon: LinkIcon,
+          fields: [
+            defineField({
+              name: 'url', title: 'Enlace', type: 'url',
+              description: 'Copia el enlace del vídeo, por ejemplo https://youtu.be/… o https://www.youtube.com/watch?v=… (también sirven los Shorts y Vimeo).',
+              validation: (Rule) => Rule.required().custom((v?: string) => !v || /(youtube\.com|youtu\.be|vimeo\.com)\//i.test(v) || 'Tiene que ser un enlace de YouTube o Vimeo'),
+            }),
+            defineField({name: 'titulo', title: 'Título (opcional)', type: 'string', description: 'Por ejemplo "Recorrido por la vivienda".'}),
+          ],
+          preview: {select: {title: 'titulo', subtitle: 'url'}, prepare: ({title, subtitle}) => ({title: title || 'Vídeo enlazado', subtitle})},
+        }),
+        defineArrayMember({
+          name: 'videoArchivo', title: 'Subir vídeo', type: 'file', icon: PlayIcon,
+          options: {accept: 'video/mp4,video/webm,video/quicktime'},
+          fields: [defineField({name: 'titulo', title: 'Título (opcional)', type: 'string'})],
+          preview: {select: {title: 'titulo', subtitle: 'asset.originalFilename'}, prepare: ({title, subtitle}) => ({title: title || 'Vídeo subido', subtitle})},
+        }),
+      ],
+      validation: (Rule) => Rule.max(10),
     }),
   ],
   orderings: [

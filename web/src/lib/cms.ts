@@ -1,7 +1,7 @@
 // Capa de datos. Si hay un proyecto de Sanity configurado (SANITY_PROJECT_ID en .env), la web se construye con lo que
 // hay publicado en el panel. Si no, usa los datos semilla locales (la cartera de la web antigua, el blog y los seguros),
 // que son exactamente los documentos que el script de importación sube a Sanity la primera vez.
-import type { Ajustes, Articulo, Contenido, Foto, Propiedad, Seguro } from './types';
+import type { Ajustes, Articulo, Contenido, Foto, Propiedad, Seguro, Video } from './types';
 import semillaProps from '../data/seed/propiedades.json';
 import semillaArts from '../data/seed/articulos.json';
 import semillaSegs from '../data/seed/seguros.json';
@@ -27,6 +27,7 @@ function desdeSemilla(): Contenido {
   const propiedades: Propiedad[] = (semillaProps as any[]).map((p) => ({
     ...p,
     fotos: (p.fotos as { n: number; w: number; h: number }[]).map((f) => fotoLocal(p.ref, f.n, f.w, f.h)),
+    videos: p.videos ?? [],
     coords: coordsAprox(p),
   }));
   const byRef = Object.fromEntries(propiedades.map((p) => [p.ref, p]));
@@ -56,7 +57,8 @@ async function desdeSanity(): Promise<Contenido> {
     "propiedades": *[_type == "propiedad" && publicado != false && !(_id in path("drafts.**"))] | order(orden asc, fechaPublicacion desc) {
       ref, tipo, operacion, estado, destacado, orden, titulo, gancho, entradilla, lomejor, descripcion, lugar, municipio, provincia,
       precio, superficie, superficieParcela, dormitorios, banos, caracteristicas, tipoNegocio, energia, urlAnterior, fechaPublicacion, ubicacion,
-      "fotos": fotos[]{ ..., asset->{ _id, url, metadata { dimensions } } }
+      "fotos": fotos[]{ ..., asset->{ _id, url, metadata { dimensions } } },
+      video, "videos": videos[]{ _type, url, titulo, "archivo": asset->{ url, mimeType } }
     },
     "articulos": *[_type == "articulo" && !(_id in path("drafts.**"))] | order(fecha desc) {
       "slug": slug.current, categoria, fecha, lectura, titulo, extracto, cuerpo, "portada": portada{ ..., asset->{ _id, url, metadata { dimensions } } }
@@ -92,6 +94,7 @@ async function desdeSanity(): Promise<Contenido> {
     lomejor: splitText(p.lomejor),
     descripcion: splitText(p.descripcion),
     fotos: (p.fotos ?? []).map(foto).filter(Boolean),
+    videos: leerVideos(p),
     fechaPublicacion: p.fechaPublicacion ?? '',
     ubicacion: p.ubicacion ?? null,
     coords: coordsAprox({ ref: p.ref, lugar: p.lugar, municipio: p.municipio, ubicacion: p.ubicacion ?? null }),
@@ -110,6 +113,28 @@ async function desdeSanity(): Promise<Contenido> {
     hero: foto(aj.hero) ?? destacada?.fotos[0] ?? null,
   };
   return { propiedades: ordenar(propiedades), articulos: ordenarArts(articulos), seguros, ajustes, origen: 'sanity' };
+}
+
+/* ---------- Vídeos ---------- */
+/** Saca el id de un enlace de YouTube (watch, youtu.be, shorts, embed, live) o de Vimeo. */
+export function videoDeEnlace(url: string, titulo = ''): Video | null {
+  const u = (url || '').trim();
+  const yt = u.match(/(?:youtube(?:-nocookie)?\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/)|youtu\.be\/)([\w-]{11})/i);
+  if (yt) return { tipo: 'youtube', id: yt[1], titulo };
+  const vm = u.match(/vimeo\.com\/(?:video\/|channels\/[\w-]+\/)?(\d{6,})/i);
+  if (vm) return { tipo: 'vimeo', id: vm[1], titulo };
+  return null;
+}
+function leerVideos(p: any): Video[] {
+  const out: Video[] = [];
+  for (const v of p.videos ?? []) {
+    if (v?._type === 'videoEnlace') { const x = videoDeEnlace(v.url, v.titulo ?? ''); if (x) out.push(x); }
+    else if (v?._type === 'videoArchivo' && v.archivo?.url) out.push({ tipo: 'archivo', url: v.archivo.url, mime: v.archivo.mimeType || 'video/mp4', titulo: v.titulo ?? '' });
+  }
+  // El campo antiguo de un solo enlace, si existe y no está ya en la lista.
+  const viejo = p.video ? videoDeEnlace(p.video) : null;
+  if (viejo && !out.some((v) => 'id' in v && v.id === viejo.id)) out.unshift(viejo);
+  return out;
 }
 
 function ordenar(ps: Propiedad[]): Propiedad[] {

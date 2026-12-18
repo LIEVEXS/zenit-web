@@ -1,0 +1,62 @@
+---
+// Vídeos de la ficha. YouTube y Vimeo se muestran como una portada con botón de play y el reproductor solo se carga
+// al pulsar (más rápido y sin cookies de terceros hasta que el visitante decide verlo; YouTube va en modo sin cookies).
+// Los vídeos subidos al panel se ven con el reproductor del navegador.
+import type { Lang, Video } from '../lib/types';
+interface Props { lang: Lang; videos: Video[]; titulo: string }
+const { lang, videos, titulo } = Astro.props;
+const TX: Record<Lang, { uno: string; varios: string; ver: string; aviso: string }> = {
+  es: { uno: 'Vídeo', varios: 'Vídeos', ver: 'Ver el vídeo', aviso: 'Al pulsar se carga el reproductor de' },
+  en: { uno: 'Video', varios: 'Videos', ver: 'Play the video', aviso: 'Pressing play loads the player from' },
+  fr: { uno: 'Vidéo', varios: 'Vidéos', ver: 'Voir la vidéo', aviso: 'En appuyant, le lecteur se charge depuis' },
+  de: { uno: 'Video', varios: 'Videos', ver: 'Video ansehen', aviso: 'Beim Antippen wird der Player geladen von' },
+  nl: { uno: 'Video', varios: "Video's", ver: 'Bekijk de video', aviso: 'Bij het aantikken wordt de speler geladen van' },
+};
+const tx = TX[lang] ?? TX.es;
+const n = videos.length;
+---
+{n > 0 && (
+  <section class="vx" aria-label={n > 1 ? tx.varios : tx.uno}>
+    <h2 class="deth">{n > 1 ? tx.varios : tx.uno}</h2>
+    <div class="vx-list">
+      {videos.map((v, i) => {
+        const nombre = v.titulo || `${titulo} · ${tx.uno}${n > 1 ? ' ' + (i + 1) : ''}`;
+        if (v.tipo === 'archivo') return (
+          <figure class="vx-it">
+            <video controls playsinline preload="metadata" aria-label={nombre}><source src={v.url} type={v.mime === 'video/quicktime' ? 'video/mp4' : v.mime} /></video>
+            {v.titulo && <figcaption>{v.titulo}</figcaption>}
+          </figure>
+        );
+        const src = v.tipo === 'youtube'
+          ? `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1`
+          : `https://player.vimeo.com/video/${v.id}?autoplay=1&dnt=1`;
+        const servicio = v.tipo === 'youtube' ? 'YouTube' : 'Vimeo';
+        return (
+          <figure class="vx-it">
+            <button type="button" class="vx-play" data-src={src} data-title={nombre} aria-label={`${tx.ver}: ${nombre}`}>
+              {v.tipo === 'youtube' && <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />}
+              <span class="vx-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
+              <span class="vx-srv">{servicio}</span>
+            </button>
+            <figcaption>{v.titulo && <b>{v.titulo}</b>}<span>{tx.aviso} {servicio}.</span></figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  </section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.vx-play').forEach((b) =>
+    b.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = b.dataset.src!;
+      f.title = b.dataset.title || '';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.className = 'vx-frame';
+      b.replaceWith(f);
+      f.focus();
+    }),
+  );
+</script>

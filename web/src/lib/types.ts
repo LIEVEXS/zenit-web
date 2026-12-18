@@ -18,6 +18,12 @@ export interface Foto {
   h: number;
 }
 
+/** Vídeo de una ficha: enlace de YouTube/Vimeo (se incrusta al pulsar) o archivo subido al panel. */
+export type Video =
+  | { tipo: 'youtube'; id: string; titulo: string }
+  | { tipo: 'vimeo'; id: string; titulo: string }
+  | { tipo: 'archivo'; url: string; mime: string; titulo: string };
+
 export interface Propiedad {
   ref: string;
   tipo: Tipo;
@@ -42,6 +48,7 @@ export interface Propiedad {
   tipoNegocio: string | null;
   energia: { consumo: number | null; emisiones: number | null; letra?: string | null } | null;
   fotos: Foto[];
+  videos: Video[];
   urlAnterior?: string | null;
   fechaPublicacion: string;
   /** Ubicación exacta opcional que se pone en el panel; nunca se publica tal cual. */
