@@ -14,15 +14,16 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const url = site + Astro.url.pathname;
 const cuerpo = mlList(a.cuerpo, lang);
 const otros = c.articulos.filter((x) => x.slug !== a.slug).slice(0, 3);
-// Bloques del texto (18/12/2026): «# » subtítulo, «## » pregunta o subapartado, «- » lista, **negrita** dentro de la línea.
+// Bloques del texto (18/12/2026): «# » subtítulo, «## » pregunta o subapartado, «- » lista, «> » recuadro con la idea clave, **negrita** dentro de la línea.
 type Trozo = { t: string; b: boolean };
-type Bloque = { k: 'h2' | 'h3' | 'p'; t: Trozo[] } | { k: 'ul'; items: Trozo[][] };
+type Bloque = { k: 'h2' | 'h3' | 'p' | 'q'; t: Trozo[] } | { k: 'ul'; items: Trozo[][] };
 const trozos = (x: string): Trozo[] => x.split(/(\*\*[^*]+\*\*)/).filter(Boolean).map((s) => (s.startsWith('**') && s.endsWith('**') ? { t: s.slice(2, -2), b: true } : { t: s, b: false }));
-const plano = (x: string) => x.replace(/^(#{1,2} |- )/, '').replace(/\*\*/g, '');
+const plano = (x: string) => x.replace(/^(#{1,2} |- |> )/, '').replace(/\*\*/g, '');
 const bloques: Bloque[] = [];
 for (const x of cuerpo) {
   if (x.startsWith('## ')) bloques.push({ k: 'h3', t: trozos(x.slice(3)) });
   else if (x.startsWith('# ')) bloques.push({ k: 'h2', t: trozos(x.slice(2)) });
+  else if (x.startsWith('> ')) bloques.push({ k: 'q', t: trozos(x.slice(2)) });
   else if (x.startsWith('- ')) {
     const ult = bloques[bloques.length - 1];
     if (ult && ult.k === 'ul') ult.items.push(trozos(x.slice(2)));
@@ -60,6 +61,7 @@ if (faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', 
       if (bq.k === 'ul') return <ul>{bq.items.map((it) => <li>{pinta(it)}</li>)}</ul>;
       if (bq.k === 'h2') return <h2>{pinta(bq.t)}</h2>;
       if (bq.k === 'h3') return <h3>{pinta(bq.t)}</h3>;
+      if (bq.k === 'q') return <aside class="art-q"><p>{pinta(bq.t)}</p></aside>;
       return <p>{pinta(bq.t)}</p>;
     })}
     <div class="more">

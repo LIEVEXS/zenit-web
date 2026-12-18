@@ -64,7 +64,7 @@ const metaDesc = `${precio(p.precio, lang)} · ${lugar(p)}${sp.length ? ' · ' +
       {lead && <p class="lead2">{lead}</p>}
       {best.length > 0 && <ul class="best">{best.map((b) => <li>{b}</li>)}</ul>}
       <Videos lang={lang} videos={p.videos ?? []} titulo={titulo} />
-      {desc.length > 0 && <><h2 class="deth">{t(lang, 'det_h')}</h2><div class="desc">{desc.map((x) => { const m = x.match(/^([^:.]{2,32}?)\s*:\s+(.+)$/); return m ? <p><strong>{m[1]}{lang === 'fr' ? '\u00a0:' : ':'}</strong> {m[2]}</p> : <p>{x}</p>; })}</div></>}
+      {desc.length > 0 && <><h2 class="deth">{t(lang, 'det_h')}</h2><div class="desc">{desc.map((x) => { const m = x.match(/^([^:.]{2,32}?)\s*:\s+(.+)$/); return m ? <p><strong>{m[1]}</strong> {m[2].charAt(0).toLocaleUpperCase(lang) + m[2].slice(1)}</p> : <p>{x}</p>; })}</div></>}
       <Caracteristicas lang={lang} p={p} />
       {p.tipoNegocio && <div class="tags"><span>{p.tipoNegocio}</span></div>}
       <h2 class="deth" style="margin-top:26px">{t(lang, 'zona_aprox')}</h2>

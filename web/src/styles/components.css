@@ -522,3 +522,27 @@ h3{letter-spacing:-.012em}
   .card .cf{font-size:16px;padding:13px 18px 14px;gap:6px 18px}
   .card .cf .ico{width:18px;height:18px}
 }
+
+/* ===== 18/12/2026 · Textos con más ritmo: entradilla, encabezados marcados, negritas con subrayado naranja, listas y recuadros ===== */
+/* Blog */
+.art .meta+p{font-size:clamp(19px,1.6vw,21px);line-height:1.55;color:var(--ink);font-weight:500;margin:4px 0 26px;padding:0 0 22px;border-bottom:1px solid var(--line)}
+.art h2{font-size:clamp(23px,2.3vw,29px);line-height:1.2;margin:42px 0 12px;padding-left:16px;border-left:4px solid var(--or)}
+.art h2:after{display:none}
+.art h3{font-size:clamp(19px,1.7vw,22px);margin:28px 0 8px}
+.art p{margin:0 0 16px}
+.art p strong,.art li strong,.art-q strong{font-weight:750;color:var(--ink);background:linear-gradient(180deg,transparent 64%,rgba(255,72,0,.2) 64%);padding:0 1px}
+.art ul{list-style:none;padding:0;margin:14px 0 22px;gap:10px}
+.art li{position:relative;padding-left:28px}
+.art li:before{content:"";position:absolute;left:4px;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--or)}
+.art li::marker{content:none}
+.art-q{margin:26px 0;padding:18px 20px 18px 22px;background:var(--or-soft);border-left:4px solid var(--or);border-radius:0 var(--r-2) var(--r-2) 0}
+.art-q p{margin:0;font-size:clamp(18px,1.5vw,20px);line-height:1.55;color:var(--ink);font-weight:500}
+.art-q strong{background:none;color:var(--or-d)}
+
+/* Ficha: entradilla, «lo mejor» y descripción más legibles */
+.lead2{font-size:clamp(18px,1.5vw,20px);line-height:1.55;color:var(--ink);font-weight:500}
+.best li{font-size:16.5px;font-weight:600;color:var(--ink)}
+.desc p{font-size:17px;line-height:1.65;color:var(--txt);margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line)}
+.desc p:last-child{border-bottom:0}
+.desc p strong{display:block;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--or-d);margin-bottom:2px}
+.ok h1{margin-left:auto;margin-right:auto;text-align:center}
