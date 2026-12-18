@@ -512,3 +512,7 @@ h3{letter-spacing:-.012em}
   .accesos span{font-size:13px}
   .accesos{background:linear-gradient(180deg,transparent 40px,var(--bg2) 40px)}
 }
+/* Franja negra de la tarjeta: iconos, texto y números en naranja Zenit (18/12/2026) */
+.card .cf,.cf-loc,.cf-d,.cf-loc .ico,.cf-d .ico{color:var(--or)}
+.cf-loc{text-decoration-color:rgba(255,72,0,.45)}
+.cf-loc:hover{color:#FFB48A;text-decoration-color:currentColor}
