@@ -428,13 +428,13 @@ h1,h2{letter-spacing:-.022em}
 h3{letter-spacing:-.012em}
 .intro h1 em,.bienvenida h1 em,.hvid h1 em{font-style:normal}
 
-/* Precio: recuadro naranja Zenit con letra negra (18/12/2026, antes negro con letra blanca) */
-.price,.row .pr,.fbody .pr,.car-pr{display:inline-block;background:var(--or);color:var(--ink);border-radius:6px;font-family:var(--serif);font-weight:750;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+/* Precio: recuadro naranja Zenit con letra blanca (18/12/2026) */
+.price,.row .pr,.fbody .pr,.car-pr{display:inline-block;background:var(--or);color:#fff;border-radius:6px;font-family:var(--serif);font-weight:750;line-height:1;letter-spacing:-.01em;white-space:nowrap}
 .row .pr{font-size:21px;padding:7px 11px 6px;margin:4px 0 2px}
 .fbody .pr{font-size:34px;padding:10px 16px 9px;border-bottom:0;margin-top:6px}
 .fbody .pr.sold{background:var(--mut);color:#fff}
 .car-pr{font-size:22px;padding:10px 14px 9px}
-.mpop b{display:inline-block;background:var(--or);color:var(--ink);border-radius:4px;padding:4px 8px 3px;font-size:16px;font-weight:750}
+.mpop b{display:inline-block;background:var(--or);color:#fff;border-radius:4px;padding:4px 8px 3px;font-size:16px;font-weight:750}
 @media (min-width:900px){.fbody .pr{font-size:40px}}
 
 /* Tarjeta */
