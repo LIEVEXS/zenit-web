@@ -25,9 +25,9 @@ const counts = Object.fromEntries(TIPOS.map((x) => [x, venta.filter((p) => p.tip
 // Titular en dos tonos: «Rías Baixas» va en el acento (el nombre es igual en los 5 idiomas).
 const h1 = t(lang, 'hero_h1');
 const [h1a, h1b] = h1.includes('Rías Baixas') ? h1.split('Rías Baixas') : [h1, null];
-// Cifras: solo datos reales que ya salen en la web (30+ años del lema, propiedades y municipios del CMS, idiomas de la web).
+// Cifras: solo datos reales que ya salen en la web (38 años, dato confirmado por Rafa el 18/12/2026, propiedades y municipios del CMS, idiomas de la web).
 const cifras = [
-  { n: 30, suf: '+', k: 'st_anos' },
+  { n: 38, suf: '', k: 'st_anos' },
   { n: venta.length, suf: '', k: 'st_venta' },
   { n: munis.length, suf: '', k: 'st_munis' },
   { n: LANGS.length, suf: '', k: 'st_idiomas' },

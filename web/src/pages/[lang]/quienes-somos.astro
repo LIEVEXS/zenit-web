@@ -16,7 +16,7 @@ const L = (TXT.quienes as Record<string, typeof TXT.quienes.es>)[lang] ?? TXT.qu
 const venta = enVenta(c);
 const munis = municipios(venta);
 const cifras = [
-  { n: 30, suf: '+', k: 'st_anos' },
+  { n: 38, suf: '', k: 'st_anos' },
   { n: venta.length, suf: '', k: 'st_venta' },
   { n: munis.length, suf: '', k: 'st_munis' },
   { n: LANGS.length, suf: '', k: 'st_idiomas' },
