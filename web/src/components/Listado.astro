@@ -2,7 +2,6 @@
 // Listado de propiedades en venta con filtros por tipo (enlaces a páginas) y por municipio (solo CSS, sin JavaScript),
 // y un mapa con la zona aproximada de cada una: al lado en escritorio (como JuanVende), plegado en el móvil.
 import PropRow from './PropRow.astro';
-import Mapa from './Mapa.astro';
 import Icon from './Icon.astro';
 import { TIPOS, TIPO_SLUG, type Lang, type Propiedad, type Tipo } from '../lib/types';
 import { municipios } from '../lib/cms';
@@ -27,13 +26,6 @@ const zcss = munis.map((m) => `#z-${slug(m.nombre)}:checked~.rows .row:not(.z-${
     <label for="z-todas">{t(lang, 'toda_zona')}</label>
     {munis.map((m) => <label for={`z-${slug(m.nombre)}`}>{m.nombre} <i>{m.n}</i></label>)}
   </div>
-  {lista.length > 0 && (
-    <details class="lmapa">
-      <summary class="btn ghost"><Icon name="map" size={18} /> {t(lang, 'ver_mapa')}</summary>
-      <Mapa lang={lang} props={lista} alto="min(70vh, 640px)" />
-    </details>
-  )}
-  <script is:inline>(function(){var d=document.currentScript&&document.currentScript.previousElementSibling;if(d&&d.tagName==='DETAILS'&&matchMedia('(min-width:900px)').matches)d.open=true})()</script>
   <div class="rows">
     {lista.length ? lista.map((p) => <PropRow lang={lang} p={p} />) : <p class="empty">{t(lang, 'alq_disp')}</p>}
   </div>

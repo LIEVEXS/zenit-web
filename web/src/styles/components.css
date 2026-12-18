@@ -546,3 +546,5 @@ h3{letter-spacing:-.012em}
 .desc p:last-child{border-bottom:0}
 .desc p strong{display:block;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--or-d);margin-bottom:2px}
 .ok h1{margin-left:auto;margin-right:auto;text-align:center}
+/* Sin mapa (18/12/2026): la zona de la tarjeta es texto, sin subrayado */
+.cf-loc{text-decoration:none;font-weight:600}

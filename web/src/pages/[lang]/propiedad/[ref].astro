@@ -4,7 +4,6 @@ import Booking from '../../../components/Booking.astro';
 import Caracteristicas from '../../../components/Caracteristicas.astro';
 import Galeria from '../../../components/Galeria.astro';
 import Videos from '../../../components/Videos.astro';
-import Mapa from '../../../components/Mapa.astro';
 import Icon from '../../../components/Icon.astro';
 import Energia from '../../../components/Energia.astro';
 import { LANGS, TIPO_SLUG, type Lang, type Propiedad } from '../../../lib/types';
@@ -67,8 +66,6 @@ const metaDesc = `${precio(p.precio, lang)} · ${lugar(p)}${sp.length ? ' · ' +
       {desc.length > 0 && <><h2 class="deth">{t(lang, 'det_h')}</h2><div class="desc">{desc.map((x) => { const m = x.match(/^([^:.]{2,32}?)\s*:\s+(.+)$/); return m ? <p><strong>{m[1]}</strong> {m[2].charAt(0).toLocaleUpperCase(lang) + m[2].slice(1)}</p> : <p>{x}</p>; })}</div></>}
       <Caracteristicas lang={lang} p={p} />
       {p.tipoNegocio && <div class="tags"><span>{p.tipoNegocio}</span></div>}
-      <h2 class="deth" style="margin-top:26px">{t(lang, 'zona_aprox')}</h2>
-      <Mapa lang={lang} props={[p]} alto="260px" modo="ficha" />
       {!vendido && <p class="ctal">{cta[lang]?.[p.tipo] ?? cta.es[p.tipo]}</p>}
       {!vendido && conSeguro && (
         <div class="segx"><b>{t(lang, neg ? 'segx_h_neg' : 'segx_h')}</b><p>{t(lang, neg ? 'segx_p_neg' : 'segx_p')}</p><a class="btn ghost" href={waSeguroProp(lang, aj.segurosWhatsapp, p)}>{t(lang, 'segx_btn')}</a></div>

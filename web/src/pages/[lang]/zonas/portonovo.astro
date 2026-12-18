@@ -4,7 +4,6 @@
 // (Adina, Montalvo). Datos del lugar solo comprobables: villa marinera de Sanxenxo, puerto y lonja, playas.
 import Base from '../../../layouts/Base.astro';
 import PropRow from '../../../components/PropRow.astro';
-import Mapa from '../../../components/Mapa.astro';
 import Icon from '../../../components/Icon.astro';
 import TXT from '../../../data/paginas.json';
 import { LANGS, type Lang, type Propiedad } from '../../../lib/types';
@@ -58,7 +57,6 @@ const ld = [
     <p class="lead">{L.props_p}</p>
     {lista.length > 0 ? (
       <>
-        <Mapa lang={lang} props={lista} alto="min(56vh, 460px)" clase="pz-mapa" />
         <div class="rows">{lista.map((p) => <PropRow lang={lang} p={p} />)}</div>
       </>
     ) : <p class="empty">{L.vacio}</p>}

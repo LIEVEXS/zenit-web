@@ -1,10 +1,10 @@
 ---
 // Tarjeta de propiedad [18/12/2026]: fotos con deslizador (se pasan sin abrir la ficha), precio en recuadro negro
-// y pie negro con los datos; la zona enlaza al mapa de la web centrado en esa propiedad.
+// y pie negro con la zona y los datos (sin mapa desde el 18/12/2026).
 // Sin la etiqueta del tipo sobre la foto: el tipo ya se lee en el titular y en la ficha.
 import Icon from './Icon.astro';
 import type { Lang, Propiedad } from '../lib/types';
-import { href, hrefProp, lugar, ml, num, precio, t } from '../lib/i18n';
+import { hrefProp, lugar, ml, num, precio, t } from '../lib/i18n';
 interface Props { lang: Lang; p: Propiedad }
 const { lang, p } = Astro.props;
 const MAX = 8; // fotos por tarjeta: suficientes para hacerse una idea sin cargar de más
@@ -41,7 +41,7 @@ if (p.banos) datos.push({ i: 'bath', v: String(p.banos), title: t(lang, 'banos_l
     <span class="ti">{tit}</span>
   </a>
   <div class="cf">
-    <a class="cf-loc" href={href(lang, 'mapa') + '#' + p.ref} title={t(lang, 'ver_mapa')}><Icon name="pin" size={16} /><span>{lugar(p)}</span></a>
+    <span class="cf-loc"><Icon name="pin" size={16} /><span>{lugar(p)}</span></span>
     {datos.length > 0 && <ul class="cf-d">{datos.map((x) => <li title={x.title}><Icon name={x.i} size={15} /><span>{x.v}</span></li>)}</ul>}
   </div>
 </article>

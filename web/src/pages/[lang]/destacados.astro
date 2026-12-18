@@ -21,6 +21,6 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: t(lan
     <h1 class="pg">{t(lang, 'dest_h')}</h1>
     <p class="lead">{t(lang, 'dest_lead')}</p>
     <div class="cards">{lista.map((p) => <PropCard lang={lang} p={p} />)}</div>
-    <div class="ctas"><a class="btn" href={href(lang, 'comprar')}>{t(lang, 'ver_todas')} ({venta.length})</a><a class="btn ghost" href={href(lang, 'mapa')}>{t(lang, 'ver_mapa')}</a></div>
+    <div class="ctas"><a class="btn" href={href(lang, 'comprar')}>{t(lang, 'ver_todas')} ({venta.length})</a></div>
   </div></section>
 </Base>

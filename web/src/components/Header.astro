@@ -16,7 +16,6 @@ const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
 const nav = [
   ['comprar', t(lang, 'comprar'), href(lang, 'comprar')],
   ['destacados', t(lang, 'destacados'), href(lang, 'destacados')],
-  ['mapa', t(lang, 'mapa'), href(lang, 'mapa')],
   ['alquilar', t(lang, 'alquilar'), href(lang, 'alquiler')],
   ['servicios', t(lang, 'servicios'), href(lang, 'servicios')],
   ['contacto', t(lang, 'contacto'), href(lang, 'contacto')],
@@ -45,7 +44,6 @@ const nav = [
     <a href={href(lang, 'comprar')}>{t(lang, 'comprar')}</a>
     <div class="sub">{TIPOS.map((x) => <a href={hrefTipo(lang, x)}>{t(lang, TIPO_SLUG[x])} <i>{counts[x]}</i></a>)}<a href={href(lang, 'zonas', 'portonovo')}>{t(lang, 'zona_portonovo')}</a></div>
     <a href={href(lang, 'destacados')}>{t(lang, 'destacados')}</a>
-    <a href={href(lang, 'mapa')}>{t(lang, 'mapa')}</a>
     {hayAlq && <a href={href(lang, 'alquiler')}>{t(lang, 'alquilar')}</a>}
     <a href={href(lang, 'vender')} set:html={t(lang, 'publica_b')}></a>
     <a href={href(lang, 'servicios')}>{t(lang, 'servicios')}</a>
