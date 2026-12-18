@@ -28,6 +28,7 @@ function desdeSemilla(): Contenido {
     ...p,
     fotos: (p.fotos as { n: number; w: number; h: number }[]).map((f) => fotoLocal(p.ref, f.n, f.w, f.h)),
     videos: p.videos ?? [],
+    energia: leerEnergia(p.energia),
     coords: coordsAprox(p),
   }));
   const byRef = Object.fromEntries(propiedades.map((p) => [p.ref, p]));
@@ -56,7 +57,7 @@ async function desdeSanity(): Promise<Contenido> {
   const q = `{
     "propiedades": *[_type == "propiedad" && publicado != false && !(_id in path("drafts.**"))] | order(orden asc, fechaPublicacion desc) {
       ref, tipo, operacion, estado, destacado, orden, titulo, gancho, entradilla, lomejor, descripcion, lugar, municipio, provincia,
-      precio, superficie, superficieParcela, dormitorios, banos, caracteristicas, tipoNegocio, energia, urlAnterior, fechaPublicacion, ubicacion,
+      precio, superficie, superficieParcela, dormitorios, banos, caracteristicas, tipoNegocio, subtipo, energia, urlAnterior, fechaPublicacion, ubicacion,
       "fotos": fotos[]{ ..., asset->{ _id, url, metadata { dimensions } } },
       video, "videos": videos[]{ _type, url, titulo, "archivo": asset->{ url, mimeType } }
     },
@@ -90,7 +91,8 @@ async function desdeSanity(): Promise<Contenido> {
     superficie: p.superficie ?? null,
     dormitorios: p.dormitorios ?? null,
     banos: p.banos ?? null,
-    energia: p.energia?.consumo ? p.energia : null,
+    subtipo: p.subtipo ?? null,
+    energia: leerEnergia(p.energia),
     lomejor: splitText(p.lomejor),
     descripcion: splitText(p.descripcion),
     fotos: (p.fotos ?? []).map(foto).filter(Boolean),
@@ -113,6 +115,19 @@ async function desdeSanity(): Promise<Contenido> {
     hero: foto(aj.hero) ?? destacada?.fotos[0] ?? null,
   };
   return { propiedades: ordenar(propiedades), articulos: ordenarArts(articulos), seguros, ajustes, origen: 'sanity' };
+}
+
+/* ---------- Certificado energético ---------- */
+const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+/** Normaliza el certificado. Sin datos = «en trámite» (es lo que hay que anunciar mientras no está). La letra antigua única vale para las dos escalas. */
+export function leerEnergia(e: any): Propiedad['energia'] {
+  const L = (x: any) => (typeof x === 'string' && LETRAS.includes(x.toUpperCase()) ? (x.toUpperCase() as any) : null);
+  const n = (x: any) => (typeof x === 'number' && x >= 0 ? x : null);
+  const letraConsumo = L(e?.letraConsumo) ?? L(e?.letra), letraEmisiones = L(e?.letraEmisiones) ?? L(e?.letra);
+  const consumo = n(e?.consumo), emisiones = n(e?.emisiones);
+  const hay = !!(letraConsumo || letraEmisiones || consumo || emisiones);
+  const estado = e?.estado === 'exento' ? 'exento' : e?.estado === 'tramite' && !hay ? 'tramite' : hay ? 'certificado' : 'tramite';
+  return { estado, letraConsumo, consumo, letraEmisiones, emisiones };
 }
 
 /* ---------- Vídeos ---------- */

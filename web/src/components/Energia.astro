@@ -1,0 +1,42 @@
+---
+// Etiqueta del certificado energético [18/12/2026]. La escala A–G es siempre la misma; en el panel solo se meten
+// la letra y el valor de consumo y de emisiones, y aquí se dibuja la etiqueta con las flechas en su fila.
+// En trámite o exento: una línea clara (es lo que obliga a anunciar la normativa mientras no hay certificado).
+import type { Energia, Lang } from '../lib/types';
+import { num, t } from '../lib/i18n';
+interface Props { lang: Lang; e: Energia | null; compacto?: boolean }
+const { lang, e, compacto = false } = Astro.props;
+const LETRAS = ['A', 'B', 'C', 'D', 'E', 'F', 'G'] as const;
+const cert = e?.estado === 'certificado';
+const val = (n: number | null) => {
+  if (n === null) return '';
+  const r = Math.round(n * 10) / 10, ent = num(Math.trunc(r)), dec = Math.round((r % 1) * 10);
+  return dec ? ent + (lang === 'en' ? '.' : ',') + dec : ent;
+};
+const resumen = cert
+  ? [e!.letraConsumo && `${t(lang, 'cee_consumo')} ${e!.letraConsumo}${e!.consumo !== null ? ` (${val(e!.consumo)} ${t(lang, 'cee_u_consumo')})` : ''}`,
+     e!.letraEmisiones && `${t(lang, 'cee_emisiones')} ${e!.letraEmisiones}${e!.emisiones !== null ? ` (${val(e!.emisiones)} ${t(lang, 'cee_u_emisiones')})` : ''}`].filter(Boolean).join(' · ')
+  : '';
+---
+{cert && (e!.letraConsumo || e!.letraEmisiones) ? (
+  <section class={`cee${compacto ? ' cee-c' : ''}`} aria-label={`${t(lang, 'cee_h')}: ${resumen}`}>
+    <h2 class="cee-h">{t(lang, 'cee_h')}</h2>
+    <div class="cee-g" role="img" aria-label={resumen}>
+      <div class="cee-hd"><span></span><span>{t(lang, 'cee_consumo')}<small>{t(lang, 'cee_u_consumo')}</small></span><span>{t(lang, 'cee_emisiones')}<small>{t(lang, 'cee_u_emisiones')}</small></span></div>
+      {LETRAS.map((l, i) => (
+        <div class="cee-r">
+          <span class={`cee-bar l${l}`} style={`--w:${38 + i * 9}%`}>{l}</span>
+          <span class="cee-c1">{e!.letraConsumo === l && <b class="cee-tag">{e!.consumo !== null ? val(e!.consumo) : l}</b>}</span>
+          <span class="cee-c2">{e!.letraEmisiones === l && <b class="cee-tag">{e!.emisiones !== null ? val(e!.emisiones) : l}</b>}</span>
+        </div>
+      ))}
+    </div>
+  </section>
+) : cert && (e!.consumo !== null || e!.emisiones !== null) ? (
+  <section class="cee cee-linea"><h2 class="cee-h">{t(lang, 'cee_h')}</h2><p>{[e!.consumo !== null && `${t(lang, 'cee_consumo')}: ${val(e!.consumo)} ${t(lang, 'cee_u_consumo')}`, e!.emisiones !== null && `${t(lang, 'cee_emisiones')}: ${val(e!.emisiones)} ${t(lang, 'cee_u_emisiones')}`].filter(Boolean).join(' · ')}</p></section>
+) : (
+  <section class="cee cee-linea">
+    <h2 class="cee-h">{t(lang, 'cee_h')}</h2>
+    <p><span class="cee-pill">{t(lang, e?.estado === 'exento' ? 'cee_exento' : 'cee_tramite')}</span>{t(lang, e?.estado === 'exento' ? 'cee_exento_p' : 'cee_tramite_p')}</p>
+  </section>
+)}

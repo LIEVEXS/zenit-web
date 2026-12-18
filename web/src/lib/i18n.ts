@@ -1,8 +1,11 @@
 import data from '../data/ui.json';
+import extra from '../data/ui-extra.json';
 import { LANGS, TIPO_SLUG, type Lang, type ML, type Tipo, type Propiedad } from './types';
 
 type Dict = Record<string, any>;
 const UI = data.ui as Record<Lang, Dict>;
+const UI2 = extra.ui as Record<Lang, Dict>;
+export const SUBTIPOS = extra.subtipos as Record<string, ML>;
 export const CAR = data.car as Record<string, ML>;
 export const WA_MSG = data.wa as Record<Lang, Record<string, string>>;
 export const TIPOS_PROP = data.tipos_prop as Record<Lang, string[]>;
@@ -16,8 +19,13 @@ export function isLang(x: unknown): x is Lang {
 
 /** Texto de interfaz; si falta en un idioma, cae al español. */
 export function t(lang: Lang, key: string): string {
-  const v = UI[lang]?.[key] ?? UI.es[key];
+  const v = UI[lang]?.[key] ?? UI2[lang]?.[key] ?? UI.es[key] ?? UI2.es[key];
   return v === undefined ? key : String(v);
+}
+/** Tipología para mostrar: «Ático», «Chalet adosado»… si está en el panel; si no, el tipo general («Piso»). */
+export function tipoDe(p: Pick<Propiedad, 'tipo' | 'subtipo'>, lang: Lang): string {
+  const s = p.subtipo ? SUBTIPOS[p.subtipo] : null;
+  return s ? (s[lang] || s.es) : t(lang, p.tipo);
 }
 export function faqUI(lang: Lang): [string, string][] {
   return (UI[lang]?.faq ?? UI.es.faq) as [string, string][];

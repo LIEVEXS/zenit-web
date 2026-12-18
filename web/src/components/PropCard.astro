@@ -1,20 +1,47 @@
 ---
-// Tarjeta de propiedad. La foto va limpia (solo la etiqueta del tipo); el precio va debajo, nunca encima de la foto.
-import Detalles from './Detalles.astro';
+// Tarjeta de propiedad [18/12/2026]: fotos con deslizador (se pasan sin abrir la ficha), precio en recuadro negro
+// y pie negro con los datos; la zona enlaza al mapa de la web centrado en esa propiedad.
+// Sin la etiqueta del tipo sobre la foto: el tipo ya se lee en el titular y en la ficha.
+import Icon from './Icon.astro';
 import type { Lang, Propiedad } from '../lib/types';
-import { hrefProp, ml, precio, t } from '../lib/i18n';
+import { href, hrefProp, lugar, ml, num, precio, t } from '../lib/i18n';
 interface Props { lang: Lang; p: Propiedad }
 const { lang, p } = Astro.props;
-const f = p.fotos[0];
-const alt = `${ml(p.titulo, lang)} · ${precio(p.precio, lang)} · Inmobiliaria Zenit`;
+const MAX = 8; // fotos por tarjeta: suficientes para hacerse una idea sin cargar de más
+const fotos = p.fotos.slice(0, MAX);
+const tit = ml(p.gancho, lang) || ml(p.titulo, lang);
+const alt = (i: number) => `${ml(p.titulo, lang)} · ${t(lang, 'foto')} ${i + 1} · Inmobiliaria Zenit`;
+const url = hrefProp(lang, p);
+const datos: { i: string; v: string; title: string }[] = [];
+if (p.superficie) datos.push({ i: 'ruler', v: `${num(p.superficie)} m²`, title: t(lang, 'superficie') });
+else if (p.superficieParcela) datos.push({ i: 'plot', v: `${num(p.superficieParcela)} m²`, title: t(lang, 'parcela') });
+if (p.dormitorios) datos.push({ i: 'bed', v: String(p.dormitorios), title: t(lang, p.tipo === 'negocio' ? 'hab' : 'dormitorios') });
+if (p.banos) datos.push({ i: 'bath', v: String(p.banos), title: t(lang, 'banos_l') });
 ---
-<a class="card" href={hrefProp(lang, p)}>
-  {f ? (
-    <div class="ph"><img src={f.src} width={f.w} height={f.h} alt={alt} loading="lazy"><b class="badge">{t(lang, p.tipo)}</b></div>
+<article class="card">
+  {fotos.length ? (
+    <div class="ph sl" data-sl>
+      <a class="sl-track" href={url} tabindex="-1" aria-label={tit}>
+        {fotos.map((f, i) => <img src={f.src} width={f.w} height={f.h} alt={alt(i)} loading="lazy" decoding="async" draggable="false">)}
+      </a>
+      {fotos.length > 1 && (
+        <>
+          <button class="sl-b sl-prev" type="button" aria-label={t(lang, 'anterior')}><Icon name="prev" size={18} /></button>
+          <button class="sl-b sl-next" type="button" aria-label={t(lang, 'siguiente')}><Icon name="next" size={18} /></button>
+          <span class="sl-n" aria-hidden="true"><b>1</b>/{fotos.length}</span>
+        </>
+      )}
+      {p.estado === 'reservado' && <b class="badge res">{t(lang, 'reservado')}</b>}
+    </div>
   ) : (
-    <div class="ph nop"><span>{t(lang, 'fotos_prox')}</span><b class="badge">{t(lang, p.tipo)}</b></div>
+    <a class="ph nop" href={url} tabindex="-1"><span>{t(lang, 'fotos_prox')}</span></a>
   )}
-  <div class="price">{precio(p.precio, lang)}</div>
-  <div class="ti">{ml(p.gancho, lang) || ml(p.titulo, lang)}</div>
-  <Detalles lang={lang} p={p} />
-</a>
+  <a class="cb" href={url}>
+    <span class="price">{precio(p.precio, lang)}</span>
+    <span class="ti">{tit}</span>
+  </a>
+  <div class="cf">
+    <a class="cf-loc" href={href(lang, 'mapa') + '#' + p.ref} title={t(lang, 'ver_mapa')}><Icon name="pin" size={16} /><span>{lugar(p)}</span></a>
+    {datos.length > 0 && <ul class="cf-d">{datos.map((x) => <li title={x.title}><Icon name={x.i} size={15} /><span>{x.v}</span></li>)}</ul>}
+  </div>
+</article>

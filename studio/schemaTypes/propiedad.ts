@@ -11,6 +11,39 @@ export const TIPOS = [
   {value: 'negocio', title: 'Negocio'},
   {value: 'solar', title: 'Solar / terreno'},
 ]
+// Tipologías finas (18/12/2026): chalet, dúplex, tríplex, ático… Cada una pertenece a un tipo general, que es el
+// que usa el buscador de la web; la tipología es lo que se lee en la ficha y en los listados.
+export const SUBTIPOS: {value: string; title: string; tipo: string}[] = [
+  {value: 'apartamento', title: 'Apartamento', tipo: 'piso'},
+  {value: 'atico', title: 'Ático', tipo: 'piso'},
+  {value: 'duplex', title: 'Dúplex', tipo: 'piso'},
+  {value: 'triplex', title: 'Tríplex', tipo: 'piso'},
+  {value: 'estudio', title: 'Estudio', tipo: 'piso'},
+  {value: 'loft', title: 'Loft', tipo: 'piso'},
+  {value: 'bajo', title: 'Bajo con jardín', tipo: 'piso'},
+  {value: 'chalet', title: 'Chalet independiente', tipo: 'casa'},
+  {value: 'adosado', title: 'Chalet adosado', tipo: 'casa'},
+  {value: 'pareado', title: 'Chalet pareado', tipo: 'casa'},
+  {value: 'villa', title: 'Villa', tipo: 'casa'},
+  {value: 'casaPiedra', title: 'Casa de piedra', tipo: 'casa'},
+  {value: 'casaRustica', title: 'Casa rústica', tipo: 'casa'},
+  {value: 'bungalow', title: 'Bungalow', tipo: 'casa'},
+  {value: 'finca', title: 'Finca (casa con terreno)', tipo: 'casa'},
+  {value: 'pazo', title: 'Pazo', tipo: 'casa'},
+  {value: 'localComercial', title: 'Local comercial', tipo: 'local'},
+  {value: 'oficina', title: 'Oficina', tipo: 'local'},
+  {value: 'nave', title: 'Nave industrial', tipo: 'local'},
+  {value: 'garaje', title: 'Plaza de garaje', tipo: 'local'},
+  {value: 'trastero', title: 'Trastero', tipo: 'local'},
+  {value: 'hotel', title: 'Hotel', tipo: 'negocio'},
+  {value: 'restaurante', title: 'Restaurante', tipo: 'negocio'},
+  {value: 'cafeteria', title: 'Cafetería', tipo: 'negocio'},
+  {value: 'solarUrbano', title: 'Solar urbano', tipo: 'solar'},
+  {value: 'parcela', title: 'Parcela', tipo: 'solar'},
+  {value: 'rustico', title: 'Terreno rústico', tipo: 'solar'},
+]
+const NOMBRE_TIPO: Record<string, string> = {piso: 'Piso', casa: 'Casa', local: 'Local', negocio: 'Negocio', solar: 'Solar'}
+
 export const PREFIJO: Record<string, string> = {piso: 'P', casa: 'C', local: 'L', negocio: 'N', solar: 'S'}
 
 // Las primeras, en el mismo orden que los Sí/No del panel antiguo (garaje, terraza, amueblado, animales, vistas, piscina, playa, vacacional).
@@ -84,6 +117,16 @@ export const propiedad = defineType({
           }),
     }),
     defineField({name: 'tipo', title: 'Tipo de inmueble', type: 'string', group: 'basico', fieldset: 'principal', options: {list: TIPOS, layout: 'dropdown'}, validation: (Rule) => Rule.required()}),
+    defineField({
+      name: 'subtipo', title: 'Tipología', type: 'string', group: 'basico', fieldset: 'principal',
+      description: 'Opcional: chalet, dúplex, tríplex, ático… Es lo que se lee en la web. Elige una del mismo tipo de inmueble.',
+      options: {list: SUBTIPOS.map((x) => ({value: x.value, title: `${NOMBRE_TIPO[x.tipo]} · ${x.title}`})), layout: 'dropdown'},
+      validation: (Rule) => Rule.custom((v, ctx) => {
+        const st = SUBTIPOS.find((x) => x.value === v)
+        const tipo = (ctx.document as any)?.tipo
+        return !v || !st || !tipo || st.tipo === tipo ? true : `«${st.title}» es de tipo ${NOMBRE_TIPO[st.tipo]}, y el inmueble está como ${NOMBRE_TIPO[tipo] || tipo}`
+      }).warning(),
+    }),
     defineField({name: 'operacion', title: 'Operación', type: 'string', group: 'basico', fieldset: 'principal', initialValue: 'venta', options: {list: [{value: 'venta', title: 'Venta'}, {value: 'alquiler', title: 'Alquiler'}], layout: 'radio', direction: 'horizontal'}}),
     defineField({
       name: 'estado', title: 'Estado', type: 'string', group: 'basico', fieldset: 'principal', initialValue: 'disponible',
@@ -132,13 +175,21 @@ export const propiedad = defineType({
       ],
     }),
 
-    // --- Certificado energético ---
+    // --- Certificado energético (18/12/2026) ---
+    // La etiqueta A–G de la web es siempre la misma: aquí solo se meten las letras y los valores, y la web la dibuja.
     defineField({
-      name: 'energia', title: 'Certificado energético', type: 'object', group: 'basico', options: {collapsible: true, collapsed: false, columns: 3},
+      name: 'energia', title: 'Certificado energético', type: 'object', group: 'basico', options: {collapsible: true, collapsed: false, columns: 2},
+      description: 'Copia los datos de la etiqueta del certificado: la letra y el número de «Consumo» y de «Emisiones». Sale arriba en la ficha, a la vista.',
       fields: [
-        defineField({name: 'letra', title: 'Letra', type: 'string', options: {list: ['A', 'B', 'C', 'D', 'E', 'F', 'G'], layout: 'dropdown'}}),
-        defineField({name: 'consumo', title: 'Consumo (kWh/m²·año)', type: 'number'}),
-        defineField({name: 'emisiones', title: 'Emisiones (kg CO₂/m²·año)', type: 'number'}),
+        defineField({
+          name: 'estado', title: 'Estado', type: 'string', initialValue: 'tramite',
+          options: {list: [{value: 'certificado', title: 'Tiene certificado'}, {value: 'tramite', title: 'En trámite'}, {value: 'exento', title: 'Exento (solares, ruinas…)'}], layout: 'radio', direction: 'horizontal'},
+        }),
+        defineField({name: 'letraConsumo', title: 'Letra de consumo', type: 'string', options: {list: ['A', 'B', 'C', 'D', 'E', 'F', 'G'], layout: 'radio', direction: 'horizontal'}, hidden: ({parent}) => parent?.estado !== 'certificado'}),
+        defineField({name: 'consumo', title: 'Consumo (kWh/m² año)', type: 'number', description: 'El número de la flecha de consumo, p. ej. 92', hidden: ({parent}) => parent?.estado !== 'certificado', validation: (Rule) => Rule.min(0)}),
+        defineField({name: 'letraEmisiones', title: 'Letra de emisiones', type: 'string', options: {list: ['A', 'B', 'C', 'D', 'E', 'F', 'G'], layout: 'radio', direction: 'horizontal'}, hidden: ({parent}) => parent?.estado !== 'certificado'}),
+        defineField({name: 'emisiones', title: 'Emisiones (kg CO₂/m² año)', type: 'number', description: 'El número de la flecha de emisiones, p. ej. 19', hidden: ({parent}) => parent?.estado !== 'certificado', validation: (Rule) => Rule.min(0)}),
+        defineField({name: 'letra', title: 'Letra (antigua, una sola)', type: 'string', readOnly: true, hidden: ({value}) => !value, description: 'De la importación antigua. Rellena arriba las dos letras.'}),
       ],
     }),
 

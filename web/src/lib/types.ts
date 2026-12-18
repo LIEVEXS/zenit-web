@@ -46,7 +46,10 @@ export interface Propiedad {
   banos: number | null;
   caracteristicas: string[];
   tipoNegocio: string | null;
-  energia: { consumo: number | null; emisiones: number | null; letra?: string | null } | null;
+  /** Tipología fina del panel (atico, duplex, chalet…); el filtro y las URLs siguen usando `tipo`. */
+  subtipo?: string | null;
+  /** Certificado energético: estado y, si está certificado, letra y valor de consumo y de emisiones. */
+  energia: Energia | null;
   fotos: Foto[];
   videos: Video[];
   urlAnterior?: string | null;
@@ -55,6 +58,15 @@ export interface Propiedad {
   ubicacion?: { lat: number; lng: number } | null;
   /** Punto APROXIMADO para el mapa (zona o calle, desplazado unos cientos de metros). */
   coords: [number, number] | null;
+}
+
+export type LetraCEE = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G';
+export interface Energia {
+  estado: 'certificado' | 'tramite' | 'exento';
+  letraConsumo: LetraCEE | null;
+  consumo: number | null;
+  letraEmisiones: LetraCEE | null;
+  emisiones: number | null;
 }
 
 export interface Articulo {

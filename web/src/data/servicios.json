@@ -1,24 +1,24 @@
 {
  "es": {
   "meta_title": "Más servicios para tu casa en Sanxenxo",
-  "meta_desc": "Valora tu casa, seguros, fotografía, vaciados y cuidado de casas: servicios de confianza alrededor de Inmobiliaria Zenit, en Sanxenxo y O Salnés.",
+  "meta_desc": "Valoración de tu casa, seguros, fotografía, vaciados y cuidado de casas: servicios de confianza en torno a Inmobiliaria Zenit, en Sanxenxo y O Salnés.",
   "eyebrow": "Más servicios",
-  "h1": "Todo lo que rodea a tu casa, en un solo sitio",
+  "h1": "Todo lo que necesita tu casa, en un solo sitio",
   "lead": "Además de comprar, vender o alquilar con nosotros, tienes a mano servicios de confianza de la zona para valorar, asegurar, fotografiar, vaciar o cuidar tu casa.",
   "ext": "Se abre en otra pestaña: la web de Zenit sigue abierta.",
   "end_h": "¿No sabes por dónde empezar?",
   "end_p": "Escríbenos y te decimos qué servicio te conviene.",
-  "end_wa": "Escribir por WhatsApp",
+  "end_wa": "Escríbenos por WhatsApp",
   "items": [
    {
     "id": "valora",
     "ico": "grafica",
     "k": "Valoración",
     "n": "Valora tu casa",
-    "p": "¿Cuánto vale tu piso, tu casa, tu local o tu terreno? Rellenas un formulario de una sola pantalla y un experto te envía la valoración por WhatsApp o email en unas 2 horas.",
+    "p": "¿Cuánto vale tu piso, tu casa, tu local o tu terreno? Rellena un formulario breve y un experto te enviará la valoración por WhatsApp o correo electrónico en unas 2 horas.",
     "pts": [
      "Viviendas, locales y terrenos",
-     "Respuesta por WhatsApp o email"
+     "Respuesta por WhatsApp o correo electrónico"
     ],
     "cta": "Valorar mi casa",
     "url": "https://valoradordepropiedades.com"
@@ -28,7 +28,7 @@
     "ico": "escudo",
     "k": "Seguros",
     "n": "Zenit Gestión",
-    "p": "Al comprar tu casa o tu local te preparamos el seguro que necesitas sin ir de un sitio a otro: hogar, comunidad, negocio, coche, vida, salud y ahorro.",
+    "p": "Si compras casa o local, te preparamos el seguro que necesitas sin que tengas que ir de un sitio a otro: hogar, comunidad, negocio, coche, vida, salud y ahorro.",
     "pts": [
      "Hogar y comunidades",
      "Negocios y embarcaciones",
@@ -42,7 +42,7 @@
     "ico": "camara",
     "k": "Fotografía",
     "n": "Estudio Nadir",
-    "p": "Fotografía inmobiliaria y náutica para que cada casa o barco se vea en su mejor luz. Es el estudio que hace las fotos de Inmobiliaria Zenit.",
+    "p": "Fotografía inmobiliaria y náutica para que cada casa o barco luzca como merece. Es el estudio que hace las fotos de Inmobiliaria Zenit.",
     "pts": [
      "Fotografía inmobiliaria",
      "Fotografía náutica"
@@ -55,11 +55,11 @@
     "ico": "caja",
     "k": "Vaciados",
     "n": "Vaciados Pontevedra",
-    "p": "Vaciado de pisos, casas y trasteros. Con unas fotos te dan precio en 24 horas, y si hay cosas de valor se descuentan del precio.",
+    "p": "Vaciado de pisos, casas y trasteros. Envía unas fotos y te dan precio en 24 horas; si hay objetos de valor, se descuentan del precio.",
     "pts": [
      "Pisos, casas y trasteros",
      "Precio en 24 h con fotos",
-     "Limpieza final, aparte"
+     "Limpieza final, con precio aparte"
     ],
     "cta": "Pedir precio",
     "url": "https://vaciadospontevedra.com"
@@ -84,7 +84,7 @@
   "meta_title": "More services for your home in Sanxenxo",
   "meta_desc": "Property valuation, insurance, photography, house clearance and home watching: trusted services around Inmobiliaria Zenit in Sanxenxo and O Salnés.",
   "eyebrow": "More services",
-  "h1": "Everything around your home, in one place",
+  "h1": "Everything your home needs, in one place",
   "lead": "Besides buying, selling or renting with us, you have trusted local services at hand to value, insure, photograph, clear or look after your home.",
   "ext": "Opens in a new tab: the Zenit website stays open.",
   "end_h": "Not sure where to start?",
@@ -94,7 +94,7 @@
    {
     "k": "Valuation",
     "n": "Valora tu casa",
-    "p": "How much is your flat, house, premises or plot worth? Fill in a one-screen form and an expert sends you the valuation by WhatsApp or email in about 2 hours.",
+    "p": "How much is your apartment, house, premises or plot worth? Fill in a short form and an expert will send you the valuation by WhatsApp or email in about 2 hours.",
     "pts": [
      "Homes, premises and plots",
      "Answer by WhatsApp or email"
@@ -134,9 +134,9 @@
    {
     "k": "House clearance",
     "n": "Vaciados Pontevedra",
-    "p": "Clearing out flats, houses and storage rooms. Send a few photos and you get a price within 24 hours; anything of value is taken off the price.",
+    "p": "Clearing out apartments, houses and storage rooms. Send a few photos and you get a price within 24 hours; anything of value is taken off the price.",
     "pts": [
-     "Flats, houses and storage rooms",
+     "Apartments, houses and storage rooms",
      "Price in 24 h from photos",
      "Final cleaning, separate"
     ],
@@ -165,7 +165,7 @@
   "meta_title": "Plus de services pour votre maison à Sanxenxo",
   "meta_desc": "Estimation, assurances, photographie, débarras et gardiennage : des services de confiance autour d’Inmobiliaria Zenit, à Sanxenxo et O Salnés.",
   "eyebrow": "Plus de services",
-  "h1": "Tout ce qui entoure votre maison, au même endroit",
+  "h1": "Tout ce dont votre maison a besoin, au même endroit",
   "lead": "En plus d’acheter, vendre ou louer avec nous, vous avez sous la main des services locaux de confiance pour estimer, assurer, photographier, débarrasser ou surveiller votre maison.",
   "ext": "S’ouvre dans un nouvel onglet : le site de Zenit reste ouvert.",
   "end_h": "Vous ne savez pas par où commencer ?",
@@ -243,22 +243,22 @@
   ]
  },
  "de": {
-  "meta_title": "Weitere Services für Ihr Haus in Sanxenxo",
-  "meta_desc": "Bewertung, Versicherungen, Fotografie, Entrümpelung und Hausbetreuung: vertrauenswürdige Services rund um Inmobiliaria Zenit in Sanxenxo und O Salnés.",
-  "eyebrow": "Weitere Services",
-  "h1": "Alles rund um Ihr Zuhause, an einem Ort",
-  "lead": "Neben Kauf, Verkauf oder Miete bei uns haben Sie vertrauenswürdige Services aus der Region zur Hand, um Ihr Haus zu bewerten, zu versichern, zu fotografieren, zu entrümpeln oder betreuen zu lassen.",
+  "meta_title": "Weitere Leistungen für Ihr Zuhause in Sanxenxo",
+  "meta_desc": "Bewertung, Versicherungen, Fotografie, Entrümpelung und Hausbetreuung: zuverlässige Leistungen rund um Inmobiliaria Zenit in Sanxenxo und O Salnés.",
+  "eyebrow": "Weitere Leistungen",
+  "h1": "Alles, was Ihr Zuhause braucht, an einem Ort",
+  "lead": "Neben Kauf, Verkauf oder Miete bei uns haben Sie zuverlässige Partner aus der Region zur Hand, um Ihr Haus bewerten, versichern, fotografieren, entrümpeln oder betreuen zu lassen.",
   "ext": "Öffnet sich in einem neuen Tab: die Zenit-Website bleibt offen.",
   "end_h": "Sie wissen nicht, wo Sie anfangen sollen?",
-  "end_p": "Schreiben Sie uns, und wir sagen Ihnen, welcher Service passt.",
+  "end_p": "Schreiben Sie uns, und wir sagen Ihnen, welche Leistung zu Ihnen passt.",
   "end_wa": "Per WhatsApp schreiben",
   "items": [
    {
     "k": "Bewertung",
     "n": "Valora tu casa",
-    "p": "Was ist Ihre Wohnung, Ihr Haus, Lokal oder Grundstück wert? Sie füllen ein Formular auf einer Seite aus und ein Experte schickt Ihnen die Bewertung in etwa 2 Stunden per WhatsApp oder E-Mail.",
+    "p": "Was ist Ihre Wohnung, Ihr Haus, Ihre Gewerbefläche oder Ihr Grundstück wert? Sie füllen ein kurzes Formular aus, und ein Experte schickt Ihnen die Bewertung in etwa 2 Stunden per WhatsApp oder E-Mail.",
     "pts": [
-     "Wohnungen, Lokale und Grundstücke",
+     "Wohnungen, Gewerbeflächen und Grundstücke",
      "Antwort per WhatsApp oder E-Mail"
     ],
     "cta": "Mein Haus bewerten",
@@ -269,10 +269,10 @@
    {
     "k": "Versicherungen",
     "n": "Zenit Gestión",
-    "p": "Wenn Sie Ihr Haus oder Lokal kaufen, bereiten wir die passende Versicherung vor – ohne Laufereien: Haus, Gemeinschaft, Geschäft, Auto, Leben, Gesundheit und Sparen.",
+    "p": "Wenn Sie ein Haus oder eine Gewerbefläche kaufen, bereiten wir die passende Versicherung vor – ohne Laufereien: Haus, Eigentümergemeinschaft, Betrieb, Auto, Leben, Gesundheit und Sparen.",
     "pts": [
-     "Haus und Gemeinschaften",
-     "Geschäfte und Boote",
+     "Haus und Eigentümergemeinschaften",
+     "Betriebe und Boote",
      "Auto, Leben und Gesundheit"
     ],
     "cta": "Versicherungen ansehen",
@@ -316,7 +316,7 @@
      "Saisonöffnung und -schließung",
      "Schlüssel und Handwerkereinlass"
     ],
-    "cta": "Service entdecken",
+    "cta": "Mehr erfahren",
     "id": "mne",
     "ico": "llave",
     "url": "https://mientrasnoestas.com"
@@ -327,7 +327,7 @@
   "meta_title": "Meer diensten voor uw huis in Sanxenxo",
   "meta_desc": "Waardebepaling, verzekeringen, fotografie, ontruiming en huisbewaking: vertrouwde diensten rond Inmobiliaria Zenit in Sanxenxo en O Salnés.",
   "eyebrow": "Meer diensten",
-  "h1": "Alles rond uw huis, op één plek",
+  "h1": "Alles wat uw huis nodig heeft, op één plek",
   "lead": "Naast kopen, verkopen of huren bij ons heeft u vertrouwde lokale diensten bij de hand om uw huis te laten taxeren, verzekeren, fotograferen, ontruimen of bewaken.",
   "ext": "Opent in een nieuw tabblad: de Zenit-website blijft open.",
   "end_h": "Weet u niet waar te beginnen?",

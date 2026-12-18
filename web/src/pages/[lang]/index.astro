@@ -39,7 +39,7 @@ const ld = [
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: aj.faq.map((q) => ({ '@type': 'Question', name: ml(q.pregunta, lang), acceptedAnswer: { '@type': 'Answer', text: ml(q.respuesta, lang) } })) },
 ];
 ---
-<Base lang={lang} title={t(lang, 'title').replace(' · Propuesta web', '').replace(' · Website-Vorschlag', '').replace(' · Website proposal', '').replace(' · Proposition de site', '').replace(' · Websitevoorstel', '')} description={ml(aj.metaDescripcion, lang)} ld={ld} activo="inicio">
+<Base lang={lang} title={t(lang, 'title')} description={ml(aj.metaDescripcion, lang)} ld={ld} activo="inicio">
   <section class="hvid" id="inicio">
     <video autoplay muted loop playsinline preload="auto" poster="/ambiente/sanxenxo.jpg" aria-hidden="true"><source src="/ambiente/sanxenxo.mp4" type="video/mp4"></video>
     <div class="wrap hv-txt">
@@ -48,19 +48,17 @@ const ld = [
       <p class="lead">{t(lang, hayAlq ? 'hero_p' : 'hero_p_venta')}</p>
       <div class="ctas">
         <a class="btn or" href="#propiedades">{t(lang, 'hero_cta')} ({venta.length})</a>
-        <a class="btn wa" href={waUrl(aj.whatsapp, WA_MSG[lang].generic)}><Icon name="wa" size={19} /> WhatsApp</a>
-        <a class="btn ghost onvid" href={mailUrl(aj.email, t(lang, 'email_subject_gen'), t(lang, 'email_body_gen'))}><Icon name="mail" size={18} /> {t(lang, 'escribenos')}</a>
-        <a class="btn ghost onvid" href={'tel:+34' + aj.telefonos[0].replace(/\s/g, '')}><Icon name="tel" size={18} /> {aj.telefonos[0]}</a>
+        <a class="btn wa" href={waUrl(aj.whatsapp, WA_MSG[lang].generic)}><Icon name="wa" size={17} /> WhatsApp</a>
       </div>
     </div>
   </section>
 
   <div class="home">
   <nav class="accesos" aria-label={t(lang, 'acc_h')}><div class="wrap" style={`--n:${hayAlq ? 4 : 3}`}>
-    <a href="#propiedades"><Icon name="casa" size={30} /><b>{t(lang, 'comprar')}</b><span>{venta.length} {t(lang, 'acc_comprar')}</span></a>
-    {hayAlq && <a href={href(lang, 'alquiler')}><Icon name="llave" size={30} /><b>{t(lang, 'alquilar')}</b><span>{t(lang, 'acc_alquilar')}</span></a>}
-    <a href={href(lang, 'vender')}><Icon name="cartel" size={30} /><b>{t(lang, 'publica')}</b><span>{t(lang, 'acc_vender')}</span></a>
-    <a href={href(lang, 'servicios')}><Icon name="escudo" size={30} /><b>{t(lang, 'mas_servicios')}</b><span>{t(lang, 'acc_servicios')}</span></a>
+    <a href="#propiedades"><Icon name="casa" size={22} /><b>{t(lang, 'comprar')}</b><span>{venta.length} {t(lang, 'acc_comprar')}</span></a>
+    {hayAlq && <a href={href(lang, 'alquiler')}><Icon name="llave" size={22} /><b>{t(lang, 'alquilar')}</b><span>{t(lang, 'acc_alquilar')}</span></a>}
+    <a href={href(lang, 'vender')}><Icon name="cartel" size={22} /><b>{t(lang, 'publica')}</b><span>{t(lang, 'acc_vender')}</span></a>
+    <a href={href(lang, 'servicios')}><Icon name="escudo" size={22} /><b>{t(lang, 'mas_servicios')}</b><span>{t(lang, 'acc_servicios')}</span></a>
   </div></nav>
 
   <section class="alt" id="propiedades"><div class="wrap">

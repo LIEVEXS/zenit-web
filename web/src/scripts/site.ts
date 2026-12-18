@@ -158,3 +158,24 @@ document.querySelectorAll<HTMLAnchorElement>('.drawer .close').forEach((a) => {
   a.addEventListener('click', (e) => { if (history.length > 1 && location.hash === '#menu') { e.preventDefault(); history.back(); } });
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && location.hash === '#menu') { history.length > 1 ? history.back() : (location.hash = ''); } });
+
+// Deslizador de fotos en las tarjetas [18/12/2026]: con el dedo se desliza (scroll-snap nativo); con ratón, flechas.
+// Pulsar la foto abre la ficha. El contador se actualiza al desplazar.
+document.querySelectorAll<HTMLElement>('[data-sl]').forEach((sl) => {
+  const tr = sl.querySelector<HTMLElement>('.sl-track');
+  if (!tr) return;
+  const total = tr.children.length;
+  const n = sl.querySelector('.sl-n b');
+  const idx = () => Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth));
+  const go = (d: number) => {
+    const i = (idx() + d + total) % total;
+    tr.scrollTo({ left: i * tr.clientWidth, behavior: REDUCE ? 'auto' : 'smooth' });
+  };
+  sl.querySelector('.sl-prev')?.addEventListener('click', (e) => { e.preventDefault(); go(-1); });
+  sl.querySelector('.sl-next')?.addEventListener('click', (e) => { e.preventDefault(); go(1); });
+  let raf = 0;
+  tr.addEventListener('scroll', () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => { if (n) n.textContent = String(Math.min(total, idx() + 1)); });
+  }, { passive: true });
+});

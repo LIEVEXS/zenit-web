@@ -3,14 +3,14 @@
 // el listado sigue funcionando. Un solo punto (ficha): círculo de ~400 m. Varios (listados): marcas clicables.
 import 'leaflet/dist/leaflet.css';
 import type { Lang, Propiedad } from '../lib/types';
-import { hrefProp, lugar, ml, precio, t } from '../lib/i18n';
+import { hrefProp, lugar, ml, precio, t, tipoDe } from '../lib/i18n';
 interface Props { lang: Lang; props: Propiedad[]; alto?: string; modo?: 'lista' | 'ficha' | 'pagina'; clase?: string }
 const { lang, props, alto = '420px', modo = 'lista', clase = '' } = Astro.props;
 const puntos = props
   .filter((p) => p.coords)
   .map((p) => ({
     ref: p.ref, lat: p.coords![0], lng: p.coords![1], href: hrefProp(lang, p), precio: precio(p.precio, lang),
-    t: ml(p.gancho, lang) || ml(p.titulo, lang), lugar: lugar(p), tipo: t(lang, p.tipo), img: p.fotos[0]?.src ?? '',
+    t: ml(p.gancho, lang) || ml(p.titulo, lang), lugar: lugar(p), tipo: tipoDe(p, lang), img: p.fotos[0]?.src ?? '',
   }));
 const cfg = { modo, puntos, ver: t(lang, 'ver_prop'), aprox: t(lang, 'zona_aprox') };
 ---
@@ -61,6 +61,17 @@ const cfg = { modo, puntos, ver: t(lang, 'ver_prop'), aprox: t(lang, 'zona_aprox
       const base = cerca.length ? cerca : cfg.puntos;
       map.fitBounds(L.latLngBounds(base.map((p: any) => [p.lat, p.lng])), { padding: [30, 30], maxZoom: 15 });
     }
+    // Enlace desde una tarjeta (…/mapa/#P000337): centra el mapa en esa propiedad y abre su ficha resumida.
+    const foco = () => {
+      const ref = decodeURIComponent(location.hash.slice(1));
+      const c = ficha ? null : (capas[ref] as L.CircleMarker | undefined);
+      if (!c) return;
+      el.scrollIntoView({ block: 'start' });
+      map.setView(c.getLatLng(), 15);
+      c.openPopup();
+    };
+    foco();
+    addEventListener('hashchange', foco);
     // Al pasar por una propiedad del listado, se resalta en el mapa.
     document.querySelectorAll<HTMLElement>('.row[data-ref]').forEach((row) => {
       const c = capas[row.dataset.ref || ''] as L.CircleMarker | undefined;

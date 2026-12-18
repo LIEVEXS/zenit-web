@@ -1,7 +1,7 @@
 {
  "es": {
   "meta_title": "Seguros en Sanxenxo · Zenit Gestión",
-  "meta_desc": "Seguros de coche, hogar y comunidades, negocios y embarcaciones, empresas, vida, salud y ahorro. Te atendemos por WhatsApp, teléfono o email. Presupuesto sin compromiso.",
+  "meta_desc": "Seguros de coche, hogar y comunidades, negocios y embarcaciones, empresas, vida, salud y ahorro. Te atendemos por WhatsApp, teléfono o correo electrónico. Presupuesto sin compromiso.",
   "bar_brand": "Zenit Gestión",
   "bar_sub": "Seguros",
   "bar_props": "Ver propiedades",
@@ -11,13 +11,13 @@
   "lead": "Cuéntanos qué quieres asegurar y te preparamos un presupuesto sin compromiso. Te lo explicamos con palabras sencillas, para que sepas qué contratas y elijas con calma.",
   "btn_wa": "WhatsApp de seguros",
   "btn_tel": "Llamar al {t}",
-  "btn_mail": "Escribir un email",
+  "btn_mail": "Enviar un correo",
   "card_k": "Seguros",
   "card_role": "Zenit Gestión",
-  "card_p": "Escríbenos, llámanos o mándanos un email: como te resulte más cómodo.",
+  "card_p": "Escríbenos por WhatsApp, llámanos o envíanos un correo, como te resulte más cómodo.",
   "card_wa": "WhatsApp",
   "card_tel": "Teléfono",
-  "card_mail": "Email",
+  "card_mail": "Correo electrónico",
   "mail_subject": "Seguros · Zenit Gestión",
   "mail_body": "Hola, quería información sobre un seguro de: ",
   "cats_eyebrow": "Nuestros seguros",
@@ -28,8 +28,8 @@
    "Para tu vivienda, tu casa de verano o el edificio de tu comunidad. Si acabas de comprar o alquilar, es buen momento para revisarlo.",
    "Para tu local, tu negocio o tu barco. Cuéntanos a qué te dedicas o qué embarcación tienes y te preparamos un presupuesto.",
    "Para empresas y autónomos: responsabilidad civil, accidentes y otros seguros de tu actividad. Lo vemos contigo paso a paso.",
-   "Para ti y los tuyos: vida, salud y accidentes. Te contamos las diferencias con calma para que elijas con tranquilidad.",
-   "Para ir guardando pensando en el futuro, con planes y fondos. Te lo contamos de forma sencilla, sin tecnicismos."
+   "Para ti y los tuyos: vida, salud y accidentes. Te explicamos las diferencias para que elijas con tranquilidad.",
+   "Para ahorrar pensando en el futuro, con planes y fondos. Te lo explicamos de forma sencilla, sin tecnicismos."
   ],
   "cat_cta": "Pedir presupuesto por WhatsApp",
   "steps_eyebrow": "Cómo funciona",
@@ -37,11 +37,11 @@
   "steps": [
    {
     "t": "Cuéntanos qué necesitas",
-    "p": "Por WhatsApp, por teléfono o por email. Con unos pocos datos es suficiente para empezar."
+    "p": "Por WhatsApp, por teléfono o por correo electrónico. Con unos pocos datos es suficiente para empezar."
    },
    {
     "t": "Te preparamos un presupuesto",
-    "p": "Te preparamos un presupuesto sin compromiso a partir de lo que nos has contado."
+    "p": "Con lo que nos cuentes, buscamos la opción que mejor se adapta a ti y te la presentamos sin compromiso."
    },
    {
     "t": "Te lo explicamos sin letra pequeña",
@@ -61,12 +61,12 @@
    },
    {
     "t": "Como te sea más cómodo",
-    "p": "WhatsApp, teléfono o email. Y esta web está en español, inglés, francés, alemán y neerlandés."
+    "p": "WhatsApp, teléfono o correo electrónico. Y esta web está en cinco idiomas: español, inglés, francés, alemán y neerlandés."
    }
   ],
   "end_h2": "¿Hablamos de tu seguro?",
   "end_p": "Cuéntanos qué necesitas y te preparamos un presupuesto sin compromiso.",
-  "end_wa": "Escribir por WhatsApp",
+  "end_wa": "Escríbenos por WhatsApp",
   "end_back": "Volver a Inmobiliaria Zenit"
  },
  "en": {
@@ -79,7 +79,7 @@
   "eyebrow": "Zenit Gestión · Insurance",
   "h1": "Insurance for your home, your car, your business and your family",
   "lead": "Tell us what you want to insure and we will prepare a no-obligation quote. We explain it in plain words, so you know what you are signing up for and can choose without any rush.",
-  "btn_wa": "Insurance WhatsApp",
+  "btn_wa": "WhatsApp for insurance",
   "btn_tel": "Call {t}",
   "btn_mail": "Send an email",
   "card_k": "Insurance",
@@ -103,7 +103,7 @@
   ],
   "cat_cta": "Ask for a quote on WhatsApp",
   "steps_eyebrow": "How it works",
-  "steps_h2": "As easy as this",
+  "steps_h2": "It's that simple",
   "steps": [
    {
     "t": "Tell us what you need",
@@ -130,7 +130,7 @@
     "p": "The same person always handles your insurance. You know who to write to with any question."
    },
    {
-    "t": "However suits you",
+    "t": "Whichever way suits you",
     "p": "WhatsApp, phone or email. And this website is in Spanish, English, French, German and Dutch."
    }
   ],
@@ -219,7 +219,7 @@
   "eyebrow": "Zenit Gestión · Versicherungen",
   "h1": "Versicherungen für Ihr Zuhause, Ihr Auto, Ihr Geschäft und Ihre Familie",
   "lead": "Sagen Sie uns, was Sie versichern möchten, und wir erstellen Ihnen ein unverbindliches Angebot. Wir erklären es in einfachen Worten, damit Sie wissen, was Sie abschließen, und in Ruhe entscheiden können.",
-  "btn_wa": "WhatsApp Versicherungen",
+  "btn_wa": "WhatsApp für Versicherungen",
   "btn_tel": "{t} anrufen",
   "btn_mail": "E-Mail schreiben",
   "card_k": "Versicherungen",
@@ -235,7 +235,7 @@
   "cats_lead": "Wählen Sie Ihre aus und fragen Sie per WhatsApp ein Angebot an. Nicht sicher, welche passt? Fragen Sie uns, wir schauen es uns gemeinsam an.",
   "cat": [
    "Für das Auto, das Motorrad oder den Transporter, den Sie täglich nutzen. Wir erklären Ihnen die Möglichkeiten und erstellen Ihnen ein Angebot.",
-   "Für Ihre Wohnung, Ihr Ferienhaus oder das Gebäude Ihrer Eigentümergemeinschaft. Wenn Sie gerade gekauft oder gemietet haben, ist ein guter Zeitpunkt, es zu prüfen.",
+   "Für Ihre Wohnung, Ihr Ferienhaus oder das Gebäude Ihrer Eigentümergemeinschaft. Wenn Sie gerade gekauft oder gemietet haben, ist jetzt ein guter Zeitpunkt, den Versicherungsschutz zu prüfen.",
    "Für Ihr Ladenlokal, Ihr Geschäft oder Ihr Boot. Erzählen Sie uns, was Sie machen oder welches Boot Sie haben, und wir erstellen Ihnen ein Angebot.",
    "Für Unternehmen und Selbstständige: Haftpflicht, Unfall und weitere Versicherungen für Ihre Tätigkeit. Wir gehen es Schritt für Schritt mit Ihnen durch.",
    "Für Sie und Ihre Liebsten: Leben, Gesundheit und Unfall. Wir erklären Ihnen die Unterschiede in Ruhe, damit Sie entspannt wählen können.",
@@ -259,7 +259,7 @@
    }
   ],
   "why_eyebrow": "Zenit Gestión",
-  "why_h2": "Warum mit uns?",
+  "why_h2": "Warum Zenit Gestión?",
   "why": [
    {
     "t": "Dieselbe Familie, in Sanxenxo",
@@ -289,7 +289,7 @@
   "eyebrow": "Zenit Gestión · Verzekeringen",
   "h1": "Verzekeringen voor uw huis, uw auto, uw bedrijf en uw gezin",
   "lead": "Vertel ons wat u wilt verzekeren en wij maken een vrijblijvende offerte. We leggen het uit in eenvoudige woorden, zodat u weet wat u afsluit en rustig kunt kiezen.",
-  "btn_wa": "WhatsApp verzekeringen",
+  "btn_wa": "WhatsApp voor verzekeringen",
   "btn_tel": "Bel {t}",
   "btn_mail": "Stuur een e-mail",
   "card_k": "Verzekeringen",
