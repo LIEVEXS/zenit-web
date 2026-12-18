@@ -16,7 +16,7 @@ const cfg = { modo, puntos, ver: t(lang, 'ver_prop'), aprox: t(lang, 'zona_aprox
 ---
 {puntos.length > 0 && (
   <div class={`mapa-wrap ${clase}`}>
-    <div class="mapa" style={`height:${alto}`} data-mapa={JSON.stringify(cfg)} role="region" aria-label={t(lang, 'mapa')}></div>
+    <div class="mapa" style={`height:${alto};height:${alto.replace(/(\d)vh/g, '$1svh')}`} data-mapa={JSON.stringify(cfg)} role="region" aria-label={t(lang, 'mapa')}></div>
     <p class="mapa-nota">{t(lang, 'mapa_nota')}</p>
   </div>
 )}

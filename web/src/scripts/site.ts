@@ -17,7 +17,10 @@ const RV = [
   '.cards>*', '.rows>*', '.grid3>*', '.posts>*', '.tipos>*', '.sell>*', '.two>*', '.contact>*', '.faq details',
   'footer .cols>div', '.casillas li', '.best li', '.specs',
 ].join(',');
-if (!REDUCE && 'IntersectionObserver' in window) {
+// En móvil y tableta no hay entradas animadas [18/12/2026]: al desplazar rápido el dedo los bloques
+// aparecían tarde y subían 24 px, y se notaba como si la página saltara.
+const TACTIL = matchMedia('(max-width: 899px), (pointer: coarse)').matches;
+if (!REDUCE && !TACTIL && 'IntersectionObserver' in window) {
   const io = new IntersectionObserver((es) => es.forEach((e) => {
     if (!e.isIntersecting) return;
     e.target.classList.add('in');
