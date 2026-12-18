@@ -517,3 +517,8 @@ h3{letter-spacing:-.012em}
 .cf-loc .ico,.cf-d .ico{color:var(--or)}
 .cf-loc{text-decoration-color:rgba(255,255,255,.35)}
 .cf-loc:hover{color:#FFB48A;text-decoration-color:currentColor}
+/* Franja negra un poco más grande en el móvil (18/12/2026) */
+@media (max-width:899px){
+  .card .cf{font-size:16px;padding:13px 18px 14px;gap:6px 18px}
+  .card .cf .ico{width:18px;height:18px}
+}
