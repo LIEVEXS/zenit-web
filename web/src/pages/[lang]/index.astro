@@ -67,14 +67,7 @@ const ld = [
     <Buscador lang={lang} props={venta} />
   </div></section>
 
-  <section id="mapa"><div class="wrap">
-    <div class="eyebrow">{t(lang, 'mapa')}</div>
-    <h2>{t(lang, 'mapa_h')}</h2>
-    <p class="lead">{t(lang, 'mapa_lead')}</p>
-    <Mapa lang={lang} props={venta} alto="min(56vh, 480px)" clase="mapa-home" />
-  </div></section>
-
-  <section class="alt quienes"><div class="wrap">
+  <section class="quienes"><div class="wrap">
     <div class="qs-txt">
       <div class="eyebrow">{t(lang, 'quienes_h')}</div>
       <h2>{aj.nombre}</h2>
@@ -85,7 +78,7 @@ const ld = [
     <dl class="stats">{cifras.map((x) => <div><dt>{t(lang, x.k)}</dt><dd><span data-count={x.n}>{x.n}</span>{x.suf && <i>{x.suf}</i>}</dd></div>)}</dl>
   </div></section>
 
-  <section id="vender"><div class="wrap">
+  <section class="alt" id="vender"><div class="wrap">
     <div class="eyebrow">{t(lang, 'ven_eyebrow')}</div>
     <h2>{t(lang, 'ven_h2')}</h2>
     <p class="lead">{t(lang, 'ven_lead')}</p>
@@ -97,7 +90,7 @@ const ld = [
     <div class="ctas"><a class="btn or" href={href(lang, 'vender')}>{t(lang, 'publica')}</a></div>
   </div></section>
 
-  <section class="alt" id="servicios"><div class="wrap">
+  <section id="servicios"><div class="wrap">
     <div class="srv">
       <div class="srv-ico" aria-hidden="true"><Icon name="escudo" size={44} /></div>
       <div class="srv-txt">
