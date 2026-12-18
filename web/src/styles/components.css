@@ -396,3 +396,28 @@ h2:after{content:"";display:block;width:56px;height:3px;border-radius:3px;backgr
 /* Portales donde estamos (idealista) dentro de «Quiénes somos» [18/12/2026] */
 .qs-portales{margin-top:22px}
 .pz-portales{margin-top:24px}
+
+/* ---------- Pie más corto [18/12/2026, orden de Rafa: «que los pies no sean tan largos»] ---------- */
+footer{padding:30px 0 22px;line-height:1.7}
+footer .logo{height:44px;margin-bottom:16px}
+footer .cols{grid-template-columns:1fr 1fr;gap:18px 16px;margin:0 0 20px}
+footer .cols b{margin-bottom:6px}
+footer .ft-c1,footer .ft-c4{grid-column:1/-1}
+footer .ft-c1 a,footer .ft-c4 a{display:inline-block;margin-right:16px}
+footer .ft-desc{display:none}
+footer .portales{margin:0 0 16px;gap:12px}
+footer .ft-c1>b{display:none}
+footer .legal{padding-top:14px}
+@media (min-width:900px){
+  footer{padding:40px 0 28px}
+  footer .logo{height:52px;margin-bottom:20px}
+  footer .cols{grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:32px;margin-bottom:24px}
+  footer .ft-c1,footer .ft-c4{grid-column:auto}
+  footer .ft-c1 a{display:block;margin:0}
+  footer .ft-desc{display:inline}
+  footer .ft-c1>b{display:block}
+  footer br.ft-desc{display:block}
+  footer .ft-c4{column-count:2;column-gap:20px}
+  footer .ft-c4 b{column-span:all}
+  footer .ft-c4 a{display:block;margin:0}
+}

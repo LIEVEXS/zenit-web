@@ -30,6 +30,9 @@ const PORTALES = [
   @media (hover:hover){.portales a:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}}
   :global(footer) .portales{margin:0 0 24px}
   :global(footer) .pt-h{color:var(--on-ink);font-family:var(--mono);font-size:var(--fs-label);letter-spacing:var(--track-label);font-weight:500;text-transform:uppercase}
-  :global(footer) .portales a{border-color:transparent;box-shadow:none}
+  :global(footer) .portales{flex-wrap:nowrap}
+  :global(footer) .pt-h{font-size:10.5px;letter-spacing:.12em}
+  :global(footer) .portales a{border-color:transparent;box-shadow:none;height:36px;padding:0 13px}
+  :global(footer) .portales svg{width:76px}
   @media (prefers-reduced-motion:reduce){.portales a{transition:none}.portales a:hover{transform:none}}
 </style>
