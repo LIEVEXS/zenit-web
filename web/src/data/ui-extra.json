@@ -23,7 +23,8 @@
       "video_pausa": "Pausar el vídeo",
       "video_play": "Reproducir el vídeo",
       "idioma": "Idioma",
-      "contacto_directo": "Contacto directo"
+      "contacto_directo": "Contacto directo",
+      "tel_idiomas": "Teléfonos e idiomas"
     },
     "en": {
       "foto": "photo",
@@ -47,7 +48,8 @@
       "video_pausa": "Pause the video",
       "video_play": "Play the video",
       "idioma": "Language",
-      "contacto_directo": "Direct contact"
+      "contacto_directo": "Direct contact",
+      "tel_idiomas": "Phones and languages"
     },
     "fr": {
       "foto": "photo",
@@ -71,7 +73,8 @@
       "video_pausa": "Mettre la vidéo en pause",
       "video_play": "Lire la vidéo",
       "idioma": "Langue",
-      "contacto_directo": "Contact direct"
+      "contacto_directo": "Contact direct",
+      "tel_idiomas": "Téléphones et langues"
     },
     "de": {
       "foto": "Foto",
@@ -95,7 +98,8 @@
       "video_pausa": "Video pausieren",
       "video_play": "Video abspielen",
       "idioma": "Sprache",
-      "contacto_directo": "Direkter Kontakt"
+      "contacto_directo": "Direkter Kontakt",
+      "tel_idiomas": "Telefon und Sprachen"
     },
     "nl": {
       "foto": "foto",
@@ -119,7 +123,8 @@
       "video_pausa": "Video pauzeren",
       "video_play": "Video afspelen",
       "idioma": "Taal",
-      "contacto_directo": "Direct contact"
+      "contacto_directo": "Direct contact",
+      "tel_idiomas": "Telefoon en talen"
     }
   },
   "subtipos": {

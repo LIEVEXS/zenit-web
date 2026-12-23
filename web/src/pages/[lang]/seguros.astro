@@ -173,7 +173,11 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: t(lan
 
   /* ---------- Categorías ---------- */
   .zg-cats{background:var(--bg);padding:44px 0}
-  .zg-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:24px}
+  .zg-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:24px}
+  .zg-cat{min-width:0;overflow-wrap:break-word;hyphens:auto}
+  .zg-cat > *,.zg-cath > div{min-width:0}
+  .zg-cat :global(h3),.zg-hero-txt :global(h1){overflow-wrap:break-word;hyphens:auto}
+  .zg-hero-in > *{min-width:0}
   .zg-cat{display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r-2);box-shadow:var(--sh-1);padding:20px;
     transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease)}
   .zg-cath{display:flex;align-items:center;gap:14px}

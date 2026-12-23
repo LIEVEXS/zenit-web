@@ -16,7 +16,7 @@ const n = fotos.length;
     <div class="gx-main">
       <div class="gx-track" tabindex="0" aria-roledescription="carousel" aria-label={titulo}>
         {fotos.map((f, i) => (
-          <button class="gx-s" type="button" aria-label={`${t(lang, 'ampliar')} · ${i + 1}/${n}`} data-i={i}>
+          <button class="gx-s" type="button" tabindex={i === 0 ? undefined : -1} aria-label={`${t(lang, 'ampliar')} · ${i + 1}/${n}`} data-i={i}>
             <img src={i === 0 ? f.big : f.src} srcset={`${f.src} 800w, ${f.big} 1600w`} sizes="(min-width:900px) 55vw, 100vw" width={f.w} height={f.h} alt={`${titulo} · ${i + 1}/${n}`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
           </button>
         ))}
@@ -33,7 +33,7 @@ const n = fotos.length;
     {n > 1 && (
       <div class="gx-thumbs">
         {fotos.map((f, i) => (
-          <button type="button" data-i={i} aria-label={`${i + 1}/${n}`} aria-current={i === 0 ? 'true' : undefined}>
+          <button type="button" tabindex="-1" data-i={i} aria-label={`${i + 1}/${n}`} aria-current={i === 0 ? 'true' : undefined}>
             <img src={f.src} width="120" height="90" alt="" loading="lazy" />
           </button>
         ))}
@@ -81,6 +81,7 @@ const n = fotos.length;
       const i = idx(track);
       cnt.textContent = String(i + 1);
       thumbs.forEach((b, j) => (j === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
+      track.querySelectorAll<HTMLButtonElement>('.gx-s').forEach((b, j) => (b.tabIndex = j === i ? 0 : -1));
       const tb = thumbs[i];
       if (thumbBox && tb) thumbBox.scrollTo({ left: tb.offsetLeft - thumbBox.clientWidth / 2 + tb.clientWidth / 2, behavior: 'auto' });
     };

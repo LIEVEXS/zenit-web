@@ -22,7 +22,7 @@ const nav = [
   ['blog', t(lang, 'blog'), href(lang, 'blog')],
 ].filter(([k]) => k !== 'alquilar' || hayAlq);
 ---
-<aside class="topbar" aria-label={t(lang, 'contacto_directo')}><div class="wrap">
+<aside class="topbar" aria-label={t(lang, 'tel_idiomas')}><div class="wrap">
   <a href={tel(aj.telefonos[0])}>{aj.telefonos[0]}</a>
   {aj.telefonos[1] && <><span class="sep">·</span><a href={tel(aj.telefonos[1])}>{aj.telefonos[1]}</a></>}
   <a class="mail" href={'mailto:' + aj.email}>{aj.email}</a>

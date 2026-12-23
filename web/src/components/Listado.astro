@@ -22,7 +22,7 @@ const zcss = munis.map((m) => `#z-${slug(m.nombre)}:checked~.rows .row:not(.z-${
   </div>
   <input class="f" type="radio" name="z" id="z-todas" checked>
   {munis.map((m) => <input class="f" type="radio" name="z" id={`z-${slug(m.nombre)}`} />)}
-  <div class="zfilters">
+  <div class="zfilters" tabindex="0" role="group" aria-label={t(lang, 'toda_zona')}>
     <label for="z-todas">{t(lang, 'toda_zona')}</label>
     {munis.map((m) => <label for={`z-${slug(m.nombre)}`}>{m.nombre} <i>{m.n}</i></label>)}
   </div>

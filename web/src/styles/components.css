@@ -611,3 +611,15 @@ footer .cols a{min-height:26px;padding:2px 0}
   .bar .btn.wa{flex:1.3}
 }
 @media (max-width:350px){.topbar .sep,.topbar .sep+a{display:none}}
+/* Revisión 24/12/2026: ningún botón se sale por la derecha (textos largos en alemán y neerlandés) */
+.btn{max-width:100%;white-space:normal;text-align:center;line-height:1.2}
+.ctas,.zg-btns{flex-wrap:wrap}
+@media (max-width:480px){
+  .btn{height:auto !important;min-height:46px;padding-top:9px;padding-bottom:9px}
+  .bar .btn{min-height:48px}
+}
+/* Barra superior: zonas táctiles de al menos 24 px */
+.topbar .wrap>a{display:inline-flex;align-items:center;min-height:24px}
+.langs a{min-width:24px;text-align:center}
+.hvid .ctas{flex-wrap:wrap}
+@media (max-width:899px){.topbar .wrap>a.mail{display:none}}
