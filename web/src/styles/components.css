@@ -623,3 +623,6 @@ footer .cols a{min-height:26px;padding:2px 0}
 .langs a{min-width:24px;text-align:center}
 .hvid .ctas{flex-wrap:wrap}
 @media (max-width:899px){.topbar .wrap>a.mail{display:none}}
+/* Revisión 24/12/2026 (2): botones de Portonovo uno debajo de otro en el móvil; enlaces pequeños con 24 px de alto */
+@media (max-width:480px){.pz-ctas .btn{flex:1 1 100%}}
+footer .legal a,.crumbs a{display:inline-flex;align-items:center;min-height:24px}

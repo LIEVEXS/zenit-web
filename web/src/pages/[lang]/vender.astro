@@ -21,7 +21,7 @@ const amb = c.propiedades.find((p) => p.ref === 'C000060')?.fotos[18] ?? c.propi
           <div><b>{t(lang, 'ven_s2b')}</b><p>{t(lang, 'ven_s2p')}</p></div>
           <div><b>{t(lang, 'ven_s3b')}</b><p>{t(lang, 'ven_s3p')}</p></div>
         </div>
-        {amb && <div class="amb"><img src={amb.big} width={amb.w} height={amb.h} alt="" loading="lazy" decoding="async" /></div>}
+        {amb && <div class="amb"><img src={amb.big} width={amb.w} height={amb.h} alt="" fetchpriority="high" decoding="async" /></div>}
       </div>
       <div>
         <form class="form pubform" name="vender" method="post" enctype="text/plain" action={`mailto:${aj.email}`} data-asunto="Quiero vender o alquilar mi inmueble">

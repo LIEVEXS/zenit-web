@@ -41,7 +41,7 @@ const ld = [
     <div class="eyebrow">{L.eyebrow}</div>
     <h1>{L.h1}</h1>
     <p class="lead">{L.lead}</p>
-    <div class="ctas">
+    <div class="ctas pz-ctas">
       <a class="btn or" href="#propiedades">{L.props_h} ({lista.length})</a>
       <a class="btn wa" href={waUrl(aj.whatsapp, L.wa_msg)}><Icon name="wa" size={19} /> WhatsApp</a>
     </div>
@@ -57,7 +57,7 @@ const ld = [
     <p class="lead">{L.props_p}</p>
     {lista.length > 0 ? (
       <>
-        <div class="rows">{lista.map((p) => <PropRow lang={lang} p={p} />)}</div>
+        <div class="rows">{lista.map((p, i) => <PropRow lang={lang} p={p} primera={i === 0} />)}</div>
       </>
     ) : <p class="empty">{L.vacio}</p>}
   </div></section>
