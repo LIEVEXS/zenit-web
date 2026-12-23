@@ -10,7 +10,7 @@ export default defineConfig({
   i18n: {
     locales: ['es', 'en', 'fr', 'de', 'nl'],
     defaultLocale: 'es',
-    routing: { prefixDefaultLocale: true, redirectToDefaultLocale: true },
+    routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
   },
   integrations: [
     // Las alternativas hreflang van en cada página; el sitemap solo lista las URLs públicas.

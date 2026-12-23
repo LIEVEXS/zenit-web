@@ -24,6 +24,6 @@ const pendiente = !e.nombreFiscal || !e.cif || !e.direccionFiscal;
     <div class="eyebrow">Legal</div>
     <h1 class="pg">{t(lang, 'legal_title')}</h1>
     {pendiente && <p class="lead">{t(lang, 'legal_lead')}</p>}
-    {aj.avisoLegal.map((p) => (/^\d+\.-/.test(p) ? <h2 set:html={render(p)}></h2> : <p set:html={render(p)}></p>))}
+    {aj.avisoLegal.map((p) => (/^\d+\.-/.test(p) ? <h2 id={/^3\.-/.test(p) ? 'privacidad' : /^4\.-/.test(p) ? 'cookies' : undefined} set:html={render(p)}></h2> : <p set:html={render(p)}></p>))}
   </div></section>
 </Base>

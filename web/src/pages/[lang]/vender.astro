@@ -21,7 +21,7 @@ const amb = c.propiedades.find((p) => p.ref === 'C000060')?.fotos[18] ?? c.propi
           <div><b>{t(lang, 'ven_s2b')}</b><p>{t(lang, 'ven_s2p')}</p></div>
           <div><b>{t(lang, 'ven_s3b')}</b><p>{t(lang, 'ven_s3p')}</p></div>
         </div>
-        {amb && <div class="amb"><img src={amb.big} alt="" loading="lazy" /></div>}
+        {amb && <div class="amb"><img src={amb.big} width={amb.w} height={amb.h} alt="" loading="lazy" decoding="async" /></div>}
       </div>
       <div>
         <form class="form pubform" name="vender" method="post" enctype="text/plain" action={`mailto:${aj.email}`} data-asunto="Quiero vender o alquilar mi inmueble">
@@ -37,6 +37,7 @@ const amb = c.propiedades.find((p) => p.ref === 'C000060')?.fotos[18] ?? c.propi
           <label class="chk full"><input type="checkbox" name="acepto" required><span set:html={t(lang, 'f_acepto').replace('#aviso-legal', href(lang, 'aviso-legal'))}></span></label>
           <div class="full btns"><button class="btn or" type="submit">{t(lang, 'f_enviar')}</button><a class="btn ghost wapub" href={waUrl(aj.whatsapp, WA_MSG[lang].form_intro)}>{t(lang, 'f_wa')}</a></div>
           <p class="hint full">{t(lang, 'f_hint2')}</p>
+          <p class="privn">{t(lang, 'priv_nota')} <a href={href(lang, 'aviso-legal') + '#privacidad'}>{t(lang, 'priv_link')}</a></p>
         </form>
       </div>
     </div>

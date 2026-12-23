@@ -15,7 +15,13 @@
       "cee_exento_p": "Este inmueble está exento de certificado energético.",
       "cee_mas": "Más eficiente",
       "cee_menos": "Menos eficiente",
-      "cee_letra": "Calificación {l}"
+      "cee_letra": "Calificación {l}",
+      "saltar": "Saltar al contenido",
+      "privacidad": "Privacidad",
+      "priv_nota": "Usaremos tus datos solo para responderte.",
+      "priv_link": "Política de privacidad",
+      "video_pausa": "Pausar el vídeo",
+      "video_play": "Reproducir el vídeo"
     },
     "en": {
       "foto": "photo",
@@ -31,7 +37,13 @@
       "cee_exento_p": "This property is exempt from an energy certificate.",
       "cee_mas": "More efficient",
       "cee_menos": "Less efficient",
-      "cee_letra": "Rating {l}"
+      "cee_letra": "Rating {l}",
+      "saltar": "Skip to content",
+      "privacidad": "Privacy",
+      "priv_nota": "We will only use your details to reply to you.",
+      "priv_link": "Privacy policy",
+      "video_pausa": "Pause the video",
+      "video_play": "Play the video"
     },
     "fr": {
       "foto": "photo",
@@ -47,7 +59,13 @@
       "cee_exento_p": "Ce bien est exempté de certificat énergétique.",
       "cee_mas": "Plus performant",
       "cee_menos": "Moins performant",
-      "cee_letra": "Classe {l}"
+      "cee_letra": "Classe {l}",
+      "saltar": "Aller au contenu",
+      "privacidad": "Confidentialité",
+      "priv_nota": "Nous utiliserons vos données uniquement pour vous répondre.",
+      "priv_link": "Politique de confidentialité",
+      "video_pausa": "Mettre la vidéo en pause",
+      "video_play": "Lire la vidéo"
     },
     "de": {
       "foto": "Foto",
@@ -63,7 +81,13 @@
       "cee_exento_p": "Diese Immobilie ist von der Energieausweispflicht befreit.",
       "cee_mas": "Effizienter",
       "cee_menos": "Weniger effizient",
-      "cee_letra": "Klasse {l}"
+      "cee_letra": "Klasse {l}",
+      "saltar": "Zum Inhalt springen",
+      "privacidad": "Datenschutz",
+      "priv_nota": "Wir verwenden Ihre Daten nur, um Ihnen zu antworten.",
+      "priv_link": "Datenschutzerklärung",
+      "video_pausa": "Video pausieren",
+      "video_play": "Video abspielen"
     },
     "nl": {
       "foto": "foto",
@@ -79,36 +103,204 @@
       "cee_exento_p": "Deze woning is vrijgesteld van een energielabel.",
       "cee_mas": "Zuiniger",
       "cee_menos": "Minder zuinig",
-      "cee_letra": "Label {l}"
+      "cee_letra": "Label {l}",
+      "saltar": "Naar de inhoud",
+      "privacidad": "Privacy",
+      "priv_nota": "We gebruiken uw gegevens alleen om u te antwoorden.",
+      "priv_link": "Privacybeleid",
+      "video_pausa": "Video pauzeren",
+      "video_play": "Video afspelen"
     }
   },
   "subtipos": {
-    "apartamento": { "es": "Apartamento", "en": "Apartment", "fr": "Appartement", "de": "Apartment", "nl": "Appartement" },
-    "atico": { "es": "Ático", "en": "Penthouse", "fr": "Attique", "de": "Penthouse", "nl": "Penthouse" },
-    "duplex": { "es": "Dúplex", "en": "Duplex", "fr": "Duplex", "de": "Maisonette", "nl": "Duplex" },
-    "triplex": { "es": "Tríplex", "en": "Triplex", "fr": "Triplex", "de": "Triplex", "nl": "Triplex" },
-    "estudio": { "es": "Estudio", "en": "Studio", "fr": "Studio", "de": "Studio", "nl": "Studio" },
-    "loft": { "es": "Loft", "en": "Loft", "fr": "Loft", "de": "Loft", "nl": "Loft" },
-    "bajo": { "es": "Bajo con jardín", "en": "Ground floor with garden", "fr": "Rez-de-jardin", "de": "Erdgeschoss mit Garten", "nl": "Benedenwoning met tuin" },
-    "chalet": { "es": "Chalet", "en": "Detached villa", "fr": "Villa", "de": "Einfamilienhaus", "nl": "Vrijstaande villa" },
-    "adosado": { "es": "Chalet adosado", "en": "Terraced house", "fr": "Maison mitoyenne", "de": "Reihenhaus", "nl": "Rijtjeshuis" },
-    "pareado": { "es": "Chalet pareado", "en": "Semi-detached house", "fr": "Maison jumelée", "de": "Doppelhaushälfte", "nl": "Twee-onder-een-kapwoning" },
-    "villa": { "es": "Villa", "en": "Villa", "fr": "Villa", "de": "Villa", "nl": "Villa" },
-    "casaPiedra": { "es": "Casa de piedra", "en": "Stone house", "fr": "Maison en pierre", "de": "Steinhaus", "nl": "Stenen huis" },
-    "casaRustica": { "es": "Casa rústica", "en": "Country house", "fr": "Maison de campagne", "de": "Landhaus", "nl": "Landhuis" },
-    "bungalow": { "es": "Bungalow", "en": "Bungalow", "fr": "Bungalow", "de": "Bungalow", "nl": "Bungalow" },
-    "finca": { "es": "Finca", "en": "Country estate", "fr": "Propriété rurale", "de": "Landgut", "nl": "Landgoed" },
-    "pazo": { "es": "Pazo", "en": "Galician manor house", "fr": "Manoir galicien", "de": "Galicisches Herrenhaus", "nl": "Galicisch landhuis" },
-    "localComercial": { "es": "Local comercial", "en": "Retail unit", "fr": "Local commercial", "de": "Ladenlokal", "nl": "Winkelruimte" },
-    "oficina": { "es": "Oficina", "en": "Office", "fr": "Bureau", "de": "Büro", "nl": "Kantoor" },
-    "nave": { "es": "Nave industrial", "en": "Industrial unit", "fr": "Entrepôt", "de": "Gewerbehalle", "nl": "Bedrijfshal" },
-    "garaje": { "es": "Plaza de garaje", "en": "Parking space", "fr": "Place de parking", "de": "Stellplatz", "nl": "Parkeerplaats" },
-    "trastero": { "es": "Trastero", "en": "Storage room", "fr": "Débarras", "de": "Abstellraum", "nl": "Berging" },
-    "hotel": { "es": "Hotel", "en": "Hotel", "fr": "Hôtel", "de": "Hotel", "nl": "Hotel" },
-    "restaurante": { "es": "Restaurante", "en": "Restaurant", "fr": "Restaurant", "de": "Restaurant", "nl": "Restaurant" },
-    "cafeteria": { "es": "Cafetería", "en": "Café", "fr": "Café", "de": "Café", "nl": "Café" },
-    "solarUrbano": { "es": "Solar urbano", "en": "Urban plot", "fr": "Terrain constructible", "de": "Baugrundstück", "nl": "Bouwgrond" },
-    "parcela": { "es": "Parcela", "en": "Plot", "fr": "Parcelle", "de": "Grundstück", "nl": "Perceel" },
-    "rustico": { "es": "Terreno rústico", "en": "Rural land", "fr": "Terrain agricole", "de": "Landwirtschaftliche Fläche", "nl": "Landbouwgrond" }
+    "apartamento": {
+      "es": "Apartamento",
+      "en": "Apartment",
+      "fr": "Appartement",
+      "de": "Apartment",
+      "nl": "Appartement"
+    },
+    "atico": {
+      "es": "Ático",
+      "en": "Penthouse",
+      "fr": "Attique",
+      "de": "Penthouse",
+      "nl": "Penthouse"
+    },
+    "duplex": {
+      "es": "Dúplex",
+      "en": "Duplex",
+      "fr": "Duplex",
+      "de": "Maisonette",
+      "nl": "Duplex"
+    },
+    "triplex": {
+      "es": "Tríplex",
+      "en": "Triplex",
+      "fr": "Triplex",
+      "de": "Triplex",
+      "nl": "Triplex"
+    },
+    "estudio": {
+      "es": "Estudio",
+      "en": "Studio",
+      "fr": "Studio",
+      "de": "Studio",
+      "nl": "Studio"
+    },
+    "loft": {
+      "es": "Loft",
+      "en": "Loft",
+      "fr": "Loft",
+      "de": "Loft",
+      "nl": "Loft"
+    },
+    "bajo": {
+      "es": "Bajo con jardín",
+      "en": "Ground floor with garden",
+      "fr": "Rez-de-jardin",
+      "de": "Erdgeschoss mit Garten",
+      "nl": "Benedenwoning met tuin"
+    },
+    "chalet": {
+      "es": "Chalet",
+      "en": "Detached villa",
+      "fr": "Villa",
+      "de": "Einfamilienhaus",
+      "nl": "Vrijstaande villa"
+    },
+    "adosado": {
+      "es": "Chalet adosado",
+      "en": "Terraced house",
+      "fr": "Maison mitoyenne",
+      "de": "Reihenhaus",
+      "nl": "Rijtjeshuis"
+    },
+    "pareado": {
+      "es": "Chalet pareado",
+      "en": "Semi-detached house",
+      "fr": "Maison jumelée",
+      "de": "Doppelhaushälfte",
+      "nl": "Twee-onder-een-kapwoning"
+    },
+    "villa": {
+      "es": "Villa",
+      "en": "Villa",
+      "fr": "Villa",
+      "de": "Villa",
+      "nl": "Villa"
+    },
+    "casaPiedra": {
+      "es": "Casa de piedra",
+      "en": "Stone house",
+      "fr": "Maison en pierre",
+      "de": "Steinhaus",
+      "nl": "Stenen huis"
+    },
+    "casaRustica": {
+      "es": "Casa rústica",
+      "en": "Country house",
+      "fr": "Maison de campagne",
+      "de": "Landhaus",
+      "nl": "Landhuis"
+    },
+    "bungalow": {
+      "es": "Bungalow",
+      "en": "Bungalow",
+      "fr": "Bungalow",
+      "de": "Bungalow",
+      "nl": "Bungalow"
+    },
+    "finca": {
+      "es": "Finca",
+      "en": "Country estate",
+      "fr": "Propriété rurale",
+      "de": "Landgut",
+      "nl": "Landgoed"
+    },
+    "pazo": {
+      "es": "Pazo",
+      "en": "Galician manor house",
+      "fr": "Manoir galicien",
+      "de": "Galicisches Herrenhaus",
+      "nl": "Galicisch landhuis"
+    },
+    "localComercial": {
+      "es": "Local comercial",
+      "en": "Retail unit",
+      "fr": "Local commercial",
+      "de": "Ladenlokal",
+      "nl": "Winkelruimte"
+    },
+    "oficina": {
+      "es": "Oficina",
+      "en": "Office",
+      "fr": "Bureau",
+      "de": "Büro",
+      "nl": "Kantoor"
+    },
+    "nave": {
+      "es": "Nave industrial",
+      "en": "Industrial unit",
+      "fr": "Entrepôt",
+      "de": "Gewerbehalle",
+      "nl": "Bedrijfshal"
+    },
+    "garaje": {
+      "es": "Plaza de garaje",
+      "en": "Parking space",
+      "fr": "Place de parking",
+      "de": "Stellplatz",
+      "nl": "Parkeerplaats"
+    },
+    "trastero": {
+      "es": "Trastero",
+      "en": "Storage room",
+      "fr": "Débarras",
+      "de": "Abstellraum",
+      "nl": "Berging"
+    },
+    "hotel": {
+      "es": "Hotel",
+      "en": "Hotel",
+      "fr": "Hôtel",
+      "de": "Hotel",
+      "nl": "Hotel"
+    },
+    "restaurante": {
+      "es": "Restaurante",
+      "en": "Restaurant",
+      "fr": "Restaurant",
+      "de": "Restaurant",
+      "nl": "Restaurant"
+    },
+    "cafeteria": {
+      "es": "Cafetería",
+      "en": "Café",
+      "fr": "Café",
+      "de": "Café",
+      "nl": "Café"
+    },
+    "solarUrbano": {
+      "es": "Solar urbano",
+      "en": "Urban plot",
+      "fr": "Terrain constructible",
+      "de": "Baugrundstück",
+      "nl": "Bouwgrond"
+    },
+    "parcela": {
+      "es": "Parcela",
+      "en": "Plot",
+      "fr": "Parcelle",
+      "de": "Grundstück",
+      "nl": "Perceel"
+    },
+    "rustico": {
+      "es": "Terreno rústico",
+      "en": "Rural land",
+      "fr": "Terrain agricole",
+      "de": "Landwirtschaftliche Fläche",
+      "nl": "Landbouwgrond"
+    }
   }
 }

@@ -548,3 +548,54 @@ h3{letter-spacing:-.012em}
 .ok h1{margin-left:auto;margin-right:auto;text-align:center}
 /* Sin mapa (18/12/2026): la zona de la tarjeta es texto, sin subrayado */
 .cf-loc{text-decoration:none;font-weight:600}
+
+/* ===== 24/12/2026 · Norma diseño web pulido: accesibilidad, legal y detalles finos ===== */
+:root{color-scheme:light}
+::selection{background:var(--or);color:#fff}
+html{scrollbar-color:#C9BEAF transparent}
+/* Saltar al contenido: invisible hasta que se llega con el tabulador */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;font-weight:700;padding:10px 16px;border-radius:var(--r-1);transition:top .2s var(--ease)}
+.skip:focus{top:12px}
+/* Foco visible en todo lo que se toca con el teclado */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--or);outline-offset:2px;border-radius:4px}
+/* Titulares equilibrados y párrafos sin palabras sueltas al final */
+h1,h2,h3,.ti,.cb .ti{text-wrap:balance}
+p,li{text-wrap:pretty}
+/* Contacto: los subtítulos pasan de h3 a h2 con el mismo aspecto */
+.about h2{font-family:var(--serif);font-weight:650;font-size:21px;margin-bottom:8px;line-height:1.2}
+.about h2:after{display:none}
+/* Nota de privacidad bajo los formularios */
+.privn{margin:10px 0 0;font-size:13px;line-height:1.45;color:var(--mut)}
+.privn a{color:var(--ink);text-decoration:underline;text-underline-offset:2px}
+/* Pausa del vídeo de portada */
+.hv-pausa{position:absolute;right:16px;bottom:16px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(20,16,12,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.hv-pausa span{width:12px;height:14px;border-left:4px solid #fff;border-right:4px solid #fff;box-sizing:border-box}
+.hv-pausa.on span{width:0;height:0;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff;margin-left:4px}
+@media (hover:hover){.hv-pausa:hover{background:rgba(20,16,12,.7)}}
+@media (prefers-reduced-motion:reduce){.hv-pausa{display:none}}
+/* Transición suave entre páginas (navegadores que la soportan); apagada con movimiento reducido */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+/* Contraste AA (Lighthouse 24/12/2026): naranja oscuro para texto pequeño y botones; verde WhatsApp más oscuro.
+   El naranja de marca (#FF4800) se queda en precios, iconos y detalles grandes. */
+:root{--or-d:#C23700;--or-btn:#D03A00}
+.btn.or{background:var(--or-btn);border-color:var(--or-btn)}
+@media (hover:hover){.btn.or:hover{background:var(--or-d);border-color:var(--or-d)}}
+.btn.wa,.bar .btn.wa{background:#117F3C;border-color:#117F3C}
+@media (hover:hover){.btn.wa:hover{background:#0D6B32;border-color:#0D6B32}}
+/* Zonas táctiles de al menos 24 px: puntos del carrusel y enlaces del pie */
+.car-dots{gap:2px}
+.car-dots button{width:24px;height:24px;background:transparent;position:relative}
+.car-dots button:before{content:"";position:absolute;left:50%;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:rgba(255,255,255,.55)}
+.car-dots button[aria-current]{width:36px;background:transparent}
+.car-dots button[aria-current]:before{width:24px;margin-left:-12px;border-radius:5px;background:#fff}
+footer .cols a{min-height:26px;padding:2px 0}
+/* Calendario de la reserva: botones con aspecto de enlace */
+.calx .lnk{background:none;border:0;padding:4px 2px;font:inherit;color:var(--txt);text-decoration:underline;text-underline-offset:3px;cursor:pointer;min-height:24px}
+.calx .lnk:disabled{opacity:.45;cursor:not-allowed}
+.nav a.cta{background:var(--or-btn)}
+@media (hover:hover){.nav a.cta:hover{background:var(--or-d)}}
+/* Portada: la foto es lo primero que se pinta (LCP); el vídeo aparece encima cuando ya está reproduciéndose */
+.hvid .hv-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hvid video{opacity:0;transition:opacity .8s var(--ease)}
+.hvid video.vivo{opacity:1}

@@ -21,7 +21,12 @@ interface Props {
   noindex?: boolean;
   activo?: string;
 }
-const { lang, title, description, image = null, ld = [], prop = null, noindex = false, activo = '' } = Astro.props;
+const { lang, title: tituloLargo, description: descLarga, image = null, ld = [], prop = null, noindex = false, activo = '' } = Astro.props;
+// Título y descripción con la longitud que usan Google y las IAs (18/12/2026): si el título pasa de 65 caracteres se
+// quita la coletilla « · Blog · Inmobiliaria Zenit»; la descripción se corta a ~155 caracteres por una palabra entera.
+const corto = tituloLargo.length > 65 ? tituloLargo.replace(/ · Blog · Inmobiliaria Zenit$/, ' · Zenit').replace(/ · Inmobiliaria Zenit( Sanxenxo)?$/, ' · Zenit') : tituloLargo;
+const title = corto.length > 65 ? corto.replace(/ · Zenit$/, '') : corto;
+const description = descLarga.length > 160 ? descLarga.slice(0, 156).replace(/[\s,;:·.–-]+\S*$/, '') + '…' : descLarga;
 // Modo pruebas (MODO_PRUEBAS=true en Cloudflare Pages): la web nueva funciona en su dirección de prueba sin que Google la indexe,
 // mientras la web antigua sigue en el dominio real. El día del cambio se quita la variable y se vuelve a publicar.
 const pruebas = import.meta.env.MODO_PRUEBAS === 'true';
@@ -53,6 +58,7 @@ const ldAll = [
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#111111">
+<meta name="color-scheme" content="light">
 <title>{title}</title>
 <meta name="description" content={description}>
 <meta name="robots" content={ocultar ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'}>
@@ -69,8 +75,11 @@ const ldAll = [
 <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
 <script type="application/ld+json" set:html={JSON.stringify(ldAll).replace(/<\//g, '<\\/')}></script>
 <script type="application/json" id="zcfg" set:html={JSON.stringify(cfg).replace(/<\//g, '<\\/')}></script>
+<slot name="head" />
+<script type="speculationrules" set:html={JSON.stringify({ prerender: [{ where: { href_matches: '/*' }, eagerness: 'moderate' }] })}></script>
 </head>
 <body>
+<a class="skip" href="#contenido">{t(lang, 'saltar')}</a>
 {pruebas && <div style="background:#FF4800;color:#fff;text-align:center;font-size:12px;letter-spacing:.06em;padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top))">Versión de pruebas · la web oficial sigue en inmobiliariazenit.com</div>}
 <Header lang={lang} ajustes={aj} activo={activo} />
 <main id="contenido">

@@ -39,8 +39,11 @@ const ld = [
 ];
 ---
 <Base lang={lang} title={t(lang, 'title')} description={ml(aj.metaDescripcion, lang)} ld={ld} activo="inicio">
+  <link slot="head" rel="preload" as="image" href="/ambiente/sanxenxo-960.webp" fetchpriority="high" />
   <section class="hvid" id="inicio">
-    <video autoplay muted loop playsinline preload="auto" poster="/ambiente/sanxenxo.jpg" aria-hidden="true"><source src="/ambiente/sanxenxo.mp4" type="video/mp4"></video>
+    <img class="hv-img" src="/ambiente/sanxenxo-960.webp" width="960" height="540" alt="" fetchpriority="high" decoding="async" />
+    <video muted loop playsinline preload="none" data-src="/ambiente/sanxenxo.mp4" aria-hidden="true"></video>
+    <button class="hv-pausa" type="button" aria-pressed="false" data-pausa={t(lang, 'video_pausa')} data-play={t(lang, 'video_play')} aria-label={t(lang, 'video_pausa')}><span aria-hidden="true"></span></button>
     <div class="wrap hv-txt">
       <div class="eyebrow">{t(lang, 'hero_eyebrow')}</div>
       <h1>{h1a}{h1b !== null && <><em>Rías Baixas</em>{h1b}</>}</h1>

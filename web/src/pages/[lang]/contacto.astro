@@ -24,7 +24,7 @@ const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
     </div>
     {!aj.direccion && <p class="note">{t(lang, 'con_note')}</p>}
 
-    <div class="about"><h3>{t(lang, 'con_form_h')}</h3><p>{t(lang, 'con_form_p')}</p></div>
+    <div class="about"><h2>{t(lang, 'con_form_h')}</h2><p>{t(lang, 'con_form_p')}</p></div>
     <form class="form pubform" name="contacto" method="post" enctype="text/plain" action={`mailto:${aj.email}`} data-asunto="Contacto desde la web" style="margin-top:22px">
       <input type="hidden" name="idioma" value={lang}>
       <p class="hp"><label>Web<input name="web"></label></p>
@@ -34,9 +34,10 @@ const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
       <label class="full">{t(lang, 'f_mensaje')}<textarea name="mensaje" required></textarea></label>
       <label class="chk full"><input type="checkbox" name="acepto" required><span set:html={t(lang, 'f_acepto').replace('#aviso-legal', href(lang, 'aviso-legal'))}></span></label>
       <div class="full btns"><button class="btn or" type="submit">{t(lang, 'f_enviar')}</button><a class="btn ghost wapub" href={waUrl(aj.whatsapp, WA_MSG[lang].generic)}>{t(lang, 'f_wa')}</a></div>
+      <p class="privn">{t(lang, 'priv_nota')} <a href={href(lang, 'aviso-legal') + '#privacidad'}>{t(lang, 'priv_link')}</a></p>
     </form>
 
-    <div class="about"><h3>{t(lang, 'about_h')}</h3><p>{ml(aj.sobre, lang)}</p></div>
+    <div class="about"><h2>{t(lang, 'about_h')}</h2><p>{ml(aj.sobre, lang)}</p></div>
   </div></section>
   <Faq lang={lang} ajustes={aj} />
 </Base>

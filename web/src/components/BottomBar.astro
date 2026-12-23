@@ -10,4 +10,4 @@ const tel = 'tel:+34' + aj.telefonos[0].replace(/\s/g, '');
 const wa = seguros ? waUrl(aj.segurosWhatsapp, WA_MSG[lang].seg) : prop ? waProp(lang, aj.whatsapp, prop) : waUrl(aj.whatsapp, WA_MSG[lang].generic);
 const mail = prop ? mailProp(lang, aj.email, prop) : mailUrl(aj.email, t(lang, 'email_subject_gen'), t(lang, 'email_body_gen'));
 ---
-<div class="bar"><a class="btn ghost b-tel" href={tel}><Icon name="tel" size={18} /><span>{t(lang, 'llamar')}</span></a><a class="btn ghost b-mail" href={mail}><Icon name="mail" size={18} /><span>{t(lang, 'email')}</span></a><a class="btn wa b-wa" href={wa}><Icon name="wa" size={20} /><span>WhatsApp</span></a></div>
+<div class="bar"><a class="btn ghost b-tel" href={tel} aria-label={`${t(lang, 'llamar')} ${aj.telefonos[0]}`}><Icon name="tel" size={18} /><span>{t(lang, 'llamar')}</span></a><a class="btn ghost b-mail" href={mail} aria-label={`${t(lang, 'email')} ${aj.email}`}><Icon name="mail" size={18} /><span>{t(lang, 'email')}</span></a><a class="btn wa b-wa" href={wa}><Icon name="wa" size={20} /><span>WhatsApp</span></a></div>

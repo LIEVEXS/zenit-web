@@ -75,7 +75,7 @@ document.querySelectorAll<HTMLElement>('.gal').forEach((g) => {
 document.querySelectorAll<HTMLFormElement>('form.bookf').forEach((f) => {
   const ref = f.dataset.ref || '', title = f.dataset.title || '', url = f.dataset.url || '';
   const d = f.elements.namedItem('d') as HTMLInputElement, h = f.elements.namedItem('h') as HTMLSelectElement, n = f.elements.namedItem('n') as HTMLInputElement;
-  const g = f.querySelector<HTMLAnchorElement>('.gcal'), ic = f.querySelector<HTMLAnchorElement>('.ics'), wa = f.querySelector<HTMLAnchorElement>('.wabook');
+  const g = f.querySelector<HTMLButtonElement>('.gcal'), ic = f.querySelector<HTMLButtonElement>('.ics'), wa = f.querySelector<HTMLAnchorElement>('.wabook');
   const today = new Date(); d.min = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
   const upd = () => {
     const ds = d.value ? d.value.split('-').reverse().join('/') : '…';
@@ -85,15 +85,23 @@ document.querySelectorAll<HTMLFormElement>('form.bookf').forEach((f) => {
       const st = d.value.replace(/-/g, '') + 'T' + h.value.replace(':', '') + '00';
       const en = d.value.replace(/-/g, '') + 'T' + pad(parseInt(h.value, 10) + 1) + '0000';
       const evt = fmt(CFG.ui.v_evt, { ref, t: title }), desc = fmt(CFG.ui.v_evt_desc, { url });
-      g.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + enc(evt) + '&dates=' + st + '/' + en + '&details=' + enc(desc) + '&location=' + enc('Sanxenxo, Pontevedra');
+      g.dataset.url = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + enc(evt) + '&dates=' + st + '/' + en + '&details=' + enc(desc) + '&location=' + enc('Sanxenxo, Pontevedra');
       const ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//Inmobiliaria Zenit//ES\r\nBEGIN:VEVENT\r\nUID:' + ref + '-' + st + '@inmobiliariazenit.com\r\nDTSTAMP:' + st + '\r\nDTSTART:' + st + '\r\nDTEND:' + en + '\r\nSUMMARY:' + evt.replace(/,/g, '\\,') + '\r\nDESCRIPTION:' + desc.replace(/,/g, '\\,') + '\r\nLOCATION:Sanxenxo\\, Pontevedra\r\nEND:VEVENT\r\nEND:VCALENDAR';
-      ic.href = 'data:text/calendar;charset=utf-8,' + enc(ics);
-      g.style.pointerEvents = ic.style.pointerEvents = ''; g.style.opacity = ic.style.opacity = '';
+      ic.dataset.ics = ics;
+      g.disabled = ic.disabled = false;
     } else if (g && ic) {
-      g.href = ic.href = '#'; g.style.pointerEvents = ic.style.pointerEvents = 'none'; g.style.opacity = ic.style.opacity = '.45';
+      g.disabled = ic.disabled = true;
     }
   };
   upd(); f.addEventListener('input', upd);
+  g?.addEventListener('click', () => { if (g.dataset.url) open(g.dataset.url, '_blank', 'noopener'); });
+  ic?.addEventListener('click', () => {
+    if (!ic.dataset.ics) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ic.dataset.ics], { type: 'text/calendar' }));
+    a.download = ic.dataset.file || 'visita.ics'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  });
 });
 
 // Publica tu inmueble / contacto: botón "enviar por WhatsApp" con los datos del formulario
@@ -178,4 +186,25 @@ document.querySelectorAll<HTMLElement>('[data-sl]').forEach((sl) => {
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(() => { if (n) n.textContent = String(Math.min(total, idx() + 1)); });
   }, { passive: true });
+});
+
+// Botón de pausa del vídeo de portada [18/12/2026] (WCAG 2.2.2: lo que se mueve solo más de 5 s se puede parar).
+document.querySelectorAll<HTMLButtonElement>('.hv-pausa').forEach((b) => {
+  const v = b.parentElement?.querySelector('video');
+  if (!v) return;
+  const pinta = () => { const p = v.paused; b.setAttribute('aria-pressed', String(p)); b.setAttribute('aria-label', (p ? b.dataset.play : b.dataset.pausa) || ''); b.classList.toggle('on', p); };
+  b.addEventListener('click', () => { if (v.paused) v.play().catch(() => {}); else v.pause(); });
+  v.addEventListener('play', pinta); v.addEventListener('pause', pinta);
+  pinta();
+});
+
+// Vídeo de portada diferido [24/12/2026]: primero se pinta la foto (carga rápida) y el vídeo de 2,4 MB se pide
+// cuando la página ya ha cargado. Con movimiento reducido o ahorro de datos no se carga.
+document.querySelectorAll<HTMLVideoElement>('video[data-src]').forEach((v) => {
+  const ahorro = (navigator as any).connection?.saveData;
+  if (REDUCE || ahorro) { v.parentElement?.querySelector('.hv-pausa')?.setAttribute('hidden', ''); return; }
+  v.addEventListener('playing', () => v.classList.add('vivo'), { once: true });
+  const arranca = () => { v.src = v.dataset.src || ''; v.play().catch(() => {}); };
+  const tras = () => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(arranca, { timeout: 2500 }) : setTimeout(arranca, 1200));
+  if (document.readyState === 'complete') tras(); else addEventListener('load', tras, { once: true });
 });

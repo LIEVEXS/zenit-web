@@ -16,8 +16,8 @@ const hayAlq = enAlquiler(await getContenido()).length > 0;
     <div class="ft-c1"><b>{t(lang, 'ft_c1t')}</b><span class="ft-desc" set:html={t(lang, 'ft_c1p')}></span><br class="ft-desc">{aj.telefonos.map((x) => <a href={tel(x)}>{x}</a>)}<a href={'mailto:' + aj.email}>{aj.email}</a></div>
     <div class="ft-c2"><b>{t(lang, 'ft_c2t')}</b>{TIPOS.map((x) => <a href={hrefTipo(lang, x)}>{t(lang, TIPO_SLUG[x])}</a>)}<a href={href(lang, 'zonas', 'portonovo')}>{t(lang, 'zona_portonovo')}</a></div>
     <div>{hayAlq && <><b>{t(lang, 'ft_c3t')}</b><a href={href(lang, 'alquiler')}>{t(lang, 'pisos')}</a><a href={href(lang, 'alquiler')}>{t(lang, 'locales')}</a></>}<b style={hayAlq ? 'margin-top:14px' : undefined}>{t(lang, 'ft_c3bt')}</b><a href={href(lang, 'vender')}>{t(lang, 'publica')}</a><a href={href(lang, 'servicios')}>{t(lang, 'mas_servicios')}</a><a href={href(lang, 'seguros')}>{t(lang, 'seguros')}</a></div>
-    <div class="ft-c4"><b>{t(lang, 'ft_c4t')}</b><a href={href(lang)}>{t(lang, 'inicio')}</a><a href={href(lang, 'quienes-somos')}>{t(lang, 'quienes_h')}</a><a href={href(lang, 'destacados')}>{t(lang, 'destacados')}</a><a href={href(lang, 'contacto')}>{t(lang, 'contacto')}</a><a href={href(lang, 'blog')}>{t(lang, 'blog')}</a><a href={href(lang, 'aviso-legal')}>{t(lang, 'aviso')}</a></div>
+    <div class="ft-c4"><b>{t(lang, 'ft_c4t')}</b><a href={href(lang)}>{t(lang, 'inicio')}</a><a href={href(lang, 'quienes-somos')}>{t(lang, 'quienes_h')}</a><a href={href(lang, 'destacados')}>{t(lang, 'destacados')}</a><a href={href(lang, 'contacto')}>{t(lang, 'contacto')}</a><a href={href(lang, 'blog')}>{t(lang, 'blog')}</a><a href={href(lang, 'aviso-legal')}>{t(lang, 'aviso')}</a><a href={href(lang, 'aviso-legal') + '#privacidad'}>{t(lang, 'privacidad')}</a></div>
   </div>
   <Portales lang={lang} />
-  <div class="legal">© {year} {aj.nombre} · Sanxenxo · <a href={href(lang, 'aviso-legal')}>{t(lang, 'aviso')}</a></div>
+  <div class="legal">© {year} {aj.nombre} · Sanxenxo · <a href={href(lang, 'aviso-legal')}>{t(lang, 'aviso')}</a> · <a href={href(lang, 'aviso-legal') + '#privacidad'}>{t(lang, 'privacidad')}</a></div>
 </div></footer>

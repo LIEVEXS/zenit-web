@@ -4,7 +4,7 @@
 // con zoom lento en la foto activa, entrada del texto y una barra que marca el avance (todo se apaga con movimiento reducido).
 import Icon from './Icon.astro';
 import type { Lang, Propiedad } from '../lib/types';
-import { hrefProp, lugar, ml, t } from '../lib/i18n';
+import { hrefProp, lugar, ml, t , tipoDe } from '../lib/i18n';
 interface Props { lang: Lang; props: Propiedad[] }
 const { lang, props } = Astro.props;
 const slides = props.filter((p) => p.fotos.length).slice(0, 7);
@@ -14,10 +14,10 @@ const slides = props.filter((p) => p.fotos.length).slice(0, 7);
     <div class="car-track">
       {slides.map((p, i) => (
         <a class={i === 0 ? 'car-slide on' : 'car-slide'} href={hrefProp(lang, p)} aria-roledescription="slide" aria-label={`${i + 1} / ${slides.length}`}>
-          <img src={p.fotos[0].big} alt={`${ml(p.titulo, lang)} · Inmobiliaria Zenit`} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+          <img src={p.fotos[0].big} width={p.fotos[0].w} height={p.fotos[0].h} alt={`${ml(p.titulo, lang)} · Inmobiliaria Zenit`} loading="lazy" decoding="async" />
           <div class="car-txt">
             <div class="wrap">
-              <div class="eyebrow">{t(lang, p.tipo)} · {lugar(p)}</div>
+              <div class="eyebrow">{tipoDe(p, lang)} · {lugar(p)}</div>
               <p class="car-t">{ml(p.gancho, lang) || ml(p.titulo, lang)}</p>
               <div class="car-pie"><span class="btn light">{t(lang, 'ver_prop')}</span></div>
             </div>

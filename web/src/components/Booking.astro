@@ -1,7 +1,7 @@
 ---
 // Reservar visita: formulario que abre un email a la oficina con los datos (desde 17/12/2026, sin Netlify Forms) + petición por WhatsApp + evento para el calendario del visitante.
 import type { Ajustes, Lang, Propiedad } from '../lib/types';
-import { fmt, ml, t, waUrl } from '../lib/i18n';
+import { fmt, href, ml, t, waUrl } from '../lib/i18n';
 interface Props { lang: Lang; p: Propiedad; ajustes: Ajustes; url: string }
 const { lang, p, ajustes: aj, url } = Astro.props;
 const horas = [10, 11, 12, 13, 16, 17, 18, 19];
@@ -21,6 +21,7 @@ const wa0 = waUrl(aj.whatsapp, fmt(t(lang, 'v_msg'), { ref: p.ref, t: titulo, d:
     <label>{t(lang, 'f_tel')}<input name="telefono" type="tel" required autocomplete="tel"></label>
     <button class="btn or" type="submit">{t(lang, 'v_confirmar_form')}</button>
     <a class="btn ghost wabook" href={wa0}>{t(lang, 'v_confirmar')}</a>
-    <p class="calx"><span>{t(lang, 'v_cal')}:</span> <a class="gcal" target="_blank" rel="noopener" href="#">{t(lang, 'v_gcal')}</a> · <a class="ics" download={`visita-${p.ref}.ics`} href="#">{t(lang, 'v_ics')}</a></p>
+    <p class="calx"><span>{t(lang, 'v_cal')}:</span> <button type="button" class="gcal lnk" disabled>{t(lang, 'v_gcal')}</button> · <button type="button" class="ics lnk" data-file={`visita-${p.ref}.ics`} disabled>{t(lang, 'v_ics')}</button></p>
+    <p class="privn">{t(lang, 'priv_nota')} <a href={href(lang, 'aviso-legal') + '#privacidad'}>{t(lang, 'priv_link')}</a></p>
   </form>
 </details>
