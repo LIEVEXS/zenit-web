@@ -1,22 +1,6 @@
 ---
-// Raíz: en Cloudflare la redirección a /es/ la hace public/_redirects (302). Esta página es solo el respaldo
-// para cuando se abre el HTML sin servidor: página mínima y válida que lleva al español.
+// Raíz «/» (24/12/2026): muestra la portada en español en vez de redirigir, para que Google, las IA y quien
+// escriba solo el dominio vean la web a la primera. Su dirección oficial (canonical) es /es/.
+import Home from './[lang]/index.astro';
 ---
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Inmobiliaria Zenit · Sanxenxo</title>
-<meta name="description" content="Inmobiliaria Zenit, empresa familiar en Sanxenxo con 38 años de experiencia. Venta y alquiler de pisos, casas, locales y terrenos en O Salnés.">
-<meta name="robots" content="noindex,follow">
-<link rel="canonical" href="https://www.inmobiliariazenit.com/es/">
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<meta http-equiv="refresh" content="0; url=/es/">
-</head>
-<body>
-<header><a href="/es/">Inmobiliaria Zenit</a></header>
-<main><h1>Inmobiliaria Zenit · Sanxenxo</h1><p><a href="/es/">Entrar en la web</a></p></main>
-<footer><a href="/es/aviso-legal/">Aviso legal</a></footer>
-</body>
-</html>
+<Home />

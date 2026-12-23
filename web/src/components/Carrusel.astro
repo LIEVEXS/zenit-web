@@ -13,7 +13,7 @@ const slides = props.filter((p) => p.fotos.length).slice(0, 7);
   <section class="carrusel" aria-roledescription="carousel" aria-label={t(lang, 'dest_h')}>
     <div class="car-track">
       {slides.map((p, i) => (
-        <a class={i === 0 ? 'car-slide on' : 'car-slide'} href={hrefProp(lang, p)} aria-roledescription="slide" aria-label={`${i + 1} / ${slides.length}`}>
+        <a class={i === 0 ? 'car-slide on' : 'car-slide'} href={hrefProp(lang, p)} aria-roledescription="slide">
           <img src={p.fotos[0].big} width={p.fotos[0].w} height={p.fotos[0].h} alt={`${ml(p.titulo, lang)} · Inmobiliaria Zenit`} loading="lazy" decoding="async" />
           <div class="car-txt">
             <div class="wrap">

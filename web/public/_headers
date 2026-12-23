@@ -7,3 +7,10 @@
   Cache-Control: public, max-age=31536000, immutable
 /ambiente/*
   Cache-Control: public, max-age=604800
+# Cabeceras de seguridad para todas las páginas (24/12/2026)
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000

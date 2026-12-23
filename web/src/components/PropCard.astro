@@ -21,7 +21,7 @@ if (p.banos) datos.push({ i: 'bath', v: String(p.banos), title: t(lang, 'banos_l
 <article class="card">
   {fotos.length ? (
     <div class="ph sl" data-sl>
-      <a class="sl-track" href={url} tabindex="-1" aria-label={tit}>
+      <a class="sl-track" href={url} aria-label={tit}>
         {fotos.map((f, i) => <img src={f.src} width={f.w} height={f.h} alt={alt(i)} loading={primera && i === 0 ? 'eager' : 'lazy'} fetchpriority={primera && i === 0 ? 'high' : undefined} decoding="async" draggable="false">)}
       </a>
       {fotos.length > 1 && (

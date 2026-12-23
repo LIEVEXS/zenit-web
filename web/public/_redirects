@@ -1,9 +1,6 @@
 # Redirecciones (Cloudflare Pages). La raíz va al español; las URLs de la web antigua (ClickViviendas) van a la página nueva.
 # Las fichas antiguas con ?id_piso=… las resuelve functions/ (Cloudflare no lee la parte de después de «?» aquí).
-/  /es/  302
-/index.html  /es/  302
 /index.php  /es/  301
-/sitemap.xml  /sitemap-index.xml  301
 /comprar_pisos.php  /es/comprar/pisos/  301
 /comprar_casas.php  /es/comprar/casas/  301
 /comprar_locales.php  /es/comprar/locales/  301

@@ -35,7 +35,8 @@ const c = await getContenido();
 const aj = c.ajustes;
 const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://www.inmobiliariazenit.com';
 const path = Astro.url.pathname;
-const canonical = site + path;
+// La raíz «/» muestra la portada en español: su dirección oficial es /es/ (una sola versión para Google).
+const canonical = site + (path === '/' ? '/es/' : path);
 const img = image ? (image.startsWith('http') ? image : site + image) : aj.hero ? (aj.hero.big.startsWith('http') ? aj.hero.big : site + aj.hero.big) : null;
 const ui = { v_msg: t(lang, 'v_msg'), v_evt: t(lang, 'v_evt'), v_evt_desc: t(lang, 'v_evt_desc'), f_ok_mail: t(lang, 'f_ok_mail'), referencia: t(lang, 'referencia'), propiedad: t(lang, 'f_propiedad') };
 const cfg = { lang, wa: aj.whatsapp, seg: aj.segurosWhatsapp, mail: aj.email, ui, msg: WA_MSG[lang], base: `/${lang}/` };

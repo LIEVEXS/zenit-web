@@ -12,7 +12,7 @@ import { getContenido, destacadas, enVenta, enAlquiler, municipios } from '../..
 import { href, hrefProp, hrefTipo, ml, precio, t, waUrl, mailUrl, WA_MSG } from '../../lib/i18n';
 
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
-const lang = Astro.params.lang as Lang;
+const lang = (Astro.params.lang ?? 'es') as Lang; // en la raíz «/» se pinta la portada en español
 const c = await getContenido();
 const aj = c.ajustes;
 const venta = enVenta(c);

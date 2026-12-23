@@ -21,7 +21,9 @@
       "priv_nota": "Usaremos tus datos solo para responderte.",
       "priv_link": "Política de privacidad",
       "video_pausa": "Pausar el vídeo",
-      "video_play": "Reproducir el vídeo"
+      "video_play": "Reproducir el vídeo",
+      "idioma": "Idioma",
+      "contacto_directo": "Contacto directo"
     },
     "en": {
       "foto": "photo",
@@ -43,7 +45,9 @@
       "priv_nota": "We will only use your details to reply to you.",
       "priv_link": "Privacy policy",
       "video_pausa": "Pause the video",
-      "video_play": "Play the video"
+      "video_play": "Play the video",
+      "idioma": "Language",
+      "contacto_directo": "Direct contact"
     },
     "fr": {
       "foto": "photo",
@@ -65,7 +69,9 @@
       "priv_nota": "Nous utiliserons vos données uniquement pour vous répondre.",
       "priv_link": "Politique de confidentialité",
       "video_pausa": "Mettre la vidéo en pause",
-      "video_play": "Lire la vidéo"
+      "video_play": "Lire la vidéo",
+      "idioma": "Langue",
+      "contacto_directo": "Contact direct"
     },
     "de": {
       "foto": "Foto",
@@ -87,7 +93,9 @@
       "priv_nota": "Wir verwenden Ihre Daten nur, um Ihnen zu antworten.",
       "priv_link": "Datenschutzerklärung",
       "video_pausa": "Video pausieren",
-      "video_play": "Video abspielen"
+      "video_play": "Video abspielen",
+      "idioma": "Sprache",
+      "contacto_directo": "Direkter Kontakt"
     },
     "nl": {
       "foto": "foto",
@@ -109,7 +117,9 @@
       "priv_nota": "We gebruiken uw gegevens alleen om u te antwoorden.",
       "priv_link": "Privacybeleid",
       "video_pausa": "Video pauzeren",
-      "video_play": "Video afspelen"
+      "video_play": "Video afspelen",
+      "idioma": "Taal",
+      "contacto_directo": "Direct contact"
     }
   },
   "subtipos": {
