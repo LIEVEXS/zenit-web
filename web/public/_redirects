@@ -20,3 +20,15 @@
 /fr/mapa/  /fr/comprar/  301
 /de/mapa/  /de/comprar/  301
 /nl/mapa/  /nl/comprar/  301
+
+# Entrada del contrato de arras oculta desde el 24/12/2026 hasta revisarla. Al volver a publicarla en el panel hay que quitar estas líneas.
+/es/blog/arras-que-son-no-perder-senal-hipoteca  /es/blog/  302
+/es/blog/arras-que-son-no-perder-senal-hipoteca/  /es/blog/  302
+/en/blog/arras-que-son-no-perder-senal-hipoteca  /en/blog/  302
+/en/blog/arras-que-son-no-perder-senal-hipoteca/  /en/blog/  302
+/fr/blog/arras-que-son-no-perder-senal-hipoteca  /fr/blog/  302
+/fr/blog/arras-que-son-no-perder-senal-hipoteca/  /fr/blog/  302
+/de/blog/arras-que-son-no-perder-senal-hipoteca  /de/blog/  302
+/de/blog/arras-que-son-no-perder-senal-hipoteca/  /de/blog/  302
+/nl/blog/arras-que-son-no-perder-senal-hipoteca  /nl/blog/  302
+/nl/blog/arras-que-son-no-perder-senal-hipoteca/  /nl/blog/  302
