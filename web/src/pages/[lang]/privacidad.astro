@@ -1,0 +1,24 @@
+---
+// Política de privacidad y cookies (24/12/2026): los apartados 3 y 4 del aviso legal del panel, en su propia página.
+import Base from '../../layouts/Base.astro';
+import { LANGS, type Lang } from '../../lib/types';
+import { getContenido } from '../../lib/cms';
+import { href, t } from '../../lib/i18n';
+import { esTitulo, pintaLegal, tramoPrivacidad } from '../../lib/legal';
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const c = await getContenido();
+const aj = c.ajustes;
+const lineas = tramoPrivacidad(aj.avisoLegal);
+---
+<Base lang={lang} title={`${t(lang, 'priv_link')} · Inmobiliaria Zenit`} description={t(lang, 'priv_desc')} noindex={!lineas.length}>
+  <section><div class="wrap legal">
+    <div class="eyebrow">{t(lang, 'privacidad')}</div>
+    <h1 class="pg">{t(lang, 'priv_link')}</h1>
+    {lang !== 'es' && <p class="lead">{t(lang, 'priv_nota_idioma')}</p>}
+    <div lang="es">
+      {lineas.map((p) => (esTitulo(p) ? <h2 id={/^4\.-/.test(p) ? 'cookies' : undefined} set:html={pintaLegal(p.replace(/^\d+\.-\s*/, ''), aj)}></h2> : <p set:html={pintaLegal(p, aj)}></p>))}
+    </div>
+    <p class="small"><a href={href(lang, 'aviso-legal')}>{t(lang, 'legal_title')}</a></p>
+  </div></section>
+</Base>

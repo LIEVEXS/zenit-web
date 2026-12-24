@@ -2,28 +2,22 @@
 import Base from '../../layouts/Base.astro';
 import { LANGS, type Lang } from '../../lib/types';
 import { getContenido } from '../../lib/cms';
-import { t } from '../../lib/i18n';
+import { href, t } from '../../lib/i18n';
+import { esTitulo, legalCompleto, pintaLegal } from '../../lib/legal';
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
 const c = await getContenido();
 const aj = c.ajustes;
-const e = aj.empresa;
-// Los campos que faltan en la web actual se rellenan desde Ajustes > Empresa; mientras tanto se marcan en naranja.
-function render(p: string): string {
-  let s = p.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  s = s.replace(/NOMBRE EMPRESA\.?/g, e.nombreFiscal ? e.nombreFiscal : '<mark>[nombre de la empresa]</mark>');
-  s = s.replace(/CIF número CIF/g, 'CIF número ' + (e.cif ? e.cif : '<mark>[CIF]</mark>'));
-  s = s.replace(/DIRECCION/g, e.direccionFiscal ? e.direccionFiscal : '<mark>[dirección]</mark>');
-  s = s.replace(/\bEMPRESA\b\.?/g, e.nombreFiscal ? e.nombreFiscal : '<mark>[empresa]</mark>');
-  return s;
-}
-const pendiente = !e.nombreFiscal || !e.cif || !e.direccionFiscal;
+// El texto legal está en español (el que rige); en los demás idiomas se marca lang="es" y se avisa arriba.
 ---
-<Base lang={lang} title={`${t(lang, 'legal_title')} · Inmobiliaria Zenit`} description={t(lang, 'legal_desc')} noindex={true}>
+<Base lang={lang} title={`${t(lang, 'legal_title')} · Inmobiliaria Zenit`} description={t(lang, 'legal_desc')} noindex={!legalCompleto(aj)}>
   <section><div class="wrap legal">
-    <div class="eyebrow">Legal</div>
+    <div class="eyebrow">{t(lang, 'aviso')}</div>
     <h1 class="pg">{t(lang, 'legal_title')}</h1>
-    {pendiente && <p class="lead">{t(lang, 'legal_lead')}</p>}
-    {aj.avisoLegal.map((p) => (/^\d+\.-/.test(p) ? <h2 id={/^3\.-/.test(p) ? 'privacidad' : /^4\.-/.test(p) ? 'cookies' : undefined} set:html={render(p)}></h2> : <p set:html={render(p)}></p>))}
+    {lang !== 'es' && <p class="lead">{t(lang, 'legal_nota')}</p>}
+    <div lang="es">
+      {aj.avisoLegal.map((p) => (esTitulo(p) ? <h2 id={/^3\.-/.test(p) ? 'privacidad' : /^4\.-/.test(p) ? 'cookies' : undefined} set:html={pintaLegal(p, aj)}></h2> : <p set:html={pintaLegal(p, aj)}></p>))}
+    </div>
+    <p class="small"><a href={href(lang, 'privacidad')}>{t(lang, 'priv_link')}</a></p>
   </div></section>
 </Base>

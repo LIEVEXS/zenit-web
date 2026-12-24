@@ -37,7 +37,7 @@ const amb = c.propiedades.find((p) => p.ref === 'C000060')?.fotos[18] ?? c.propi
           <label class="chk full"><input type="checkbox" name="acepto" required><span set:html={t(lang, 'f_acepto').replace('#aviso-legal', href(lang, 'aviso-legal'))}></span></label>
           <div class="full btns"><button class="btn or" type="submit">{t(lang, 'f_enviar')}</button><a class="btn ghost wapub" href={waUrl(aj.whatsapp, WA_MSG[lang].form_intro)}>{t(lang, 'f_wa')}</a></div>
           <p class="hint full">{t(lang, 'f_hint2')}</p>
-          <p class="privn">{t(lang, 'priv_nota')} <a href={href(lang, 'aviso-legal') + '#privacidad'}>{t(lang, 'priv_link')}</a></p>
+          <p class="privn">{t(lang, 'priv_nota')} <a href={href(lang, 'privacidad')}>{t(lang, 'priv_link')}</a></p>
         </form>
       </div>
     </div>

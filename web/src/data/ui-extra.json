@@ -24,7 +24,10 @@
       "video_play": "Reproducir el vídeo",
       "idioma": "Idioma",
       "contacto_directo": "Contacto directo",
-      "tel_idiomas": "Teléfonos e idiomas"
+      "tel_idiomas": "Teléfonos e idiomas",
+      "legal_nota": "El aviso legal se publica en español.",
+      "priv_desc": "Cómo trata Inmobiliaria Zenit los datos de quien escribe o visita la web, y qué cookies usa.",
+      "priv_nota_idioma": "La política de privacidad se publica en español."
     },
     "en": {
       "foto": "photo",
@@ -49,7 +52,10 @@
       "video_play": "Play the video",
       "idioma": "Language",
       "contacto_directo": "Direct contact",
-      "tel_idiomas": "Phones and languages"
+      "tel_idiomas": "Phones and languages",
+      "legal_nota": "This legal notice is published in Spanish, the language that governs it.",
+      "priv_desc": "How Inmobiliaria Zenit handles the data of people who contact us or visit the website, and which cookies it uses.",
+      "priv_nota_idioma": "This privacy policy is published in Spanish, the language that governs it."
     },
     "fr": {
       "foto": "photo",
@@ -74,7 +80,10 @@
       "video_play": "Lire la vidéo",
       "idioma": "Langue",
       "contacto_directo": "Contact direct",
-      "tel_idiomas": "Téléphones et langues"
+      "tel_idiomas": "Téléphones et langues",
+      "legal_nota": "Ces mentions légales sont publiées en espagnol, la langue qui fait foi.",
+      "priv_desc": "Comment Inmobiliaria Zenit traite les données des personnes qui la contactent ou visitent le site, et quels cookies sont utilisés.",
+      "priv_nota_idioma": "Cette politique de confidentialité est publiée en espagnol, la langue qui fait foi."
     },
     "de": {
       "foto": "Foto",
@@ -99,7 +108,10 @@
       "video_play": "Video abspielen",
       "idioma": "Sprache",
       "contacto_directo": "Direkter Kontakt",
-      "tel_idiomas": "Telefon und Sprachen"
+      "tel_idiomas": "Telefon und Sprachen",
+      "legal_nota": "Dieses Impressum wird auf Spanisch veröffentlicht; maßgeblich ist die spanische Fassung.",
+      "priv_desc": "Wie Inmobiliaria Zenit die Daten von Personen verarbeitet, die uns schreiben oder die Website besuchen, und welche Cookies verwendet werden.",
+      "priv_nota_idioma": "Diese Datenschutzerklärung wird auf Spanisch veröffentlicht; maßgeblich ist die spanische Fassung."
     },
     "nl": {
       "foto": "foto",
@@ -124,7 +136,10 @@
       "video_play": "Video afspelen",
       "idioma": "Taal",
       "contacto_directo": "Direct contact",
-      "tel_idiomas": "Telefoon en talen"
+      "tel_idiomas": "Telefoon en talen",
+      "legal_nota": "Deze juridische informatie wordt in het Spaans gepubliceerd; de Spaanse tekst is bepalend.",
+      "priv_desc": "Hoe Inmobiliaria Zenit omgaat met de gegevens van wie contact opneemt of de website bezoekt, en welke cookies worden gebruikt.",
+      "priv_nota_idioma": "Dit privacybeleid wordt in het Spaans gepubliceerd; de Spaanse tekst is bepalend."
     }
   },
   "subtipos": {

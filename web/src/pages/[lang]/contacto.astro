@@ -34,7 +34,7 @@ const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
       <label class="full">{t(lang, 'f_mensaje')}<textarea name="mensaje" required></textarea></label>
       <label class="chk full"><input type="checkbox" name="acepto" required><span set:html={t(lang, 'f_acepto').replace('#aviso-legal', href(lang, 'aviso-legal'))}></span></label>
       <div class="full btns"><button class="btn or" type="submit">{t(lang, 'f_enviar')}</button><a class="btn ghost wapub" href={waUrl(aj.whatsapp, WA_MSG[lang].generic)}>{t(lang, 'f_wa')}</a></div>
-      <p class="privn">{t(lang, 'priv_nota')} <a href={href(lang, 'aviso-legal') + '#privacidad'}>{t(lang, 'priv_link')}</a></p>
+      <p class="privn">{t(lang, 'priv_nota')} <a href={href(lang, 'privacidad')}>{t(lang, 'priv_link')}</a></p>
     </form>
 
     <div class="about"><h2>{t(lang, 'about_h')}</h2><p>{ml(aj.sobre, lang)}</p></div>

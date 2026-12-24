@@ -46,7 +46,7 @@ function desdeSemilla(): Contenido {
 async function desdeSanity(): Promise<Contenido> {
   const { createClient } = await import('@sanity/client');
   const imageUrlBuilder = (await import('@sanity/image-url')).default;
-  const client = createClient({ projectId: PROJECT!, dataset: DATASET, apiVersion: API_VERSION, useCdn: !TOKEN, token: TOKEN, perspective: 'published' });
+  const client = createClient({ projectId: PROJECT!, dataset: DATASET, apiVersion: API_VERSION, useCdn: !TOKEN, token: TOKEN, perspective: (import.meta.env.SANITY_PERSPECTIVE as any) || 'published' }); // SANITY_PERSPECTIVE=drafts solo para revisar en local
   const builder = imageUrlBuilder(client);
   const foto = (img: any): Foto | null => {
     if (!img?.asset) return null;
