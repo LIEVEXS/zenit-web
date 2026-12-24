@@ -633,3 +633,5 @@ html:focus-within{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}}
 .box .n{color:var(--or-d)}
 .dlegal{margin:14px 0 0;font-size:14px;color:var(--mut)}.dlegal a{color:var(--ink);text-decoration:underline;text-underline-offset:2px;display:inline-flex;min-height:24px;align-items:center}
+/* Carrusel: las diapositivas no visibles llevan hidden (no cuentan para Google ni lectores) pero siguen pintadas para el fundido */
+.car-slide[hidden]{display:block}

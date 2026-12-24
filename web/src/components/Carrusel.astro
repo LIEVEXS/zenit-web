@@ -13,7 +13,7 @@ const slides = props.filter((p) => p.fotos.length).slice(0, 7);
   <section class="carrusel" aria-roledescription="carousel" aria-label={t(lang, 'dest_h')}>
     <div class="car-track">
       {slides.map((p, i) => (
-        <a class={i === 0 ? 'car-slide on' : 'car-slide'} href={hrefProp(lang, p)} aria-roledescription="slide" inert={i !== 0} aria-hidden={i !== 0 ? 'true' : undefined}>
+        <a class={i === 0 ? 'car-slide on' : 'car-slide'} href={hrefProp(lang, p)} aria-roledescription="slide" inert={i !== 0} aria-hidden={i !== 0 ? 'true' : undefined} hidden={i !== 0}>
           <img src={p.fotos[0].big} width={p.fotos[0].w} height={p.fotos[0].h} alt={`${ml(p.titulo, lang)} · Inmobiliaria Zenit`} loading="lazy" decoding="async" />
           <div class="car-txt">
             <div class="wrap">
@@ -51,7 +51,7 @@ const slides = props.filter((p) => p.fotos.length).slice(0, 7);
     let cur = 0;
     const marcar = (i: number) => {
       dots.forEach((d, j) => (j === i ? d.setAttribute('aria-current', 'true') : d.removeAttribute('aria-current')));
-      slides.forEach((s, j) => { s.classList.toggle('on', j === i); s.inert = j !== i; if (j === i) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); });
+      slides.forEach((s, j) => { s.classList.toggle('on', j === i); s.inert = j !== i; s.hidden = j !== i; if (j === i) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true'); });
       // Reinicia la barra de progreso en cada diapositiva
       if (prog) { prog.classList.remove('run'); void prog.offsetWidth; prog.classList.add('run'); }
     };
