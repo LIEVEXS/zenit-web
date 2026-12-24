@@ -9,10 +9,10 @@ const hueco = (s: string) => `<mark>[${s}]</mark>`;
 
 export function pintaLegal(p: string, aj: Ajustes): string {
   const e = aj.empresa || ({} as Ajustes['empresa']);
-  let s = esc(p);
-  s = s.replace(/\{TITULAR\}/g, e.nombreFiscal ? esc(e.nombreFiscal) : hueco('titular'));
-  s = s.replace(/\{NIF\}/g, e.cif ? esc(e.cif) : hueco('NIF: lo añade el titular'));
-  s = s.replace(/\{DOMICILIO\}/g, e.direccionFiscal ? esc(e.direccionFiscal) : hueco('domicilio'));
+  let s = esc(p).replace(/\[PENDIENTE:[^\]]*\]/g, (m) => `<mark>${m}</mark>`); // huecos escritos en el panel
+  s = s.replace(/\{TITULAR\}/g, e.nombreFiscal ? esc(e.nombreFiscal) : hueco('PENDIENTE: titular'));
+  s = s.replace(/\{NIF\}/g, e.cif ? esc(e.cif) : hueco('PENDIENTE: NIF'));
+  s = s.replace(/\{DOMICILIO\}/g, e.direccionFiscal ? esc(e.direccionFiscal) : hueco('PENDIENTE: domicilio'));
   s = s.replace(/NOMBRE EMPRESA\.?/g, e.nombreFiscal ? esc(e.nombreFiscal) : hueco('nombre de la empresa'));
   s = s.replace(/CIF número CIF/g, 'CIF número ' + (e.cif ? esc(e.cif) : hueco('CIF')));
   s = s.replace(/DIRECCION/g, e.direccionFiscal ? esc(e.direccionFiscal) : hueco('dirección'));
