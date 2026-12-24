@@ -6,9 +6,8 @@ import w, { Repaso, componer, linea, repasar, waCliente } from './worker.js';
 const entorno = ({ falla = () => false, bdRota = false, pendientes = [] } = {}) => {
   const sql = [], correos = [];
   const env = {
-    REPASO: { idFromName: (n) => n, get: () => ({ fetch: async () => { env.despierto = true; } }) },
+    REPASO: { idFromName: (n) => n, get: () => ({ fetch: async (u) => { if (u.endsWith('/freno')) return new Response(null, { status: env.frenado ? 429 : 204 }); env.despierto = true; } }) },
     OFICINA: 'oficina@example.com', RESPALDO: 'respaldo@example.com', REMITENTE: 'web@example.com',
-    FRENO: { limit: async () => ({ success: true }) },
     CORREO: { send: async (m) => { if (falla(m.to)) throw Object.assign(new Error('no'), { code: 'E_X' }); correos.push(m); } },
     DB: { prepare: (q) => ({ bind: (...v) => ({ run: async () => { if (bdRota) throw new Error('bd'); sql.push([q, v]); return { meta: { changes: 1 } }; }, all: async () => ({ results: pendientes }) }) }) },
   };
@@ -48,9 +47,15 @@ test('el despertador: 10 min tras un contacto, 30 si queda algo pendiente, 24 h 
   const p = { id: '1', formulario: 'contacto', idioma: 'es', nombre: 'A', telefono: '600111222', email: '', mensaje: '', datos: '{}', sitio: 'x' };
   const mal = entorno({ falla: () => true, pendientes: [p] }), bien = entorno({ pendientes: [p] });
   await enviar(bien.env, {}); assert.ok(bien.env.despierto);
-  const r = new Repaso(reloj, mal.env); await r.fetch(); assert.equal(min(), 10); const antes = alarma; await r.fetch(); assert.equal(alarma, antes);
+  const r = new Repaso(reloj, mal.env); await r.fetch('https://v/despertar'); assert.equal(min(), 10); const antes = alarma; await r.fetch('https://v/despertar'); assert.equal(alarma, antes);
   await r.alarm(); assert.equal(min(), 30);
   await new Repaso(reloj, bien.env).alarm(); assert.equal(min(), 1440);
+});
+test('el freno: 5 por minuto y conexión, y se libera al minuto', async () => {
+  const r = new Repaso({ storage: {} }, {}), t = 1e12;
+  assert.deepEqual([1, 2, 3, 4, 5, 6].map((i) => r.frenar('a', t + i)), [false, false, false, false, false, true]);
+  assert.equal(r.frenar('b', t + 7), false); assert.equal(r.frenar('a', t + 60e3 + 10), false); assert.equal(r.envios.size, 1);
+  const { env, sql } = entorno(); env.frenado = true; assert.equal((await enviar(env, {})).status, 429); assert.equal(sql.length, 0);
 });
 test('el email escapa HTML y el asunto no admite saltos de línea', () => {
   const m = componer({ formulario: 'contacto', idioma: 'es', nombre: linea('A\r\nBcc: x@x.x<script>', 80), telefono: '', email: '', mensaje: '<img src=x>', datos: {}, sitio: 'x.pages.dev' });

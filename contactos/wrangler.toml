@@ -20,13 +20,7 @@ database_id = "81e09a14-8778-40de-8702-0dff434964da"
 name = "CORREO"
 allowed_sender_addresses = ["web-zenit@valoradordepropiedades.com"]
 
-# Freno a robots: 5 envíos por minuto y conexión. No guarda la IP.
-[[ratelimits]]
-name = "FRENO"
-namespace_id = "24121"
-simple = { limit = 5, period = 60 }
-
-# Despertador del repaso (reintentos y borrado a los 12 meses)
+# Freno a robots (5 por minuto) y despertador del repaso (reintentos y borrado a los 12 meses)
 [[durable_objects.bindings]]
 name = "REPASO"
 class_name = "Repaso"

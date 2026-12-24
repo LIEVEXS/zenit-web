@@ -52,10 +52,9 @@ async function recibir(req, env, ctx) {
   const formulario = d.get('formulario');
   if (!Object.hasOwn(FORMULARIOS, formulario)) return responder(req, idioma, 400, 'datos');
 
-  if (env.FRENO) {
-    const { success } = await env.FRENO.limit({ key: req.headers.get('cf-connecting-ip') || 'sin-ip' });
-    if (!success) return responder(req, idioma, 429, 'muchos');
-  }
+  // Si el freno falla, se deja pasar: es peor perder a un cliente que recibir un envío de más.
+  const freno = await vigilante(env).fetch('https://vigilante/freno', { headers: { ip: req.headers.get('cf-connecting-ip') || 'sin-ip' } }).catch(() => null);
+  if (freno?.status === 429) return responder(req, idioma, 429, 'muchos');
 
   const c = {
     id: /^[\w-]{16,64}$/.test(d.get('envio') || '') ? d.get('envio') : crypto.randomUUID(),
@@ -123,15 +122,27 @@ export async function repasar(env) {
   return pendientes;
 }
 
-const MIN = 60e3;
-/** Despertador del repaso (la cuenta gratuita ya usa sus 5 «cron»): 10 minutos después de cada contacto; luego cada
+const MIN = 60e3, POR_MINUTO = 5;
+/** Dos trabajos: frenar robots y despertar el repaso.
+ *  Freno: 5 envíos por minuto y conexión. La cuenta vive en memoria: la IP no se guarda en ningún sitio.
+ *  (El freno propio de Cloudflare dejó pasar 19 seguidos en la prueba del 24/12/2026.)
+ *  Despertador del repaso (la cuenta gratuita ya usa sus 5 «cron»): 10 minutos después de cada contacto; luego cada
  *  media hora si queda algún aviso sin salir y, si no, una vez al día. */
 export class Repaso {
-  constructor(estado, env) { this.reloj = estado.storage; this.env = env; }
-  async fetch() {
+  constructor(estado, env) { this.reloj = estado.storage; this.env = env; this.envios = new Map(); }
+  async fetch(url, opciones) {
+    const req = new Request(url, opciones);
+    if (new URL(req.url).pathname === '/freno') return new Response(null, { status: this.frenar(req.headers.get('ip')) ? 429 : 204 });
     const ya = await this.reloj.getAlarm(), nueva = Date.now() + 10 * MIN;
     if (!ya || ya > nueva) await this.reloj.setAlarm(nueva);
     return new Response(null, { status: 204 });
+  }
+  frenar(ip, ahora = Date.now()) {
+    for (const [k, v] of this.envios) if (v.at(-1) <= ahora - MIN) this.envios.delete(k);
+    const recientes = (this.envios.get(ip) || []).filter((t) => t > ahora - MIN);
+    if (recientes.length >= POR_MINUTO) return true;
+    this.envios.set(ip, [...recientes, ahora]);
+    return false;
   }
   async alarm() {
     await this.reloj.setAlarm(Date.now() + 30 * MIN); // por si el repaso falla a medias
@@ -139,7 +150,8 @@ export class Repaso {
     if (!pendientes) await this.reloj.setAlarm(Date.now() + 24 * 60 * MIN);
   }
 }
-const despertar = (env) => env.REPASO.get(env.REPASO.idFromName('unico')).fetch('https://repaso/');
+const vigilante = (env) => env.REPASO.get(env.REPASO.idFromName('unico'));
+const despertar = (env) => vigilante(env).fetch('https://vigilante/despertar');
 
 export default {
   async fetch(req, env, ctx) {

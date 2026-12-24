@@ -51,7 +51,7 @@ const nav = [
     <a href={href(lang, 'contacto')}>{t(lang, 'contacto')}</a>
     <a href={href(lang, 'blog')}>{t(lang, 'blog')}</a>
   </nav>
-  <form class="refsearch" action={href(lang, 'comprar')} method="get"><input name="ref" placeholder={t(lang, 'buscar_ph')} aria-label={t(lang, 'ref')}><button type="submit">{t(lang, 'buscar')}</button></form>
+  <form class="refsearch" role="search" action={href(lang, 'comprar')} method="get"><input name="ref" placeholder={t(lang, 'buscar_ph')} aria-label={t(lang, 'ref')}><button type="submit">{t(lang, 'buscar')}</button></form>
   <p class="dlegal"><a href={href(lang, 'aviso-legal')}>{t(lang, 'aviso')}</a> · <a href={href(lang, 'privacidad')}>{t(lang, 'privacidad')}</a></p>
   <div class="dlangs">{LANGS.map((l) => <a href={switchLang(path, l)} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}</div>
   <div class="dfoot">{t(lang, 'llamanos')}{aj.telefonos.map((x) => <a href={tel(x)}>{x}</a>)}<a href={'mailto:' + aj.email} style="font-size:19px">{aj.email}</a></div>
