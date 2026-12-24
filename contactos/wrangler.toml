@@ -1,0 +1,39 @@
+# Receptor de los formularios de la web de Zenit. Publicar: npx wrangler deploy (en esta carpeta).
+# No tiene dirección pública: solo lo llama la web (enlace interno CONTACTOS del proyecto de Pages).
+# RESPALDO (dirección que recibe el aviso si falla el de la oficina) va como secreto, porque el repositorio es público.
+name = "zenit-contactos"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = false
+preview_urls = false
+
+[vars]
+OFICINA = "info@inmobiliariazenit.com"
+REMITENTE = "web-zenit@valoradordepropiedades.com"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "zenit-contactos"
+database_id = "81e09a14-8778-40de-8702-0dff434964da"
+
+[[send_email]]
+name = "CORREO"
+allowed_sender_addresses = ["web-zenit@valoradordepropiedades.com"]
+
+# Freno a robots: 5 envíos por minuto y conexión. No guarda la IP.
+[[ratelimits]]
+name = "FRENO"
+namespace_id = "24121"
+simple = { limit = 5, period = 60 }
+
+# Despertador del repaso (reintentos y borrado a los 12 meses)
+[[durable_objects.bindings]]
+name = "REPASO"
+class_name = "Repaso"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Repaso"]
+
+[observability]
+enabled = true

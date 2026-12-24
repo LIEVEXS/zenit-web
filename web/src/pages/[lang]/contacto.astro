@@ -25,9 +25,10 @@ const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
     {!aj.direccion && <p class="note">{t(lang, 'con_note')}</p>}
 
     <div class="about"><h2>{t(lang, 'con_form_h')}</h2><p>{t(lang, 'con_form_p')}</p></div>
-    <form class="form pubform" name="contacto" method="post" enctype="text/plain" action={`mailto:${aj.email}`} data-asunto="Contacto desde la web" style="margin-top:22px">
+    <form class="form pubform" name="contacto" method="post" action="/api/contacto" style="margin-top:22px">
+      <input type="hidden" name="formulario" value="contacto">
       <input type="hidden" name="idioma" value={lang}>
-      <p class="hp"><label>Web<input name="web"></label></p>
+      <p class="hp"><label>Web<input name="web" tabindex="-1" autocomplete="off"></label></p>
       <label>{t(lang, 'f_nombre')}<input name="nombre" required autocomplete="name"></label>
       <label>{t(lang, 'f_tel')}<input name="telefono" type="tel" required autocomplete="tel"></label>
       <label class="full">{t(lang, 'f_email')}<input name="email" type="email" autocomplete="email"></label>

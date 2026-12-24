@@ -70,7 +70,7 @@ Desde el 17/12/2026 la web está en Cloudflare Pages (en Netlify se agotaron los
 - Cada push a `main` publica. **Norma: subir solo la versión definitiva de cada tanda**, revisada antes en local.
 - Webhook de Sanity → «enlace de implementación» del proyecto (Configuración → Compilaciones).
 - Redirecciones en `web/public/_redirects`; las fichas antiguas con `?id_…` las resuelve `web/functions/`.
-- Formularios: abren un email a info@ con los datos ya escritos. Cuando el dominio pase a Cloudflare, se puede activar el envío automático con Email Routing.
+- Formularios (contacto, vender y visita): se envían a `/api/contacto`, que los pasa al Worker `zenit-contactos` (carpeta `contactos/`). Primero guarda el mensaje (base de datos en la UE, se borra a los 12 meses) y después avisa por email a la oficina. Pruebas: `node --test` en esa carpeta.
 - Dominio: en el proyecto → Dominios personalizados → `inmobiliariazenit.com` y `www`.
 
 ## Idiomas y textos
@@ -82,7 +82,7 @@ Desde el 17/12/2026 la web está en Cloudflare Pages (en Netlify se agotaron los
 
 ## Reservar visita y calendario
 
-El botón "Reservar visita" de cada ficha envía la petición por formulario (aviso por email) o por WhatsApp, y ofrece al visitante guardar la cita en su calendario. Para que la cita entre sola en la agenda de la oficina, el siguiente paso es enlazar con una herramienta de citas (Google Calendar "Citas" o Cal.com, gratuitos) y poner su enlace en Ajustes; está previsto.
+El botón "Reservar visita" de cada ficha envía la petición por formulario (se guarda y avisa por email) o por WhatsApp, y ofrece al visitante guardar la cita en su calendario. Para que la cita entre sola en la agenda de la oficina, el siguiente paso es enlazar con una herramienta de citas (Google Calendar "Citas" o Cal.com, gratuitos) y poner su enlace en Ajustes; está previsto.
 
 ## Costes
 

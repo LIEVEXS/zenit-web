@@ -27,7 +27,10 @@
       "tel_idiomas": "Teléfonos e idiomas",
       "legal_nota": "El aviso legal se publica en español.",
       "priv_desc": "Cómo trata Inmobiliaria Zenit los datos de quien escribe o visita la web, y qué cookies usa.",
-      "priv_nota_idioma": "La política de privacidad se publica en español."
+      "priv_nota_idioma": "La política de privacidad se publica en español.",
+      "f_enviando": "Enviando…",
+      "f_error": "No se ha podido enviar. Lo que has escrito sigue aquí: inténtalo otra vez, escríbenos por WhatsApp o llámanos al 644 340 223.",
+      "f_ok_visita": "Hemos recibido tu solicitud. Te llamamos para confirmar la visita."
     },
     "en": {
       "foto": "photo",
@@ -55,7 +58,10 @@
       "tel_idiomas": "Phones and languages",
       "legal_nota": "This legal notice is published in Spanish, the language that governs it.",
       "priv_desc": "How Inmobiliaria Zenit handles the data of people who contact us or visit the website, and which cookies it uses.",
-      "priv_nota_idioma": "This privacy policy is published in Spanish, the language that governs it."
+      "priv_nota_idioma": "This privacy policy is published in Spanish, the language that governs it.",
+      "f_enviando": "Sending…",
+      "f_error": "Your message could not be sent. What you wrote is still here: try again, message us on WhatsApp or call +34 644 340 223.",
+      "f_ok_visita": "We have received your request. We will call you to confirm the viewing."
     },
     "fr": {
       "foto": "photo",
@@ -83,7 +89,10 @@
       "tel_idiomas": "Téléphones et langues",
       "legal_nota": "Ces mentions légales sont publiées en espagnol, la langue qui fait foi.",
       "priv_desc": "Comment Inmobiliaria Zenit traite les données des personnes qui la contactent ou visitent le site, et quels cookies sont utilisés.",
-      "priv_nota_idioma": "Cette politique de confidentialité est publiée en espagnol, la langue qui fait foi."
+      "priv_nota_idioma": "Cette politique de confidentialité est publiée en espagnol, la langue qui fait foi.",
+      "f_enviando": "Envoi en cours…",
+      "f_error": "L’envoi a échoué. Votre texte est toujours là : réessayez, écrivez-nous sur WhatsApp ou appelez le +34 644 340 223.",
+      "f_ok_visita": "Nous avons bien reçu votre demande. Nous vous appellerons pour confirmer la visite."
     },
     "de": {
       "foto": "Foto",
@@ -111,7 +120,10 @@
       "tel_idiomas": "Telefon und Sprachen",
       "legal_nota": "Dieses Impressum wird auf Spanisch veröffentlicht; maßgeblich ist die spanische Fassung.",
       "priv_desc": "Wie Inmobiliaria Zenit die Daten von Personen verarbeitet, die uns schreiben oder die Website besuchen, und welche Cookies verwendet werden.",
-      "priv_nota_idioma": "Diese Datenschutzerklärung wird auf Spanisch veröffentlicht; maßgeblich ist die spanische Fassung."
+      "priv_nota_idioma": "Diese Datenschutzerklärung wird auf Spanisch veröffentlicht; maßgeblich ist die spanische Fassung.",
+      "f_enviando": "Wird gesendet…",
+      "f_error": "Die Nachricht konnte nicht gesendet werden. Ihr Text ist noch da: Versuchen Sie es erneut, schreiben Sie uns per WhatsApp oder rufen Sie +34 644 340 223 an.",
+      "f_ok_visita": "Wir haben Ihre Anfrage erhalten und rufen Sie an, um den Termin zu bestätigen."
     },
     "nl": {
       "foto": "foto",
@@ -139,7 +151,10 @@
       "tel_idiomas": "Telefoon en talen",
       "legal_nota": "Deze juridische informatie wordt in het Spaans gepubliceerd; de Spaanse tekst is bepalend.",
       "priv_desc": "Hoe Inmobiliaria Zenit omgaat met de gegevens van wie contact opneemt of de website bezoekt, en welke cookies worden gebruikt.",
-      "priv_nota_idioma": "Dit privacybeleid wordt in het Spaans gepubliceerd; de Spaanse tekst is bepalend."
+      "priv_nota_idioma": "Dit privacybeleid wordt in het Spaans gepubliceerd; de Spaanse tekst is bepalend.",
+      "f_enviando": "Bezig met versturen…",
+      "f_error": "Het versturen is niet gelukt. Uw tekst staat er nog: probeer het opnieuw, stuur een WhatsApp-bericht of bel +34 644 340 223.",
+      "f_ok_visita": "We hebben uw aanvraag ontvangen en bellen u om de bezichtiging te bevestigen."
     }
   },
   "subtipos": {

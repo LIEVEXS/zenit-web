@@ -14,3 +14,7 @@ Thumbs.db
 
 # Herramientas locales del asistente (netlify init)
 .claude/
+
+# Cloudflare en local
+.wrangler/
+.dev.vars

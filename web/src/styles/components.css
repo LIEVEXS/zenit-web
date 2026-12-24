@@ -637,3 +637,6 @@ html:focus-within{scroll-behavior:smooth}
 .car-slide[hidden]{display:block}
 /* Palabras largas (alemán, neerlandés) en títulos: se parten en vez de salirse */
 h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
+/* Aviso de los formularios cuando algo falla */
+.fok.mal{background:#FDECEA;border-left:4px solid #B3261E}
+.fok:focus{outline:none}

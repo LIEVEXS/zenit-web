@@ -74,7 +74,7 @@ document.querySelectorAll<HTMLElement>('.gal').forEach((g) => {
 // Reserva de visita: compone el mensaje de WhatsApp y los enlaces de calendario mientras se rellena el formulario
 document.querySelectorAll<HTMLFormElement>('form.bookf').forEach((f) => {
   const ref = f.dataset.ref || '', title = f.dataset.title || '', url = f.dataset.url || '';
-  const d = f.elements.namedItem('d') as HTMLInputElement, h = f.elements.namedItem('h') as HTMLSelectElement, n = f.elements.namedItem('n') as HTMLInputElement;
+  const d = f.elements.namedItem('fecha') as HTMLInputElement, h = f.elements.namedItem('hora') as HTMLSelectElement, n = f.elements.namedItem('nombre') as HTMLInputElement;
   const g = f.querySelector<HTMLButtonElement>('.gcal'), ic = f.querySelector<HTMLButtonElement>('.ics'), wa = f.querySelector<HTMLAnchorElement>('.wabook');
   const today = new Date(); d.min = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
   const upd = () => {
@@ -114,37 +114,47 @@ document.querySelectorAll<HTMLFormElement>('form.pubform').forEach((f) => {
     const m = CFG.msg;
     const lines = [m.form_intro, m.form_nombre + ': ' + v('nombre'), m.form_tel + ': ' + v('telefono')];
     if (v('localidad')) lines.push(m.form_loc + ': ' + v('localidad'));
-    if (v('tipo')) lines.push(m.form_tipo + ': ' + v('tipo'));
-    if (op) lines.push(m.form_op + ': ' + op.value);
+    const tipo = f.elements.namedItem('tipo') as HTMLSelectElement | null;
+    if (tipo?.value) lines.push(m.form_tipo + ': ' + tipo.selectedOptions[0].text);
+    if (op) lines.push(m.form_op + ': ' + (op.closest('label')?.textContent || op.value).trim());
     if (v('mensaje')) lines.push(m.form_det + ': ' + v('mensaje'));
     b.href = 'https://wa.me/' + CFG.wa + '?text=' + enc(lines.join('\n'));
   };
   upd(); f.addEventListener('input', upd);
 });
 
-// Formularios (contacto, vender, visita): al pulsar «Enviar» se abre el email del visitante dirigido a la oficina
-// con todos los datos ya escritos (17/12/2026: la web ya no usa Netlify Forms). Sin JavaScript, el navegador hace lo mismo.
+// Formularios (contacto, vender, visita) [24/12/2026]: se envían a /api/contacto, que guarda el mensaje y avisa a la
+// oficina. Si algo falla, el visitante conserva lo escrito y tiene WhatsApp y teléfono. Sin JavaScript también funcionan.
 document.querySelectorAll<HTMLFormElement>('form.pubform, form.bookf').forEach((f) => {
-  f.addEventListener('submit', (e) => {
-    if (!f.action.startsWith('mailto:')) return;
+  const b = f.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  const rotulo = b.textContent;
+  let id = '';
+  const aviso = (txt: string, mal: boolean) => {
+    let p = f.querySelector<HTMLElement>('.fok');
+    if (!p) { p = document.createElement('p'); p.className = 'fok full'; p.tabIndex = -1; f.appendChild(p); }
+    p.classList.toggle('mal', mal); p.setAttribute('role', mal ? 'alert' : 'status'); p.textContent = txt;
+    p.focus({ preventScroll: true }); p.scrollIntoView({ block: 'nearest' });
+  };
+  f.addEventListener('input', () => { id = ''; }); // si cambia algo, es un envío nuevo; si solo reintenta, no se duplica
+  f.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (((f.elements.namedItem('web') as HTMLInputElement | null)?.value || '').trim()) return; // trampa para robots
-    const lines: string[] = [];
-    f.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input, select, textarea').forEach((el) => {
-      if (!el.name || ['web', 'idioma', 'acepto'].includes(el.name) || el.type === 'hidden' && el.name !== 'referencia' && el.name !== 'propiedad') return;
-      if ((el.type === 'radio' || el.type === 'checkbox') && !(el as HTMLInputElement).checked) return;
-      const v = (el.value || '').trim();
-      if (!v) return;
-      // Nombre legible del campo: radios y campos ocultos no tienen una etiqueta propia que leer
-      const fijo: Record<string, string> = { referencia: CFG.ui.referencia, propiedad: CFG.ui.propiedad, operacion: CFG.msg.form_op };
-      const lab = fijo[el.name] || el.closest('label')?.childNodes[0]?.textContent?.trim() || el.name;
-      lines.push(lab + ': ' + (el.type === 'date' ? v.split('-').reverse().join('/') : v));
-    });
-    const to = f.action.replace('mailto:', '').split('?')[0];
-    location.href = 'mailto:' + to + '?subject=' + enc(f.dataset.asunto || 'Web') + '&body=' + enc(lines.join('\n'));
-    let ok = f.querySelector<HTMLElement>('.fok');
-    if (!ok) { ok = document.createElement('p'); ok.className = 'fok full'; f.appendChild(ok); }
-    ok.textContent = CFG.ui.f_ok_mail || '';
+    if (b.disabled) return;
+    id ||= 'randomUUID' in crypto ? crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2).padEnd(16, '0');
+    const datos = new URLSearchParams(new FormData(f) as any);
+    datos.set('envio', id);
+    b.disabled = true; b.textContent = CFG.ui.f_enviando;
+    let error = CFG.ui.f_error;
+    try {
+      const r = await fetch(f.action, { method: 'POST', body: datos, headers: { accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
+      const j = await r.json();
+      if (r.ok && j.ok) {
+        if (f.matches('.pubform')) { location.href = CFG.base + 'gracias/'; return; }
+        b.textContent = rotulo; aviso(CFG.ui.f_ok_visita, false); return; // la visita se queda en la ficha: ahí puede guardarla en su calendario
+      }
+      if (j.error) error = j.error;
+    } catch { /* sin conexión o sin respuesta: vale el aviso general */ }
+    b.disabled = false; b.textContent = rotulo;
+    aviso(error, true);
   });
 });
 
