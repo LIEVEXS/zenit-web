@@ -29,5 +29,7 @@ class_name = "Repaso"
 tag = "v1"
 new_sqlite_classes = ["Repaso"]
 
-[observability]
+# Solo se registran los errores: los registros de cada petición llevarían la IP del visitante
+[observability.logs]
 enabled = true
+invocation_logs = false
