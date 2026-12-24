@@ -14,7 +14,7 @@ const munis = municipios(lista);
 const topes = [100000, 200000, 300000, 500000, 750000, 1000000];
 const m2 = (p: Propiedad) => p.superficie || p.superficieParcela || 0;
 ---
-<form class="bfil" id="filtro" aria-label={t(lang, 'f_titulo')} onsubmit="return false">
+<div class="bfil" id="filtro" role="search" aria-label={t(lang, 'f_titulo')}>
   <label><span>{t(lang, 'f_tipo')}</span>
     <select name="tipo"><option value="">{t(lang, 'f_todos')}</option>{tipos.map((x) => <option value={x}>{t(lang, TIPO_SLUG[x])}</option>)}</select></label>
   <label><span>{t(lang, 'f_zona')}</span>
@@ -23,7 +23,7 @@ const m2 = (p: Propiedad) => p.superficie || p.superficieParcela || 0;
     <select name="precio"><option value="">{t(lang, 'f_sinlimite')}</option>{topes.map((x) => <option value={x}>{num(x)} €</option>)}</select></label>
   <label><span>{t(lang, 'f_orden')}</span>
     <select name="orden"><option value="dest">{t(lang, 'o_dest')}</option><option value="pasc">{t(lang, 'o_pasc')}</option><option value="pdesc">{t(lang, 'o_pdesc')}</option><option value="m2">{t(lang, 'o_m2')}</option></select></label>
-</form>
+</div>
 <p class="bcount" aria-live="polite"><b data-n>{lista.length}</b> <span data-de hidden>/ {lista.length}</span> {t(lang, 'f_props')} <button type="button" class="blimpia" hidden>{t(lang, 'f_limpiar')}</button></p>
 <div class="cards todas">
   {lista.map((p, i) => (
@@ -33,7 +33,7 @@ const m2 = (p: Propiedad) => p.superficie || p.superficieParcela || 0;
 <p class="bnada" hidden>{t(lang, 'f_nada')}</p>
 
 <script>
-  const f = document.getElementById('filtro') as HTMLFormElement | null;
+  const f = document.getElementById('filtro');
   if (f) {
     const grid = document.querySelector<HTMLElement>('.cards.todas')!;
     const items = [...grid.querySelectorAll<HTMLElement>('.bk')];
@@ -42,7 +42,8 @@ const m2 = (p: Propiedad) => p.superficie || p.superficieParcela || 0;
     const limpia = document.querySelector<HTMLButtonElement>('.blimpia')!;
     const nada = document.querySelector<HTMLElement>('.bnada')!;
     const aplicar = () => {
-      const v = Object.fromEntries(new FormData(f)) as Record<string, string>;
+      const v: Record<string, string> = {};
+      f.querySelectorAll<HTMLSelectElement>('select').forEach((s) => (v[s.name] = s.value));
       const tope = Number(v.precio) || Infinity;
       let vis = 0;
       for (const el of items) {
@@ -61,6 +62,6 @@ const m2 = (p: Propiedad) => p.superficie || p.superficieParcela || 0;
       nada.hidden = vis > 0;
     };
     f.addEventListener('change', aplicar);
-    limpia.addEventListener('click', () => { f.reset(); aplicar(); });
+    limpia.addEventListener('click', () => { f.querySelectorAll<HTMLSelectElement>('select').forEach((s) => (s.selectedIndex = 0)); aplicar(); });
   }
 </script>

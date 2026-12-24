@@ -626,3 +626,10 @@ footer .cols a{min-height:26px;padding:2px 0}
 /* Revisión 24/12/2026 (2): botones de Portonovo uno debajo de otro en el móvil; enlaces pequeños con 24 px de alto */
 @media (max-width:480px){.pz-ctas .btn{flex:1 1 100%}}
 footer .legal a,.crumbs a{display:inline-flex;align-items:center;min-height:24px}
+/* Comprobación del proceso web (24/12/2026): desplazamiento suave solo al pulsar un enlace interno (con foco dentro);
+   si lo pide un programa o el lector de pantalla, salto directo. Contraste de las etiquetas .box .n */
+html{scroll-behavior:auto}
+html:focus-within{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}}
+.box .n{color:var(--or-d)}
+.dlegal{margin:14px 0 0;font-size:14px;color:var(--mut)}.dlegal a{color:var(--ink);text-decoration:underline;text-underline-offset:2px;display:inline-flex;min-height:24px;align-items:center}
