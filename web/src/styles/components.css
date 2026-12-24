@@ -635,3 +635,5 @@ html:focus-within{scroll-behavior:smooth}
 .dlegal{margin:14px 0 0;font-size:14px;color:var(--mut)}.dlegal a{color:var(--ink);text-decoration:underline;text-underline-offset:2px;display:inline-flex;min-height:24px;align-items:center}
 /* Carrusel: las diapositivas no visibles llevan hidden (no cuentan para Google ni lectores) pero siguen pintadas para el fundido */
 .car-slide[hidden]{display:block}
+/* Palabras largas (alemán, neerlandés) en títulos: se parten en vez de salirse */
+h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
