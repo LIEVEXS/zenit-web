@@ -7,7 +7,7 @@ import {TIPOS, PREFIJO} from './schemaTypes/propiedad'
 async function siguienteRef(client: SanityClient, tipo: string): Promise<string> {
   const pre = PREFIJO[tipo] || 'P'
   try {
-    const ultima = await client.fetch<string | null>('*[_type == "propiedad" && ref match $pre] | order(ref desc)[0].ref', {pre: pre + '*'})
+    const ultima = await client.fetch<string | null>('*[_type == "propiedad" && ref match $pre] | order(ref desc)[0].ref', {pre: pre + '*'}, {perspective: 'raw'})
     const n = ultima ? parseInt(ultima.slice(1), 10) + 1 : 1
     return pre + String(n).padStart(6, '0')
   } catch {

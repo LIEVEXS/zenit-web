@@ -200,12 +200,26 @@
       "de": "Loft",
       "nl": "Loft"
     },
+    "plantaBaja": {
+      "es": "Planta baja",
+      "en": "Ground-floor flat",
+      "fr": "Appartement en rez-de-chaussée",
+      "de": "Erdgeschosswohnung",
+      "nl": "Benedenwoning"
+    },
     "bajo": {
       "es": "Bajo con jardín",
       "en": "Ground floor with garden",
       "fr": "Rez-de-jardin",
       "de": "Erdgeschoss mit Garten",
       "nl": "Benedenwoning met tuin"
+    },
+    "buhardilla": {
+      "es": "Buhardilla",
+      "en": "Attic flat",
+      "fr": "Appartement mansardé",
+      "de": "Dachgeschosswohnung",
+      "nl": "Zolderappartement"
     },
     "chalet": {
       "es": "Chalet",
@@ -235,6 +249,27 @@
       "de": "Villa",
       "nl": "Villa"
     },
+    "casaPlantaBaja": {
+      "es": "Casa de planta baja",
+      "en": "Single-storey house",
+      "fr": "Maison de plain-pied",
+      "de": "Ebenerdiges Haus",
+      "nl": "Gelijkvloerse woning"
+    },
+    "casaPueblo": {
+      "es": "Casa de pueblo",
+      "en": "Village house",
+      "fr": "Maison de village",
+      "de": "Dorfhaus",
+      "nl": "Dorpshuis"
+    },
+    "casaMarinera": {
+      "es": "Casa marinera",
+      "en": "Fisherman’s house",
+      "fr": "Maison de pêcheur",
+      "de": "Fischerhaus",
+      "nl": "Vissershuis"
+    },
     "casaPiedra": {
       "es": "Casa de piedra",
       "en": "Stone house",
@@ -256,6 +291,13 @@
       "de": "Bungalow",
       "nl": "Bungalow"
     },
+    "casaPrefabricada": {
+      "es": "Casa prefabricada",
+      "en": "Prefabricated house",
+      "fr": "Maison préfabriquée",
+      "de": "Fertighaus",
+      "nl": "Prefabwoning"
+    },
     "finca": {
       "es": "Finca",
       "en": "Country estate",
@@ -269,6 +311,13 @@
       "fr": "Manoir galicien",
       "de": "Galicisches Herrenhaus",
       "nl": "Galicisch landhuis"
+    },
+    "edificio": {
+      "es": "Edificio",
+      "en": "Building",
+      "fr": "Immeuble",
+      "de": "Gebäude",
+      "nl": "Gebouw"
     },
     "localComercial": {
       "es": "Local comercial",
@@ -291,6 +340,13 @@
       "de": "Gewerbehalle",
       "nl": "Bedrijfshal"
     },
+    "almacen": {
+      "es": "Almacén",
+      "en": "Warehouse",
+      "fr": "Local de stockage",
+      "de": "Lagerraum",
+      "nl": "Opslagruimte"
+    },
     "garaje": {
       "es": "Plaza de garaje",
       "en": "Parking space",
@@ -312,6 +368,34 @@
       "de": "Hotel",
       "nl": "Hotel"
     },
+    "hostal": {
+      "es": "Hostal",
+      "en": "Guest house",
+      "fr": "Pension",
+      "de": "Pension",
+      "nl": "Pension"
+    },
+    "casaRural": {
+      "es": "Casa rural",
+      "en": "Rural guest house",
+      "fr": "Gîte rural",
+      "de": "Landpension",
+      "nl": "Landelijk gastenverblijf"
+    },
+    "apartamentosTuristicos": {
+      "es": "Apartamentos turísticos",
+      "en": "Holiday apartments",
+      "fr": "Appartements de vacances",
+      "de": "Ferienwohnungen",
+      "nl": "Vakantieappartementen"
+    },
+    "camping": {
+      "es": "Camping",
+      "en": "Campsite",
+      "fr": "Camping",
+      "de": "Campingplatz",
+      "nl": "Camping"
+    },
     "restaurante": {
       "es": "Restaurante",
       "en": "Restaurant",
@@ -325,6 +409,69 @@
       "fr": "Café",
       "de": "Café",
       "nl": "Café"
+    },
+    "bar": {
+      "es": "Bar",
+      "en": "Bar",
+      "fr": "Bar",
+      "de": "Bar",
+      "nl": "Bar"
+    },
+    "pub": {
+      "es": "Pub o discoteca",
+      "en": "Pub or nightclub",
+      "fr": "Pub ou discothèque",
+      "de": "Pub oder Diskothek",
+      "nl": "Pub of discotheek"
+    },
+    "tienda": {
+      "es": "Tienda",
+      "en": "Shop",
+      "fr": "Boutique",
+      "de": "Ladengeschäft",
+      "nl": "Winkel"
+    },
+    "supermercado": {
+      "es": "Supermercado",
+      "en": "Supermarket",
+      "fr": "Supermarché",
+      "de": "Supermarkt",
+      "nl": "Supermarkt"
+    },
+    "panaderia": {
+      "es": "Panadería",
+      "en": "Bakery",
+      "fr": "Boulangerie",
+      "de": "Bäckerei",
+      "nl": "Bakkerij"
+    },
+    "peluqueria": {
+      "es": "Peluquería o estética",
+      "en": "Hair or beauty salon",
+      "fr": "Salon de coiffure ou d’esthétique",
+      "de": "Friseur- oder Kosmetiksalon",
+      "nl": "Kapsalon of schoonheidssalon"
+    },
+    "gimnasio": {
+      "es": "Gimnasio",
+      "en": "Gym",
+      "fr": "Salle de sport",
+      "de": "Fitnessstudio",
+      "nl": "Sportschool"
+    },
+    "lavanderia": {
+      "es": "Lavandería",
+      "en": "Laundrette",
+      "fr": "Laverie",
+      "de": "Waschsalon",
+      "nl": "Wasserette"
+    },
+    "taller": {
+      "es": "Taller",
+      "en": "Workshop",
+      "fr": "Atelier",
+      "de": "Werkstatt",
+      "nl": "Werkplaats"
     },
     "solarUrbano": {
       "es": "Solar urbano",
@@ -346,6 +493,20 @@
       "fr": "Terrain agricole",
       "de": "Landwirtschaftliche Fläche",
       "nl": "Landbouwgrond"
+    },
+    "monte": {
+      "es": "Monte",
+      "en": "Woodland",
+      "fr": "Terrain boisé",
+      "de": "Waldgrundstück",
+      "nl": "Bosgrond"
+    },
+    "sueloIndustrial": {
+      "es": "Suelo industrial",
+      "en": "Industrial land",
+      "fr": "Terrain industriel",
+      "de": "Gewerbegrundstück",
+      "nl": "Industriegrond"
     }
   }
 }

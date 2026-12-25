@@ -1,0 +1,23 @@
+// Las primeras, en el mismo orden que los Sí/No del panel antiguo (garaje, terraza, amueblado, animales, vistas, piscina, playa, vacacional).
+export const CARACTERISTICAS = [
+  {value: 'garaje', title: 'Garaje'},
+  {value: 'terraza', title: 'Terraza'},
+  {value: 'amueblado', title: 'Amueblado'},
+  {value: 'admiteAnimales', title: 'Admite animales'},
+  {value: 'vistas', title: 'Vistas'},
+  {value: 'piscina', title: 'Piscina'},
+  {value: 'primeraLinea', title: 'Primera línea de playa'},
+  {value: 'licenciaTuristica', title: 'Licencia turística / alquiler vacacional'},
+  {value: 'trastero', title: 'Trastero'},
+  {value: 'jardin', title: 'Jardín'},
+  {value: 'ascensor', title: 'Ascensor'},
+  {value: 'luminoso', title: 'Luminoso'},
+  {value: 'exterior', title: 'Exterior'},
+  {value: 'calefaccion', title: 'Calefacción'},
+  {value: 'aireAcondicionado', title: 'Aire acondicionado'},
+  {value: 'chimenea', title: 'Chimenea'},
+  {value: 'almacen', title: 'Almacén'},
+  {value: 'acondicionado', title: 'Acondicionado'},
+  {value: 'accesible', title: 'Accesible'},
+  {value: 'salidaHumos', title: 'Salida de humos'},
+]
