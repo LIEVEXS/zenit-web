@@ -57,7 +57,7 @@ async function desdeSanity(): Promise<Contenido> {
   const q = `{
     "propiedades": *[_type == "propiedad" && publicado != false && !(_id in path("drafts.**"))] | order(orden asc, fechaPublicacion desc) {
       ref, tipo, operacion, estado, destacado, orden, titulo, gancho, entradilla, lomejor, descripcion, lugar, municipio, provincia,
-      precio, superficie, superficieParcela, dormitorios, banos, caracteristicas, tipoNegocio, subtipo, energia, urlAnterior, fechaPublicacion, ubicacion,
+      precio, superficie, superficieParcela, dormitorios, banos, anoConstruccion, caracteristicas, tipoNegocio, subtipo, energia, urlAnterior, fechaPublicacion, ubicacion,
       "fotos": fotos[]{ ..., asset->{ _id, url, metadata { dimensions } } },
       video, "videos": videos[]{ _type, url, titulo, "archivo": asset->{ url, mimeType } }
     },

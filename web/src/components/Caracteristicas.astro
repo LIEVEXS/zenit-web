@@ -23,6 +23,7 @@ if (p.superficie) datos.push({ i: 'ruler', n: t(lang, 'superficie'), v: `${num(p
 if (p.superficieParcela) datos.push({ i: 'plot', n: t(lang, 'parcela'), v: `${num(p.superficieParcela)} m²` });
 if (p.dormitorios) datos.push({ i: 'bed', n: t(lang, p.tipo === 'negocio' ? 'hab' : 'dormitorios'), v: String(p.dormitorios) });
 if (p.banos) datos.push({ i: 'bath', n: t(lang, 'banos_l'), v: String(p.banos) });
+if (p.anoConstruccion) datos.push({ i: 'calendario', n: t(lang, 'ano_construccion'), v: String(p.anoConstruccion) });
 ---
 <section class="caract" aria-label={t(lang, 'caract_h')}>
   <h2 class="deth">{t(lang, 'caract_h')}</h2>

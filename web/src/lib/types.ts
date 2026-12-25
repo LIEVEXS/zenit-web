@@ -44,6 +44,8 @@ export interface Propiedad {
   superficieParcela?: number | null;
   dormitorios: number | null;
   banos: number | null;
+  /** Opcional: si no está, la ficha no dice nada. */
+  anoConstruccion?: number | null;
   caracteristicas: string[];
   tipoNegocio: string | null;
   /** Tipología fina del panel (atico, duplex, chalet…); el filtro y las URLs siguen usando `tipo`. */

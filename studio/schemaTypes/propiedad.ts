@@ -5,6 +5,7 @@ import {LinkIcon} from '@sanity/icons/Link'
 import {PlayIcon} from '@sanity/icons/Play'
 import {apiVersion} from '../env'
 import {Caracteristicas} from '../components/Caracteristicas'
+import {RotuloGrande} from '../components/RotuloGrande'
 import {Tipologia} from '../components/Tipologia'
 import {SUBTIPOS} from './tipologias'
 
@@ -47,7 +48,7 @@ export const propiedad = defineType({
   ],
   fields: [
     // Sale arriba en "Información" (como en el panel antiguo) y también en "Descripción".
-    defineField({name: 'titulo', title: 'Título', type: 'textoML', group: ['basico', 'textos'], description: 'Corto y literal: "Ático en primera línea Playa de Silgar, Sanxenxo"', validation: (Rule) => Rule.required()}),
+    defineField({name: 'titulo', title: 'Título del anuncio', type: 'textoML', components: {field: RotuloGrande}, group: ['basico', 'textos'], description: 'Corto y literal: "Ático en primera línea Playa de Silgar, Sanxenxo"', validation: (Rule) => Rule.required()}),
 
     // --- Datos principales (dos columnas) ---
     defineField({
@@ -101,6 +102,11 @@ export const propiedad = defineType({
     defineField({name: 'dormitorios', title: 'Dormitorios', type: 'number', group: 'basico', fieldset: 'medidas', description: 'En un hotel o negocio: número de habitaciones'}),
     defineField({name: 'banos', title: 'Baños', type: 'number', group: 'basico', fieldset: 'medidas'}),
     defineField({name: 'superficieParcela', title: 'Superficie del terreno (m²)', type: 'number', group: 'basico', fieldset: 'medidas'}),
+    defineField({
+      name: 'anoConstruccion', title: 'Año de construcción', type: 'number', group: 'basico', fieldset: 'medidas',
+      description: 'Opcional, con las cuatro cifras. Si lo dejas vacío, no sale nada en la web.',
+      validation: (Rule) => Rule.integer().min(1000).max(new Date().getFullYear() + 10).error('Escribe el año con cuatro cifras, por ejemplo 1998, o déjalo vacío'),
+    }),
     defineField({name: 'tipoNegocio', title: 'Tipo de negocio', type: 'string', group: 'basico', fieldset: 'medidas', description: 'Hotel, Restaurante, Nave, Cafetería…', hidden: ({document}) => document?.tipo !== 'negocio'}),
 
     defineField({
@@ -154,7 +160,7 @@ export const propiedad = defineType({
     defineField({name: 'gancho', title: 'Titular comercial', type: 'textoML', group: 'textos', description: 'Es lo primero que se lee en el listado y en la ficha. Siempre así: TIPO + ZONA + ADJETIVO POSITIVO. Ejemplos: "Ático en Silgar, luminoso y con terraza al mar", "Chalet en Portonovo, exclusivo y con vistas al mar", "Terreno en Samieira, llano y soleado". Si se deja vacío se usa el título.'}),
     defineField({name: 'entradilla', title: 'Entradilla', type: 'textoLargoML', group: 'textos', description: 'Dos o tres frases que cuenten por qué merece la pena esta propiedad.'}),
     defineField({name: 'lomejor', title: 'Lo mejor (3 puntos)', type: 'listaML', group: 'textos', description: 'Tres ventajas concretas, una por línea: "Garaje y trastero en el edificio".'}),
-    defineField({name: 'descripcion', title: 'Descripción completa', type: 'textoLargoML', group: 'textos', description: 'Los detalles: distribución, superficies, situación… Un párrafo por línea.', validation: (Rule) => Rule.required()}),
+    defineField({name: 'descripcion', title: 'Descripción de la propiedad', type: 'textoLargoML', components: {field: RotuloGrande}, group: 'textos', description: 'Los detalles: distribución, superficies, situación… Un párrafo por línea.', validation: (Rule) => Rule.required()}),
 
     // --- Fotos ---
     defineField({

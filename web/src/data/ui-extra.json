@@ -2,6 +2,7 @@
   "_nota": "Textos añadidos el 18/12/2026 (certificado energético, tipologías, deslizador de fotos). Se leen después de ui.json: si una clave existe en los dos, manda ui.json.",
   "ui": {
     "es": {
+      "ano_construccion": "Año de construcción",
       "al_mes": "al mes",
       "foto": "foto",
       "reservado": "Reservado",
@@ -34,6 +35,7 @@
       "f_ok_visita": "Hemos recibido tu solicitud. Te llamamos para confirmar la visita."
     },
     "en": {
+      "ano_construccion": "Year built",
       "al_mes": "per month",
       "foto": "photo",
       "reservado": "Reserved",
@@ -66,6 +68,7 @@
       "f_ok_visita": "We have received your request. We will call you to confirm the viewing."
     },
     "fr": {
+      "ano_construccion": "Année de construction",
       "al_mes": "par mois",
       "foto": "photo",
       "reservado": "Réservé",
@@ -98,6 +101,7 @@
       "f_ok_visita": "Nous avons bien reçu votre demande. Nous vous appellerons pour confirmer la visite."
     },
     "de": {
+      "ano_construccion": "Baujahr",
       "al_mes": "pro Monat",
       "foto": "Foto",
       "reservado": "Reserviert",
@@ -130,6 +134,7 @@
       "f_ok_visita": "Wir haben Ihre Anfrage erhalten und rufen Sie an, um den Termin zu bestätigen."
     },
     "nl": {
+      "ano_construccion": "Bouwjaar",
       "al_mes": "per maand",
       "foto": "foto",
       "reservado": "Gereserveerd",

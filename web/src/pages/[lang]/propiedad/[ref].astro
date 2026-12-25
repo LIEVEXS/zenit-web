@@ -38,6 +38,7 @@ const about: any = { '@type': TYPE[p.tipo], name: titulo, address: { '@type': 'P
 if (p.superficie) about.floorSize = { '@type': 'QuantitativeValue', value: p.superficie, unitCode: 'MTK' };
 if (p.dormitorios) about.numberOfRooms = p.dormitorios;
 if (p.banos) about.numberOfBathroomsTotal = p.banos;
+if (p.anoConstruccion && (p.tipo === 'piso' || p.tipo === 'casa')) about.yearBuilt = p.anoConstruccion; // solo existe para viviendas
 const ld = [{
   '@context': 'https://schema.org', '@type': 'RealEstateListing', name: titulo, headline: gancho, url, identifier: p.ref, datePosted: p.fechaPublicacion || undefined,
   image: p.fotos.slice(0, 5).map((f) => (f.big.startsWith('http') ? f.big : site + f.big)), description: lead + ' ' + desc.slice(0, 2).join(' '), about,

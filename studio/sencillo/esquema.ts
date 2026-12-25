@@ -16,7 +16,7 @@ const tipoEs =
 const VISIBLES: Record<string, Partial<Campo>> = {
   subtipo: {title: '¿Qué es exactamente?', description: 'Es lo que se lee en la web. Si no está en la lista, no marques nada.'},
   fotos: {title: 'Fotos', description: 'Puedes elegir todas de golpe. La primera es la portada; para cambiar el orden, arrástralas.', options: {layout: 'grid'}, components: {input: Fotos}},
-  titulo: {title: 'Título', description: 'Corto: "Piso en Portonovo, luminoso y con terraza"'},
+  titulo: {title: 'Título del anuncio', description: 'Corto: "Piso en Portonovo, luminoso y con terraza"'},
   operacion: {title: '¿Se vende o se alquila?'},
   precio: {title: 'Precio (€)', description: 'Solo el número, sin puntos: 365000. Si lo dejas vacío, la web pone "Consultar precio".'},
   municipio: {title: 'Municipio'},
@@ -25,8 +25,9 @@ const VISIBLES: Record<string, Partial<Campo>> = {
   superficieParcela: {title: 'Metros de terreno', hidden: tipoEs('casa', 'solar', 'negocio')},
   dormitorios: {title: 'Dormitorios', description: undefined, hidden: tipoEs('piso', 'casa', 'negocio')},
   banos: {title: 'Baños', hidden: ({document}: any) => document?.tipo === 'solar'},
+  anoConstruccion: {title: 'Año de construcción (opcional)', description: 'Si lo dejas vacío, no sale nada en la web.'},
   caracteristicas: {title: 'Marca lo que tenga', description: 'Si falta algo, escríbelo en el recuadro y pulsa Añadir.'},
-  descripcion: {title: 'Descripción', description: 'Cuenta cómo es: distribución, estado, qué hay cerca…'},
+  descripcion: {title: 'Descripción de la propiedad', description: 'Cuenta cómo es: distribución, estado, qué hay cerca…'},
   energia: {title: 'Certificado energético', description: 'La letra y el número de la etiqueta.'},
   ref: {title: 'Referencia', description: 'Se pone sola, no hace falta tocarla.'},
 }
