@@ -5,7 +5,7 @@
 // Vale con JavaScript (responde JSON) y sin él (lleva a la página de gracias).
 
 const IDIOMAS = { es: 'español', en: 'inglés', fr: 'francés', de: 'alemán', nl: 'neerlandés' };
-const FORMULARIOS = { contacto: 'Contacto', vender: 'Quiere vender o alquilar', visita: 'Pide una visita' };
+const FORMULARIOS = { contacto: 'Contacto', vender: 'Quiere vender o alquilar', visita: 'Pide una visita', alquiler: 'Quiere aviso de alquiler anual' };
 const DATOS = ['referencia', 'propiedad', 'fecha', 'hora', 'localidad', 'tipo', 'operacion'];
 const MAX_ENVIO = 20000;
 const MESES = 12;

@@ -1,0 +1,66 @@
+---
+// Fichas de servicio con su contacto (25/12/2026): título, explicación, lo que incluye y tres botones (WhatsApp, llamar y correo).
+// Las usan los seguros y los informes técnicos. El mensaje ya sale con el servicio escrito.
+import Icon from './Icon.astro';
+import TXT from '../data/servicios.json';
+import type { Ajustes, Lang } from '../lib/types';
+import { fmt, mailUrl, waUrl } from '../lib/i18n';
+interface Ficha { id: string; ico: string; n: string; k: string; p: string; i: string[][]; c?: string }
+interface Props { lang: Lang; ajustes: Ajustes; fichas: Ficha[]; whatsapp: string; mensaje: string; asunto: string; pre: string }
+const { lang, ajustes: aj, fichas, whatsapp, mensaje, asunto, pre } = Astro.props;
+const L = (TXT as unknown as Record<string, typeof TXT.es>)[lang] ?? TXT.es;
+const tel = 'tel:+34' + aj.telefonos[0].replace(/\s/g, '');
+const wa = (k: string) => waUrl(whatsapp, fmt(mensaje, { k }));
+const correo = (k: string) => mailUrl(aj.email, fmt(asunto, { k }), fmt(mensaje, { k }));
+---
+<div class="sf">
+  {fichas.map((f) => (
+    <article class:list={['sf-c', !f.c && 'sin-c']} id={`${pre}-${f.id}`}>
+      <div class="sf-top"><span class="sf-ico" aria-hidden="true"><Icon name={f.ico} size={34} /></span><h3>{f.n}</h3></div>
+      <p class="sf-p">{f.p}</p>
+      <ul>{f.i.map(([n, p]) => <li><b>{n}</b><span>{p}</span></li>)}</ul>
+      {f.c && <p class="sf-cub"><b>{L.cubre_t}</b>{f.c}</p>}
+      <div class="sf-con">
+        <a class="btn wa" href={wa(f.k)} aria-label={`${L.pedir}: ${f.n}`}><Icon name="wa" size={20} />{L.pedir}</a>
+        <a class="btn ghost" href={tel} aria-label={`${L.llama} ${aj.telefonos[0]}`}><Icon name="tel" size={18} />{L.llama}</a>
+        <a class="btn ghost" href={correo(f.k)} aria-label={`${L.correo}: ${f.n}`}><Icon name="mail" size={18} />{L.correo}</a>
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .sf{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:24px 0 18px}
+  .sf-c{min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r-2);box-shadow:var(--sh-1);padding:22px 20px;overflow-wrap:break-word}
+  .sf-c{border-top:6px solid var(--or);scroll-margin-top:96px}
+  .sf-top{display:flex;align-items:center;gap:14px}
+  .sf-ico{width:64px;height:64px;border-radius:50%;background:var(--or-soft);color:var(--or);display:flex;align-items:center;justify-content:center;flex:none}
+  .sf h3{font-family:var(--serif);font-size:clamp(27px,2vw,44px);font-weight:700;line-height:1.1;color:var(--ink);min-width:0;hyphens:auto}
+  .sf-p{font-size:18px;line-height:1.5;color:var(--txt);margin:16px 0 14px}
+  .sf-c ul{list-style:none;margin:0;padding:0}
+  .sf-c li{padding:14px 0;border-top:1px solid var(--line)}
+  .sf-c li b{display:block;font-size:20px;line-height:1.25;color:var(--ink)}
+  .sf-c li span{display:block;font-size:17px;line-height:1.45;color:var(--mut);margin-top:3px}
+  .sf-cub{background:var(--bg2);border-radius:var(--r-1);padding:14px 16px;margin:8px 0 18px;font-size:17px;line-height:1.45;color:var(--txt)}
+  .sf-cub b{display:block;color:var(--ink)}
+  .sin-c ul{margin-bottom:14px}
+  .sf-con{margin-top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .sf-con .btn{width:100%;justify-content:center;padding-left:10px;padding-right:10px}
+  .sf-con .btn.wa{grid-column:1/-1}
+  .sf-con .btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  @media (hover:hover){.sf-con .btn.ghost:hover{border-color:var(--or);color:var(--or-d)}}
+  @media (min-width:900px){
+    .sf{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    /* Cada parte a la misma altura en las tres fichas */
+    @supports (grid-template-rows:subgrid){.sf-c{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 5;gap:0}.sf-c.sin-c{grid-row:span 4}.sf-con{align-self:end}}
+  }
+  @media (min-width:900px) and (max-width:1279px){.sf-c{padding:20px 16px}.sf-c .sf-top{flex-direction:column;align-items:flex-start;gap:12px}.sf-c .sf-ico{width:48px;height:48px}.sf h3{font-size:clamp(21px,2.3vw,28px)}.sf-con .btn{font-size:15px;gap:6px;padding-left:6px;padding-right:6px}}
+  @media (min-width:1500px){
+    .sf{gap:clamp(30px,2.2vw,56px);margin:36px 0 24px}
+    .sf-c{padding:36px}
+    .sf-ico{width:80px;height:80px}
+    .sf-p{font-size:21px}
+    .sf-c li b{font-size:24px}
+    .sf-c li span,.sf-cub{font-size:20px}
+  }
+</style>

@@ -1,9 +1,9 @@
 {
  "es": {
-  "meta_title": "Servicios: seguros, valoración y fotografía en Sanxenxo",
-  "meta_desc": "Seguros de hogar, vida, salud, negocio, barco y coche, valoración de propiedades y fotografía inmobiliaria. Servicios de Inmobiliaria Zenit en Sanxenxo.",
+  "meta_title": "Servicios: seguros, tasaciones, certificados y fotos en Sanxenxo",
+  "meta_desc": "Seguros, topógrafo, certificados energéticos, tasaciones, valoración de propiedades y fotografía inmobiliaria. Servicios de Inmobiliaria Zenit en Sanxenxo.",
   "eyebrow": "Servicios",
-  "h1": "Seguros, valoración y fotografía",
+  "h1": "Seguros, informes técnicos, valoración y fotografía",
   "lead": "Además de comprar y vender contigo, te ayudamos con lo que viene antes y después.",
   "seg_n": "Seguros",
   "seg_p": "Dinos qué quieres asegurar y te preparamos un presupuesto. Estos son los seguros que llevamos:",
@@ -158,6 +158,87 @@
   "llama": "Llamar",
   "correo": "Correo",
   "asunto": "Seguro: {k}",
+  "tec_n": "Informes técnicos",
+  "tec_p": "Topógrafo, certificados energéticos y tasaciones. Dinos qué necesitas y te preparamos un presupuesto.",
+  "tec_msg": "Hola, me gustaría información sobre este servicio: {k}.",
+  "tec_asunto": "Servicio: {k}",
+  "tec": [
+   {
+    "id": "topografo",
+    "ico": "regla",
+    "n": "Topógrafo",
+    "k": "topógrafo",
+    "p": "Para saber con exactitud qué mide tu terreno y dónde están sus límites.",
+    "i": [
+     [
+      "Medición de fincas",
+      "Los metros reales del terreno o de la parcela."
+     ],
+     [
+      "Lindes",
+      "Dónde termina tu finca y empieza la del vecino."
+     ],
+     [
+      "Catastro y Registro",
+      "Planos con coordenadas para corregir una superficie o una linde."
+     ],
+     [
+      "Plano del terreno",
+      "Desniveles y formas, antes de hacer un proyecto o una obra."
+     ]
+    ]
+   },
+   {
+    "id": "certificados",
+    "ico": "rayo",
+    "n": "Certificados energéticos",
+    "k": "certificados energéticos",
+    "p": "La etiqueta que dice cuánta energía gasta una vivienda o un local. Hace falta para venderlo o alquilarlo.",
+    "i": [
+     [
+      "Para vender",
+      "La etiqueta tiene que salir en el anuncio."
+     ],
+     [
+      "Para alquilar",
+      "Se entrega una copia a quien alquila."
+     ],
+     [
+      "Pisos y casas",
+      "Visita, toma de datos y certificado."
+     ],
+     [
+      "Locales y oficinas",
+      "También lo necesitan para venderse o alquilarse."
+     ]
+    ]
+   },
+   {
+    "id": "tasaciones",
+    "ico": "sello",
+    "n": "Tasaciones",
+    "k": "tasaciones",
+    "p": "El informe oficial de lo que vale una propiedad, firmado por un técnico. Es distinto de nuestra valoración, que es orientativa.",
+    "i": [
+     [
+      "Hipoteca",
+      "El banco la pide antes de darte el préstamo."
+     ],
+     [
+      "Herencias y repartos",
+      "Para repartir con una cifra que valga para todos."
+     ],
+     [
+      "Separaciones",
+      "Para saber cuánto corresponde a cada parte."
+     ],
+     [
+      "Impuestos y juzgados",
+      "Cuando hay que justificar el valor de un inmueble."
+     ]
+    ]
+   }
+  ],
   "val_n": "Valoración de propiedades",
   "val_p": "¿Cuánto vale tu piso, tu casa, tu local o tu terreno? Te lo decimos para que decidas con datos si quieres vender.",
   "val": [
@@ -203,10 +284,10 @@
   "pedir": "Pedir presupuesto"
  },
  "en": {
-  "meta_title": "Services: insurance, valuation and photography in Sanxenxo",
-  "meta_desc": "Home, life, health, business, boat and car insurance, property valuation and real-estate photography. Services by Inmobiliaria Zenit in Sanxenxo.",
+  "meta_title": "Services: insurance, appraisals, certificates, photos in Sanxenxo",
+  "meta_desc": "Insurance, land surveyor, energy certificates, official appraisals, property valuation and real-estate photography. Services by Inmobiliaria Zenit in Sanxenxo.",
   "eyebrow": "Services",
-  "h1": "Insurance, valuation and photography",
+  "h1": "Insurance, technical reports, valuation and photography",
   "lead": "Besides buying and selling with you, we help with what comes before and after.",
   "seg_n": "Insurance",
   "seg_p": "Tell us what you want to insure and we will prepare a quote. These are the types of insurance we handle:",
@@ -361,6 +442,87 @@
   "llama": "Call",
   "correo": "Email",
   "asunto": "Insurance: {k}",
+  "tec_n": "Technical reports",
+  "tec_p": "Land surveyor, energy certificates and official appraisals. Tell us what you need and we will prepare a quote.",
+  "tec_msg": "Hello, I'd like information about this service: {k}.",
+  "tec_asunto": "Service: {k}",
+  "tec": [
+   {
+    "id": "topografo",
+    "ico": "regla",
+    "n": "Land surveyor",
+    "k": "land surveyor",
+    "p": "To know exactly how big your land is and where its limits are.",
+    "i": [
+     [
+      "Land measurement",
+      "The real size of the plot."
+     ],
+     [
+      "Boundaries",
+      "Where your land ends and your neighbour's begins."
+     ],
+     [
+      "Land registry",
+      "Plans with coordinates to correct an area or a boundary."
+     ],
+     [
+      "Site plan",
+      "Slopes and shapes, before a project or building work."
+     ]
+    ]
+   },
+   {
+    "id": "certificados",
+    "ico": "rayo",
+    "n": "Energy certificates",
+    "k": "energy certificates",
+    "p": "The label that shows how much energy a home or premises uses. You need it to sell or rent it out.",
+    "i": [
+     [
+      "To sell",
+      "The label must appear in the advert."
+     ],
+     [
+      "To rent out",
+      "The tenant receives a copy."
+     ],
+     [
+      "Apartments and houses",
+      "Visit, data collection and certificate."
+     ],
+     [
+      "Premises and offices",
+      "They also need one to be sold or rented out."
+     ]
+    ]
+   },
+   {
+    "id": "tasaciones",
+    "ico": "sello",
+    "n": "Official appraisals",
+    "k": "official appraisals",
+    "p": "The official report of what a property is worth, signed by a qualified professional. It is different from our valuation, which is a guide.",
+    "i": [
+     [
+      "Mortgage",
+      "The bank asks for it before granting the loan."
+     ],
+     [
+      "Inheritance",
+      "To share things out with a figure that works for everyone."
+     ],
+     [
+      "Separations",
+      "To know how much belongs to each party."
+     ],
+     [
+      "Taxes and courts",
+      "When the value of a property has to be justified."
+     ]
+    ]
+   }
+  ],
   "val_n": "Property valuation",
   "val_p": "How much is your apartment, house, premises or plot worth? We tell you, so you can decide whether to sell based on facts.",
   "val": [
@@ -406,10 +568,10 @@
   "pedir": "Ask for a quote"
  },
  "fr": {
-  "meta_title": "Services : assurances, estimation et photographie à Sanxenxo",
-  "meta_desc": "Assurances habitation, vie, santé, commerce, bateau et auto, estimation de biens et photographie immobilière. Les services d’Inmobiliaria Zenit à Sanxenxo.",
+  "meta_title": "Services : assurances, expertises, certificats, photos à Sanxenxo",
+  "meta_desc": "Assurances, géomètre, certificats énergétiques, expertises, estimation de biens et photographie immobilière. Les services d’Inmobiliaria Zenit à Sanxenxo.",
   "eyebrow": "Services",
-  "h1": "Assurances, estimation et photographie",
+  "h1": "Assurances, rapports techniques, estimation et photographie",
   "lead": "En plus d’acheter et de vendre avec vous, nous vous aidons pour ce qui vient avant et après.",
   "seg_n": "Assurances",
   "seg_p": "Dites-nous ce que vous voulez assurer et nous vous préparons un devis. Voici les assurances que nous proposons :",
@@ -564,6 +726,87 @@
   "llama": "Appeler",
   "correo": "E-mail",
   "asunto": "Assurance : {k}",
+  "tec_n": "Rapports techniques",
+  "tec_p": "Géomètre, certificats énergétiques et expertises. Dites-nous ce dont vous avez besoin et nous préparons un devis.",
+  "tec_msg": "Bonjour, je souhaiterais des informations sur ce service : {k}.",
+  "tec_asunto": "Service : {k}",
+  "tec": [
+   {
+    "id": "topografo",
+    "ico": "regla",
+    "n": "Géomètre",
+    "k": "géomètre",
+    "p": "Pour savoir exactement ce que mesure votre terrain et où sont ses limites.",
+    "i": [
+     [
+      "Mesure de terrains",
+      "La surface réelle du terrain ou de la parcelle."
+     ],
+     [
+      "Limites",
+      "Où finit votre terrain et où commence celui du voisin."
+     ],
+     [
+      "Cadastre et registre foncier",
+      "Des plans avec coordonnées pour corriger une surface ou une limite."
+     ],
+     [
+      "Plan du terrain",
+      "Pentes et formes, avant un projet ou des travaux."
+     ]
+    ]
+   },
+   {
+    "id": "certificados",
+    "ico": "rayo",
+    "n": "Certificats énergétiques",
+    "k": "certificats énergétiques",
+    "p": "L’étiquette qui indique l’énergie consommée par un logement ou un local. Il la faut pour vendre ou louer.",
+    "i": [
+     [
+      "Pour vendre",
+      "L’étiquette doit figurer dans l’annonce."
+     ],
+     [
+      "Pour louer",
+      "Une copie est remise au locataire."
+     ],
+     [
+      "Appartements et maisons",
+      "Visite, relevé des données et certificat."
+     ],
+     [
+      "Locaux et bureaux",
+      "Ils en ont aussi besoin pour être vendus ou loués."
+     ]
+    ]
+   },
+   {
+    "id": "tasaciones",
+    "ico": "sello",
+    "n": "Expertises",
+    "k": "expertises",
+    "p": "Le rapport officiel de la valeur d’un bien, signé par un professionnel qualifié. Il est différent de notre estimation, qui est indicative.",
+    "i": [
+     [
+      "Prêt immobilier",
+      "La banque la demande avant d’accorder le prêt."
+     ],
+     [
+      "Successions et partages",
+      "Pour partager avec un chiffre valable pour tous."
+     ],
+     [
+      "Séparations",
+      "Pour savoir ce qui revient à chacun."
+     ],
+     [
+      "Impôts et tribunaux",
+      "Quand il faut justifier la valeur d’un bien."
+     ]
+    ]
+   }
+  ],
   "val_n": "Estimation de biens",
   "val_p": "Combien vaut votre appartement, maison, local ou terrain ? Nous vous le disons pour que vous décidiez de vendre en connaissance de cause.",
   "val": [
@@ -609,10 +852,10 @@
   "pedir": "Demander un devis"
  },
  "de": {
-  "meta_title": "Leistungen: Versicherungen, Bewertung, Fotografie in Sanxenxo",
-  "meta_desc": "Versicherungen für Haus, Leben, Gesundheit, Betrieb, Boot und Auto, Immobilienbewertung und Immobilienfotografie. Leistungen von Inmobiliaria Zenit in Sanxenxo.",
+  "meta_title": "Leistungen: Versicherungen, Gutachten, Ausweise in Sanxenxo",
+  "meta_desc": "Versicherungen, Vermessung, Energieausweise, Wertgutachten, Immobilienbewertung und Immobilienfotografie. Leistungen von Inmobiliaria Zenit in Sanxenxo.",
   "eyebrow": "Leistungen",
-  "h1": "Versicherungen, Bewertung und Fotografie",
+  "h1": "Versicherungen, technische Berichte, Bewertung und Fotografie",
   "lead": "Wir begleiten Sie nicht nur beim Kauf und Verkauf, sondern auch davor und danach.",
   "seg_n": "Versicherungen",
   "seg_p": "Sagen Sie uns, was Sie versichern möchten, und wir erstellen Ihnen ein Angebot. Diese Versicherungen bieten wir an:",
@@ -767,6 +1010,87 @@
   "llama": "Anrufen",
   "correo": "E-Mail",
   "asunto": "Versicherung: {k}",
+  "tec_n": "Technische Berichte",
+  "tec_p": "Vermessung, Energieausweise und Wertgutachten. Sagen Sie uns, was Sie brauchen, und wir erstellen ein Angebot.",
+  "tec_msg": "Hallo, ich hätte gern Informationen zu dieser Leistung: {k}.",
+  "tec_asunto": "Leistung: {k}",
+  "tec": [
+   {
+    "id": "topografo",
+    "ico": "regla",
+    "n": "Vermessung",
+    "k": "Vermessung",
+    "p": "Damit Sie genau wissen, wie groß Ihr Grundstück ist und wo seine Grenzen liegen.",
+    "i": [
+     [
+      "Grundstücks­vermessung",
+      "Die tatsächliche Fläche des Grundstücks."
+     ],
+     [
+      "Grenzen",
+      "Wo Ihr Grundstück endet und das des Nachbarn beginnt."
+     ],
+     [
+      "Kataster und Grundbuch",
+      "Pläne mit Koordinaten, um eine Fläche oder Grenze zu berichtigen."
+     ],
+     [
+      "Geländeplan",
+      "Höhen und Formen, vor einem Projekt oder Bau."
+     ]
+    ]
+   },
+   {
+    "id": "certificados",
+    "ico": "rayo",
+    "n": "Energie­ausweise",
+    "k": "Energieausweise",
+    "p": "Das Etikett zeigt, wie viel Energie eine Wohnung oder ein Gewerberaum verbraucht. Man braucht es für Verkauf oder Vermietung.",
+    "i": [
+     [
+      "Für den Verkauf",
+      "Das Etikett muss in der Anzeige stehen."
+     ],
+     [
+      "Für die Vermietung",
+      "Der Mieter erhält eine Kopie."
+     ],
+     [
+      "Wohnungen und Häuser",
+      "Besichtigung, Datenaufnahme und Ausweis."
+     ],
+     [
+      "Gewerbe und Büros",
+      "Auch sie brauchen ihn für Verkauf oder Vermietung."
+     ]
+    ]
+   },
+   {
+    "id": "tasaciones",
+    "ico": "sello",
+    "n": "Wertgutachten",
+    "k": "Wertgutachten",
+    "p": "Das offizielle Gutachten über den Wert einer Immobilie, von einer Fachkraft unterschrieben. Unsere Bewertung dagegen ist ein Richtwert.",
+    "i": [
+     [
+      "Hypothek",
+      "Die Bank verlangt es, bevor sie das Darlehen gewährt."
+     ],
+     [
+      "Erbschaften",
+      "Um mit einer Zahl zu teilen, die für alle gilt."
+     ],
+     [
+      "Trennungen",
+      "Um zu wissen, was jeder Seite zusteht."
+     ],
+     [
+      "Steuern und Gerichte",
+      "Wenn der Wert einer Immobilie belegt werden muss."
+     ]
+    ]
+   }
+  ],
   "val_n": "Immobilienbewertung",
   "val_p": "Was ist Ihre Wohnung, Ihr Haus, Ihre Gewerbefläche oder Ihr Grundstück wert? Wir sagen es Ihnen, damit Sie fundiert über einen Verkauf entscheiden.",
   "val": [
@@ -812,10 +1136,10 @@
   "pedir": "Angebot anfragen"
  },
  "nl": {
-  "meta_title": "Diensten: verzekeringen, waardebepaling, fotografie in Sanxenxo",
-  "meta_desc": "Verzekeringen voor woning, leven, gezondheid, bedrijf, boot en auto, waardebepaling en vastgoedfotografie. Diensten van Inmobiliaria Zenit in Sanxenxo.",
+  "meta_title": "Diensten: verzekeringen, taxaties, certificaten in Sanxenxo",
+  "meta_desc": "Verzekeringen, landmeter, energiecertificaten, taxaties, waardebepaling en vastgoedfotografie. Diensten van Inmobiliaria Zenit in Sanxenxo.",
   "eyebrow": "Diensten",
-  "h1": "Verzekeringen, waardebepaling en fotografie",
+  "h1": "Verzekeringen, technische rapporten, waardebepaling en fotografie",
   "lead": "Naast kopen en verkopen helpen we u ook met wat ervoor en erna komt.",
   "seg_n": "Verzekeringen",
   "seg_p": "Vertel ons wat u wilt verzekeren en wij maken een offerte. Dit zijn de verzekeringen die wij regelen:",
@@ -970,6 +1294,87 @@
   "llama": "Bellen",
   "correo": "E-mail",
   "asunto": "Verzekering: {k}",
+  "tec_n": "Technische rapporten",
+  "tec_p": "Landmeter, energiecertificaten en taxaties. Vertel ons wat u nodig hebt en we maken een offerte.",
+  "tec_msg": "Hallo, ik wil graag informatie over deze dienst: {k}.",
+  "tec_asunto": "Dienst: {k}",
+  "tec": [
+   {
+    "id": "topografo",
+    "ico": "regla",
+    "n": "Landmeter",
+    "k": "landmeter",
+    "p": "Om precies te weten hoe groot uw grond is en waar de grenzen liggen.",
+    "i": [
+     [
+      "Grond opmeten",
+      "De werkelijke oppervlakte van het perceel."
+     ],
+     [
+      "Grenzen",
+      "Waar uw grond eindigt en die van de buren begint."
+     ],
+     [
+      "Kadaster en register",
+      "Plattegronden met coördinaten om een oppervlakte of grens te corrigeren."
+     ],
+     [
+      "Terreinplan",
+      "Hoogteverschillen en vormen, vóór een project of bouw."
+     ]
+    ]
+   },
+   {
+    "id": "certificados",
+    "ico": "rayo",
+    "n": "Energie­certificaten",
+    "k": "energiecertificaten",
+    "p": "Het label dat laat zien hoeveel energie een woning of bedrijfsruimte verbruikt. U hebt het nodig om te verkopen of te verhuren.",
+    "i": [
+     [
+      "Om te verkopen",
+      "Het label moet in de advertentie staan."
+     ],
+     [
+      "Om te verhuren",
+      "De huurder krijgt een kopie."
+     ],
+     [
+      "Appartementen en huizen",
+      "Bezoek, opname van gegevens en certificaat."
+     ],
+     [
+      "Winkels en kantoren",
+      "Ook die hebben het nodig voor verkoop of verhuur."
+     ]
+    ]
+   },
+   {
+    "id": "tasaciones",
+    "ico": "sello",
+    "n": "Taxaties",
+    "k": "taxaties",
+    "p": "Het officiële rapport over de waarde van een woning, ondertekend door een vakman. Onze waardebepaling is daarentegen een richtprijs.",
+    "i": [
+     [
+      "Hypotheek",
+      "De bank vraagt erom voordat u de lening krijgt."
+     ],
+     [
+      "Erfenissen",
+      "Om te verdelen met een bedrag dat voor iedereen klopt."
+     ],
+     [
+      "Scheidingen",
+      "Om te weten wat elke partij toekomt."
+     ],
+     [
+      "Belasting en rechtbank",
+      "Als de waarde van een pand moet worden aangetoond."
+     ]
+    ]
+   }
+  ],
   "val_n": "Waardebepaling van vastgoed",
   "val_p": "Wat is uw appartement, huis, bedrijfsruimte of perceel waard? Wij vertellen het u, zodat u goed geïnformeerd over verkoop beslist.",
   "val": [

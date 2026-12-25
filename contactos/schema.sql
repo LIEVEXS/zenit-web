@@ -3,7 +3,7 @@
 CREATE TABLE IF NOT EXISTS contactos (
   id TEXT PRIMARY KEY,                 -- lo genera el navegador: si se pulsa dos veces, no se duplica
   creado TEXT NOT NULL DEFAULT (datetime('now')),
-  formulario TEXT NOT NULL,            -- contacto · vender · visita
+  formulario TEXT NOT NULL,            -- contacto · vender · visita · alquiler
   idioma TEXT NOT NULL DEFAULT 'es',
   nombre TEXT NOT NULL,
   telefono TEXT NOT NULL DEFAULT '',

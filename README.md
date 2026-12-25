@@ -70,7 +70,7 @@ Desde el 17/12/2026 la web está en Cloudflare Pages (en Netlify se agotaron los
 - Cada push a `main` publica. **Norma: subir solo la versión definitiva de cada tanda**, revisada antes en local.
 - Webhook de Sanity → «enlace de implementación» del proyecto (Configuración → Compilaciones).
 - Redirecciones en `web/public/_redirects`; las fichas antiguas con `?id_…` las resuelve `web/functions/`.
-- Formularios (contacto, vender y visita): se envían a `/api/contacto`, que los pasa al Worker `zenit-contactos` (carpeta `contactos/`). Primero guarda el mensaje (base de datos en la UE, se borra a los 12 meses) y después avisa por email a la oficina. Pruebas: `node --test` en esa carpeta.
+- Formularios (contacto, vender, visita y aviso de alquiler anual): se envían a `/api/contacto`, que los pasa al Worker `zenit-contactos` (carpeta `contactos/`). Primero guarda el mensaje (base de datos en la UE, se borra a los 12 meses) y después avisa por email a la oficina. Pruebas: `node --test` en esa carpeta.
 - Dominio: en el proyecto → Dominios personalizados → `inmobiliariazenit.com` y `www`.
 
 ## Idiomas y textos

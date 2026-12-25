@@ -721,3 +721,8 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .nav a{white-space:nowrap}
 @media (min-width:900px) and (max-width:1099px){.nav{gap:13px}.top nav a{font-size:14.5px}.nav .cta{padding-left:12px;padding-right:12px}.top .logo{height:31px}}
 @media (min-width:900px) and (max-width:999px){.nav{gap:10px}.top nav a{font-size:13.5px}.top .logo{height:25px}}
+
+/* 25/12/2026: con «Alquiler anual» el menú ya no cabe en una línea en pantallas medianas: ahí sale el botón de menú. */
+@media (min-width:900px) and (max-width:1199px){.top .nav{display:none}.top .burger{display:flex}.top .logo{height:36px}}
+@media (max-width:899px){.accesos .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.accesos a>*{min-width:0}.accesos b{overflow-wrap:anywhere;hyphens:auto}}
+@media (max-width:389px){.accesos a{padding:10px;column-gap:8px}.accesos .ico{width:30px;height:30px;padding:6px}.accesos b{font-size:15.5px}}

@@ -1,30 +1,71 @@
 ---
+// Alquiler anual (25/12/2026, orden de Rafa). Sin nada en alquiler: banner animado de «está todo alquilado» y formulario para
+// avisar. En cuanto se publique un alquiler en el panel, salen las propiedades y el formulario queda debajo.
+// El formulario va a /api/contacto (formulario «alquiler»): se guarda 12 meses y avisa a la oficina. Textos: data/alquiler.json.
 import Base from '../../layouts/Base.astro';
+import CalleAlquilada from '../../components/CalleAlquilada.astro';
 import PropRow from '../../components/PropRow.astro';
+import TXT from '../../data/alquiler.json';
 import { LANGS, type Lang } from '../../lib/types';
 import { getContenido, enAlquiler } from '../../lib/cms';
-import { WA_MSG, t, waUrl } from '../../lib/i18n';
+import { href, t } from '../../lib/i18n';
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
-const c = await getContenido();
-const aj = c.ajustes;
-const alq = enAlquiler(c);
-const pisos = alq.filter((p) => p.tipo === 'piso' || p.tipo === 'casa'), locales = alq.filter((p) => p.tipo === 'local' || p.tipo === 'negocio');
-const disp = (n: number) => t(lang, 'alq_disp').replace('0', String(n));
+const L = TXT[lang];
+const alq = enAlquiler(await getContenido());
 ---
-<Base lang={lang} title={`${t(lang, 'alq_h2')} · Inmobiliaria Zenit Sanxenxo`} description={t(lang, 'alq_lead')} activo="alquilar">
-  <section id="alquilar"><div class="wrap">
-    <div class="eyebrow">{t(lang, 'alquilar')}</div>
-    <h1 class="pg">{t(lang, 'alq_h2')}</h1>
-    <p class="lead">{t(lang, 'alq_lead')}</p>
-    {alq.length > 0 ? (
+<Base lang={lang} title={`${L.meta_title} · Inmobiliaria Zenit`} description={alq.length ? L.lead_hay : L.meta_desc} activo="alquilar">
+  {alq.length > 0 && (
+    <section><div class="wrap">
+      <div class="eyebrow">{L.menu}</div>
+      <h1 class="pg">{L.h1_hay}</h1>
+      <p class="lead">{L.lead_hay}</p>
       <div class="rows">{alq.map((p) => <PropRow lang={lang} p={p} />)}</div>
-    ) : (
-      <div class="two">
-        <div class="box"><b>{t(lang, 'pisos')}</b><p>{t(lang, 'alq_pisos_p')}</p><span class="n">{disp(pisos.length)}</span></div>
-        <div class="box"><b>{t(lang, 'locales')}</b><p>{t(lang, 'alq_locales_p')}</p><span class="n">{disp(locales.length)}</span></div>
+    </div></section>
+  )}
+  <section class="aq" id="aviso">
+    <div class="wrap aq-in">
+      <div class="aq-txt">
+        {alq.length > 0 ? <h2>{L.nl_h}</h2> : <><div class="eyebrow">{L.menu}</div><h1>{L.h1}</h1><p>{L.lead}</p></>}
       </div>
-    )}
-    <div class="ctas"><a class="btn or" href={waUrl(aj.whatsapp, WA_MSG[lang].alq)}>{t(lang, 'alq_cta')}</a></div>
-  </div></section>
+      <form class="form pubform aq-f" name="alquiler" method="post" action="/api/contacto" data-ok={L.ok}>
+        <div class="full">{alq.length === 0 && <h2>{L.nl_h}</h2>}<p class="aq-p">{L.nl_p}</p></div>
+        <input type="hidden" name="formulario" value="alquiler">
+        <input type="hidden" name="idioma" value={lang}>
+        <p class="hp"><label>Web<input name="web" tabindex="-1" autocomplete="off"></label></p>
+        <label class="full">{t(lang, 'f_nombre')}<input name="nombre" required maxlength="80" autocomplete="name"></label>
+        <label>{t(lang, 'f_email')}<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+        <label><span>{t(lang, 'f_tel')} <small>{L.opc}</small></span><input name="telefono" type="tel" maxlength="30" autocomplete="tel"></label>
+        <label class="chk full"><input type="checkbox" name="acepto" required><span set:html={L.acepto.replace('{h}', href(lang, 'privacidad'))}></span></label>
+        <button class="btn or full" type="submit">{L.btn}</button>
+        <p class="aq-n full">{L.nota}</p>
+      </form>
+    </div>
+    {alq.length === 0 && <CalleAlquilada cartel={L.cartel} pausa={L.pausa} play={L.play} />}
+  </section>
 </Base>
+
+<style>
+  .aq{padding:0;background:linear-gradient(180deg,#1F1A15 0%,#2C1B12 45%,#5A2410 100%);color:#fff;overflow:hidden}
+  .aq-in{display:grid;gap:26px;padding-top:40px;padding-bottom:30px}
+  .aq-txt h1,.aq-txt h2{color:#fff;font-size:clamp(38px,5vw,92px);line-height:1.05;margin:0 0 16px;text-wrap:balance;hyphens:auto}
+  .aq-txt h1:after,.aq-txt h2:after{display:none}
+  .aq-txt .eyebrow{color:#FFB27A}
+  .aq-txt p{font-size:clamp(19px,1.5vw,28px);line-height:1.5;color:#F3E7DA;max-width:34ch;margin:0}
+  .aq-f{margin:0;background:#fff;color:var(--txt);border-radius:var(--r-2);box-shadow:0 20px 60px rgba(0,0,0,.35);padding:24px 20px;border-top:6px solid var(--or);align-self:center}
+  .aq-f h2{font-size:clamp(26px,2.2vw,42px);line-height:1.12;margin:0 0 6px;color:var(--ink)}
+  .aq-f h2:after{display:none}
+  .aq-p{font-size:clamp(18px,1.2vw,23px);margin:0;color:var(--txt)}
+  .aq-f .btn{min-height:56px;font-size:19px}
+  .aq-f :global(label){font-size:17px;letter-spacing:0;text-transform:none;color:var(--ink)}
+  .aq-f :global(label.chk){font-size:16px;line-height:1.45}
+  .aq-f :global(.chk input){width:24px;height:24px;flex:none}
+  .aq-f input:not([type=checkbox]){height:54px;font-size:18px;border-color:#B9AA97;border-radius:var(--r-1)}
+  .aq-f small{font-size:16px;font-weight:400;color:var(--mut)}
+  .aq-n{font-size:16px;line-height:1.45;color:var(--mut);margin:0}
+  .aq-f :global(.chk a){color:var(--or-d)}
+  @media (min-width:900px){
+    .aq-in{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(30px,5vw,110px);padding-top:64px;padding-bottom:44px;align-items:center}
+    .aq-f{padding:34px 32px}
+  }
+</style>

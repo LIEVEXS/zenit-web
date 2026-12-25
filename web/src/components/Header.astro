@@ -1,26 +1,26 @@
 ---
 import Logo from './Logo.astro';
 import { LANGS, TIPOS, TIPO_SLUG, type Ajustes, type Lang } from '../lib/types';
-import { getContenido, enVenta, enAlquiler } from '../lib/cms';
+import ALQ from '../data/alquiler.json';
+import { getContenido, enVenta } from '../lib/cms';
 import { href, hrefTipo, switchLang, t } from '../lib/i18n';
 
 interface Props { lang: Lang; ajustes: Ajustes; activo?: string }
 const { lang, ajustes: aj, activo = '' } = Astro.props;
 const c = await getContenido();
 const venta = enVenta(c);
-// Sin propiedades en alquiler, «Alquilar» no sale en el menú (orden de Rafa, 17/12/2026: queda cutre).
-const hayAlq = enAlquiler(c).length > 0;
+// «Alquiler anual» sale siempre en el menú: si no queda nada, su página ofrece avisar (orden de Rafa, 25/12/2026).
 const counts = Object.fromEntries(TIPOS.map((x) => [x, venta.filter((p) => p.tipo === x).length]));
 const path = Astro.url.pathname;
 const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
 const nav = [
   ['comprar', t(lang, 'comprar'), href(lang, 'comprar')],
-  ['alquilar', t(lang, 'alquilar'), href(lang, 'alquiler')],
+  ['alquilar', ALQ[lang].menu, href(lang, 'alquiler')],
   ['servicios', t(lang, 'servicios'), href(lang, 'servicios')],
   ['quienes', t(lang, 'quienes_h'), href(lang, 'quienes-somos')],
   ['contacto', t(lang, 'contacto'), href(lang, 'contacto')],
   ['blog', t(lang, 'blog'), href(lang, 'blog')],
-].filter(([k]) => k !== 'alquilar' || hayAlq);
+];
 ---
 <aside class="topbar" aria-label={t(lang, 'tel_idiomas')}><div class="wrap">
   <a href={tel(aj.telefonos[0])}>{aj.telefonos[0]}</a>
@@ -43,7 +43,7 @@ const nav = [
     <a href={href(lang)}>{t(lang, 'inicio')}</a>
     <a href={href(lang, 'comprar')}>{t(lang, 'comprar')}</a>
     <div class="sub">{TIPOS.map((x) => <a href={hrefTipo(lang, x)}>{t(lang, TIPO_SLUG[x])} <i>{counts[x]}</i></a>)}<a href={href(lang, 'zonas', 'portonovo')}>{t(lang, 'zona_portonovo')}</a></div>
-    {hayAlq && <a href={href(lang, 'alquiler')}>{t(lang, 'alquilar')}</a>}
+    <a href={href(lang, 'alquiler')}>{ALQ[lang].menu}</a>
     <a href={href(lang, 'vender')} set:html={t(lang, 'publica_b')}></a>
     <a href={href(lang, 'servicios')}>{t(lang, 'servicios')}</a>
     <a href={href(lang, 'quienes-somos')}>{t(lang, 'quienes_h')}</a>

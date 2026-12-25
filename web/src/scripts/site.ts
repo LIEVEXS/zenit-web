@@ -148,6 +148,7 @@ document.querySelectorAll<HTMLFormElement>('form.pubform, form.bookf').forEach((
       const r = await fetch(f.action, { method: 'POST', body: datos, headers: { accept: 'application/json' }, signal: AbortSignal.timeout(15000) });
       const j = await r.json();
       if (r.ok && j.ok) {
+        if (f.dataset.ok) { b.textContent = rotulo; aviso(f.dataset.ok, false); return; } // aviso de alquiler: se queda en la página
         if (f.matches('.pubform')) { location.href = CFG.base + 'gracias/'; return; }
         b.textContent = rotulo; aviso(CFG.ui.f_ok_visita, false); return; // la visita se queda en la ficha: ahí puede guardarla en su calendario
       }

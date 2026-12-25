@@ -23,6 +23,11 @@ test('avisa solo a la oficina cuando va bien', async () => {
   const { env, correos } = entorno(); assert.equal((await enviar(env, { email: 'a@b.es' })).status, 200);
   assert.deepEqual(correos.map((m) => [m.to, m.replyTo]), [['oficina@example.com', 'a@b.es']]);
 });
+test('alquiler anual: guarda a quien quiere aviso, exige su permiso y lo dice en el asunto', async () => {
+  const { env, correos, sql } = entorno(); assert.equal((await enviar(env, { formulario: 'alquiler', email: 'a@b.es' })).status, 200);
+  assert.equal(sql[0][1][1], 'alquiler'); assert.equal(correos[0].subject, 'Quiere aviso de alquiler anual: Ana');
+  const n = entorno(); assert.equal((await enviar(n.env, { formulario: 'alquiler', email: 'a@b.es', acepto: '' })).status, 400); assert.equal(n.sql.length, 0);
+});
 test('si falla la oficina, va al respaldo', async () => {
   const { env, correos, sql } = entorno({ falla: (t) => t.startsWith('oficina') }); await enviar(env, {});
   assert.deepEqual(correos.map((m) => m.to), ['respaldo@example.com']); assert.equal(sql.at(-1)[1][0], 'respaldo');

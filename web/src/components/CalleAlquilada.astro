@@ -1,0 +1,86 @@
+---
+// Banner de «todo está alquilado» (25/12/2026, orden de Rafa): una calle junto al mar, de noche; las ventanas se encienden
+// una a una porque en todas vive alguien, y el cartel se balancea. Dibujo propio, sin fotos. Con botón para pararlo.
+interface Props { cartel: string; pausa: string; play: string }
+const { cartel, pausa, play } = Astro.props;
+// x, ancho, alto, color, tejado (p = a dos aguas, l = plano), columnas, plantas
+const CASAS: [number, number, number, string, string, number, number][] = [
+  [-20, 150, 150, '#E9DCC8', 'p', 2, 2], [130, 120, 210, '#F4EADA', 'l', 2, 4], [250, 170, 128, '#D9C4A6', 'p', 3, 2], [420, 130, 188, '#F0E0C8', 'p', 2, 3],
+  [550, 150, 232, '#E4D2B6', 'l', 3, 4], [900, 150, 200, '#F4EADA', 'l', 3, 3], [1050, 140, 140, '#D9C4A6', 'p', 2, 2], [1190, 126, 238, '#EBDCC3', 'l', 2, 4],
+  [1316, 164, 150, '#F4EADA', 'p', 3, 2], [1480, 140, 196, '#E1CDAE', 'p', 2, 3],
+];
+const S = 300; // línea del suelo
+let n = 0;
+const casas = CASAS.map(([x, w, h, c, t, cols, pl]) => {
+  const y = S - h, paso = w / cols, alto = (h - 20) / pl;
+  const vent = Array.from({ length: cols * pl }, (_, i) => {
+    const col = i % cols, f = Math.floor(i / cols), puerta = f === pl - 1 && col === 0;
+    n++;
+    return { x: x + paso * col + paso / 2 - 12, y: y + 14 + alto * f, puerta, d: ((n * 37) % 40) / 10, vive: n % 7 === 3 };
+  });
+  return { x, y, w, h, c, t, vent, alto };
+});
+const estrellas = Array.from({ length: 34 }, (_, i) => ({ x: (i * 197) % 1600, y: (i * 61) % 130 + 6, r: (i % 3) * 0.5 + 1, d: (i % 9) / 2 }));
+const ola = (y: number, a: number) => `M-200 ${y}` + Array.from({ length: 10 }, (_, i) => `q50 ${-a} 100 0t100 0`).join('') + 'V420H-200Z';
+---
+<div class="cq">
+  <svg viewBox="0 0 1600 380" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    {estrellas.map((e) => <circle class="cq-e" cx={e.x} cy={e.y} r={e.r} style={`animation-delay:${e.d}s`} />)}
+    <circle cx="1010" cy="92" r="44" fill="#FF4800" opacity=".18" /><circle cx="1010" cy="92" r="30" fill="#FFB27A" />
+    <path d="M-20 300V214L130 150l120 70 150-96 170 104 130-66 160 88 140-104 190 110 150-74 130 66 170-96 180 90v54Z" fill="#2A1A12" />
+    {casas.map((k) => (
+      <g>
+        {k.t === 'p' ? <path d={`M${k.x - 8} ${k.y}L${k.x + k.w / 2} ${k.y - 44}L${k.x + k.w + 8} ${k.y}Z`} fill="#B4431A" /> : <path d={`M${k.x - 4} ${k.y - 8}h${k.w + 8}v10h-${k.w + 8}Z`} fill="#8C3514" />}
+        <rect x={k.x} y={k.y} width={k.w} height={k.h} fill={k.c} />
+        <rect x={k.x} y={k.y} width={k.w} height={k.h} fill="#6B2A10" opacity=".26" />
+        {k.vent.map((v) => (
+          <g>
+            <rect x={v.x} y={v.y} width="24" height={v.puerta ? S - v.y : 30} rx="2" fill={v.puerta ? '#6B2A10' : '#3A2C22'} />
+            {!v.puerta && <g class:list={['cq-v', v.vive && 'vive']} style={`animation-delay:${v.d}s`}><rect x={v.x} y={v.y} width="24" height="30" rx="2" fill="#FFCF7A" /><path d={`M${v.x + 12} ${v.y}v30M${v.x} ${v.y + 14}h24`} stroke="#8A5A22" stroke-width="2" /></g>}
+          </g>
+        ))}
+      </g>
+    ))}
+    <rect x="-20" y={S} width="1640" height="12" fill="#C9AE87" />
+    <g>
+      <path d="M724 300V108h152v192" fill="none" stroke="#4A2A17" stroke-width="10" stroke-linejoin="round" />
+      <g class="cq-c">
+        <path d="M752 108v24M848 108v24" stroke="#C9AE87" stroke-width="4" />
+        <rect x="706" y="130" width="188" height="72" rx="10" fill="#FF4800" /><rect x="713" y="137" width="174" height="58" rx="6" fill="none" stroke="#fff" stroke-width="2" opacity=".7" />
+        <text x="800" y="175" text-anchor="middle" textLength={cartel.length > 7 ? 154 : undefined} lengthAdjust="spacingAndGlyphs" fill="#fff" font-size="27" font-weight="800" font-family="Manrope,Arial,sans-serif">{cartel}</text>
+      </g>
+      <g class="cq-g"><path d="M764 296c0-22 6-34 18-36l-2-12 8 7h12l8-7-2 14c4 8 2 18-4 22l2 12Z" fill="#F3E7DA" /><path d="M777 256h.1M786 256h.1" stroke="#1F1A15" stroke-width="3.4" stroke-linecap="round" /><path class="cq-r" d="M766 292c-14 2-20-8-15-18" fill="none" stroke="#F3E7DA" stroke-width="6" stroke-linecap="round" /></g>
+    </g>
+    <path class="cq-o" d={ola(324, 9)} fill="#17465A" /><path class="cq-o o2" d={ola(340, 8)} fill="#123848" /><path class="cq-o o3" d={ola(358, 7)} fill="#0D2B38" />
+  </svg>
+  <button class="hv-pausa cq-p" type="button" aria-pressed="false" aria-label={pausa} data-pausa={pausa} data-play={play}><span></span></button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.cq-p').forEach((b) => b.addEventListener('click', () => {
+    const q = b.closest('.cq')!.classList.toggle('quieto');
+    b.classList.toggle('on', q); b.setAttribute('aria-pressed', String(q)); b.setAttribute('aria-label', (q ? b.dataset.play : b.dataset.pausa) || '');
+  }));
+</script>
+
+<style>
+  .cq{position:relative}
+  .cq-p{right:auto;left:16px}
+  .cq svg{display:block;width:100%;height:clamp(230px,25vw,520px)}
+  .cq-e{fill:#fff;opacity:.8;animation:brilla 4s ease-in-out infinite}
+  .cq-v{animation:enciende .7s ease-out backwards}
+  .cq-v.vive{animation:enciende .7s ease-out backwards,vive 11s 6s step-end infinite}
+  .cq-c{transform-origin:800px 108px;animation:mece 4.5s ease-in-out infinite}
+  .cq-r{transform-origin:766px 292px;animation:rabo 2.6s ease-in-out infinite}
+  .cq-o{animation:ola 9s linear infinite}
+  .cq-o.o2{animation-duration:13s;animation-direction:reverse}
+  .cq-o.o3{animation-duration:7s}
+  .quieto :global(*){animation-play-state:paused!important}
+  @keyframes enciende{from{opacity:0}}
+  @keyframes vive{0%,100%{opacity:1}62%{opacity:.12}78%{opacity:1}}
+  @keyframes brilla{50%{opacity:.2}}
+  @keyframes mece{0%,100%{transform:rotate(-3.2deg)}50%{transform:rotate(3.2deg)}}
+  @keyframes rabo{50%{transform:rotate(16deg)}}
+  @keyframes ola{to{transform:translateX(200px)}}
+  @media (prefers-reduced-motion:reduce){.cq svg :global(*){animation:none!important}}
+</style>
