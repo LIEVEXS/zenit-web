@@ -10,6 +10,9 @@ export const IDIOMAS = [
   {code: 'nl', title: 'Neerlandés'},
 ] as const
 
+// Ejemplos que enseña Sanity al recortar una foto (los suyos salen en inglés).
+export const RECORTE = {previews: [{title: 'Vertical', aspectRatio: 3 / 4}, {title: 'Cuadrada', aspectRatio: 1}, {title: 'Horizontal', aspectRatio: 16 / 9}, {title: 'Panorámica', aspectRatio: 4}]}
+
 const traducciones = {name: 'trad', title: 'Traducciones (opcional)', options: {collapsible: true, collapsed: true}}
 
 function camposML(tipo: 'string' | 'text', descripcion?: string) {

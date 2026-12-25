@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {RECORTE} from './comunes'
 import {DocumentTextIcon} from '@sanity/icons/DocumentText'
 
 export const articulo = defineType({
@@ -17,7 +18,7 @@ export const articulo = defineType({
       options: {list: [{value: 'comprar', title: 'Comprar'}, {value: 'vender', title: 'Vender'}, {value: 'zona', title: 'La zona'}, {value: 'seguros', title: 'Seguros'}, {value: 'noticias', title: 'Noticias de Zenit'}], layout: 'radio', direction: 'horizontal'},
     }),
     defineField({name: 'fecha', title: 'Fecha', type: 'date', initialValue: () => new Date().toISOString().slice(0, 10), validation: (Rule) => Rule.required()}),
-    defineField({name: 'portada', title: 'Foto de portada', type: 'image', options: {hotspot: true}}),
+    defineField({name: 'portada', title: 'Foto de portada', type: 'image', options: {hotspot: RECORTE}}),
     defineField({name: 'extracto', title: 'Resumen', type: 'textoLargoML', description: 'Una o dos frases para el listado y para Google.', validation: (Rule) => Rule.required()}),
     defineField({name: 'cuerpo', title: 'Texto del artículo', type: 'textoLargoML', description: 'Un párrafo por línea. Para un subtítulo, empieza la línea con "# ".', validation: (Rule) => Rule.required()}),
     defineField({name: 'lectura', title: 'Tiempo de lectura', type: 'textoML', description: 'Por ejemplo "4 min"', initialValue: {es: '4 min', en: '4 min', fr: '4 min', de: '4 Min.', nl: '4 min'}}),

@@ -1,4 +1,5 @@
 import {defineField, defineType} from 'sanity'
+import {RECORTE} from './comunes'
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {TIPOS} from './propiedad'
 
@@ -10,7 +11,7 @@ export const seguro = defineType({
   fields: [
     defineField({name: 'titulo', title: 'Nombre', type: 'textoML', validation: (Rule) => Rule.required()}),
     defineField({name: 'descripcion', title: 'Descripción corta', type: 'textoML', validation: (Rule) => Rule.required()}),
-    defineField({name: 'foto', title: 'Foto', type: 'image', options: {hotspot: true}, description: 'Mejor una foto de una propiedad de la cartera relacionada con este seguro.'}),
+    defineField({name: 'foto', title: 'Foto', type: 'image', options: {hotspot: RECORTE}, description: 'Mejor una foto de una propiedad de la cartera relacionada con este seguro.'}),
     defineField({
       name: 'palabraWhatsApp', title: 'Palabra para el mensaje de WhatsApp', type: 'textoML',
       description: 'Se usa así: "Hola Rosa, quería información sobre un seguro de [palabra]". Ejemplo: "coche o moto".',
