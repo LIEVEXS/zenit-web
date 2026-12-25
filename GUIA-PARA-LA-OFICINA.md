@@ -10,7 +10,7 @@ Dirección: `https://zenit-panel.<cuenta>.workers.dev/inmuebles`. Se entra con l
 - **Publicado Sí / No**: cada inmueble tiene su botón. Con **No** deja de verse en la web y se guarda entero; con **Sí** vuelve igual que estaba.
 - **Ordenar la web**: pestaña de arriba. Se arrastran las tarjetas (en el móvil, manteniendo el dedo un momento) y se pulsa **Guardar orden**. Las que llevan ★ salen también en la portada.
 - **Buscar**: por texto, o con los filtros de operación, tipo y zona.
-- **Foto de portada**: debajo de cada foto, **Poner de portada**.
+- **Foto de portada**: en las fotos, **Cambiar la portada** y tocar la que se quiera.
 - **Vídeos y tours 360**: en la ficha, **Añadir** → pegar el enlace o subir el archivo.
 - **Garaje y trastero**: al marcarlos en las características salen sus casillas (plazas, metros, cerrada o abierta, planta y precio aparte). Solo sale en la web lo que se rellena.
 - **Ocultar el precio**: la web pone "Consultar precio" y el número se queda en la ficha.

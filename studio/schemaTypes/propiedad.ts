@@ -9,7 +9,7 @@ import {Caracteristicas} from '../components/Caracteristicas'
 import {CampoQuitable} from '../components/quitadas'
 import {FichaConEnlace} from '../components/FichaConEnlace'
 import {Zona} from '../components/Zona'
-import {FotoItem, Fotos} from '../sencillo/Fotos'
+import {Fotos} from '../sencillo/Fotos'
 import {RotuloGrande} from '../components/RotuloGrande'
 import {Tipologia} from '../components/Tipologia'
 import {SUBTIPOS} from './tipologias'
@@ -201,8 +201,8 @@ export const propiedad = defineType({
     // --- Fotos ---
     defineField({
       name: 'fotos', title: 'Fotos', type: 'array', group: 'fotos', options: {layout: 'grid'}, components: {input: Fotos},
-      description: 'Puedes elegir todas de golpe. La primera es la portada: para cambiarla, pulsa «Poner de portada» o arrastra.',
-      of: [{type: 'image', options: {hotspot: RECORTE}, components: {item: FotoItem}}],
+      description: 'Puedes elegir todas de golpe. La primera es la portada: para cambiarla, pulsa «Cambiar la portada» o arrastra.',
+      of: [{type: 'image', options: {hotspot: RECORTE}}],
       validation: (Rule) => Rule.max(100),
     }),
 

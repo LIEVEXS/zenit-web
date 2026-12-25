@@ -43,6 +43,9 @@ export const ajustes = defineType({
       ],
     }),
     defineField({name: 'avisoLegal', title: 'Aviso legal', type: 'text', group: 'legal', rows: 30, description: 'Un párrafo por línea. Las líneas que empiezan por "1.-", "2.-"… son títulos.'}),
+    // Los escriben los paneles (components/enAjustes.ts), no se rellenan a mano.
+    defineField({name: 'ordenWeb', title: 'Orden de los inmuebles', type: 'array', of: [{type: 'string'}], group: 'contacto', hidden: true}),
+    defineField({name: 'quitadas', title: 'Características borradas de la lista', type: 'array', of: [{type: 'string'}], group: 'contacto', hidden: true}),
   ],
   preview: {prepare: () => ({title: 'Ajustes de la web'})},
 })

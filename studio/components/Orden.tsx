@@ -5,6 +5,7 @@ import {DndContext, KeyboardSensor, MouseSensor, TouchSensor, closestCenter, use
 import {SortableContext, arrayMove, rectSortingStrategy, sortableKeyboardCoordinates, useSortable} from '@dnd-kit/sortable'
 import {CSS} from '@dnd-kit/utilities'
 import {apiVersion} from '../env'
+import {guardarEnAjustes} from './enAjustes'
 import {listaParaGuardar, ordenWeb, seVe, type Pieza} from './ordenWeb'
 
 // «Ordenar la web»: las tarjetas como se ven en la web, para moverlas a mano. Se guarda todo junto con un botón,
@@ -14,7 +15,7 @@ const CONSULTA = `{
     _id, ref, "titulo": coalesce(gancho.es, titulo.es), "zona": coalesce(lugar, municipio), precio, ocultarPrecio, destacado, orden, estado, publicado,
     "fecha": coalesce(fechaPublicacion, _createdAt), "foto": fotos[0].asset->url
   },
-  "orden": *[_id == "opcionesPanel"][0].orden
+  "orden": *[_id == "ajustes"][0].ordenWeb
 }`
 const miles = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
 
@@ -75,7 +76,7 @@ export function Orden({visible = true, alCambiar}: {visible?: boolean; alCambiar
     setFallo('')
     try {
       const orden = listaParaGuardar(datos.piezas, lista.map((p) => p._id), datos.orden)
-      await client.transaction().createIfNotExists({_id: 'opcionesPanel', _type: 'opcionesPanel'}).patch('opcionesPanel', (p) => p.set({orden})).commit({visibility: 'sync'})
+      await guardarEnAjustes(client, {ordenWeb: orden})
       setDatos({...datos, orden})
       setCambiado(false)
       setAviso('Orden guardado. En 1 o 2 minutos se ve en la web.')

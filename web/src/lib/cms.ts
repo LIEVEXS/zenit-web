@@ -69,8 +69,8 @@ async function desdeSanity(): Promise<Contenido> {
     "seguros": *[_type == "seguro" && !(_id in path("drafts.**"))] | order(orden asc) {
       orden, titulo, descripcion, palabraWhatsApp, enlaceTipo, "foto": foto{ ..., asset->{ _id, url, metadata { dimensions } } }
     },
-    "quitadas": *[_id == "opcionesPanel"][0].quitadas,
-    "orden": *[_id == "opcionesPanel"][0].orden,
+    "quitadas": *[_id == "ajustes"][0].quitadas,
+    "orden": *[_id == "ajustes"][0].ordenWeb,
     "ajustes": *[_type == "ajustes" && _id == "ajustes"][0] {
       ..., "hero": heroFoto{ ..., asset->{ _id, url, metadata { dimensions } } }
     }

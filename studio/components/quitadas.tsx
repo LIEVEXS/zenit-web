@@ -2,11 +2,11 @@ import {useEffect, useState} from 'react'
 import {unset, useClient, type FieldProps} from 'sanity'
 import styled from 'styled-components'
 import {apiVersion} from '../env'
+import {guardarEnAjustes} from './enAjustes'
 
-// Características borradas de la lista desde el propio panel. Es un documento suelto, común a todos los inmuebles y sin
-// pantalla propia: se cambia con la X de cada una. La web también lo lee para no enseñar su «No».
-const ID = 'opcionesPanel'
-const CONSULTA = '*[_id == "opcionesPanel"][0].quitadas'
+// Características borradas de la lista desde el propio panel. Se guardan en «Ajustes de la web», comunes a todos los
+// inmuebles y sin pantalla propia: se cambian con la X de cada una. La web también lo lee para no enseñar su «No».
+const CONSULTA = '*[_id == "ajustes"][0].quitadas'
 
 export function useQuitadas() {
   const client = useClient({apiVersion})
@@ -21,7 +21,7 @@ export function useQuitadas() {
         .catch(() => undefined)
     leer()
     // Si se borra una desde otra parte de la ficha (o desde otro ordenador), se entera sin recargar.
-    const s = client.listen('*[_id == "opcionesPanel"]', {}, {visibility: 'query'}).subscribe({next: leer, error: () => undefined})
+    const s = client.listen('*[_id == "ajustes"]', {}, {visibility: 'query'}).subscribe({next: leer, error: () => undefined})
     return () => {
       vivo = false
       s.unsubscribe()
@@ -31,7 +31,7 @@ export function useQuitadas() {
   const cambiar = async (c: string, quitar: boolean) => {
     const ahora = (await client.fetch<string[] | null>(CONSULTA)) ?? []
     const lista = quitar ? [...new Set([...ahora, c])] : ahora.filter((x) => x !== c)
-    await client.transaction().createIfNotExists({_id: ID, _type: 'opcionesPanel'}).patch(ID, (p) => p.set({quitadas: lista})).commit({visibility: 'sync'})
+    await guardarEnAjustes(client, {quitadas: lista})
     setQuitadas(lista)
   }
   return {quitadas, cambiar}
