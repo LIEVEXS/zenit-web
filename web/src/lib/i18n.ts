@@ -47,6 +47,10 @@ export function precio(n: number | null | undefined, lang: Lang): string {
   if (!n) return t(lang, 'consultar');
   return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €';
 }
+/** Precio de un inmueble: en alquiler lleva «al mes» (igual que en el panel). */
+export function precioDe(p: Pick<Propiedad, 'precio' | 'operacion'>, lang: Lang): string {
+  return precio(p.precio, lang) + (p.precio && p.operacion === 'alquiler' ? ' ' + t(lang, 'al_mes') : '');
+}
 export function num(n: number): string {
   return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 }
@@ -102,13 +106,13 @@ export function mailUrl(to: string, subject: string, body: string): string {
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 export function waProp(lang: Lang, num: string, p: Propiedad): string {
-  return waUrl(num, fmt(WA_MSG[lang].ficha, { ref: p.ref, t: ml(p.titulo, lang), p: precio(p.precio, lang) }));
+  return waUrl(num, fmt(WA_MSG[lang].ficha, { ref: p.ref, t: ml(p.titulo, lang), p: precioDe(p, lang) }));
 }
 export function waShare(lang: Lang, p: Propiedad, url: string): string {
-  return 'https://wa.me/?text=' + encodeURIComponent(fmt(WA_MSG[lang].share, { t: ml(p.titulo, lang), p: precio(p.precio, lang), url }));
+  return 'https://wa.me/?text=' + encodeURIComponent(fmt(WA_MSG[lang].share, { t: ml(p.titulo, lang), p: precioDe(p, lang), url }));
 }
 export function mailProp(lang: Lang, to: string, p: Propiedad): string {
-  return mailUrl(to, fmt(t(lang, 'email_subject'), { ref: p.ref, t: ml(p.titulo, lang) }), fmt(t(lang, 'email_body'), { ref: p.ref, t: ml(p.titulo, lang), p: precio(p.precio, lang) }));
+  return mailUrl(to, fmt(t(lang, 'email_subject'), { ref: p.ref, t: ml(p.titulo, lang) }), fmt(t(lang, 'email_body'), { ref: p.ref, t: ml(p.titulo, lang), p: precioDe(p, lang) }));
 }
 export function waSeguroProp(lang: Lang, num: string, p: Propiedad): string {
   const neg = p.tipo === 'local' || p.tipo === 'negocio';

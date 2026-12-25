@@ -1,7 +1,7 @@
 ---
 import Detalles from './Detalles.astro';
 import type { Lang, Propiedad } from '../lib/types';
-import { hrefProp, lugar, ml, precio, slug, t, tipoDe } from '../lib/i18n';
+import { hrefProp, lugar, ml, precioDe, slug, t, tipoDe } from '../lib/i18n';
 interface Props { lang: Lang; p: Propiedad; primera?: boolean }
 const { lang, p, primera = false } = Astro.props;
 const f = p.fotos[0];
@@ -15,7 +15,7 @@ const vendido = p.estado === 'vendido';
   )}
   <div>
     <div class="tp">{tipoDe(p, lang)} · {lugar(p)}</div>
-    <div class="pr">{precio(p.precio, lang)}</div>
+    <div class="pr">{precioDe(p, lang)}</div>
     <div class="ti">{ml(p.gancho, lang) || ml(p.titulo, lang)}</div>
     <Detalles lang={lang} p={p} conLugar={false} />
   </div>

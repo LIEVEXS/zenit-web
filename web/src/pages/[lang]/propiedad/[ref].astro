@@ -8,7 +8,7 @@ import Icon from '../../../components/Icon.astro';
 import Energia from '../../../components/Energia.astro';
 import { LANGS, TIPO_SLUG, type Lang, type Propiedad } from '../../../lib/types';
 import { getContenido } from '../../../lib/cms';
-import { href, hrefTipo, lugar, mailProp, ml, mlList, precio, specs, t, tags, tipoDe, waProp, waSeguroProp, waShare } from '../../../lib/i18n';
+import { href, hrefTipo, lugar, mailProp, ml, mlList, precioDe, specs, t, tags, tipoDe, waProp, waSeguroProp, waShare } from '../../../lib/i18n';
 
 export async function getStaticPaths() {
   const c = await getContenido();
@@ -41,12 +41,12 @@ if (p.banos) about.numberOfBathroomsTotal = p.banos;
 const ld = [{
   '@context': 'https://schema.org', '@type': 'RealEstateListing', name: titulo, headline: gancho, url, identifier: p.ref, datePosted: p.fechaPublicacion || undefined,
   image: p.fotos.slice(0, 5).map((f) => (f.big.startsWith('http') ? f.big : site + f.big)), description: lead + ' ' + desc.slice(0, 2).join(' '), about,
-  offers: p.precio ? { '@type': 'Offer', price: p.precio, priceCurrency: 'EUR', availability: vendido ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock', businessFunction: p.operacion === 'alquiler' ? 'http://purl.org/goodrelations/v1#LeaseOut' : 'http://purl.org/goodrelations/v1#Sell' } : undefined,
+  offers: p.precio ? { '@type': 'Offer', price: p.precio, priceCurrency: 'EUR', ...(p.operacion === 'alquiler' ? { priceSpecification: { '@type': 'UnitPriceSpecification', price: p.precio, priceCurrency: 'EUR', unitCode: 'MON' } } : {}), availability: vendido ? 'https://schema.org/SoldOut' : 'https://schema.org/InStock', businessFunction: p.operacion === 'alquiler' ? 'http://purl.org/goodrelations/v1#LeaseOut' : 'http://purl.org/goodrelations/v1#Sell' } : undefined,
 }];
 const ogImg = p.fotos[0]?.big ?? null;
-const metaDesc = `${precio(p.precio, lang)} · ${lugar(p)}${sp.length ? ' · ' + sp.map((s) => s.v + ' ' + s.u).join(' · ') : ''}. ${lead}`.slice(0, 300);
+const metaDesc = `${precioDe(p, lang)} · ${lugar(p)}${sp.length ? ' · ' + sp.map((s) => s.v + ' ' + s.u).join(' · ') : ''}. ${lead}`.slice(0, 300);
 ---
-<Base lang={lang} title={`${gancho} · ${precio(p.precio, lang)} · Inmobiliaria Zenit`} description={metaDesc} image={ogImg} ld={ld} prop={p} activo="comprar">
+<Base lang={lang} title={`${gancho} · ${precioDe(p, lang)} · Inmobiliaria Zenit`} description={metaDesc} image={ogImg} ld={ld} prop={p} activo="comprar">
   <div class="wrap fpage">
     <div class="crumbs"><a href={hrefTipo(lang, p.tipo)}>&larr; {t(lang, TIPO_SLUG[p.tipo])}</a><span class="rf">{t(lang, 'ref')} {p.ref}</span></div>
     <div class="galw">
@@ -54,7 +54,7 @@ const metaDesc = `${precio(p.precio, lang)} · ${lugar(p)}${sp.length ? ' · ' +
     </div>
     <div class="fbody">
       <div class="eyebrow">{tipoDe(p, lang)} · {lugar(p)}{p.operacion === 'alquiler' ? ' · ' + t(lang, 'alquilar') : ''}</div>
-      <div class={`pr${vendido ? ' sold' : ''}`}>{vendido ? t(lang, 'vendido') : precio(p.precio, lang)}</div>
+      <div class={`pr${vendido ? ' sold' : ''}`}>{vendido ? t(lang, 'vendido') : precioDe(p, lang)}</div>
       <h1>{gancho}</h1>
       <p class="sub">{titulo}</p>
       {sp.length > 0 && <div class="specs">{sp.map((s, i) => <div><Icon name={spIcons[i] ?? 'check'} size={22} /><b>{s.v}</b><span>{s.u}</span></div>)}</div>}

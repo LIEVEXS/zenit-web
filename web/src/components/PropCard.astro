@@ -4,7 +4,7 @@
 // Sin la etiqueta del tipo sobre la foto: el tipo ya se lee en el titular y en la ficha.
 import Icon from './Icon.astro';
 import type { Lang, Propiedad } from '../lib/types';
-import { hrefProp, lugar, ml, num, precio, t } from '../lib/i18n';
+import { hrefProp, lugar, ml, num, precioDe, t } from '../lib/i18n';
 interface Props { lang: Lang; p: Propiedad; primera?: boolean }
 const { lang, p, primera = false } = Astro.props;
 const MAX = 8; // fotos por tarjeta: suficientes para hacerse una idea sin cargar de más
@@ -37,7 +37,7 @@ if (p.banos) datos.push({ i: 'bath', v: String(p.banos), title: t(lang, 'banos_l
     <a class="ph nop" href={url} tabindex="-1"><span>{t(lang, 'fotos_prox')}</span></a>
   )}
   <a class="cb" href={url}>
-    <span class="price">{precio(p.precio, lang)}</span>
+    <span class="price">{precioDe(p, lang)}</span>
     <span class="ti">{tit}</span>
   </a>
   <div class="cf">

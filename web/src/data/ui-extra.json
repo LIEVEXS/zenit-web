@@ -2,6 +2,7 @@
   "_nota": "Textos añadidos el 18/12/2026 (certificado energético, tipologías, deslizador de fotos). Se leen después de ui.json: si una clave existe en los dos, manda ui.json.",
   "ui": {
     "es": {
+      "al_mes": "al mes",
       "foto": "foto",
       "reservado": "Reservado",
       "cee_h": "Certificado energético",
@@ -33,6 +34,7 @@
       "f_ok_visita": "Hemos recibido tu solicitud. Te llamamos para confirmar la visita."
     },
     "en": {
+      "al_mes": "per month",
       "foto": "photo",
       "reservado": "Reserved",
       "cee_h": "Energy certificate",
@@ -64,6 +66,7 @@
       "f_ok_visita": "We have received your request. We will call you to confirm the viewing."
     },
     "fr": {
+      "al_mes": "par mois",
       "foto": "photo",
       "reservado": "Réservé",
       "cee_h": "Diagnostic énergétique",
@@ -95,6 +98,7 @@
       "f_ok_visita": "Nous avons bien reçu votre demande. Nous vous appellerons pour confirmer la visite."
     },
     "de": {
+      "al_mes": "pro Monat",
       "foto": "Foto",
       "reservado": "Reserviert",
       "cee_h": "Energieausweis",
@@ -126,6 +130,7 @@
       "f_ok_visita": "Wir haben Ihre Anfrage erhalten und rufen Sie an, um den Termin zu bestätigen."
     },
     "nl": {
+      "al_mes": "per maand",
       "foto": "foto",
       "reservado": "Gereserveerd",
       "cee_h": "Energielabel",
