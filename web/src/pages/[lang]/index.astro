@@ -7,6 +7,7 @@ import Carrusel from '../../components/Carrusel.astro';
 import Icon from '../../components/Icon.astro';
 import Buscador from '../../components/Buscador.astro';
 import Portales from '../../components/Portales.astro';
+import Honorarios from '../../components/Honorarios.astro';
 import SRV from '../../data/servicios.json';
 import ALQ from '../../data/alquiler.json';
 import { LANGS, TIPOS, TIPO_SLUG, type Lang } from '../../lib/types';
@@ -37,7 +38,7 @@ const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const ld = [
   { '@context': 'https://schema.org', '@type': 'ItemList', name: t(lang, 'sel_h2'), numberOfItems: dest.length,
     itemListElement: dest.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: site + hrefProp(lang, p), name: ml(p.gancho, lang) || ml(p.titulo, lang) })) },
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: aj.faq.map((q) => ({ '@type': 'Question', name: ml(q.pregunta, lang), acceptedAnswer: { '@type': 'Answer', text: ml(q.respuesta, lang) } })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: aj.faq.filter((q) => q.pregunta[lang]).map((q) => ({ '@type': 'Question', name: ml(q.pregunta, lang), acceptedAnswer: { '@type': 'Answer', text: ml(q.respuesta, lang) } })) },
 ];
 ---
 <Base lang={lang} title={t(lang, 'title')} description={ml(aj.metaDescripcion, lang)} ld={ld} activo="inicio">
@@ -86,6 +87,7 @@ const ld = [
     <div class="eyebrow">{t(lang, 'ven_eyebrow')}</div>
     <h2>{t(lang, 'ven_h2')}</h2>
     <p class="lead">{t(lang, 'ven_lead')}</p>
+    <Honorarios lang={lang} />
     <div class="sell">
       <div><b>{t(lang, 'ven_s1b')}</b><p>{t(lang, 'ven_s1p')}</p></div>
       <div><b>{t(lang, 'ven_s2b')}</b><p>{t(lang, 'ven_s2p')}</p></div>

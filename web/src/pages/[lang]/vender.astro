@@ -1,4 +1,5 @@
 ---
+import Honorarios from '../../components/Honorarios.astro';
 import Base from '../../layouts/Base.astro';
 import { LANGS, type Lang } from '../../lib/types';
 import { getContenido } from '../../lib/cms';
@@ -9,13 +10,14 @@ const c = await getContenido();
 const aj = c.ajustes;
 const amb = c.propiedades.find((p) => p.ref === 'C000060')?.fotos[18] ?? c.propiedades.find((p) => p.fotos.length)?.fotos[0] ?? null;
 ---
-<Base lang={lang} title={`${t(lang, 'ven_h2')} · ${t(lang, 'publica')} · Inmobiliaria Zenit`} description={t(lang, 'ven_lead')} activo="vender">
+<Base lang={lang} title={`${t(lang, 'ven_h2')} · ${t(lang, 'publica')} · Inmobiliaria Zenit`} description={lang === 'es' ? `Solo cobramos el 3% más IVA. ${t(lang, 'ven_lead')}` : t(lang, 'ven_lead')} activo="vender">
   <section class="alt" id="vender"><div class="wrap">
     <div class="vender">
       <div>
         <div class="eyebrow">{t(lang, 'ven_eyebrow')}</div>
         <h1 class="pg">{t(lang, 'ven_h2')}</h1>
         <p class="lead">{t(lang, 'ven_lead')}</p>
+        <Honorarios lang={lang} />
         <div class="sell">
           <div><b>{t(lang, 'ven_s1b')}</b><p>{t(lang, 'ven_s1p')}</p></div>
           <div><b>{t(lang, 'ven_s2b')}</b><p>{t(lang, 'ven_s2p')}</p></div>

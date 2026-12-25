@@ -1,0 +1,11 @@
+---
+// «Solo cobramos el 3% más IVA» [Rafa, 25/12/2026]: siempre con el IVA y con esas palabras. Se traduce con el resto, al terminar la web.
+import type { Lang } from '../lib/types';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+{lang === 'es' && <p class="honor">Solo cobramos el <b>3% más IVA</b></p>}
+<style>
+  .honor{display:inline-block;margin:22px 0 6px;padding:14px 24px;border-radius:var(--r-2);background:var(--or-soft);color:var(--ink);font-size:clamp(20px,1.6vw,28px);line-height:1.3;font-weight:600}
+  .honor b{font-size:1.3em;font-weight:800;color:var(--or-d,#B83200);white-space:nowrap}
+</style>
