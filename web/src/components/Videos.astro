@@ -16,7 +16,7 @@ const tx = TX[lang] ?? TX.es;
 const n = videos.length;
 ---
 {n > 0 && (
-  <section class="vx" aria-label={n > 1 ? tx.varios : tx.uno}>
+  <section class="vx bl" aria-label={n > 1 ? tx.varios : tx.uno}>
     <h2 class="deth">{n > 1 ? tx.varios : tx.uno}</h2>
     <div class="vx-list">
       {videos.map((v, i) => {
@@ -25,6 +25,11 @@ const n = videos.length;
           <figure class="vx-it">
             <video controls playsinline preload="metadata" aria-label={nombre}><source src={v.url} type={v.mime === 'video/quicktime' ? 'video/mp4' : v.mime} /></video>
             {v.titulo && <figcaption>{v.titulo}</figcaption>}
+          </figure>
+        );
+        if (v.tipo === 'enlace') return (
+          <figure class="vx-it">
+            <a class="vx-otro" href={v.url} target="_blank" rel="noopener noreferrer">{v.titulo || tx.ver} ↗</a>
           </figure>
         );
         const src = v.tipo === 'youtube'

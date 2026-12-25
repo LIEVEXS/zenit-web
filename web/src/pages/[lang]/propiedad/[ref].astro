@@ -4,6 +4,7 @@ import Booking from '../../../components/Booking.astro';
 import Caracteristicas from '../../../components/Caracteristicas.astro';
 import Galeria from '../../../components/Galeria.astro';
 import Videos from '../../../components/Videos.astro';
+import Tours from '../../../components/Tours.astro';
 import Icon from '../../../components/Icon.astro';
 import Energia from '../../../components/Energia.astro';
 import { LANGS, TIPO_SLUG, type Lang, type Propiedad } from '../../../lib/types';
@@ -18,6 +19,16 @@ const lang = Astro.params.lang as Lang;
 const p = Astro.props.p as Propiedad;
 const c = await getContenido();
 const aj = c.ajustes;
+// La descripción, en bloques: las frases sueltas y cortas van juntas en una lista; cada «Apartado: texto», en su propia tarjeta.
+const bloques: ({ lista: string[] } | { h: string; p: string })[] = [];
+for (const x of mlList(p.descripcion, lang)) {
+  const m = x.match(/^([^:.]{2,32}?)\s*:\s+(.+)$/);
+  const ultimo = bloques.at(-1);
+  if (m) bloques.push({ h: m[1], p: m[2].charAt(0).toLocaleUpperCase(lang) + m[2].slice(1) });
+  else if (x.length > 110) bloques.push({ h: '', p: x });
+  else if (ultimo && 'lista' in ultimo) ultimo.lista.push(x);
+  else bloques.push({ lista: [x] });
+}
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const url = site + Astro.url.pathname;
 const titulo = ml(p.titulo, lang), gancho = ml(p.gancho, lang) || titulo, lead = ml(p.entradilla, lang);
@@ -64,7 +75,10 @@ const metaDesc = `${precioDe(p, lang)} · ${lugar(p)}${sp.length ? ' · ' + sp.m
       {lead && <p class="lead2">{lead}</p>}
       {best.length > 0 && <ul class="best">{best.map((b) => <li>{b}</li>)}</ul>}
       <Videos lang={lang} videos={p.videos ?? []} titulo={titulo} />
-      {desc.length > 0 && <><h2 class="deth">{t(lang, 'det_h')}</h2><div class="desc">{desc.map((x) => { const m = x.match(/^([^:.]{2,32}?)\s*:\s+(.+)$/); return m ? <p><strong>{m[1]}</strong> {m[2].charAt(0).toLocaleUpperCase(lang) + m[2].slice(1)}</p> : <p>{x}</p>; })}</div></>}
+      <Tours lang={lang} tours={p.tours ?? []} titulo={titulo} portada={p.fotos[0] ?? null} />
+      {bloques.length > 0 && <section class="bl"><h2 class="deth">{t(lang, 'det_h')}</h2>{bloques.map((b) => 'lista' in b
+        ? <ul class="dl">{b.lista.map((x) => <li><Icon name="check" size={18} />{x}</li>)}</ul>
+        : <div class="db">{b.h && <h3>{b.h}</h3>}<p>{b.p}</p></div>)}</section>}
       <Caracteristicas lang={lang} p={p} />
       {p.tipoNegocio && <div class="tags"><span>{p.tipoNegocio}</span></div>}
       {!vendido && <p class="ctal">{cta[lang]?.[p.tipo] ?? cta.es[p.tipo]}</p>}

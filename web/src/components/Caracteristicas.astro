@@ -3,7 +3,7 @@
 import Icon from './Icon.astro';
 import { getContenido } from '../lib/cms';
 import type { Lang, Propiedad } from '../lib/types';
-import { CAR, TIPOS_CAR, nombreCar, num, t, tiposDe } from '../lib/i18n';
+import { CAR, TIPOS_CAR, detalleDe, nombreCar, num, t } from '../lib/i18n';
 interface Props { lang: Lang; p: Propiedad }
 const { lang, p } = Astro.props;
 
@@ -16,6 +16,7 @@ const BASE: Record<string, string[]> = {
   negocio: ['garaje', 'terraza', 'almacen', 'luminoso', 'exterior', 'aireAcondicionado', 'acondicionado', 'accesible', 'salidaHumos'],
 };
 const tiene = new Set(p.caracteristicas);
+if (p.subtipo === 'garaje' && p.garaje) tiene.add('garaje'); // una plaza que se vende suelta también enseña sus datos
 const { quitadas } = await getContenido();
 const lista = (BASE[p.tipo] ?? BASE.piso).filter((k) => !quitadas.includes(k));
 for (const k of p.caracteristicas) if (!lista.includes(k) && !TIPOS_CAR[k]) lista.push(k); // las escritas a mano en el panel también, con el texto tal cual
@@ -27,7 +28,7 @@ if (p.dormitorios) datos.push({ i: 'bed', n: t(lang, p.tipo === 'negocio' ? 'hab
 if (p.banos) datos.push({ i: 'bath', n: t(lang, 'banos_l'), v: String(p.banos) });
 if (p.anoConstruccion) datos.push({ i: 'calendario', n: t(lang, 'ano_construccion'), v: String(p.anoConstruccion) });
 ---
-<section class="caract" aria-label={t(lang, 'caract_h')}>
+<section class="caract bl" aria-label={t(lang, 'caract_h')}>
   <h2 class="deth">{t(lang, 'caract_h')}</h2>
   <ul class="casillas">
     {datos.map((d) => <li class="dato"><Icon name={d.i} /><span class="n">{d.n}</span><b>{d.v}</b></li>)}
@@ -35,7 +36,7 @@ if (p.anoConstruccion) datos.push({ i: 'calendario', n: t(lang, 'ano_construccio
       <li class={tiene.has(k) ? 'si' : 'no'}>
         <Icon name={CAR[k] ? k : 'check'} />
         <span class="n">{nombreCar(p, k, lang)}</span>
-        <b><Icon name={tiene.has(k) ? 'check' : 'x'} size={14} />{(tiene.has(k) && tiposDe(p, k, lang)) || t(lang, tiene.has(k) ? 'si' : 'no')}</b>
+        <b><Icon name={tiene.has(k) ? 'check' : 'x'} size={14} />{(tiene.has(k) && detalleDe(p, k, lang)) || t(lang, tiene.has(k) ? 'si' : 'no')}</b>
       </li>
     ))}
   </ul>

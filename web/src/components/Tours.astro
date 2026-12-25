@@ -1,0 +1,134 @@
+---
+// Tours 360 de la ficha. Tres casos:
+//  - foto 360 subida al panel: se ve aquí mismo y se gira con el dedo, el ratón o las flechas (sin librerías, con WebGL);
+//  - enlace de un servicio conocido (Matterport, Kuula, Floorfy…): se incrusta al pulsar;
+//  - cualquier otro enlace: se abre en otra pestaña, porque muchas webs no dejan que se las incruste.
+import type { Foto, Lang, Tour } from '../lib/types';
+interface Props { lang: Lang; tours: Tour[]; titulo: string; portada: Foto | null }
+const { lang, tours, titulo, portada } = Astro.props;
+const TX: Record<Lang, { h: string; ver: string; abrir: string; gira: string; aviso: string; fallo: string }> = {
+  es: { h: 'Tour 360°', ver: 'Entrar en el tour 360°', abrir: 'Abrir a pantalla completa', gira: 'Arrastra para mirar alrededor', aviso: 'Al pulsar se carga el tour de', fallo: 'No se ha podido cargar el tour en este navegador.' },
+  en: { h: '360° tour', ver: 'Start the 360° tour', abrir: 'Open full screen', gira: 'Drag to look around', aviso: 'Pressing it loads the tour from', fallo: 'The tour could not be loaded in this browser.' },
+  fr: { h: 'Visite 360°', ver: 'Commencer la visite 360°', abrir: 'Ouvrir en plein écran', gira: 'Faites glisser pour regarder autour', aviso: 'En appuyant, la visite se charge depuis', fallo: 'La visite n’a pas pu être chargée dans ce navigateur.' },
+  de: { h: '360°-Rundgang', ver: '360°-Rundgang starten', abrir: 'Im Vollbild öffnen', gira: 'Ziehen, um sich umzusehen', aviso: 'Beim Antippen wird der Rundgang geladen von', fallo: 'Der Rundgang konnte in diesem Browser nicht geladen werden.' },
+  nl: { h: '360°-tour', ver: 'Start de 360°-tour', abrir: 'Volledig scherm openen', gira: 'Sleep om rond te kijken', aviso: 'Bij het aantikken wordt de tour geladen van', fallo: 'De tour kon in deze browser niet worden geladen.' },
+};
+const tx = TX[lang] ?? TX.es;
+---
+{tours.length > 0 && (
+  <section class="vx bl" aria-label={tx.h}>
+    <h2 class="deth">{tx.h}</h2>
+    <div class="vx-list">
+      {tours.map((v, i) => {
+        const nombre = v.titulo || `${titulo} · ${tx.h}${tours.length > 1 ? ' ' + (i + 1) : ''}`;
+        const tapa = v.tipo === 'foto' ? v.mini : portada?.src;
+        const dentro = <>{tapa && <img src={tapa} alt="" loading="lazy" />}<span class="vx-ico vx-360" aria-hidden="true">360°</span></>;
+        return (
+          <figure class="vx-it">
+            {v.tipo === 'enlace'
+              ? <a class="vx-play" href={v.url} target="_blank" rel="noopener noreferrer" aria-label={`${tx.ver}: ${nombre}`}>{dentro}</a>
+              : <button type="button" class="vx-play" data-tour={v.tipo} data-src={v.url} data-title={nombre} data-gira={tx.gira} data-fallo={tx.fallo} aria-label={`${tx.ver}: ${nombre}`}>{dentro}</button>}
+            <figcaption>
+              {v.titulo && <b>{v.titulo}</b>}
+              {v.tipo === 'foto' ? <span>{tx.gira}</span> : <a href={v.url} target="_blank" rel="noopener noreferrer">{tx.abrir} ↗</a>}
+              {v.tipo === 'incrustado' && <span>{tx.aviso} {new URL(v.url).hostname.replace(/^(www|my|tour|app)\./, '')}.</span>}
+            </figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  </section>
+)}
+
+<script>
+  // Visor mínimo de fotos 360 (equirectangulares): un plano y, por cada píxel, hacia dónde mira la cámara.
+  const VS = 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}';
+  const FS = `precision highp float;varying vec2 v;uniform sampler2D t;uniform vec2 g;uniform vec2 f;
+    void main(){vec3 d=normalize(vec3(v*f,-1.));float c=cos(g.y),s=sin(g.y);d=vec3(d.x,d.y*c-d.z*s,d.y*s+d.z*c);
+    float a=atan(d.x,-d.z)+g.x;gl_FragColor=texture2D(t,vec2(fract(a/6.2831853+.5),.5-asin(clamp(d.y,-1.,1.))/3.14159265));}`;
+
+  function visor(caja: HTMLElement, src: string, fallo: () => void) {
+    const c = document.createElement('canvas');
+    c.tabIndex = 0;
+    c.setAttribute('role', 'img');
+    c.setAttribute('aria-label', caja.dataset.title || '');
+    const gl = c.getContext('webgl');
+    if (!gl) return fallo();
+    const img = new Image();
+    img.crossOrigin = 'anonymous';
+    img.onerror = fallo;
+    img.onload = () => {
+      const pg = gl.createProgram()!;
+      for (const [tipo, txt] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]] as const) {
+        const s = gl.createShader(tipo)!;
+        gl.shaderSource(s, txt);
+        gl.compileShader(s);
+        gl.attachShader(pg, s);
+      }
+      gl.linkProgram(pg);
+      if (!gl.getProgramParameter(pg, gl.LINK_STATUS)) return fallo();
+      gl.useProgram(pg);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(0);
+      gl.bindAttribLocation(pg, 0, 'p');
+      gl.vertexAttribPointer(gl.getAttribLocation(pg, 'p'), 2, gl.FLOAT, false, 0, 0);
+      gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+      for (const [k, w] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE], [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, w);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+      let x = 0, y = 0, zoom = 0.75, pedido = 0;
+      const g = gl.getUniformLocation(pg, 'g'), f = gl.getUniformLocation(pg, 'f');
+      const pintar = () => {
+        pedido = 0;
+        const r = Math.min(devicePixelRatio || 1, 2), w = Math.round(c.clientWidth * r), h = Math.round(c.clientHeight * r);
+        if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+        gl.viewport(0, 0, w, h);
+        gl.uniform2f(g, x, y);
+        gl.uniform2f(f, (zoom * w) / h, zoom);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      };
+      const ver = () => { y = Math.max(-1.5, Math.min(1.5, y)); pedido ||= requestAnimationFrame(pintar); };
+      let ultimo: PointerEvent | null = null;
+      c.addEventListener('pointerdown', (e) => { ultimo = e; c.setPointerCapture(e.pointerId); });
+      c.addEventListener('pointermove', (e) => {
+        if (!ultimo) return;
+        const k = (2 * zoom) / c.clientHeight;
+        x -= (e.clientX - ultimo.clientX) * k;
+        y += (e.clientY - ultimo.clientY) * k;
+        ultimo = e;
+        ver();
+      });
+      for (const n of ['pointerup', 'pointercancel']) c.addEventListener(n, () => (ultimo = null));
+      c.addEventListener('keydown', (e) => {
+        const m = ({ ArrowLeft: [-0.12, 0], ArrowRight: [0.12, 0], ArrowUp: [0, 0.12], ArrowDown: [0, -0.12] } as Record<string, number[]>)[e.key];
+        if (m) { x += m[0]; y += m[1]; } else if (e.key === '+') zoom = Math.max(0.35, zoom - 0.1); else if (e.key === '-') zoom = Math.min(1.2, zoom + 0.1); else return;
+        e.preventDefault();
+        ver();
+      });
+      new ResizeObserver(ver).observe(c);
+      caja.replaceWith(c);
+      c.focus({ preventScroll: true });
+      ver();
+    };
+    img.src = src;
+    c.className = 'vx-frame vx-360v';
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('button[data-tour]').forEach((b) =>
+    b.addEventListener('click', () => {
+      if (b.dataset.tour === 'foto') {
+        b.disabled = true;
+        b.classList.add('cargando');
+        return visor(b, b.dataset.src!, () => { b.replaceWith(Object.assign(document.createElement('p'), { className: 'vx-fallo', textContent: b.dataset.fallo })); });
+      }
+      const f = document.createElement('iframe');
+      f.src = b.dataset.src!;
+      f.title = b.dataset.title || '';
+      f.allow = 'fullscreen; gyroscope; accelerometer; xr-spatial-tracking';
+      f.allowFullscreen = true;
+      f.className = 'vx-frame';
+      b.replaceWith(f);
+      f.focus();
+    }),
+  );
+</script>

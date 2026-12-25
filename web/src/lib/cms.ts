@@ -1,7 +1,7 @@
 // Capa de datos. Si hay un proyecto de Sanity configurado (SANITY_PROJECT_ID en .env), la web se construye con lo que
 // hay publicado en el panel. Si no, usa los datos semilla locales (la cartera de la web antigua, el blog y los seguros),
 // que son exactamente los documentos que el script de importación sube a Sanity la primera vez.
-import type { Ajustes, Articulo, Contenido, Foto, Propiedad, Seguro, Video } from './types';
+import type { Ajustes, Articulo, Contenido, Foto, Propiedad, Seguro, Tour, Video } from './types';
 import semillaProps from '../data/seed/propiedades.json';
 import semillaArts from '../data/seed/articulos.json';
 import semillaSegs from '../data/seed/seguros.json';
@@ -56,8 +56,10 @@ async function desdeSanity(): Promise<Contenido> {
   };
   const q = `{
     "propiedades": *[_type == "propiedad" && publicado != false && !(_id in path("drafts.**"))] | order(orden asc, fechaPublicacion desc) {
-      ref, tipo, operacion, estado, destacado, orden, titulo, gancho, entradilla, lomejor, descripcion, lugar, municipio, provincia,
-      precio, superficie, superficieParcela, dormitorios, banos, anoConstruccion, caracteristicas, tipoNegocio, subtipo, energia, urlAnterior, fechaPublicacion, ubicacion,
+      "id": _id, ref, tipo, operacion, estado, destacado, orden, titulo, gancho, entradilla, lomejor, descripcion, lugar, municipio, provincia,
+      "precio": select(ocultarPrecio == true => null, precio), garaje, trastero, alturas, tour360,
+      "tours": tours[]{ _type, url, titulo, "foto": asset->url },
+      superficie, superficieParcela, dormitorios, banos, anoConstruccion, caracteristicas, tipoNegocio, subtipo, energia, urlAnterior, fechaPublicacion, ubicacion,
       "fotos": fotos[]{ ..., asset->{ _id, url, metadata { dimensions } } },
       video, "videos": videos[]{ _type, url, titulo, "archivo": asset->{ url, mimeType } }
     },
@@ -68,6 +70,7 @@ async function desdeSanity(): Promise<Contenido> {
       orden, titulo, descripcion, palabraWhatsApp, enlaceTipo, "foto": foto{ ..., asset->{ _id, url, metadata { dimensions } } }
     },
     "quitadas": *[_id == "opcionesPanel"][0].quitadas,
+    "orden": *[_id == "opcionesPanel"][0].orden,
     "ajustes": *[_type == "ajustes" && _id == "ajustes"][0] {
       ..., "hero": heroFoto{ ..., asset->{ _id, url, metadata { dimensions } } }
     }
@@ -98,6 +101,7 @@ async function desdeSanity(): Promise<Contenido> {
     descripcion: splitText(p.descripcion),
     fotos: (p.fotos ?? []).map(foto).filter(Boolean),
     videos: leerVideos(p),
+    tours: leerTours(p),
     fechaPublicacion: p.fechaPublicacion ?? '',
     ubicacion: p.ubicacion ?? null,
     coords: coordsAprox({ ref: p.ref, lugar: p.lugar, municipio: p.municipio, ubicacion: p.ubicacion ?? null }),
@@ -115,7 +119,7 @@ async function desdeSanity(): Promise<Contenido> {
     empresa: aj.empresa ?? (semillaAjustes as any).empresa,
     hero: foto(aj.hero) ?? destacada?.fotos[0] ?? null,
   };
-  return { propiedades: ordenar(propiedades), articulos: ordenarArts(articulos), seguros, ajustes, quitadas: r.quitadas ?? [], origen: 'sanity' };
+  return { propiedades: ordenar(propiedades, r.orden), articulos: ordenarArts(articulos), seguros, ajustes, quitadas: r.quitadas ?? [], origen: 'sanity' };
 }
 
 /* ---------- Certificado energético ---------- */
@@ -141,10 +145,27 @@ export function videoDeEnlace(url: string, titulo = ''): Video | null {
   if (vm) return { tipo: 'vimeo', id: vm[1], titulo };
   return null;
 }
+const enlaceSeguro = (url: unknown, titulo?: string) => (typeof url === 'string' && /^https?:\/\//i.test(url.trim()) ? ({ tipo: 'enlace', url: url.trim(), titulo: titulo ?? '' } as const) : null);
+
+/* ---------- Tours 360 ---------- */
+// Servicios que dejan incrustar sus tours. Si se añade uno, hay que ponerlo también en frame-src de public/_headers.
+const INCRUSTAN = /^https:\/\/(my\.matterport\.com|kuula\.co|(www\.)?floorfy\.com|tour\.giraffe360\.com|app\.cloudpano\.com|(www\.)?momento360\.com|(www\.)?klapty\.com|(www\.)?theasys\.io)\//i;
+function leerTours(p: any): Tour[] {
+  const out: Tour[] = [];
+  for (const v of [...(p.tour360 ? [{ _type: 'tourEnlace', url: p.tour360 }] : []), ...(p.tours ?? [])]) {
+    if (v?._type === 'foto360' && v.foto) out.push({ tipo: 'foto', url: `${v.foto}?w=4096&fit=max&fm=jpg&q=80`, mini: `${v.foto}?w=800&fit=max&auto=format`, titulo: v.titulo ?? '' });
+    else {
+      const e = enlaceSeguro(v?.url, v?.titulo);
+      if (e) out.push(INCRUSTAN.test(e.url) ? { ...e, tipo: 'incrustado' } : e);
+    }
+  }
+  return out;
+}
+
 function leerVideos(p: any): Video[] {
   const out: Video[] = [];
   for (const v of p.videos ?? []) {
-    if (v?._type === 'videoEnlace') { const x = videoDeEnlace(v.url, v.titulo ?? ''); if (x) out.push(x); }
+    if (v?._type === 'videoEnlace') { const x = videoDeEnlace(v.url, v.titulo ?? '') ?? enlaceSeguro(v.url, v.titulo); if (x) out.push(x); }
     else if (v?._type === 'videoArchivo' && v.archivo?.url) out.push({ tipo: 'archivo', url: v.archivo.url, mime: v.archivo.mimeType || 'video/mp4', titulo: v.titulo ?? '' });
   }
   // El campo antiguo de un solo enlace, si existe y no está ya en la lista.
@@ -153,11 +174,15 @@ function leerVideos(p: any): Video[] {
   return out;
 }
 
-function ordenar(ps: Propiedad[]): Propiedad[] {
-  // Disponibles primero; dentro, destacadas por su orden y el resto por precio descendente.
+function ordenar(ps: Propiedad[], aMano?: string[] | null): Propiedad[] {
+  // Manda el orden puesto a mano en el panel («Ordenar la web»); lo recién subido sale delante hasta que lo coloquen.
+  // Mientras no haya orden a mano: destacadas por su orden y el resto por precio descendente. Las vendidas, siempre al final.
+  // El panel enseña este mismo orden (studio/components/Orden.tsx): si cambia aquí, cambia allí.
+  const sitio = new Map((aMano ?? []).map((id, i) => [id, i]));
   return [...ps].sort((a, b) => {
     const ea = a.estado === 'vendido' ? 1 : 0, eb = b.estado === 'vendido' ? 1 : 0;
     if (ea !== eb) return ea - eb;
+    if (sitio.size) return (sitio.get(a.id ?? '') ?? -1) - (sitio.get(b.id ?? '') ?? -1) || b.fechaPublicacion.localeCompare(a.fechaPublicacion);
     if (a.destacado !== b.destacado) return a.destacado ? -1 : 1;
     if (a.destacado && b.destacado) return a.orden - b.orden;
     return (b.precio ?? 0) - (a.precio ?? 0);

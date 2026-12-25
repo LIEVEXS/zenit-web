@@ -32,7 +32,19 @@
       "priv_nota_idioma": "La política de privacidad se publica en español.",
       "f_enviando": "Enviando…",
       "f_error": "No se ha podido enviar. Lo que has escrito sigue aquí: inténtalo otra vez, escríbenos por WhatsApp o llámanos al 644 340 223.",
-      "f_ok_visita": "Hemos recibido tu solicitud. Te llamamos para confirmar la visita."
+      "f_ok_visita": "Hemos recibido tu solicitud. Te llamamos para confirmar la visita.",
+      "plaza_1": "1 plaza",
+      "plazas_n": "{n} plazas",
+      "plaza_cerrada": "cerrada",
+      "plaza_abierta": "abierta",
+      "planta_calle": "a pie de calle",
+      "planta_s1": "sótano 1",
+      "planta_s2": "sótano 2",
+      "planta_s3": "sótano 3",
+      "planta_arriba": "en planta alta",
+      "precio_aparte": "{p} aparte",
+      "altura_1": "1 altura",
+      "alturas_n": "hasta {n} alturas"
     },
     "en": {
       "ano_construccion": "Year built",
@@ -65,7 +77,19 @@
       "priv_nota_idioma": "This privacy policy is published in Spanish, the language that governs it.",
       "f_enviando": "Sending…",
       "f_error": "Your message could not be sent. What you wrote is still here: try again, message us on WhatsApp or call +34 644 340 223.",
-      "f_ok_visita": "We have received your request. We will call you to confirm the viewing."
+      "f_ok_visita": "We have received your request. We will call you to confirm the viewing.",
+      "plaza_1": "1 space",
+      "plazas_n": "{n} spaces",
+      "plaza_cerrada": "enclosed",
+      "plaza_abierta": "open",
+      "planta_calle": "street level",
+      "planta_s1": "basement 1",
+      "planta_s2": "basement 2",
+      "planta_s3": "basement 3",
+      "planta_arriba": "upper floor",
+      "precio_aparte": "{p} extra",
+      "altura_1": "1 storey",
+      "alturas_n": "up to {n} storeys"
     },
     "fr": {
       "ano_construccion": "Année de construction",
@@ -98,7 +122,19 @@
       "priv_nota_idioma": "Cette politique de confidentialité est publiée en espagnol, la langue qui fait foi.",
       "f_enviando": "Envoi en cours…",
       "f_error": "L’envoi a échoué. Votre texte est toujours là : réessayez, écrivez-nous sur WhatsApp ou appelez le +34 644 340 223.",
-      "f_ok_visita": "Nous avons bien reçu votre demande. Nous vous appellerons pour confirmer la visite."
+      "f_ok_visita": "Nous avons bien reçu votre demande. Nous vous appellerons pour confirmer la visite.",
+      "plaza_1": "1 place",
+      "plazas_n": "{n} places",
+      "plaza_cerrada": "fermée",
+      "plaza_abierta": "ouverte",
+      "planta_calle": "de plain-pied",
+      "planta_s1": "sous-sol 1",
+      "planta_s2": "sous-sol 2",
+      "planta_s3": "sous-sol 3",
+      "planta_arriba": "à l’étage",
+      "precio_aparte": "{p} en plus",
+      "altura_1": "1 niveau",
+      "alturas_n": "jusqu’à {n} niveaux"
     },
     "de": {
       "ano_construccion": "Baujahr",
@@ -131,7 +167,19 @@
       "priv_nota_idioma": "Diese Datenschutzerklärung wird auf Spanisch veröffentlicht; maßgeblich ist die spanische Fassung.",
       "f_enviando": "Wird gesendet…",
       "f_error": "Die Nachricht konnte nicht gesendet werden. Ihr Text ist noch da: Versuchen Sie es erneut, schreiben Sie uns per WhatsApp oder rufen Sie +34 644 340 223 an.",
-      "f_ok_visita": "Wir haben Ihre Anfrage erhalten und rufen Sie an, um den Termin zu bestätigen."
+      "f_ok_visita": "Wir haben Ihre Anfrage erhalten und rufen Sie an, um den Termin zu bestätigen.",
+      "plaza_1": "1 Stellplatz",
+      "plazas_n": "{n} Stellplätze",
+      "plaza_cerrada": "geschlossen",
+      "plaza_abierta": "offen",
+      "planta_calle": "ebenerdig",
+      "planta_s1": "1. Untergeschoss",
+      "planta_s2": "2. Untergeschoss",
+      "planta_s3": "3. Untergeschoss",
+      "planta_arriba": "im Obergeschoss",
+      "precio_aparte": "{p} zusätzlich",
+      "altura_1": "1 Geschoss",
+      "alturas_n": "bis zu {n} Geschosse"
     },
     "nl": {
       "ano_construccion": "Bouwjaar",
@@ -164,22 +212,106 @@
       "priv_nota_idioma": "Dit privacybeleid wordt in het Spaans gepubliceerd; de Spaanse tekst is bepalend.",
       "f_enviando": "Bezig met versturen…",
       "f_error": "Het versturen is niet gelukt. Uw tekst staat er nog: probeer het opnieuw, stuur een WhatsApp-bericht of bel +34 644 340 223.",
-      "f_ok_visita": "We hebben uw aanvraag ontvangen en bellen u om de bezichtiging te bevestigen."
+      "f_ok_visita": "We hebben uw aanvraag ontvangen en bellen u om de bezichtiging te bevestigen.",
+      "plaza_1": "1 plaats",
+      "plazas_n": "{n} plaatsen",
+      "plaza_cerrada": "afgesloten",
+      "plaza_abierta": "open",
+      "planta_calle": "op straatniveau",
+      "planta_s1": "kelder -1",
+      "planta_s2": "kelder -2",
+      "planta_s3": "kelder -3",
+      "planta_arriba": "op de verdieping",
+      "precio_aparte": "{p} extra",
+      "altura_1": "1 bouwlaag",
+      "alturas_n": "tot {n} bouwlagen"
     }
   },
   "tiposCar": {
-    "terraza:descubierta": {"es": "Descubierta", "en": "Open-air", "fr": "Découverte", "de": "Offen", "nl": "Open"},
-    "terraza:cubierta": {"es": "Cubierta", "en": "Covered", "fr": "Couverte", "de": "Überdacht", "nl": "Overdekt"},
-    "terraza:acristalada": {"es": "Acristalada", "en": "Glazed", "fr": "Vitrée", "de": "Verglast", "nl": "Beglaasd"},
-    "terraza:azotea": {"es": "Azotea o solárium", "en": "Rooftop or solarium", "fr": "Toit-terrasse ou solarium", "de": "Dachterrasse oder Solarium", "nl": "Dakterras of solarium"},
-    "calefaccion:gas": {"es": "Gas natural", "en": "Mains gas", "fr": "Gaz naturel", "de": "Erdgas", "nl": "Aardgas"},
-    "calefaccion:propano": {"es": "Propano o butano", "en": "Propane or butane", "fr": "Propane ou butane", "de": "Propan oder Butan", "nl": "Propaan of butaan"},
-    "calefaccion:gasoleo": {"es": "Gasóleo", "en": "Oil", "fr": "Fioul", "de": "Heizöl", "nl": "Stookolie"},
-    "calefaccion:electrica": {"es": "Eléctrica", "en": "Electric", "fr": "Électrique", "de": "Elektrisch", "nl": "Elektrisch"},
-    "calefaccion:aerotermia": {"es": "Aerotermia o bomba de calor", "en": "Heat pump", "fr": "Pompe à chaleur", "de": "Wärmepumpe", "nl": "Warmtepomp"},
-    "calefaccion:sueloRadiante": {"es": "Suelo radiante", "en": "Underfloor heating", "fr": "Plancher chauffant", "de": "Fußbodenheizung", "nl": "Vloerverwarming"},
-    "calefaccion:biomasa": {"es": "Leña o pellets", "en": "Firewood or pellets", "fr": "Bois ou granulés", "de": "Holz oder Pellets", "nl": "Hout of pellets"},
-    "calefaccion:central": {"es": "Central (del edificio)", "en": "Communal (whole building)", "fr": "Collective (immeuble)", "de": "Zentral (Gebäude)", "nl": "Centraal (gebouw)"}
+    "terraza:descubierta": {
+      "es": "Descubierta",
+      "en": "Open-air",
+      "fr": "Découverte",
+      "de": "Offen",
+      "nl": "Open"
+    },
+    "terraza:cubierta": {
+      "es": "Cubierta",
+      "en": "Covered",
+      "fr": "Couverte",
+      "de": "Überdacht",
+      "nl": "Overdekt"
+    },
+    "terraza:acristalada": {
+      "es": "Acristalada",
+      "en": "Glazed",
+      "fr": "Vitrée",
+      "de": "Verglast",
+      "nl": "Beglaasd"
+    },
+    "terraza:azotea": {
+      "es": "Azotea o solárium",
+      "en": "Rooftop or solarium",
+      "fr": "Toit-terrasse ou solarium",
+      "de": "Dachterrasse oder Solarium",
+      "nl": "Dakterras of solarium"
+    },
+    "calefaccion:gas": {
+      "es": "Gas natural",
+      "en": "Mains gas",
+      "fr": "Gaz naturel",
+      "de": "Erdgas",
+      "nl": "Aardgas"
+    },
+    "calefaccion:propano": {
+      "es": "Propano o butano",
+      "en": "Propane or butane",
+      "fr": "Propane ou butane",
+      "de": "Propan oder Butan",
+      "nl": "Propaan of butaan"
+    },
+    "calefaccion:gasoleo": {
+      "es": "Gasóleo",
+      "en": "Oil",
+      "fr": "Fioul",
+      "de": "Heizöl",
+      "nl": "Stookolie"
+    },
+    "calefaccion:electrica": {
+      "es": "Eléctrica",
+      "en": "Electric",
+      "fr": "Électrique",
+      "de": "Elektrisch",
+      "nl": "Elektrisch"
+    },
+    "calefaccion:aerotermia": {
+      "es": "Aerotermia o bomba de calor",
+      "en": "Heat pump",
+      "fr": "Pompe à chaleur",
+      "de": "Wärmepumpe",
+      "nl": "Warmtepomp"
+    },
+    "calefaccion:sueloRadiante": {
+      "es": "Suelo radiante",
+      "en": "Underfloor heating",
+      "fr": "Plancher chauffant",
+      "de": "Fußbodenheizung",
+      "nl": "Vloerverwarming"
+    },
+    "calefaccion:biomasa": {
+      "es": "Leña o pellets",
+      "en": "Firewood or pellets",
+      "fr": "Bois ou granulés",
+      "de": "Holz oder Pellets",
+      "nl": "Hout of pellets"
+    },
+    "calefaccion:central": {
+      "es": "Central (del edificio)",
+      "en": "Communal (whole building)",
+      "fr": "Collective (immeuble)",
+      "de": "Zentral (Gebäude)",
+      "nl": "Centraal (gebouw)"
+    }
   },
   "subtipos": {
     "piso": {
@@ -538,6 +670,13 @@
       "fr": "Terrain industriel",
       "de": "Gewerbegrundstück",
       "nl": "Industriegrond"
+    },
+    "casaRehabilitar": {
+      "es": "Casa para rehabilitar",
+      "en": "House to renovate",
+      "fr": "Maison à rénover",
+      "de": "Haus zum Sanieren",
+      "nl": "Te renoveren huis"
     }
   }
 }

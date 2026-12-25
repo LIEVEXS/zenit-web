@@ -95,9 +95,22 @@ export function nombreCar(p: Propiedad, k: string, lang: Lang): string {
 export function tiposDe(p: Propiedad, k: string, lang: Lang): string {
   return p.caracteristicas.filter((x) => TIPOS_CAR[x] && x.startsWith(`${k}:`)).map((x) => ml(TIPOS_CAR[x], lang)).join(' · ');
 }
+/** Lo que se sabe de una característica marcada: sus tipos o, en garaje, trastero y solares, sus datos («2 plazas · 25 m² · cerrada»). */
+export function detalleDe(p: Propiedad, k: string, lang: Lang): string {
+  if (k === 'edificable') return p.alturas ? fmt(t(lang, p.alturas === 1 ? 'altura_1' : 'alturas_n'), { n: p.alturas }) : '';
+  const a = k === 'garaje' ? p.garaje : k === 'trastero' ? p.trastero : null;
+  if (!a) return tiposDe(p, k, lang);
+  return [
+    a.plazas && fmt(t(lang, a.plazas === 1 ? 'plaza_1' : 'plazas_n'), { n: a.plazas }),
+    a.metros && `${String(a.metros).replace('.', ',')} m²`,
+    a.cerrado && t(lang, a.cerrado === 'cerrada' ? 'plaza_cerrada' : 'plaza_abierta'),
+    a.planta && t(lang, `planta_${a.planta}`),
+    a.precio && fmt(t(lang, 'precio_aparte'), { p: precio(a.precio, lang) }),
+  ].filter(Boolean).join(' · ');
+}
 export function tags(p: Propiedad, lang: Lang): string[] {
   const out = p.caracteristicas.filter((k) => !TIPOS_CAR[k]).map((k) => {
-    const tipos = tiposDe(p, k, lang);
+    const tipos = detalleDe(p, k, lang);
     return tipos ? `${nombreCar(p, k, lang)}: ${tipos}` : nombreCar(p, k, lang);
   });
   if (p.tipoNegocio) out.unshift(p.tipoNegocio);

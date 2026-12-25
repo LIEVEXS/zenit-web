@@ -640,3 +640,31 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 /* Aviso de los formularios cuando algo falla */
 .fok.mal{background:#FDECEA;border-left:4px solid #B3261E}
 .fok:focus{outline:none}
+
+/* ---------- Ficha: divisiones grandes y marcadas (25/12/2026, Rafa: «parece texto continuo») ---------- */
+.bl{margin:36px 0 0;padding:22px 18px;border:1px solid #ddd5c8;border-top:6px solid var(--or);border-radius:8px;background:#fff}
+.fbody .deth{margin:0 0 18px;padding:0;font-family:var(--serif);font-size:26px;font-weight:750;line-height:1.1;letter-spacing:-.01em;text-transform:none;color:var(--ink)}
+.fbody .deth::before,.fbody .deth::after{content:none}
+.dl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dl li{display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 14px;border-radius:6px;background:var(--bg2);font-size:17px;font-weight:600;line-height:1.35;color:var(--ink)}
+.dl .ico{flex:none;color:var(--or)}
+.db{padding:16px 16px 18px;border:1px solid #ddd5c8;border-left:6px solid var(--ink);border-radius:6px}
+.db h3{margin:0 0 6px;font-family:var(--serif);font-size:20px;font-weight:750;line-height:1.2;color:var(--ink)}
+.db p{margin:0;font-size:17px;line-height:1.6;color:var(--txt)}
+.bl>.dl+.db,.bl>.db+.db,.bl>.db+.dl{margin-top:14px}
+.fbody .casillas .n{font-size:11.5px;letter-spacing:.04em}
+.vx-360{font:750 17px/1 var(--sans);letter-spacing:-.02em}
+.vx-play.cargando{cursor:progress}.vx-play.cargando .vx-ico{animation:latir 1s infinite alternate}
+@keyframes latir{to{opacity:.45}}
+.vx-360v{cursor:grab;touch-action:pan-y;outline-offset:3px}.vx-360v:active{cursor:grabbing}
+.vx-otro{display:flex;align-items:center;min-height:52px;padding:0 18px;border:2px solid var(--ink);border-radius:6px;font-weight:700}
+.vx-fallo{padding:18px;background:var(--bg2);border-radius:6px}
+.vx-it figcaption a{text-decoration:underline;text-underline-offset:3px}
+@media (min-width:900px){.bl{margin-top:44px;padding:28px 26px}.fbody .deth{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.vx-play.cargando .vx-ico{animation:none}}
+.fbody .casillas{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fbody .casillas .n{overflow-wrap:anywhere;hyphens:auto}
+.fbody .cee{margin:28px 0 20px;max-width:none}
+.fbody .ctal{margin-top:36px}
+@media (min-width:900px){.fbody .segx{grid-template-columns:1fr}.fbody .segx .btn{grid-column:1;grid-row:auto;width:100%}}
+@media (max-width:480px){.fbody .casillas .n{font-size:10.5px;letter-spacing:0}.fbody .casillas li{padding:11px 9px;column-gap:8px}}

@@ -22,9 +22,22 @@ export interface Foto {
 export type Video =
   | { tipo: 'youtube'; id: string; titulo: string }
   | { tipo: 'vimeo'; id: string; titulo: string }
-  | { tipo: 'archivo'; url: string; mime: string; titulo: string };
+  | { tipo: 'archivo'; url: string; mime: string; titulo: string }
+  /** Vídeo de otra web: se abre aparte. */
+  | { tipo: 'enlace'; url: string; titulo: string };
+
+/** Tour 360: foto 360 subida al panel, enlace que se incrusta o enlace que se abre aparte. */
+export type Tour =
+  | { tipo: 'foto'; url: string; mini: string; titulo: string }
+  | { tipo: 'incrustado'; url: string; titulo: string }
+  | { tipo: 'enlace'; url: string; titulo: string };
+
+/** Garaje o trastero que va con el inmueble. Todo opcional: solo se enseña lo que esté puesto. */
+export interface Anejo { plazas?: number | null; metros?: number | null; cerrado?: string | null; planta?: string | null; precio?: number | null }
 
 export interface Propiedad {
+  /** Identificador interno del panel, para el orden puesto a mano. */
+  id?: string;
   ref: string;
   tipo: Tipo;
   operacion: 'venta' | 'alquiler';
@@ -54,6 +67,11 @@ export interface Propiedad {
   energia: Energia | null;
   fotos: Foto[];
   videos: Video[];
+  tours: Tour[];
+  garaje?: Anejo | null;
+  trastero?: Anejo | null;
+  /** Solo solares edificables. */
+  alturas?: number | null;
   urlAnterior?: string | null;
   fechaPublicacion: string;
   /** Ubicación exacta opcional que se pone en el panel; nunca se publica tal cual. */

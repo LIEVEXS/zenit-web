@@ -258,7 +258,7 @@
    "f_precio": "Precio máximo",
    "f_sinlimite": "Sin límite",
    "f_orden": "Ordenar por",
-   "o_dest": "Destacadas primero",
+   "o_dest": "Recomendadas",
    "o_pasc": "Precio: de menor a mayor",
    "o_pdesc": "Precio: de mayor a menor",
    "o_m2": "Mayor superficie",
@@ -537,7 +537,7 @@
    "f_precio": "Max. price",
    "f_sinlimite": "No limit",
    "f_orden": "Sort by",
-   "o_dest": "Featured first",
+   "o_dest": "Recommended",
    "o_pasc": "Price: low to high",
    "o_pdesc": "Price: high to low",
    "o_m2": "Largest first",
@@ -816,7 +816,7 @@
    "f_precio": "Prix maximum",
    "f_sinlimite": "Sans limite",
    "f_orden": "Trier par",
-   "o_dest": "À la une d'abord",
+   "o_dest": "Recommandés",
    "o_pasc": "Prix croissant",
    "o_pdesc": "Prix décroissant",
    "o_m2": "Les plus grands",
@@ -1095,7 +1095,7 @@
    "f_precio": "Höchstpreis",
    "f_sinlimite": "Beliebig",
    "f_orden": "Sortieren",
-   "o_dest": "Empfehlungen zuerst",
+   "o_dest": "Empfohlen",
    "o_pasc": "Preis aufsteigend",
    "o_pdesc": "Preis absteigend",
    "o_m2": "Größte zuerst",
@@ -1374,7 +1374,7 @@
    "f_precio": "Max. prijs",
    "f_sinlimite": "Geen limiet",
    "f_orden": "Sorteren",
-   "o_dest": "Uitgelicht eerst",
+   "o_dest": "Aanbevolen",
    "o_pasc": "Prijs: laag naar hoog",
    "o_pdesc": "Prijs: hoog naar laag",
    "o_m2": "Grootste eerst",
@@ -1564,6 +1564,20 @@
    "fr": "Cheminée",
    "de": "Kamin",
    "nl": "Open haard"
+  },
+  "obraNueva": {
+   "es": "Obra nueva",
+   "en": "New build",
+   "fr": "Neuf",
+   "de": "Neubau",
+   "nl": "Nieuwbouw"
+  },
+  "edificable": {
+   "es": "Edificable",
+   "en": "Building land",
+   "fr": "Constructible",
+   "de": "Bebaubar",
+   "nl": "Bebouwbaar"
   }
  },
  "tipos_prop": {
