@@ -9,7 +9,7 @@ const vendido = p.estado === 'vendido';
 ---
 <a class={`row ${p.tipo} z-${slug(p.municipio)}${vendido ? ' vendido' : ''}`} href={hrefProp(lang, p)} data-ref={p.ref}>
   {f ? (
-    <div class="ph"><img src={f.src} width={f.w} height={f.h} alt={`${ml(p.titulo, lang)} · Inmobiliaria Zenit`} loading={primera ? 'eager' : 'lazy'} fetchpriority={primera ? 'high' : undefined}>{vendido && <b class="badge sold">{t(lang, 'vendido')}</b>}</div>
+    <div class="ph"><img src={f.src} srcset={`${f.src} 800w, ${f.big} 1600w`} sizes="(min-width:1500px) 33vw, (min-width:900px) 50vw, 45vw" width={f.w} height={f.h} alt={`${ml(p.titulo, lang)} · Inmobiliaria Zenit`} loading={primera ? 'eager' : 'lazy'} fetchpriority={primera ? 'high' : undefined}>{vendido && <b class="badge sold">{t(lang, 'vendido')}</b>}</div>
   ) : (
     <div class="ph nop"><span>{t(lang, 'fotos_prox')}</span></div>
   )}

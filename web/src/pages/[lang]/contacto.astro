@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
 import { LANGS, type Lang } from '../../lib/types';
 import { getContenido } from '../../lib/cms';
 import { WA_MSG, href, mailUrl, ml, t, waUrl } from '../../lib/i18n';
@@ -15,12 +16,20 @@ const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
     <div class="eyebrow">{t(lang, 'contacto')}</div>
     <h1 class="pg">{t(lang, 'con_h2')}</h1>
     <p class="lead">{t(lang, 'con_lead')}</p>
-    <div class="contact">
-      <a href={waUrl(aj.whatsapp, WA_MSG[lang].generic)}><small>{t(lang, 'l_wa')}</small><span>{aj.telefonos[0]}</span></a>
-      {aj.telefonos.map((x) => <a href={tel(x)}><small>{t(lang, 'l_tel')}</small><span>{x}</span></a>)}
-      <a href={mailUrl(aj.email, t(lang, 'email_subject_gen'), t(lang, 'email_body_gen'))}><small>{t(lang, 'l_mail')}</small><span>{aj.email}</span></a>
-      <address><small>{t(lang, 'l_of')}</small><span>{aj.direccion ? aj.direccion + ', ' : ''}{aj.localidad || t(lang, 'of_v')}</span>{aj.horario && <><br /><small style="margin-top:8px">{aj.horario}</small></>}</address>
-      <a href={waUrl(aj.segurosWhatsapp, WA_MSG[lang].seg)}><small>{t(lang, 'seguros')}</small><span>WhatsApp</span></a>
+    <!-- 25/12/2026, orden de Rafa: los teléfonos juntos, un botón de WhatsApp y otro de correo -->
+    <div class="ct">
+      <div class="ct-tel">
+        <span class="ct-ico" aria-hidden="true"><Icon name="tel" size={30} /></span>
+        <div><h2>{t(lang, 'bien_llama')}</h2>{aj.telefonos.map((x) => <a href={tel(x)}>{x}</a>)}</div>
+      </div>
+      <div class="ct-btns">
+        <a class="ct-b ct-wa" href={waUrl(aj.whatsapp, WA_MSG[lang].generic)}><Icon name="wa" size={32} /><b>WhatsApp</b></a>
+        <a class="ct-b" href={mailUrl(aj.email, t(lang, 'email_subject_gen'), t(lang, 'email_body_gen'))}><Icon name="mail" size={32} /><span><b>{t(lang, 'l_mail')}</b><small>{aj.email}</small></span></a>
+      </div>
+    </div>
+    <div class="ct-mas">
+      <address><b>{t(lang, 'l_of')}:</b> {aj.direccion ? aj.direccion + ', ' : ''}{aj.localidad || t(lang, 'of_v')}{aj.horario && ` · ${aj.horario}`}</address>
+      <a href={waUrl(aj.segurosWhatsapp, WA_MSG[lang].seg)}><Icon name="escudo" size={20} />{t(lang, 'seg_wa')}</a>
     </div>
     {!aj.direccion && <p class="note">{t(lang, 'con_note')}</p>}
 
@@ -42,3 +51,27 @@ const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
   </div></section>
   <Faq lang={lang} ajustes={aj} />
 </Base>
+
+<style>
+  .ct{display:grid;gap:18px;margin-top:30px}
+  .ct-tel{display:flex;gap:18px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-top:5px solid var(--or);border-radius:var(--r-2);box-shadow:var(--sh-1);padding:22px 20px}
+  .ct-ico{flex:none;width:60px;height:60px;border-radius:50%;background:var(--or-soft);color:var(--or);display:flex;align-items:center;justify-content:center}
+  .ct-tel h2{font-size:20px;line-height:1.2;margin:0 0 6px;color:var(--mut)}
+  .ct-tel h2:after{display:none}
+  .ct-tel a{display:flex;align-items:center;min-height:48px;font-family:var(--serif);font-size:clamp(30px,2.6vw,54px);font-weight:700;line-height:1.15;color:var(--ink);white-space:nowrap}
+  .ct-tel a:hover{color:var(--or-d)}
+  .ct-btns{display:grid;gap:14px}
+  .ct-b{display:flex;align-items:center;gap:18px;min-height:88px;padding:16px 24px;border-radius:var(--r-2);background:var(--ink);color:#fff;box-shadow:var(--sh-1);transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-1) var(--ease)}
+  .ct-b :global(svg){flex:none}
+  .ct-b span{min-width:0}
+  .ct-b b{display:block;font-size:clamp(22px,1.5vw,32px);line-height:1.2}
+  .ct-b small{display:block;font-size:clamp(16px,1vw,21px);line-height:1.35;overflow-wrap:anywhere}
+  .ct-wa{background:#117F3C}
+  .ct-mas{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:22px;font-size:18px}
+  .ct-mas address{font-style:normal}
+  .ct-mas a{display:inline-flex;align-items:center;gap:8px;min-height:32px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+  .ct-mas :global(svg){color:var(--or)}
+  @media (hover:hover){.ct-b:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}}
+  @media (min-width:900px){.ct{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,2.2vw,56px)}.ct-tel{padding:32px;align-items:center}}
+  @media (prefers-reduced-motion:reduce){.ct-b{transition:none}.ct-b:hover{transform:none}}
+</style>

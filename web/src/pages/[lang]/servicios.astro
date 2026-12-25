@@ -1,18 +1,134 @@
 ---
-// Servicios en blanco (25/12/2026, orden de Rafa: «me lo dejas vacío y en blanco»). Solo quedan la cabecera y el pie.
-// La página anterior está en git (3e6ffce) y sus textos siguen en data/servicios.json.
-// Mientras esté vacía no se ofrece a los buscadores (noindex y fuera del sitemap, en astro.config.mjs).
+// Servicios (25/12/2026, orden de Rafa): seguros con su detalle, valoración de propiedades y fotografía. Nada más.
+// Los seguros (nombre, orden y WhatsApp) salen del panel; el detalle de cada uno, de data/servicios.json, que solo desglosa los tipos que ya constan allí.
+// Lo de fotografía sale de estudionadir.com. Sin precios y sin nombres de personas.
 import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
 import TXT from '../../data/servicios.json';
 import { LANGS, type Lang } from '../../lib/types';
+import { getContenido } from '../../lib/cms';
+import { WA_MSG, href, ml, waSeguroCat, waUrl } from '../../lib/i18n';
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
-const L = (TXT as Record<string, typeof TXT.es>)[lang] ?? TXT.es;
+const c = await getContenido();
+const aj = c.ajustes;
+const L = (TXT as unknown as Record<string, typeof TXT.es>)[lang] ?? TXT.es;
+const VALORA = 'https://valoradordepropiedades.com';
+const NADIR = 'https://estudionadir.com';
+const ICO: Record<number, string> = { 1: 'coche', 2: 'casa', 3: 'barco', 4: 'maletin', 5: 'corazon', 6: 'hucha' };
+const FOT = ['camara', 'globo', 'vistas', 'barco'];
+// Primero lo que más tiene que ver con una casa; lo que se añada en el panel va detrás.
+const ORDEN = [2, 5, 3, 4, 1, 6];
+const puesto = (n: number) => (ORDEN.includes(n) ? ORDEN.indexOf(n) : 100 + n);
+const seguros = [...c.seguros].sort((a, b) => puesto(a.orden) - puesto(b.orden));
+const detalle = (n: number) => (L.seg as Record<string, string[][]>)[n] ?? [];
+const bloques = [{ id: 'seguros', ico: 'escudo', n: L.seg_n }, { id: 'valoracion', ico: 'grafica', n: L.val_n }, { id: 'fotografia', ico: 'camara', n: L.fot_n }];
+const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
+const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: L.meta_title, itemListElement: [[L.seg_n, L.seg_p, site + href(lang, 'seguros')], [L.val_n, L.val_p, VALORA], [L.fot_n, L.fot_p, NADIR]].map(([name, description, url], i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name, description, url } })) }];
 ---
-<Base lang={lang} title={`${L.eyebrow} · Inmobiliaria Zenit`} description="Inmobiliaria Zenit · Sanxenxo" activo="servicios" noindex>
-  <div class="vacia"></div>
+<Base lang={lang} title={`${L.meta_title} · Inmobiliaria Zenit`} description={L.meta_desc} ld={ld} activo="servicios">
+  <section class="sv-hero"><div class="wrap">
+    <div class="eyebrow">{L.eyebrow}</div>
+    <h1>{L.h1}</h1>
+    <p class="lead">{L.lead}</p>
+    <nav class="sv-ir" aria-label={L.eyebrow}>
+      {bloques.map((b) => <a href={'#' + b.id}><Icon name={b.ico} size={24} /><b>{b.n}</b></a>)}
+    </nav>
+  </div></section>
+
+  <section class="alt sv-bl" id="seguros"><div class="wrap">
+    <h2>{L.seg_n}</h2>
+    <p class="lead">{L.seg_p}</p>
+    <div class="sv-grid">
+      {seguros.map((s) => (
+        <article class="sv-card">
+          <div class="sv-top"><span class="sv-ico" aria-hidden="true"><Icon name={ICO[s.orden] ?? 'escudo'} size={28} /></span><h3>{ml(s.titulo, lang)}</h3></div>
+          {detalle(s.orden).length
+            ? <ul>{detalle(s.orden).map(([n, p]) => <li><b>{n}</b><span>{p}</span></li>)}</ul>
+            : <p>{ml(s.descripcion, lang)}</p>}
+          <a class="btn wa sv-cta" href={waSeguroCat(lang, aj.segurosWhatsapp, ml(s.palabraWhatsApp, lang))} aria-label={`${L.pedir}: ${ml(s.titulo, lang)}`}><Icon name="wa" size={20} />{L.pedir}</a>
+        </article>
+      ))}
+    </div>
+    <p class="sv-nota">{L.seg_nota}</p>
+    <a class="btn ghost" href={href(lang, 'seguros')}>{L.seg_cta} <Icon name="next" size={18} /></a>
+  </div></section>
+
+  <section class="sv-bl" id="valoracion"><div class="wrap">
+    <h2>{L.val_n}</h2>
+    <p class="lead">{L.val_p}</p>
+    <ol class="sv-pasos">
+      {L.val.map(([n, p], i) => <li><i aria-hidden="true">{i + 1}</i><h3>{n}</h3><p>{p}</p></li>)}
+    </ol>
+    <a class="btn or" href={VALORA} target="_blank" rel="noopener" aria-describedby="sv-ext">{L.val_cta} <Icon name="externo" size={18} /></a>
+  </div></section>
+
+  <section class="alt sv-bl" id="fotografia"><div class="wrap">
+    <h2>{L.fot_n}</h2>
+    <p class="lead">{L.fot_p}</p>
+    <ul class="sv-fot">
+      {L.fot.map(([n, p], i) => <li><span class="sv-ico" aria-hidden="true"><Icon name={FOT[i]} size={28} /></span><div><h3>{n}</h3><p>{p}</p></div></li>)}
+    </ul>
+    <a class="btn or" href={NADIR} target="_blank" rel="noopener" aria-describedby="sv-ext">{L.fot_cta} <Icon name="externo" size={18} /></a>
+    <p class="sv-nota" id="sv-ext">{L.ext}</p>
+  </div></section>
+
+  <section class="sv-bl"><div class="wrap">
+    <h2>{L.end_h}</h2>
+    <p class="lead">{L.end_p}</p>
+    <a class="btn wa" href={waUrl(aj.whatsapp, WA_MSG[lang].generic)}><Icon name="wa" size={20} /> {L.end_wa}</a>
+  </div></section>
 </Base>
 
 <style>
-  .vacia{min-height:60vh;background:#fff}
+  .sv-hero{padding:40px 0 34px}
+  .sv-hero h1{font-size:clamp(34px,4.6vw,60px);line-height:1.06;max-width:18ch;margin-bottom:12px;overflow-wrap:break-word;hyphens:auto}
+  .sv-ir{display:grid;gap:10px;margin-top:24px}
+  .sv-ir a{min-width:0;overflow-wrap:anywhere;hyphens:auto;display:flex;align-items:center;gap:12px;min-height:60px;padding:12px 18px;border:2px solid var(--line);border-radius:var(--r-2);background:#fff;color:var(--ink);font-size:18px;transition:border-color var(--dur-1) var(--ease)}
+  .sv-ir :global(.ico),.sv-ir :global(svg){color:var(--or);flex:none}
+  .sv-bl{padding:44px 0;scroll-margin-top:84px}
+  .sv-bl h2{overflow-wrap:break-word;hyphens:auto}
+  .sv-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:24px 0 18px}
+  .sv-card{min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-top:5px solid var(--or);border-radius:var(--r-2);box-shadow:var(--sh-1);padding:20px}
+  .sv-top{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+  .sv-ico{width:54px;height:54px;border-radius:50%;background:var(--or-soft);color:var(--or);display:flex;align-items:center;justify-content:center;flex:none}
+  .sv-bl h3{font-family:var(--serif);font-size:24px;font-weight:700;line-height:1.15;color:var(--ink);min-width:0;overflow-wrap:anywhere;hyphens:auto}
+  .sv-card ul{list-style:none;margin:0 0 18px;padding:0}
+  .sv-card li{padding:12px 0;border-bottom:1px solid var(--line)}
+  .sv-card li:last-child{border-bottom:0}
+  .sv-card li b{display:block;font-size:18px;color:var(--ink)}
+  .sv-card li span{font-size:17px;line-height:1.45;color:var(--mut)}
+  .sv-cta{margin-top:auto;width:100%;justify-content:center}
+  .sv-nota{font-size:16px;color:var(--mut);margin:0 0 18px}
+  .sv-pasos{list-style:none;margin:24px 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+  .sv-pasos li{background:var(--or-soft);border-radius:var(--r-2);padding:20px}
+  .sv-pasos i{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;font-style:normal;font-weight:700;font-size:20px;margin-bottom:12px}
+  .sv-pasos p,.sv-fot p{font-size:17px;line-height:1.5;color:var(--txt);margin:6px 0 0}
+  .sv-fot{list-style:none;margin:24px 0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+  .sv-fot li{display:flex;gap:16px;background:#fff;border:1px solid var(--line);border-radius:var(--r-2);box-shadow:var(--sh-1);padding:20px}
+  .sv-fot div{min-width:0}
+  #fotografia .sv-nota{margin:14px 0 0}
+  @media (hover:hover){.sv-ir a:hover{border-color:var(--or)}}
+  @media (max-width:420px){.sv-bl h3{font-size:21px}}
+  @media (min-width:640px){.sv-grid,.sv-fot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (min-width:900px){
+    .sv-hero{padding:56px 0 44px}
+    .sv-ir{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .sv-bl{padding:60px 0}
+    .sv-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .sv-pasos{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .sv-card{padding:24px}
+  }
+  @media (min-width:1500px){
+    .sv-ir a{font-size:24px;min-height:84px;padding:18px 28px}
+    .sv-grid,.sv-pasos,.sv-fot{gap:clamp(30px,2.2vw,56px);margin:36px 0 28px}
+    .sv-card,.sv-pasos li,.sv-fot li{padding:36px}
+    .sv-bl h3{font-size:32px}
+    .sv-ico{width:72px;height:72px}
+    .sv-card li{padding:16px 0}
+    .sv-card li b{font-size:23px}
+    .sv-card li span,.sv-pasos p,.sv-fot p{font-size:20px}
+    .sv-nota{font-size:19px}
+  }
+  @media (prefers-reduced-motion:reduce){.sv-ir a{transition:none}}
 </style>

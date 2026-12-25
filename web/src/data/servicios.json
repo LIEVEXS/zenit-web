@@ -1,407 +1,662 @@
 {
  "es": {
-  "meta_title": "Más servicios para tu casa en Sanxenxo",
-  "meta_desc": "Valoración de tu casa, seguros, fotografía, vaciados y cuidado de casas: servicios de confianza en torno a Inmobiliaria Zenit, en Sanxenxo y O Salnés.",
-  "eyebrow": "Más servicios",
-  "h1": "Todo lo que necesita tu casa, en un solo sitio",
-  "lead": "Además de comprar, vender o alquilar con nosotros, tienes a mano servicios de confianza de la zona para valorar, asegurar, fotografiar, vaciar o cuidar tu casa.",
+  "meta_title": "Servicios: seguros, valoración y fotografía en Sanxenxo",
+  "meta_desc": "Seguros de hogar, vida, salud, negocio, barco y coche, valoración de propiedades y fotografía inmobiliaria. Servicios de Inmobiliaria Zenit en Sanxenxo.",
+  "eyebrow": "Servicios",
+  "h1": "Seguros, valoración y fotografía",
+  "lead": "Además de comprar y vender contigo, te ayudamos con lo que viene antes y después.",
+  "seg_n": "Seguros",
+  "seg_p": "Dinos qué quieres asegurar y te preparamos un presupuesto. Estos son los seguros que llevamos:",
+  "seg_nota": "Lo que cubre cada seguro depende de la póliza. Te lo explicamos antes de que decidas.",
+  "seg_cta": "Más sobre los seguros",
+  "seg": {
+   "2": [
+    [
+     "Vivienda habitual",
+     "El piso o la casa donde vives, y lo que tienes dentro."
+    ],
+    [
+     "Segunda residencia",
+     "La casa de verano, que pasa meses vacía."
+    ],
+    [
+     "Comunidades de propietarios",
+     "El edificio y sus zonas comunes."
+    ]
+   ],
+   "5": [
+    [
+     "Vida",
+     "Para proteger a tu familia si faltas."
+    ],
+    [
+     "Salud",
+     "Asistencia médica para ti o para toda la familia."
+    ],
+    [
+     "Accidentes",
+     "Un respaldo económico si tienes un accidente."
+    ]
+   ],
+   "3": [
+    [
+     "Locales y negocios",
+     "La tienda, el bar, la oficina o el almacén."
+    ],
+    [
+     "Barcos",
+     "Dinos qué embarcación tienes y lo miramos."
+    ]
+   ],
+   "4": [
+    [
+     "Responsabilidad civil",
+     "Daños que tu actividad pueda causar a otros."
+    ],
+    [
+     "Accidentes",
+     "Para ti y para quienes trabajan contigo."
+    ],
+    [
+     "Empresas y autónomos",
+     "Otros seguros, según a qué te dediques."
+    ]
+   ],
+   "1": [
+    [
+     "Coche",
+     "El de cada día o el que solo usas en verano."
+    ],
+    [
+     "Moto",
+     "Para ir a diario o los fines de semana."
+    ],
+    [
+     "Furgoneta",
+     "Particular o de trabajo."
+    ]
+   ],
+   "6": [
+    [
+     "Planes",
+     "Para ir apartando dinero para el futuro."
+    ],
+    [
+     "Fondos",
+     "Te explicamos qué son, sin tecnicismos."
+    ]
+   ]
+  },
+  "val_n": "Valoración de propiedades",
+  "val_p": "¿Cuánto vale tu piso, tu casa, tu local o tu terreno? Te lo decimos para que decidas con datos si quieres vender.",
+  "val": [
+   [
+    "Cuéntanos cómo es",
+    "Rellenas un formulario breve con los datos de la propiedad."
+   ],
+   [
+    "Lo revisa un experto",
+    "Una persona mira tu caso, con la zona y el estado del inmueble."
+   ],
+   [
+    "Recibes la valoración",
+    "Por WhatsApp o correo electrónico, en unas 2 horas."
+   ]
+  ],
+  "val_cta": "Valorar mi propiedad",
+  "fot_n": "Servicio de fotografía",
+  "fot_p": "Las fotos son lo primero que ve quien busca casa. Las hace Estudio Nadir, el mismo estudio que fotografía para Inmobiliaria Zenit.",
+  "fot": [
+   [
+    "Fotografía inmobiliaria",
+    "Pisos, casas, villas y obra nueva, con luz natural. Entrega en 24-48 horas."
+   ],
+   [
+    "Dron",
+    "Vistas desde el aire de la casa y su entorno, incluidas en la sesión."
+   ],
+   [
+    "Vídeo y tour 360",
+    "Opcionales, para visitar la casa sin moverse del sofá."
+   ],
+   [
+    "Fotografía náutica",
+    "Barcos en puerto, fondeados y navegando."
+   ]
+  ],
+  "fot_cta": "Ver Estudio Nadir",
   "ext": "Se abre en otra pestaña: la web de Zenit sigue abierta.",
   "end_h": "¿No sabes por dónde empezar?",
   "end_p": "Escríbenos y te decimos qué servicio te conviene.",
   "end_wa": "Escríbenos por WhatsApp",
-  "items": [
-   {
-    "id": "valora",
-    "ico": "grafica",
-    "k": "Valoración",
-    "n": "Valora tu casa",
-    "p": "¿Cuánto vale tu piso, tu casa, tu local o tu terreno? Rellena un formulario breve y un experto te enviará la valoración por WhatsApp o correo electrónico en unas 2 horas.",
-    "pts": [
-     "Viviendas, locales y terrenos",
-     "Respuesta por WhatsApp o correo electrónico"
-    ],
-    "cta": "Valorar mi casa",
-    "url": "https://valoradordepropiedades.com"
-   },
-   {
-    "id": "seguros",
-    "ico": "escudo",
-    "k": "Seguros",
-    "n": "Zenit Gestión",
-    "p": "Si compras casa o local, te preparamos el seguro que necesitas sin que tengas que ir de un sitio a otro: hogar, comunidad, negocio, coche, vida, salud y ahorro.",
-    "pts": [
-     "Hogar y comunidades",
-     "Negocios y embarcaciones",
-     "Coche, vida y salud"
-    ],
-    "cta": "Ver los seguros",
-    "url": ""
-   },
-   {
-    "id": "nadir",
-    "ico": "camara",
-    "k": "Fotografía",
-    "n": "Estudio Nadir",
-    "p": "Fotografía inmobiliaria y náutica para que cada casa o barco luzca como merece. Es el estudio que hace las fotos de Inmobiliaria Zenit.",
-    "pts": [
-     "Fotografía inmobiliaria",
-     "Fotografía náutica"
-    ],
-    "cta": "Ver el estudio",
-    "url": "https://estudionadir.com"
-   },
-   {
-    "id": "vaciados",
-    "ico": "caja",
-    "k": "Vaciados",
-    "n": "Vaciados Pontevedra",
-    "p": "Vaciado de pisos, casas y trasteros. Envía unas fotos y te dan precio en 24 horas; si hay objetos de valor, se descuentan del precio.",
-    "pts": [
-     "Pisos, casas y trasteros",
-     "Precio en 24 h con fotos",
-     "Limpieza final, con precio aparte"
-    ],
-    "cta": "Pedir precio",
-    "url": "https://vaciadospontevedra.com"
-   },
-   {
-    "id": "mne",
-    "ico": "llave",
-    "k": "Cuidado de casas",
-    "n": "Mientras No Estás",
-    "p": "Para casas de Sanxenxo y O Salnés que pasan tiempo vacías: visitas con informe y fotos, apertura y cierre de temporada, jardín, piscina y limpieza.",
-    "pts": [
-     "Visitas con informe y fotos",
-     "Apertura y cierre de temporada",
-     "Llaves y atención a técnicos"
-    ],
-    "cta": "Conocer el servicio",
-    "url": "https://mientrasnoestas.com"
-   }
-  ]
+  "pedir": "Pedir presupuesto"
  },
  "en": {
-  "meta_title": "More services for your home in Sanxenxo",
-  "meta_desc": "Property valuation, insurance, photography, house clearance and home watching: trusted services around Inmobiliaria Zenit in Sanxenxo and O Salnés.",
-  "eyebrow": "More services",
-  "h1": "Everything your home needs, in one place",
-  "lead": "Besides buying, selling or renting with us, you have trusted local services at hand to value, insure, photograph, clear or look after your home.",
+  "meta_title": "Services: insurance, valuation and photography in Sanxenxo",
+  "meta_desc": "Home, life, health, business, boat and car insurance, property valuation and real-estate photography. Services by Inmobiliaria Zenit in Sanxenxo.",
+  "eyebrow": "Services",
+  "h1": "Insurance, valuation and photography",
+  "lead": "Besides buying and selling with you, we help with what comes before and after.",
+  "seg_n": "Insurance",
+  "seg_p": "Tell us what you want to insure and we will prepare a quote. These are the types of insurance we handle:",
+  "seg_nota": "What each insurance covers depends on the policy. We explain it before you decide.",
+  "seg_cta": "More about insurance",
+  "seg": {
+   "2": [
+    [
+     "Main home",
+     "The apartment or house you live in, and what is inside."
+    ],
+    [
+     "Second home",
+     "The summer house that stands empty for months."
+    ],
+    [
+     "Owners' associations",
+     "The building and its shared areas."
+    ]
+   ],
+   "5": [
+    [
+     "Life",
+     "To protect your family if you are no longer there."
+    ],
+    [
+     "Health",
+     "Medical care for you or the whole family."
+    ],
+    [
+     "Accidents",
+     "Financial support if you have an accident."
+    ]
+   ],
+   "3": [
+    [
+     "Premises and businesses",
+     "The shop, bar, office or storage unit."
+    ],
+    [
+     "Boats",
+     "Tell us what boat you have and we will look into it."
+    ]
+   ],
+   "4": [
+    [
+     "Public liability",
+     "Damage your activity may cause to others."
+    ],
+    [
+     "Accidents",
+     "For you and the people who work with you."
+    ],
+    [
+     "Companies and self-employed",
+     "Other insurance, depending on what you do."
+    ]
+   ],
+   "1": [
+    [
+     "Car",
+     "Your everyday car or the one you only use in summer."
+    ],
+    [
+     "Motorbike",
+     "For daily use or weekends."
+    ],
+    [
+     "Van",
+     "Private or for work."
+    ]
+   ],
+   "6": [
+    [
+     "Plans",
+     "To put money aside for the future."
+    ],
+    [
+     "Funds",
+     "We explain what they are, without jargon."
+    ]
+   ]
+  },
+  "val_n": "Property valuation",
+  "val_p": "How much is your apartment, house, premises or plot worth? We tell you, so you can decide whether to sell based on facts.",
+  "val": [
+   [
+    "Tell us about it",
+    "You fill in a short form with the property details."
+   ],
+   [
+    "An expert reviews it",
+    "A person looks at your case, with the area and the condition of the property."
+   ],
+   [
+    "You get the valuation",
+    "By WhatsApp or email, in about 2 hours."
+   ]
+  ],
+  "val_cta": "Value my property",
+  "fot_n": "Photography service",
+  "fot_p": "Photos are the first thing home hunters see. They are taken by Estudio Nadir, the same studio that photographs for Inmobiliaria Zenit.",
+  "fot": [
+   [
+    "Real-estate photography",
+    "Apartments, houses, villas and new builds, in natural light. Delivered in 24-48 hours."
+   ],
+   [
+    "Drone",
+    "Aerial views of the home and its surroundings, included in the session."
+   ],
+   [
+    "Video and 360 tour",
+    "Optional, to visit the home without leaving the sofa."
+   ],
+   [
+    "Nautical photography",
+    "Boats in port, at anchor and under way."
+   ]
+  ],
+  "fot_cta": "See Estudio Nadir",
   "ext": "Opens in a new tab: the Zenit website stays open.",
   "end_h": "Not sure where to start?",
   "end_p": "Message us and we will tell you which service suits you.",
   "end_wa": "Message us on WhatsApp",
-  "items": [
-   {
-    "k": "Valuation",
-    "n": "Valora tu casa",
-    "p": "How much is your apartment, house, premises or plot worth? Fill in a short form and an expert will send you the valuation by WhatsApp or email in about 2 hours.",
-    "pts": [
-     "Homes, premises and plots",
-     "Answer by WhatsApp or email"
-    ],
-    "cta": "Value my home",
-    "id": "valora",
-    "ico": "grafica",
-    "url": "https://valoradordepropiedades.com"
-   },
-   {
-    "k": "Insurance",
-    "n": "Zenit Gestión",
-    "p": "When you buy your home or premises, we prepare the insurance you need with no running around: home, community, business, car, life, health and savings.",
-    "pts": [
-     "Home and communities",
-     "Businesses and boats",
-     "Car, life and health"
-    ],
-    "cta": "See insurance",
-    "id": "seguros",
-    "ico": "escudo",
-    "url": ""
-   },
-   {
-    "k": "Photography",
-    "n": "Estudio Nadir",
-    "p": "Real-estate and nautical photography so every home or boat is shown in its best light. It is the studio that takes Inmobiliaria Zenit’s photos.",
-    "pts": [
-     "Real-estate photography",
-     "Nautical photography"
-    ],
-    "cta": "See the studio",
-    "id": "nadir",
-    "ico": "camara",
-    "url": "https://estudionadir.com"
-   },
-   {
-    "k": "House clearance",
-    "n": "Vaciados Pontevedra",
-    "p": "Clearing out apartments, houses and storage rooms. Send a few photos and you get a price within 24 hours; anything of value is taken off the price.",
-    "pts": [
-     "Apartments, houses and storage rooms",
-     "Price in 24 h from photos",
-     "Final cleaning, separate"
-    ],
-    "cta": "Ask for a price",
-    "id": "vaciados",
-    "ico": "caja",
-    "url": "https://vaciadospontevedra.com"
-   },
-   {
-    "k": "Home watching",
-    "n": "Mientras No Estás",
-    "p": "For homes in Sanxenxo and O Salnés that stand empty part of the year: visits with a report and photos, opening and closing for the season, garden, pool and cleaning.",
-    "pts": [
-     "Visits with report and photos",
-     "Season opening and closing",
-     "Keys and letting in tradespeople"
-    ],
-    "cta": "Discover the service",
-    "id": "mne",
-    "ico": "llave",
-    "url": "https://mientrasnoestas.com"
-   }
-  ]
+  "pedir": "Ask for a quote"
  },
  "fr": {
-  "meta_title": "Plus de services pour votre maison à Sanxenxo",
-  "meta_desc": "Estimation, assurances, photographie, débarras et gardiennage : des services de confiance autour d’Inmobiliaria Zenit, à Sanxenxo et O Salnés.",
-  "eyebrow": "Plus de services",
-  "h1": "Tout ce dont votre maison a besoin, au même endroit",
-  "lead": "En plus d’acheter, vendre ou louer avec nous, vous avez sous la main des services locaux de confiance pour estimer, assurer, photographier, débarrasser ou surveiller votre maison.",
+  "meta_title": "Services : assurances, estimation et photographie à Sanxenxo",
+  "meta_desc": "Assurances habitation, vie, santé, commerce, bateau et auto, estimation de biens et photographie immobilière. Les services d’Inmobiliaria Zenit à Sanxenxo.",
+  "eyebrow": "Services",
+  "h1": "Assurances, estimation et photographie",
+  "lead": "En plus d’acheter et de vendre avec vous, nous vous aidons pour ce qui vient avant et après.",
+  "seg_n": "Assurances",
+  "seg_p": "Dites-nous ce que vous voulez assurer et nous vous préparons un devis. Voici les assurances que nous proposons :",
+  "seg_nota": "Ce que couvre chaque assurance dépend du contrat. Nous vous l’expliquons avant que vous décidiez.",
+  "seg_cta": "En savoir plus sur les assurances",
+  "seg": {
+   "2": [
+    [
+     "Résidence principale",
+     "L’appartement ou la maison où vous vivez, et ce qui s’y trouve."
+    ],
+    [
+     "Résidence secondaire",
+     "La maison d’été, vide pendant des mois."
+    ],
+    [
+     "Copropriétés",
+     "L’immeuble et ses parties communes."
+    ]
+   ],
+   "5": [
+    [
+     "Vie",
+     "Pour protéger votre famille si vous disparaissez."
+    ],
+    [
+     "Santé",
+     "Des soins médicaux pour vous ou toute la famille."
+    ],
+    [
+     "Accidents",
+     "Un soutien financier en cas d’accident."
+    ]
+   ],
+   "3": [
+    [
+     "Locaux et commerces",
+     "La boutique, le bar, le bureau ou l’entrepôt."
+    ],
+    [
+     "Bateaux",
+     "Dites-nous quel bateau vous avez et nous regardons."
+    ]
+   ],
+   "4": [
+    [
+     "Responsabilité civile",
+     "Les dommages que votre activité peut causer à autrui."
+    ],
+    [
+     "Accidents",
+     "Pour vous et ceux qui travaillent avec vous."
+    ],
+    [
+     "Entreprises et indépendants",
+     "D’autres assurances, selon votre activité."
+    ]
+   ],
+   "1": [
+    [
+     "Voiture",
+     "Celle de tous les jours ou celle de l’été."
+    ],
+    [
+     "Moto",
+     "Au quotidien ou le week-end."
+    ],
+    [
+     "Utilitaire",
+     "Personnel ou professionnel."
+    ]
+   ],
+   "6": [
+    [
+     "Plans",
+     "Pour mettre de l’argent de côté pour l’avenir."
+    ],
+    [
+     "Fonds",
+     "Nous vous expliquons ce que c’est, sans jargon."
+    ]
+   ]
+  },
+  "val_n": "Estimation de biens",
+  "val_p": "Combien vaut votre appartement, maison, local ou terrain ? Nous vous le disons pour que vous décidiez de vendre en connaissance de cause.",
+  "val": [
+   [
+    "Décrivez votre bien",
+    "Vous remplissez un court formulaire avec les données du bien."
+   ],
+   [
+    "Un expert l’examine",
+    "Une personne étudie votre cas, avec le secteur et l’état du bien."
+   ],
+   [
+    "Vous recevez l’estimation",
+    "Par WhatsApp ou e-mail, en 2 heures environ."
+   ]
+  ],
+  "val_cta": "Estimer mon bien",
+  "fot_n": "Service de photographie",
+  "fot_p": "Les photos sont la première chose que voit un acheteur. Elles sont réalisées par Estudio Nadir, le studio qui photographie pour Inmobiliaria Zenit.",
+  "fot": [
+   [
+    "Photographie immobilière",
+    "Appartements, maisons, villas et neuf, en lumière naturelle. Livraison en 24 à 48 heures."
+   ],
+   [
+    "Drone",
+    "Vues aériennes de la maison et de ses environs, incluses dans la séance."
+   ],
+   [
+    "Vidéo et visite 360",
+    "En option, pour visiter la maison sans quitter son canapé."
+   ],
+   [
+    "Photographie nautique",
+    "Bateaux au port, au mouillage et en navigation."
+   ]
+  ],
+  "fot_cta": "Voir Estudio Nadir",
   "ext": "S’ouvre dans un nouvel onglet : le site de Zenit reste ouvert.",
   "end_h": "Vous ne savez pas par où commencer ?",
   "end_p": "Écrivez-nous et nous vous dirons quel service vous convient.",
   "end_wa": "Écrire sur WhatsApp",
-  "items": [
-   {
-    "k": "Estimation",
-    "n": "Valora tu casa",
-    "p": "Combien vaut votre appartement, maison, local ou terrain ? Remplissez un formulaire d’un seul écran et un expert vous envoie l’estimation par WhatsApp ou e-mail en 2 heures environ.",
-    "pts": [
-     "Logements, locaux et terrains",
-     "Réponse par WhatsApp ou e-mail"
-    ],
-    "cta": "Estimer ma maison",
-    "id": "valora",
-    "ico": "grafica",
-    "url": "https://valoradordepropiedades.com"
-   },
-   {
-    "k": "Assurances",
-    "n": "Zenit Gestión",
-    "p": "Quand vous achetez votre maison ou votre local, nous vous préparons l’assurance qu’il vous faut sans courir partout : habitation, copropriété, commerce, auto, vie, santé et épargne.",
-    "pts": [
-     "Habitation et copropriétés",
-     "Commerces et bateaux",
-     "Auto, vie et santé"
-    ],
-    "cta": "Voir les assurances",
-    "id": "seguros",
-    "ico": "escudo",
-    "url": ""
-   },
-   {
-    "k": "Photographie",
-    "n": "Estudio Nadir",
-    "p": "Photographie immobilière et nautique pour montrer chaque maison ou bateau sous son meilleur jour. C’est le studio qui fait les photos d’Inmobiliaria Zenit.",
-    "pts": [
-     "Photographie immobilière",
-     "Photographie nautique"
-    ],
-    "cta": "Voir le studio",
-    "id": "nadir",
-    "ico": "camara",
-    "url": "https://estudionadir.com"
-   },
-   {
-    "k": "Débarras",
-    "n": "Vaciados Pontevedra",
-    "p": "Débarras d’appartements, maisons et caves. Avec quelques photos, vous avez un prix en 24 heures, et les objets de valeur sont déduits du prix.",
-    "pts": [
-     "Appartements, maisons et caves",
-     "Prix en 24 h sur photos",
-     "Nettoyage final, à part"
-    ],
-    "cta": "Demander un prix",
-    "id": "vaciados",
-    "ico": "caja",
-    "url": "https://vaciadospontevedra.com"
-   },
-   {
-    "k": "Gardiennage",
-    "n": "Mientras No Estás",
-    "p": "Pour les maisons de Sanxenxo et O Salnés vides une partie de l’année : visites avec rapport et photos, ouverture et fermeture de saison, jardin, piscine et ménage.",
-    "pts": [
-     "Visites avec rapport et photos",
-     "Ouverture et fermeture de saison",
-     "Clés et accueil des artisans"
-    ],
-    "cta": "Découvrir le service",
-    "id": "mne",
-    "ico": "llave",
-    "url": "https://mientrasnoestas.com"
-   }
-  ]
+  "pedir": "Demander un devis"
  },
  "de": {
-  "meta_title": "Weitere Leistungen für Ihr Zuhause in Sanxenxo",
-  "meta_desc": "Bewertung, Versicherungen, Fotografie, Entrümpelung und Hausbetreuung: zuverlässige Leistungen rund um Inmobiliaria Zenit in Sanxenxo und O Salnés.",
-  "eyebrow": "Weitere Leistungen",
-  "h1": "Alles, was Ihr Zuhause braucht, an einem Ort",
-  "lead": "Neben Kauf, Verkauf oder Miete bei uns haben Sie zuverlässige Partner aus der Region zur Hand, um Ihr Haus bewerten, versichern, fotografieren, entrümpeln oder betreuen zu lassen.",
+  "meta_title": "Leistungen: Versicherungen, Bewertung, Fotografie in Sanxenxo",
+  "meta_desc": "Versicherungen für Haus, Leben, Gesundheit, Betrieb, Boot und Auto, Immobilienbewertung und Immobilienfotografie. Leistungen von Inmobiliaria Zenit in Sanxenxo.",
+  "eyebrow": "Leistungen",
+  "h1": "Versicherungen, Bewertung und Fotografie",
+  "lead": "Wir begleiten Sie nicht nur beim Kauf und Verkauf, sondern auch davor und danach.",
+  "seg_n": "Versicherungen",
+  "seg_p": "Sagen Sie uns, was Sie versichern möchten, und wir erstellen Ihnen ein Angebot. Diese Versicherungen bieten wir an:",
+  "seg_nota": "Was eine Versicherung abdeckt, hängt von der Police ab. Wir erklären es Ihnen, bevor Sie sich entscheiden.",
+  "seg_cta": "Mehr zu den Versicherungen",
+  "seg": {
+   "2": [
+    [
+     "Hauptwohnsitz",
+     "Die Wohnung oder das Haus, in dem Sie leben, samt Inhalt."
+    ],
+    [
+     "Zweitwohnsitz",
+     "Das Sommerhaus, das monatelang leer steht."
+    ],
+    [
+     "Eigentümergemeinschaften",
+     "Das Gebäude und seine Gemeinschaftsflächen."
+    ]
+   ],
+   "5": [
+    [
+     "Leben",
+     "Damit Ihre Familie abgesichert ist, wenn Sie nicht mehr da sind."
+    ],
+    [
+     "Gesundheit",
+     "Medizinische Versorgung für Sie oder die ganze Familie."
+    ],
+    [
+     "Unfall",
+     "Finanzielle Unterstützung nach einem Unfall."
+    ]
+   ],
+   "3": [
+    [
+     "Gewerbeflächen und Betriebe",
+     "Laden, Bar, Büro oder Lager."
+    ],
+    [
+     "Boote",
+     "Sagen Sie uns, welches Boot Sie haben, und wir prüfen es."
+    ]
+   ],
+   "4": [
+    [
+     "Haftpflicht",
+     "Schäden, die Ihre Tätigkeit anderen zufügen kann."
+    ],
+    [
+     "Unfall",
+     "Für Sie und die Menschen, die mit Ihnen arbeiten."
+    ],
+    [
+     "Unternehmen und Selbstständige",
+     "Weitere Versicherungen, je nach Tätigkeit."
+    ]
+   ],
+   "1": [
+    [
+     "Auto",
+     "Für jeden Tag oder nur für den Sommer."
+    ],
+    [
+     "Motorrad",
+     "Für den Alltag oder das Wochenende."
+    ],
+    [
+     "Transporter",
+     "Privat oder beruflich."
+    ]
+   ],
+   "6": [
+    [
+     "Vorsorgepläne",
+     "Um Geld für die Zukunft zurückzulegen."
+    ],
+    [
+     "Fonds",
+     "Wir erklären Ihnen einfach, was das ist."
+    ]
+   ]
+  },
+  "val_n": "Immobilienbewertung",
+  "val_p": "Was ist Ihre Wohnung, Ihr Haus, Ihre Gewerbefläche oder Ihr Grundstück wert? Wir sagen es Ihnen, damit Sie fundiert über einen Verkauf entscheiden.",
+  "val": [
+   [
+    "Beschreiben Sie die Immobilie",
+    "Sie füllen ein kurzes Formular mit den Daten der Immobilie aus."
+   ],
+   [
+    "Ein Experte prüft sie",
+    "Ein Mensch sieht sich Ihren Fall an, mit Lage und Zustand der Immobilie."
+   ],
+   [
+    "Sie erhalten die Bewertung",
+    "Per WhatsApp oder E-Mail, in etwa 2 Stunden."
+   ]
+  ],
+  "val_cta": "Meine Immobilie bewerten",
+  "fot_n": "Fotografie",
+  "fot_p": "Fotos sind das Erste, was Kaufinteressenten sehen. Sie stammen von Estudio Nadir, dem Studio, das auch für Inmobiliaria Zenit fotografiert.",
+  "fot": [
+   [
+    "Immobilienfotografie",
+    "Wohnungen, Häuser, Villen und Neubauten bei natürlichem Licht. Lieferung in 24-48 Stunden."
+   ],
+   [
+    "Drohne",
+    "Luftaufnahmen vom Haus und seiner Umgebung, im Termin enthalten."
+   ],
+   [
+    "Video und 360-Grad-Rundgang",
+    "Optional, um das Haus vom Sofa aus zu besichtigen."
+   ],
+   [
+    "Nautikfotografie",
+    "Boote im Hafen, vor Anker und in Fahrt."
+   ]
+  ],
+  "fot_cta": "Zu Estudio Nadir",
   "ext": "Öffnet sich in einem neuen Tab: die Zenit-Website bleibt offen.",
   "end_h": "Sie wissen nicht, wo Sie anfangen sollen?",
   "end_p": "Schreiben Sie uns, und wir sagen Ihnen, welche Leistung zu Ihnen passt.",
   "end_wa": "Per WhatsApp schreiben",
-  "items": [
-   {
-    "k": "Bewertung",
-    "n": "Valora tu casa",
-    "p": "Was ist Ihre Wohnung, Ihr Haus, Ihre Gewerbefläche oder Ihr Grundstück wert? Sie füllen ein kurzes Formular aus, und ein Experte schickt Ihnen die Bewertung in etwa 2 Stunden per WhatsApp oder E-Mail.",
-    "pts": [
-     "Wohnungen, Gewerbeflächen und Grundstücke",
-     "Antwort per WhatsApp oder E-Mail"
-    ],
-    "cta": "Mein Haus bewerten",
-    "id": "valora",
-    "ico": "grafica",
-    "url": "https://valoradordepropiedades.com"
-   },
-   {
-    "k": "Versicherungen",
-    "n": "Zenit Gestión",
-    "p": "Wenn Sie ein Haus oder eine Gewerbefläche kaufen, bereiten wir die passende Versicherung vor – ohne Laufereien: Haus, Eigentümergemeinschaft, Betrieb, Auto, Leben, Gesundheit und Sparen.",
-    "pts": [
-     "Haus und Eigentümergemeinschaften",
-     "Betriebe und Boote",
-     "Auto, Leben und Gesundheit"
-    ],
-    "cta": "Versicherungen ansehen",
-    "id": "seguros",
-    "ico": "escudo",
-    "url": ""
-   },
-   {
-    "k": "Fotografie",
-    "n": "Estudio Nadir",
-    "p": "Immobilien- und Nautikfotografie, damit jedes Haus und jedes Boot im besten Licht erscheint. Das Studio fotografiert auch für Inmobiliaria Zenit.",
-    "pts": [
-     "Immobilienfotografie",
-     "Nautikfotografie"
-    ],
-    "cta": "Zum Studio",
-    "id": "nadir",
-    "ico": "camara",
-    "url": "https://estudionadir.com"
-   },
-   {
-    "k": "Entrümpelung",
-    "n": "Vaciados Pontevedra",
-    "p": "Entrümpelung von Wohnungen, Häusern und Abstellräumen. Mit ein paar Fotos bekommen Sie in 24 Stunden einen Preis; Wertvolles wird vom Preis abgezogen.",
-    "pts": [
-     "Wohnungen, Häuser und Abstellräume",
-     "Preis in 24 h per Foto",
-     "Endreinigung separat"
-    ],
-    "cta": "Preis anfragen",
-    "id": "vaciados",
-    "ico": "caja",
-    "url": "https://vaciadospontevedra.com"
-   },
-   {
-    "k": "Hausbetreuung",
-    "n": "Mientras No Estás",
-    "p": "Für Häuser in Sanxenxo und O Salnés, die zeitweise leer stehen: Besuche mit Bericht und Fotos, Öffnen und Schließen zur Saison, Garten, Pool und Reinigung.",
-    "pts": [
-     "Besuche mit Bericht und Fotos",
-     "Saisonöffnung und -schließung",
-     "Schlüssel und Handwerkereinlass"
-    ],
-    "cta": "Mehr erfahren",
-    "id": "mne",
-    "ico": "llave",
-    "url": "https://mientrasnoestas.com"
-   }
-  ]
+  "pedir": "Angebot anfragen"
  },
  "nl": {
-  "meta_title": "Meer diensten voor uw huis in Sanxenxo",
-  "meta_desc": "Waardebepaling, verzekeringen, fotografie, ontruiming en huisbewaking: vertrouwde diensten rond Inmobiliaria Zenit in Sanxenxo en O Salnés.",
-  "eyebrow": "Meer diensten",
-  "h1": "Alles wat uw huis nodig heeft, op één plek",
-  "lead": "Naast kopen, verkopen of huren bij ons heeft u vertrouwde lokale diensten bij de hand om uw huis te laten taxeren, verzekeren, fotograferen, ontruimen of bewaken.",
+  "meta_title": "Diensten: verzekeringen, waardebepaling, fotografie in Sanxenxo",
+  "meta_desc": "Verzekeringen voor woning, leven, gezondheid, bedrijf, boot en auto, waardebepaling en vastgoedfotografie. Diensten van Inmobiliaria Zenit in Sanxenxo.",
+  "eyebrow": "Diensten",
+  "h1": "Verzekeringen, waardebepaling en fotografie",
+  "lead": "Naast kopen en verkopen helpen we u ook met wat ervoor en erna komt.",
+  "seg_n": "Verzekeringen",
+  "seg_p": "Vertel ons wat u wilt verzekeren en wij maken een offerte. Dit zijn de verzekeringen die wij regelen:",
+  "seg_nota": "Wat een verzekering dekt, hangt af van de polis. Wij leggen het uit voordat u beslist.",
+  "seg_cta": "Meer over de verzekeringen",
+  "seg": {
+   "2": [
+    [
+     "Eerste woning",
+     "Het appartement of huis waar u woont, met wat erin staat."
+    ],
+    [
+     "Tweede woning",
+     "Het zomerhuis dat maandenlang leegstaat."
+    ],
+    [
+     "Verenigingen van eigenaren",
+     "Het gebouw en de gemeenschappelijke ruimtes."
+    ]
+   ],
+   "5": [
+    [
+     "Leven",
+     "Om uw gezin te beschermen als u er niet meer bent."
+    ],
+    [
+     "Gezondheid",
+     "Medische zorg voor u of het hele gezin."
+    ],
+    [
+     "Ongevallen",
+     "Financiële steun bij een ongeval."
+    ]
+   ],
+   "3": [
+    [
+     "Bedrijfsruimtes en bedrijven",
+     "De winkel, de bar, het kantoor of het magazijn."
+    ],
+    [
+     "Boten",
+     "Vertel ons welke boot u heeft, dan bekijken we het."
+    ]
+   ],
+   "4": [
+    [
+     "Aansprakelijkheid",
+     "Schade die uw activiteit bij anderen kan veroorzaken."
+    ],
+    [
+     "Ongevallen",
+     "Voor u en wie met u werkt."
+    ],
+    [
+     "Bedrijven en zzp'ers",
+     "Andere verzekeringen, afhankelijk van wat u doet."
+    ]
+   ],
+   "1": [
+    [
+     "Auto",
+     "Voor elke dag of alleen voor de zomer."
+    ],
+    [
+     "Motor",
+     "Voor dagelijks gebruik of het weekend."
+    ],
+    [
+     "Bestelwagen",
+     "Privé of voor het werk."
+    ]
+   ],
+   "6": [
+    [
+     "Pensioenplannen",
+     "Om geld opzij te zetten voor later."
+    ],
+    [
+     "Fondsen",
+     "We leggen uit wat het zijn, zonder vaktaal."
+    ]
+   ]
+  },
+  "val_n": "Waardebepaling van vastgoed",
+  "val_p": "Wat is uw appartement, huis, bedrijfsruimte of perceel waard? Wij vertellen het u, zodat u goed geïnformeerd over verkoop beslist.",
+  "val": [
+   [
+    "Beschrijf de woning",
+    "U vult een kort formulier in met de gegevens van het pand."
+   ],
+   [
+    "Een expert bekijkt het",
+    "Iemand bekijkt uw situatie, met de ligging en de staat van het pand."
+   ],
+   [
+    "U ontvangt de waardebepaling",
+    "Via WhatsApp of e-mail, binnen ongeveer 2 uur."
+   ]
+  ],
+  "val_cta": "Mijn pand laten waarderen",
+  "fot_n": "Fotografie",
+  "fot_p": "Foto’s zijn het eerste wat een koper ziet. Ze worden gemaakt door Estudio Nadir, de studio die ook voor Inmobiliaria Zenit fotografeert.",
+  "fot": [
+   [
+    "Vastgoedfotografie",
+    "Appartementen, huizen, villa’s en nieuwbouw, met natuurlijk licht. Levering binnen 24-48 uur."
+   ],
+   [
+    "Drone",
+    "Luchtfoto’s van het huis en de omgeving, inbegrepen in de sessie."
+   ],
+   [
+    "Video en 360-tour",
+    "Optioneel, om het huis vanaf de bank te bezoeken."
+   ],
+   [
+    "Nautische fotografie",
+    "Boten in de haven, voor anker en varend."
+   ]
+  ],
+  "fot_cta": "Bekijk Estudio Nadir",
   "ext": "Opent in een nieuw tabblad: de Zenit-website blijft open.",
   "end_h": "Weet u niet waar te beginnen?",
   "end_p": "Stuur ons een bericht en we zeggen welke dienst bij u past.",
   "end_wa": "Stuur een WhatsApp",
-  "items": [
-   {
-    "k": "Waardebepaling",
-    "n": "Valora tu casa",
-    "p": "Wat is uw appartement, huis, bedrijfsruimte of perceel waard? U vult één scherm in en een expert stuurt de waardering binnen ongeveer 2 uur via WhatsApp of e-mail.",
-    "pts": [
-     "Woningen, bedrijfsruimtes en percelen",
-     "Antwoord via WhatsApp of e-mail"
-    ],
-    "cta": "Mijn huis waarderen",
-    "id": "valora",
-    "ico": "grafica",
-    "url": "https://valoradordepropiedades.com"
-   },
-   {
-    "k": "Verzekeringen",
-    "n": "Zenit Gestión",
-    "p": "Koopt u uw huis of bedrijfsruimte, dan regelen wij de verzekering die u nodig heeft zonder gedoe: woning, VvE, bedrijf, auto, leven, gezondheid en sparen.",
-    "pts": [
-     "Woning en VvE",
-     "Bedrijven en boten",
-     "Auto, leven en gezondheid"
-    ],
-    "cta": "Verzekeringen bekijken",
-    "id": "seguros",
-    "ico": "escudo",
-    "url": ""
-   },
-   {
-    "k": "Fotografie",
-    "n": "Estudio Nadir",
-    "p": "Vastgoed- en nautische fotografie zodat elk huis of elke boot op zijn mooist te zien is. Het is de studio die de foto’s van Inmobiliaria Zenit maakt.",
-    "pts": [
-     "Vastgoedfotografie",
-     "Nautische fotografie"
-    ],
-    "cta": "Bekijk de studio",
-    "id": "nadir",
-    "ico": "camara",
-    "url": "https://estudionadir.com"
-   },
-   {
-    "k": "Ontruiming",
-    "n": "Vaciados Pontevedra",
-    "p": "Ontruiming van appartementen, huizen en bergingen. Met een paar foto’s krijgt u binnen 24 uur een prijs; waardevolle spullen gaan van de prijs af.",
-    "pts": [
-     "Appartementen, huizen en bergingen",
-     "Prijs binnen 24 u via foto’s",
-     "Eindschoonmaak apart"
-    ],
-    "cta": "Prijs aanvragen",
-    "id": "vaciados",
-    "ico": "caja",
-    "url": "https://vaciadospontevedra.com"
-   },
-   {
-    "k": "Huisbewaking",
-    "n": "Mientras No Estás",
-    "p": "Voor huizen in Sanxenxo en O Salnés die een deel van het jaar leeg staan: bezoeken met verslag en foto’s, openen en sluiten voor het seizoen, tuin, zwembad en schoonmaak.",
-    "pts": [
-     "Bezoeken met verslag en foto’s",
-     "Seizoen openen en sluiten",
-     "Sleutels en vaklui binnenlaten"
-    ],
-    "cta": "Ontdek de dienst",
-    "id": "mne",
-    "ico": "llave",
-    "url": "https://mientrasnoestas.com"
-   }
-  ]
+  "pedir": "Offerte aanvragen"
  }
 }

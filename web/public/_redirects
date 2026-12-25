@@ -21,6 +21,18 @@
 /de/mapa/  /de/comprar/  301
 /nl/mapa/  /nl/comprar/  301
 
+# Página de Destacadas quitada el 25/12/2026 (orden de Rafa): sus direcciones van a Comprar
+/es/destacados  /es/comprar/  301
+/es/destacados/  /es/comprar/  301
+/en/destacados  /en/comprar/  301
+/en/destacados/  /en/comprar/  301
+/fr/destacados  /fr/comprar/  301
+/fr/destacados/  /fr/comprar/  301
+/de/destacados  /de/comprar/  301
+/de/destacados/  /de/comprar/  301
+/nl/destacados  /nl/comprar/  301
+/nl/destacados/  /nl/comprar/  301
+
 # Entrada del contrato de arras oculta desde el 24/12/2026 hasta revisarla. Al volver a publicarla en el panel hay que quitar estas líneas.
 /es/blog/arras-que-son-no-perder-senal-hipoteca  /es/blog/  302
 /es/blog/arras-que-son-no-perder-senal-hipoteca/  /es/blog/  302

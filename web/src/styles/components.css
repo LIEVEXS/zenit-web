@@ -669,3 +669,51 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 @media (min-width:900px){.fbody .segx{grid-template-columns:1fr}.fbody .segx .btn{grid-column:1;grid-row:auto;width:100%}}
 @media (max-width:480px){.fbody .casillas .n{font-size:10.5px;letter-spacing:0}.fbody .casillas li{padding:11px 9px;column-gap:8px}}
 .casillas li.larga{grid-column:1/-1}
+
+/* ---------- Todo el ancho y cuadrículas extra grandes (25/12/2026, orden de Rafa) ----------
+   La web ocupa siempre la pantalla entera; en las grandes crecen también la letra y las tarjetas, no solo los huecos. */
+.wrap,.dwrap{max-width:none}
+@media (min-width:640px){.wrap{padding-left:24px;padding-right:24px}}
+/* En el PC, el margen deja sitio a los tres botones flotantes: así nunca tapan una tarjeta ni un botón. */
+@media (min-width:900px){
+  .wrap{padding-left:max(76px,3.6vw);padding-right:max(76px,3.6vw)}
+  .bar{right:12px;bottom:40px}
+  .bar .btn,.bar .btn.wa,.bar .b-tel,.bar .b-mail{width:52px;height:52px;padding:0;justify-content:center;overflow:hidden;white-space:nowrap}
+  .bar .btn span{display:none}
+  .bar .btn:hover,.bar .btn:focus-visible,.bar .b-tel:hover,.bar .b-mail:hover{width:auto;padding:0 18px}
+  .bar .btn:hover span,.bar .btn:focus-visible span{display:inline}
+}
+@media (min-width:900px){
+  .cards,.cards.todas{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+  .rows,.posts,.grid3{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+  .card .cb,.cards.todas .card .cb{padding:20px 24px 0}
+  .card .cb .price,.cards.todas .card .cb .price{font-size:28px}
+  .card .cb .ti,.cards.todas .card .cb .ti{font-size:25px;line-height:1.2}
+  .card .cf{font-size:18px;padding:16px 24px 17px}
+  .card .cf .ico{width:20px;height:20px}
+  .sl-b{width:50px;height:50px;margin-top:-25px}
+  .sl-n{font-size:15px;padding:4px 11px}
+  .post{padding:30px}.post b{font-size:26px}.post p{font-size:18px}
+  .row .pr{font-size:27px}.row .ti{font-size:22px;line-height:1.25}.row .tp{font-size:14px}
+  .fpage{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 clamp(36px,3.4vw,80px)}
+  .art,.legal{max-width:min(1200px,100%)}
+}
+@media (min-width:1500px){
+  .cards,.cards.todas,.rows,.posts,.grid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(30px,2.2vw,56px)}
+  .top .wrap{height:96px}
+  .top nav a,.top .wrap a{font-size:19px}
+  .lead{font-size:23px;max-width:66ch}
+  section>.wrap>h2{font-size:clamp(44px,2.9vw,72px)}
+  .hvid{min-height:clamp(620px,76svh,1000px)}
+  .hvid h1{font-size:clamp(64px,4.6vw,110px)}
+  .hv-txt{padding-bottom:104px}
+  .accesos a b{font-size:23px}.accesos a span{font-size:17px}
+  .card .cb .price,.cards.todas .card .cb .price{font-size:clamp(30px,1.7vw,44px)}
+  .card .cb .ti,.cards.todas .card .cb .ti{font-size:clamp(26px,1.45vw,38px)}
+  .card .cf{font-size:clamp(18px,1vw,26px)}
+  .row .pr{font-size:clamp(29px,1.6vw,42px)}.row .ti{font-size:clamp(24px,1.3vw,34px)}.row .tp{font-size:clamp(14px,.8vw,20px)}.row .dets,.row .dets *{font-size:clamp(16px,.85vw,22px)}
+  footer .cols,footer .cols a,footer .cols p{font-size:clamp(16px,.8vw,21px)}
+  .fbody .casillas{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fbody .dl li,.fbody .db p{font-size:19px}
+  .art p,.art li{font-size:21px;line-height:1.7}
+}
