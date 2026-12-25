@@ -4,6 +4,7 @@ import {esESLocale} from '@sanity/locale-es-es'
 import {schemaTypes} from './schemaTypes'
 import {structure} from './structure'
 import {templates} from './templates'
+import {textosQueFaltan} from './idioma'
 import {projectId, dataset} from './env'
 import {zenitTheme} from './theme'
 import {ZenitIcon} from './components/ZenitLogo'
@@ -28,6 +29,7 @@ const comun = {
   scheduledDrafts: {enabled: false},
   announcements: {enabled: false},
   tasks: {enabled: false},
+  i18n: {bundles: textosQueFaltan},
 } satisfies Partial<WorkspaceOptions>
 
 export default defineConfig([
