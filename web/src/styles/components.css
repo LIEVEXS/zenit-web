@@ -717,3 +717,7 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
   .fbody .dl li,.fbody .db p{font-size:19px}
   .art p,.art li{font-size:21px;line-height:1.7}
 }
+/* Pantallas justas: el menú con «Quiénes somos» cabe en una sola línea */
+.nav a{white-space:nowrap}
+@media (min-width:900px) and (max-width:1099px){.nav{gap:13px}.top nav a{font-size:14.5px}.nav .cta{padding-left:12px;padding-right:12px}.top .logo{height:31px}}
+@media (min-width:900px) and (max-width:999px){.nav{gap:10px}.top nav a{font-size:13.5px}.top .logo{height:25px}}
