@@ -15,7 +15,7 @@ export default defineConfig({
   integrations: [
     // Las alternativas hreflang van en cada página; el sitemap solo lista las URLs públicas.
     sitemap({
-      filter: (page) => !page.includes('/aviso-legal/') && !page.includes('/gracias/') && page !== 'https://www.inmobiliariazenit.com/',
+      filter: (page) => !page.includes('/aviso-legal/') && !page.includes('/gracias/') && !page.includes('/servicios/') && page !== 'https://www.inmobiliariazenit.com/',
     }),
   ],
   compressHTML: true,

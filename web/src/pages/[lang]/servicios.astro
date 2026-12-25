@@ -1,78 +1,18 @@
 ---
-// Más servicios (17/12/2026, orden de Rafa): los servicios de confianza alrededor de la inmobiliaria.
-// Datos solo de las fichas de Notion: sin precios, sin nombres de personas ni teléfonos sin confirmar.
-// Los servicios con web propia se abren en otra pestaña; Zenit Gestión (seguros) lleva a su página dentro de esta web.
+// Servicios en blanco (25/12/2026, orden de Rafa: «me lo dejas vacío y en blanco»). Solo quedan la cabecera y el pie.
+// La página anterior está en git (3e6ffce) y sus textos siguen en data/servicios.json.
+// Mientras esté vacía no se ofrece a los buscadores (noindex y fuera del sitemap, en astro.config.mjs).
 import Base from '../../layouts/Base.astro';
-import Icon from '../../components/Icon.astro';
 import TXT from '../../data/servicios.json';
 import { LANGS, type Lang } from '../../lib/types';
-import { getContenido } from '../../lib/cms';
-import { WA_MSG, href, waUrl } from '../../lib/i18n';
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
-const aj = (await getContenido()).ajustes;
 const L = (TXT as Record<string, typeof TXT.es>)[lang] ?? TXT.es;
-const enlace = (url: string) => url || href(lang, 'seguros');
-const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
-const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: L.meta_title, itemListElement: L.items.map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: s.n, description: s.p, url: s.url || site + href(lang, 'seguros') } })) }];
 ---
-<Base lang={lang} title={`${L.meta_title} · Inmobiliaria Zenit`} description={L.meta_desc} ld={ld} activo="servicios">
-  <section class="sv-hero"><div class="wrap">
-    <div class="eyebrow">{L.eyebrow}</div>
-    <h1>{L.h1}</h1>
-    <p class="lead">{L.lead}</p>
-  </div></section>
-
-  <section class="alt sv-list"><div class="wrap">
-    <div class="sv-grid">
-      {L.items.map((s, i) => (
-        <article class={`sv-card sv-${s.id}${i < 2 ? ' sv-big' : ''}`}>
-          <div class="sv-top"><span class="sv-ico" aria-hidden="true"><Icon name={s.ico} size={30} /></span><span class="sv-k">{s.k}</span></div>
-          <h2>{s.n}</h2>
-          <p>{s.p}</p>
-          <ul>{s.pts.map((x) => <li><Icon name="check" size={17} />{x}</li>)}</ul>
-          <a class={`btn ${i < 2 ? 'or' : 'ghost'} sv-cta`} href={enlace(s.url)} {...(s.url ? { target: '_blank', rel: 'noopener', 'aria-describedby': 'sv-ext' } : {})}>
-            {s.cta} <Icon name={s.url ? 'externo' : 'next'} size={18} />
-          </a>
-        </article>
-      ))}
-    </div>
-    <p class="sv-ext" id="sv-ext"><Icon name="externo" size={15} /> {L.ext}</p>
-  </div></section>
-
-  <section class="sv-end"><div class="wrap">
-    <h2>{L.end_h}</h2>
-    <p class="lead">{L.end_p}</p>
-    <div class="ctas"><a class="btn wa" href={waUrl(aj.whatsapp, WA_MSG[lang].generic)}><Icon name="wa" size={20} /> {L.end_wa}</a><a class="btn ghost" href={href(lang)}>Inmobiliaria Zenit</a></div>
-  </div></section>
+<Base lang={lang} title={`${L.eyebrow} · Inmobiliaria Zenit`} description="Inmobiliaria Zenit · Sanxenxo" activo="servicios" noindex>
+  <div class="vacia"></div>
 </Base>
 
 <style>
-  .sv-hero{padding:40px 0 30px}
-  .sv-hero h1{font-size:clamp(36px,4.6vw,60px);line-height:1.05;max-width:18ch;margin-bottom:12px}
-  .sv-list{padding-top:30px}
-  .sv-grid{display:grid;gap:18px}
-  .sv-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r-2);box-shadow:var(--sh-1);padding:22px 20px;transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-1) var(--ease)}
-  .sv-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-  .sv-ico{width:58px;height:58px;border-radius:50%;background:var(--or-soft);color:var(--or);display:flex;align-items:center;justify-content:center;flex:none}
-  .sv-k{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--or-d)}
-  .sv-card h2{font-size:clamp(26px,2.4vw,32px);margin-bottom:8px}
-  .sv-card h2:after{display:none}
-  .sv-card p{font-size:17px;line-height:1.6;color:var(--txt)}
-  .sv-card ul{list-style:none;margin:12px 0 18px;display:grid;gap:6px;font-size:16px;font-weight:500;color:var(--ink)}
-  .sv-card li{display:flex;align-items:center;gap:8px}
-  .sv-card li :global(.ico){color:var(--or);flex:none}
-  .sv-cta{margin-top:auto;align-self:flex-start;height:54px;font-size:17px}
-  .sv-ext{display:flex;align-items:center;gap:6px;margin-top:16px;font-size:15px;color:var(--mut)}
-  .sv-end{padding:44px 0}
-  @media (hover:hover){.sv-card:hover{transform:translateY(-4px);box-shadow:var(--sh-2)}}
-  @media (max-width:899px){.sv-cta{width:100%;justify-content:center;align-self:stretch}}
-  @media (min-width:900px){
-    .sv-hero{padding:56px 0 36px}
-    .sv-grid{grid-template-columns:repeat(6,1fr);gap:22px}
-    .sv-card{grid-column:span 2;padding:26px 26px}
-    .sv-card.sv-big{grid-column:span 3}
-    .sv-card.sv-big h2{font-size:36px}
-  }
-  @media (prefers-reduced-motion:reduce){.sv-card{transition:none}.sv-card:hover{transform:none}}
+  .vacia{min-height:60vh;background:#fff}
 </style>
