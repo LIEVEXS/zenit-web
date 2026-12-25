@@ -13,7 +13,12 @@ orden(`npx sanity build ${carpeta} -y`, {SANITY_STUDIO_SUELTO: '1'})
 const portada = readFileSync(`${carpeta}/index.html`, 'utf8')
 writeFileSync(`${carpeta}/index.html`, portada.replace('<html lang="en">', '<html lang="es">').replace('<title>Sanity Studio</title>', '<title>Zenit · Inmuebles</title>'))
 const ficha = `${carpeta}/static/manifest.webmanifest`
-writeFileSync(ficha, JSON.stringify({...JSON.parse(readFileSync(ficha, 'utf8')), name: 'Zenit · Inmuebles', short_name: 'Zenit', lang: 'es', start_url: '/inmuebles', display: 'standalone'}))
+// Sanity pone aquí su propio logo: al instalar la app tiene que salir el de Zenit.
+const icons = [
+  ...[96, 192, 512].map((n) => ({src: `/static/zenit-${n}.png`, sizes: `${n}x${n}`, type: 'image/png', purpose: 'any'})),
+  {src: '/static/zenit-adaptable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable'},
+]
+writeFileSync(ficha, JSON.stringify({name: 'Zenit · Inmuebles', short_name: 'Zenit', lang: 'es', start_url: '/inmuebles', display: 'standalone', theme_color: '#285f82', background_color: '#f4f7f9', icons}))
 
 writeFileSync(
   `${carpeta}/_headers`,
