@@ -45,5 +45,7 @@ export const CARACTERISTICAS: {value: string; title: string; tipos?: {value: str
   {value: 'almacen', title: 'Almacén'},
   {value: 'acondicionado', title: 'Acondicionado'},
   {value: 'accesible', title: 'Vivienda adaptada para personas con movilidad reducida'},
+  {value: 'obraNueva', title: 'Obra nueva', menosEn: ['solar']},
+  {value: 'edificable', title: 'Edificable', menosEn: ['piso', 'casa', 'local', 'negocio']},
   {value: 'salidaHumos', title: 'Salida de humos', menosEn: ['piso']},
 ]

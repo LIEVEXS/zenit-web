@@ -17,12 +17,20 @@ async function siguienteRef(client: SanityClient, tipo: string): Promise<string>
 
 const hoy = () => new Date().toISOString().slice(0, 10)
 
-export const templates: Template[] = TIPOS.map((t) => ({
-  id: `propiedad-${t.value}`,
-  title: (t.value === 'casa' ? 'Nueva ' : 'Nuevo ') + t.title.toLowerCase(),
+// Un garaje o trastero suelto es un «local» con su tipología ya puesta (referencia L…).
+const PLANTILLAS: {id: string; title: string; tipo: string; subtipo?: string}[] = [
+  ...TIPOS.map((t) => ({id: t.value, title: (t.value === 'casa' ? 'Nueva ' : 'Nuevo ') + t.title.toLowerCase(), tipo: t.value})),
+  {id: 'garaje', title: 'Nuevo garaje', tipo: 'local', subtipo: 'garaje'},
+  {id: 'trastero', title: 'Nuevo trastero', tipo: 'local', subtipo: 'trastero'},
+]
+
+export const templates: Template[] = PLANTILLAS.map((t) => ({
+  id: `propiedad-${t.id}`,
+  title: t.title,
   schemaType: 'propiedad',
   value: async (_params: unknown, context: InitialValueResolverContext) => ({
-    tipo: t.value,
+    tipo: t.tipo,
+    ...(t.subtipo ? {subtipo: t.subtipo} : {}),
     operacion: 'venta',
     estado: 'disponible',
     municipio: 'Sanxenxo',
@@ -31,6 +39,6 @@ export const templates: Template[] = TIPOS.map((t) => ({
     publicado: true,
     destacado: false,
     orden: 99,
-    ref: await siguienteRef(context.getClient({apiVersion}), t.value),
+    ref: await siguienteRef(context.getClient({apiVersion}), t.tipo),
   }),
 }))

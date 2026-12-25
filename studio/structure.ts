@@ -8,17 +8,19 @@ import {ListIcon} from '@sanity/icons/List'
 import {EyeClosedIcon} from '@sanity/icons/EyeClosed'
 import {ClockIcon} from '@sanity/icons/Clock'
 import {ArchiveIcon} from '@sanity/icons/Archive'
+import {ThLargeIcon} from '@sanity/icons/ThLarge'
 import {TagIcon} from '@sanity/icons/Tag'
 import {DocumentTextIcon} from '@sanity/icons/DocumentText'
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {CogIcon} from '@sanity/icons/Cog'
-import type {ComponentType} from 'react'
+import {createElement, type ComponentType} from 'react'
+import {Orden} from './components/Orden'
 import {TIPOS} from './schemaTypes/propiedad'
 
 // Menú lateral copiado del panel antiguo (ClickViviendas): "Ver pisos", "Ver casas"… en el mismo orden,
 // "Gestionar destacados", y debajo listados nuevos que el panel antiguo no tenía.
 
-// Mismo orden que el panel antiguo (no hay garajes en la web nueva).
+// Mismo orden que el panel antiguo. Los garajes y trasteros sueltos van en «Locales».
 const MENU_TIPOS: {tipo: string; menu: string; lista: string; icon: ComponentType}[] = [
   {tipo: 'piso', menu: 'Ver pisos', lista: 'Pisos', icon: HomeIcon},
   {tipo: 'casa', menu: 'Ver casas', lista: 'Casas', icon: HomeIcon},
@@ -57,18 +59,19 @@ export const structure: StructureResolver = (S) =>
               .filter('_type == "propiedad" && tipo == $tipo')
               .params({tipo: m.tipo})
               .defaultOrdering(RECIENTES)
-              .initialValueTemplates([S.initialValueTemplateItem(`propiedad-${m.tipo}`)]),
+              .initialValueTemplates([m.tipo, ...(m.tipo === 'local' ? ['garaje', 'trastero'] : [])].map((t) => S.initialValueTemplateItem(`propiedad-${t}`))),
           ),
       ),
+      S.listItem().id('ordenar').title('Ordenar la web').icon(ThLargeIcon).child(S.component(() => createElement(Orden)).id('orden-web').title('Ordenar la web')),
       S.listItem()
         .id('destacados')
         .title('Gestionar destacados')
         .icon(StarFilledIcon)
         .child(
           S.documentTypeList('propiedad')
-            .title('Destacados en portada (por orden)')
+            .title('Destacados en portada')
             .filter('_type == "propiedad" && destacado == true')
-            .defaultOrdering([{field: 'orden', direction: 'asc'}])
+            .defaultOrdering(RECIENTES)
             .initialValueTemplates([]),
         ),
 

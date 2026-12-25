@@ -17,6 +17,7 @@ export const SUBTIPOS: {value: string; title: string; tipos: string[]}[] = [
   {value: 'pareado', title: 'Chalet pareado', tipos: ['casa']},
   {value: 'villa', title: 'Villa', tipos: ['casa']},
   {value: 'casaPlantaBaja', title: 'Casa de planta baja', tipos: ['casa']},
+  {value: 'casaRehabilitar', title: 'Casa para rehabilitar', tipos: ['casa']},
   {value: 'casaPueblo', title: 'Casa de pueblo', tipos: ['casa']},
   {value: 'casaMarinera', title: 'Casa marinera', tipos: ['casa']},
   {value: 'casaPiedra', title: 'Casa de piedra', tipos: ['casa']},

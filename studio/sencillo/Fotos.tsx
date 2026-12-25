@@ -1,5 +1,5 @@
-import {useRef, useState, type ChangeEvent} from 'react'
-import {insert, setIfMissing, useClient, type ArrayOfObjectsInputProps} from 'sanity'
+import {createContext, useContext, useRef, useState, type ChangeEvent} from 'react'
+import {insert, set, setIfMissing, useClient, type ArrayOfObjectsInputProps, type ObjectItemProps} from 'sanity'
 import styled from 'styled-components'
 import {apiVersion} from '../env'
 
@@ -7,6 +7,25 @@ import {apiVersion} from '../env'
 // Se suben de una en una y en el orden elegido. Con esta lista de formatos el iPhone convierte solo las fotos HEIC.
 const FORMATOS = 'image/jpeg,image/png,image/webp'
 const clave = () => crypto.randomUUID().replace(/-/g, '').slice(0, 12)
+
+// La portada es la primera foto. Cada foto lleva su botón para ponerse la primera sin tener que arrastrarla.
+const Portada = createContext<((clave: string) => void) | null>(null)
+
+export function FotoItem(props: ObjectItemProps) {
+  const poner = useContext(Portada)
+  return (
+    <Foto>
+      {props.renderDefault(props)}
+      {props.index === 0 ? (
+        <span>Portada</span>
+      ) : poner ? (
+        <button type="button" onClick={() => poner(props.value._key)}>
+          Poner de portada
+        </button>
+      ) : null}
+    </Foto>
+  )
+}
 
 export function Fotos(props: ArrayOfObjectsInputProps) {
   const client = useClient({apiVersion})
@@ -34,6 +53,12 @@ export function Fotos(props: ArrayOfObjectsInputProps) {
     setEstado('')
   }
 
+  const ponerPrimera = (k: string) => {
+    const fotos = props.value ?? []
+    const esta = fotos.find((f) => f._key === k)
+    if (esta) props.onChange(set([esta, ...fotos.filter((f) => f !== esta)]))
+  }
+
   return (
     <Caja>
       <input ref={entrada} type="file" accept={FORMATOS} multiple hidden onChange={(e) => void subir(e)} />
@@ -41,10 +66,37 @@ export function Fotos(props: ArrayOfObjectsInputProps) {
         {estado || (cuantas ? 'Añadir más fotos' : 'Elegir fotos')}
       </button>
       {malas.length ? <p role="alert">No se han podido subir: {malas.join(', ')}. Vuelve a elegirlas.</p> : null}
-      {cuantas ? props.renderDefault({...props, arrayFunctions: () => null}) : null}
+      {cuantas ? <Portada.Provider value={estado || props.readOnly ? null : ponerPrimera}>{props.renderDefault({...props, arrayFunctions: () => null})}</Portada.Provider> : null}
     </Caja>
   )
 }
+
+const Foto = styled.div`
+  display: grid;
+  align-content: start;
+  gap: 4px;
+  > span,
+  > button {
+    display: grid;
+    place-items: center;
+    min-height: 38px;
+    border: 0;
+    border-radius: 6px;
+    background: #e3eef5;
+    color: #285f82;
+    font: 700 14px/1.2 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+  > span {
+    background: #0b6b3c;
+    color: #fff;
+  }
+  > button {
+    cursor: pointer;
+  }
+  > button:focus-visible {
+    outline: 3px solid #e8762c;
+  }
+`
 
 const Caja = styled.div`
   display: grid;

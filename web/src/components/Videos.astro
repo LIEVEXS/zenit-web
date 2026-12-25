@@ -52,7 +52,7 @@ const n = videos.length;
 )}
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>('.vx-play').forEach((b) =>
+  document.querySelectorAll<HTMLButtonElement>('button.vx-play:not([data-tour])').forEach((b) =>
     b.addEventListener('click', () => {
       const f = document.createElement('iframe');
       f.src = b.dataset.src!;

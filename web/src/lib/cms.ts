@@ -153,7 +153,7 @@ const INCRUSTAN = /^https:\/\/(my\.matterport\.com|kuula\.co|(www\.)?floorfy\.co
 function leerTours(p: any): Tour[] {
   const out: Tour[] = [];
   for (const v of [...(p.tour360 ? [{ _type: 'tourEnlace', url: p.tour360 }] : []), ...(p.tours ?? [])]) {
-    if (v?._type === 'foto360' && v.foto) out.push({ tipo: 'foto', url: `${v.foto}?w=4096&fit=max&fm=jpg&q=80`, mini: `${v.foto}?w=800&fit=max&auto=format`, titulo: v.titulo ?? '' });
+    if (v?._type === 'foto360' && v.foto) out.push({ tipo: 'foto', url: `/tours/${v.foto.split('/').pop().split('-')[0]}.jpg`, origen: `${v.foto}?w=4096&fit=max&fm=jpg&q=80`, mini: `${v.foto}?w=800&fit=max&auto=format`, titulo: v.titulo ?? '' });
     else {
       const e = enlaceSeguro(v?.url, v?.titulo);
       if (e) out.push(INCRUSTAN.test(e.url) ? { ...e, tipo: 'incrustado' } : e);
@@ -177,7 +177,7 @@ function leerVideos(p: any): Video[] {
 function ordenar(ps: Propiedad[], aMano?: string[] | null): Propiedad[] {
   // Manda el orden puesto a mano en el panel («Ordenar la web»); lo recién subido sale delante hasta que lo coloquen.
   // Mientras no haya orden a mano: destacadas por su orden y el resto por precio descendente. Las vendidas, siempre al final.
-  // El panel enseña este mismo orden (studio/components/Orden.tsx): si cambia aquí, cambia allí.
+  // El panel enseña este mismo orden (studio/components/ordenWeb.ts): si cambia aquí, cambia allí.
   const sitio = new Map((aMano ?? []).map((id, i) => [id, i]));
   return [...ps].sort((a, b) => {
     const ea = a.estado === 'vendido' ? 1 : 0, eb = b.estado === 'vendido' ? 1 : 0;

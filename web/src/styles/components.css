@@ -668,3 +668,4 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .fbody .ctal{margin-top:36px}
 @media (min-width:900px){.fbody .segx{grid-template-columns:1fr}.fbody .segx .btn{grid-column:1;grid-row:auto;width:100%}}
 @media (max-width:480px){.fbody .casillas .n{font-size:10.5px;letter-spacing:0}.fbody .casillas li{padding:11px 9px;column-gap:8px}}
+.casillas li.larga{grid-column:1/-1}

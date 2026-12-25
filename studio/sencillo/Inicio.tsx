@@ -3,15 +3,18 @@ import {useClient} from 'sanity'
 import {IntentLink} from 'sanity/router'
 import styled from 'styled-components'
 import {apiVersion, enlaceWeb} from '../env'
+import {Orden} from '../components/Orden'
+import {SiNo, ponerPublicado} from '../components/Publicado'
 import {TIPOS} from '../schemaTypes/propiedad'
 
-// Pantalla única de la oficina: subir un inmueble, quitarlo de la web y volver a subirlo.
+// Pantalla única de la oficina: subir un inmueble, publicarlo o no, y ordenar cómo salen en la web.
 type Fila = {
   _id: string
   ref?: string
   tipo?: string
   titulo?: string
   precio?: number
+  ocultarPrecio?: boolean
   operacion?: string
   estado?: string
   publicado?: boolean
@@ -22,7 +25,7 @@ type Fila = {
 type Inmueble = Fila & {id: string; enBorrador: boolean; subido: boolean; situacion: 'web' | 'fuera' | 'sinTerminar'}
 
 const CONSULTA = `*[_type == "propiedad" && !(_id in path("versions.**"))]{
-  _id, ref, tipo, "titulo": coalesce(titulo.es, gancho.es), precio, operacion, estado, publicado,
+  _id, ref, tipo, "titulo": coalesce(titulo.es, gancho.es), precio, ocultarPrecio, operacion, estado, publicado,
   "zona": coalesce(lugar, municipio), "foto": fotos[0].asset->url, "fecha": coalesce(fechaPublicacion, _createdAt)
 }`
 
@@ -58,6 +61,10 @@ export function Inicio() {
   const [confirmando, setConfirmando] = useState('')
   const [ocupado, setOcupado] = useState('')
   const [buscar, setBuscar] = useState('')
+  const [filtro, setFiltro] = useState({operacion: '', tipo: '', zona: ''})
+  const [vista, setVista] = useState<'lista' | 'orden'>('lista')
+  const [abierta, setAbierta] = useState(false) // la galería: una vez abierta no se desmonta, para no perder lo movido sin guardar
+  const [sinGuardar, setSinGuardar] = useState(false)
 
   const cargar = useCallback(async () => {
     try {
@@ -85,10 +92,17 @@ export function Inicio() {
   }, [client, cargar])
 
   const inmuebles = useMemo(() => agrupar(filas ?? []), [filas])
+  const zonas = useMemo(() => [...new Set(inmuebles.map((i) => i.zona).filter((z): z is string => Boolean(z)))].sort((a, b) => a.localeCompare(b, 'es')), [inmuebles])
   const filtrados = useMemo(() => {
     const q = sinTildes(buscar.trim())
-    return q ? inmuebles.filter((i) => sinTildes([i.ref, i.titulo, i.zona].filter(Boolean).join(' ')).includes(q)) : inmuebles
-  }, [inmuebles, buscar])
+    return inmuebles.filter(
+      (i) =>
+        (!q || sinTildes([i.ref, i.titulo, i.zona].filter(Boolean).join(' ')).includes(q)) &&
+        (!filtro.operacion || (i.operacion ?? 'venta') === filtro.operacion) &&
+        (!filtro.tipo || i.tipo === filtro.tipo) &&
+        (!filtro.zona || i.zona === filtro.zona),
+    )
+  }, [inmuebles, buscar, filtro])
 
   const hacer = async (i: Inmueble, accion: 'quitar' | 'subir' | 'borrar') => {
     setOcupado(i.id)
@@ -100,11 +114,8 @@ export function Inicio() {
         await client.delete(`drafts.${i.id}`)
         setAviso('Borrador borrado.')
       } else {
-        const cambios = accion === 'quitar' ? {publicado: false} : {publicado: true, ...(i.estado === 'vendido' ? {estado: 'disponible'} : {})}
-        const t = client.transaction().patch(i.id, (p) => p.set(cambios))
-        if (i.enBorrador) t.patch(`drafts.${i.id}`, (p) => p.set(cambios))
-        await t.commit()
-        setAviso(accion === 'quitar' ? 'Quitado. En 1 o 2 minutos deja de verse en la web.' : 'Subido. En 1 o 2 minutos se ve en la web.')
+        await ponerPublicado(client, i, accion === 'subir')
+        setAviso(accion === 'quitar' ? 'Ya no está publicado: en 1 o 2 minutos deja de verse en la web. Se guarda entero.' : 'Publicado. En 1 o 2 minutos se ve en la web.')
       }
       await cargar()
     } catch {
@@ -129,7 +140,7 @@ export function Inicio() {
                 {i.foto ? <img src={`${i.foto}?w=240&h=180&fit=crop&auto=format`} alt="" loading="lazy" /> : <span className="sinfoto">Sin foto</span>}
                 <span className="texto">
                   <strong>{i.titulo || (i.tipo && NOMBRES[i.tipo]) || 'Sin título'}</strong>
-                  <span>{[i.precio ? `${miles(i.precio)} €${i.operacion === 'alquiler' ? ' al mes' : ''}` : 'Consultar precio', i.zona, i.ref].filter(Boolean).join(' · ')}</span>
+                  <span>{[i.precio ? `${miles(i.precio)} €${i.operacion === 'alquiler' ? ' al mes' : ''}${i.ocultarPrecio ? ' (oculto)' : ''}` : 'Consultar precio', i.zona, i.ref].filter(Boolean).join(' · ')}</span>
                   {i.estado === 'vendido' ? <em>{i.operacion === 'alquiler' ? 'Alquilado' : 'Vendido'}</em> : null}
                   {i.estado === 'reservado' ? <em>Reservado</em> : null}
                   {i.subido && i.enBorrador ? <em>Tiene cambios sin subir</em> : null}
@@ -137,29 +148,27 @@ export function Inicio() {
                 </span>
               </IntentLink>
               <div className="botones">
-                {situacion === 'web' && i.ref && confirmando !== i.id && ocupado !== i.id ? (
+                {situacion === 'web' && i.ref ? (
                   <a className="ver" href={enlaceWeb(i.ref)} target="_blank" rel="noreferrer" aria-label={`Ver ${i.titulo || i.ref} en la web`}>
                     Ver en la web ↗
                   </a>
                 ) : null}
-                {ocupado === i.id ? (
-                  <span>Guardando…</span>
+                {i.subido ? (
+                  <SiNo valor={situacion === 'web'} ocupado={ocupado === i.id} nombre={i.titulo || i.ref} onCambio={(si) => void hacer(i, si ? 'subir' : 'quitar')} />
+                ) : ocupado === i.id ? (
+                  <span>Borrando…</span>
                 ) : confirmando === i.id ? (
                   <>
-                    <Boton type="button" $rojo onClick={() => void hacer(i, situacion === 'web' ? 'quitar' : 'borrar')}>
-                      {situacion === 'web' ? 'Sí, quitar' : 'Sí, borrar'}
+                    <Boton type="button" $rojo onClick={() => void hacer(i, 'borrar')}>
+                      Sí, borrar
                     </Boton>
                     <Boton type="button" onClick={() => setConfirmando('')}>
                       No
                     </Boton>
                   </>
-                ) : situacion === 'fuera' ? (
-                  <Boton type="button" $verde onClick={() => void hacer(i, 'subir')}>
-                    Volver a subir
-                  </Boton>
                 ) : (
                   <Boton type="button" onClick={() => setConfirmando(i.id)}>
-                    {situacion === 'web' ? 'Quitar de la web' : 'Borrar'}
+                    Borrar
                   </Boton>
                 )}
               </div>
@@ -170,8 +179,36 @@ export function Inicio() {
     )
   }
 
+  const pestanas = (
+    <Pestanas aria-label="Vista">
+      <button type="button" aria-pressed={vista === 'lista'} onClick={() => setVista('lista')}>
+        Lista
+      </button>
+      <button type="button" aria-pressed={vista === 'orden'} onClick={() => (setAbierta(true), setVista('orden'))}>
+        Ordenar la web{sinGuardar && vista === 'lista' ? ' (sin guardar)' : ''}
+      </button>
+    </Pestanas>
+  )
+  const elegir = (campo: keyof typeof filtro, nombre: string, opciones: [string, string][]) => (
+    <select aria-label={nombre} value={filtro[campo]} onChange={(e) => setFiltro({...filtro, [campo]: e.currentTarget.value})}>
+      <option value="">{nombre}: todo</option>
+      {opciones.map(([v, t]) => (
+        <option key={v} value={v}>
+          {t}
+        </option>
+      ))}
+    </select>
+  )
+
   return (
-    <Pagina>
+    <Partida>
+      {pestanas}
+      {abierta ? (
+        <div hidden={vista !== 'orden'}>
+          <Orden visible={vista === 'orden'} alCambiar={setSinGuardar} />
+        </div>
+      ) : null}
+    <Pagina hidden={vista !== 'lista'}>
       <div className="dentro">
         <Subir type="button" aria-expanded={eligiendo} onClick={() => setEligiendo((v) => !v)}>
           + Subir un inmueble
@@ -181,6 +218,11 @@ export function Inicio() {
             {TIPOS.map((t) => (
               <IntentLink key={t.value} intent="create" params={{type: 'propiedad', template: `propiedad-${t.value}`}} onClick={() => setEligiendo(false)}>
                 {NOMBRES[t.value] ?? t.title}
+              </IntentLink>
+            ))}
+            {['garaje', 'trastero'].map((t) => (
+              <IntentLink key={t} intent="create" params={{type: 'propiedad', template: `propiedad-${t}`}} onClick={() => setEligiendo(false)}>
+                {t === 'garaje' ? 'Garaje' : 'Trastero'}
               </IntentLink>
             ))}
           </Tipos>
@@ -201,14 +243,20 @@ export function Inicio() {
         ) : (
           <>
             <Buscador type="search" aria-label="Buscar un inmueble" placeholder="Buscar por zona, título o referencia" value={buscar} onChange={(e) => setBuscar(e.currentTarget.value)} />
+            <Filtros>
+              {elegir('operacion', 'Operación', [['venta', 'Venta'], ['alquiler', 'Alquiler']])}
+              {elegir('tipo', 'Tipo', TIPOS.map((t) => [t.value, NOMBRES[t.value] ?? t.title]))}
+              {elegir('zona', 'Zona', zonas.map((z) => [z, z]))}
+            </Filtros>
             {grupo('Sin terminar', 'sinTerminar')}
-            {grupo('En la web', 'web')}
-            {grupo('Fuera de la web', 'fuera')}
-            {filtrados.length ? null : <p>No hay ningún inmueble con esa búsqueda.</p>}
+            {grupo('Publicados', 'web')}
+            {grupo('No publicados', 'fuera')}
+            {filtrados.length ? null : <p>No hay ningún inmueble con esa búsqueda o esos filtros.</p>}
           </>
         )}
       </div>
     </Pagina>
+    </Partida>
   )
 }
 
@@ -225,7 +273,7 @@ const Pagina = styled.div`
   .dentro {
     max-width: 860px;
     margin: 0 auto;
-    padding: 18px 16px 60px;
+    padding: 4px 16px 60px;
   }
   h2 {
     margin: 26px 0 10px;
@@ -237,6 +285,74 @@ const Pagina = styled.div`
     list-style: none;
     display: grid;
     gap: 10px;
+  }
+`
+
+const Partida = styled.div`
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding-top: 14px;
+  box-sizing: border-box;
+  background: #f4f7f9;
+  > [hidden] {
+    display: none;
+  }
+  > div {
+    min-height: 0;
+  }
+  > nav {
+    width: calc(100% - 32px);
+    max-width: 860px;
+    margin: 0 auto;
+  }
+`
+
+const Pestanas = styled.nav`
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  margin-bottom: 14px;
+  padding: 4px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: #dce5eb;
+  button {
+    min-height: 46px;
+    border: 0;
+    border-radius: 8px;
+    background: none;
+    color: #1f2a30;
+    font: 700 17px/1.2 ${FUENTE};
+    cursor: pointer;
+  }
+  button[aria-pressed='true'] {
+    background: #fff;
+    color: ${AZUL};
+    box-shadow: 0 1px 3px rgb(20 40 55 / 25%);
+  }
+  button:focus-visible {
+    outline: 3px solid #e8762c;
+  }
+`
+
+const Filtros = styled.div`
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+  select {
+    min-height: 46px;
+    min-width: 0;
+    padding: 0 10px;
+    border: 1px solid #8b9aa5;
+    border-radius: 10px;
+    background: #fff;
+    color: inherit;
+    font: 16px/1.2 ${FUENTE};
+  }
+  select:focus-visible {
+    outline: 3px solid #e8762c;
   }
 `
 
@@ -357,6 +473,9 @@ const Ficha = styled.li`
   .botones {
     flex: none;
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
     gap: 8px;
   }
   .ver {
@@ -389,13 +508,13 @@ const Ficha = styled.li`
   }
 `
 
-const Boton = styled.button<{$rojo?: boolean; $verde?: boolean}>`
+const Boton = styled.button<{$rojo?: boolean}>`
   min-height: 46px;
   padding: 0 16px;
-  border: 2px solid ${(p) => (p.$rojo ? '#a92a1c' : p.$verde ? '#0b6b3c' : '#8b9aa5')};
+  border: 2px solid ${(p) => (p.$rojo ? '#a92a1c' : '#8b9aa5')};
   border-radius: 8px;
-  background: ${(p) => (p.$rojo ? '#a92a1c' : p.$verde ? '#0b6b3c' : '#fff')};
-  color: ${(p) => (p.$rojo || p.$verde ? '#fff' : '#1f2a30')};
+  background: ${(p) => (p.$rojo ? '#a92a1c' : '#fff')};
+  color: ${(p) => (p.$rojo ? '#fff' : '#1f2a30')};
   font: 700 16px/1.2 ${FUENTE};
   cursor: pointer;
   &:focus-visible {

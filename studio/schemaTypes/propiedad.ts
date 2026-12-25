@@ -1,12 +1,15 @@
 import {defineArrayMember, defineField, defineType} from 'sanity'
 import {RECORTE} from './comunes'
 import {HomeIcon} from '@sanity/icons/Home'
+import {ImageIcon} from '@sanity/icons/Image'
 import {LinkIcon} from '@sanity/icons/Link'
 import {PlayIcon} from '@sanity/icons/Play'
 import {apiVersion} from '../env'
 import {Caracteristicas} from '../components/Caracteristicas'
 import {CampoQuitable} from '../components/quitadas'
-import {FichaConEnlace} from '../components/EnlaceWeb'
+import {FichaConEnlace} from '../components/FichaConEnlace'
+import {Zona} from '../components/Zona'
+import {FotoItem, Fotos} from '../sencillo/Fotos'
 import {RotuloGrande} from '../components/RotuloGrande'
 import {Tipologia} from '../components/Tipologia'
 import {SUBTIPOS} from './tipologias'
@@ -27,6 +30,10 @@ export const MUNICIPIOS = [
   'A Illa de Arousa', 'Catoira', 'Caldas de Reis', 'Portas', 'Barro', 'Marín', 'Bueu', 'Cangas', 'Moaña', 'Vigo', 'Pontecesures', 'Valga',
   'Teo', 'Santiago de Compostela', 'Padrón', 'Baiona', 'Nigrán', 'Tui', 'A Estrada', 'Lalín', 'Silleda', 'Otro',
 ]
+
+// Garaje y trastero que van con el inmueble: sus datos se piden al marcar la característica, o si lo que se vende es eso mismo.
+const sinMarcar = (c: string) => ({document}: {document?: any}) => !document?.caracteristicas?.includes(c) && document?.subtipo !== c
+const PLANTAS = {list: [{value: 'calle', title: 'A pie de calle'}, {value: 's1', title: 'Sótano 1'}, {value: 's2', title: 'Sótano 2'}, {value: 's3', title: 'Sótano 3'}, {value: 'arriba', title: 'Planta alta'}], layout: 'dropdown'} as const
 
 const miles = (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.')
 
@@ -91,16 +98,17 @@ export const propiedad = defineType({
       name: 'publicado', title: 'Publicado en la web', type: 'boolean', group: 'basico', fieldset: 'principal', initialValue: true,
       description: 'Encendido = sale en la web. Apagado = se guarda pero no sale (como el "No" del panel antiguo). Si aparece a medias, cuenta como publicado.',
     }),
-    defineField({name: 'destacado', title: 'Destacado en portada', type: 'boolean', group: 'basico', fieldset: 'principal', initialValue: false, description: 'En la portada salen hasta 7 destacadas. Se ordenan en "Gestionar destacados".'}),
+    defineField({name: 'destacado', title: 'Destacado en portada', type: 'boolean', group: 'basico', fieldset: 'principal', initialValue: false, description: 'En la portada salen hasta 7 destacadas, en el orden que pongas en «Ordenar la web».'}),
     defineField({name: 'fechaPublicacion', title: 'Fecha de publicación', type: 'date', group: 'basico', fieldset: 'principal', initialValue: () => new Date().toISOString().slice(0, 10)}),
-    defineField({name: 'orden', title: 'Orden en portada', type: 'number', group: 'basico', fieldset: 'principal', initialValue: 99, description: '1 = la primera', hidden: ({document}) => !document?.destacado}),
+    defineField({name: 'orden', title: 'Orden en portada', type: 'number', group: 'basico', fieldset: 'principal', initialValue: 99, hidden: true}),
 
     // --- Precio y medidas (dos columnas) ---
     defineField({
       name: 'precio', title: 'Precio (€)', type: 'number', group: 'basico', fieldset: 'medidas',
-      description: 'De venta o de alquiler, según la operación. Solo el número, sin puntos: 365000. Vacío = la web pone "Consultar precio" (por eso no hace falta "Ocultar precio").',
+      description: 'De venta o de alquiler, según la operación. Solo el número, sin puntos: 365000. Vacío = la web pone "Consultar precio".',
       validation: (Rule) => Rule.min(0),
     }),
+    defineField({name: 'ocultarPrecio', title: 'Ocultar el precio en la web', type: 'boolean', group: 'basico', fieldset: 'medidas', initialValue: false, description: 'La web pone «Consultar precio» y el número se queda guardado aquí.'}),
     defineField({name: 'superficie', title: 'Superficie construida (m²)', type: 'number', group: 'basico', fieldset: 'medidas'}),
     defineField({name: 'dormitorios', title: 'Dormitorios', type: 'number', group: 'basico', fieldset: 'medidas', description: 'En un hotel o negocio: número de habitaciones'}),
     defineField({name: 'banos', title: 'Baños', type: 'number', group: 'basico', fieldset: 'medidas'}),
@@ -117,6 +125,31 @@ export const propiedad = defineType({
       description: 'Marca las que tenga (equivale a los "Sí" del panel antiguo: garaje, terraza, amueblado, piscina…). Lo que no se marca cuenta como "No". Si falta alguna, escríbela en el recuadro.',
     }),
 
+    defineField({
+      name: 'garaje', title: 'Plaza de garaje', type: 'object', group: 'basico', options: {columns: 2}, hidden: sinMarcar('garaje'),
+      description: 'Rellena solo lo que sepas: en la web sale lo que pongas.',
+      fields: [
+        defineField({name: 'plazas', title: 'Número de plazas', type: 'number', validation: (Rule) => Rule.integer().min(1)}),
+        defineField({name: 'metros', title: 'Metros (m²)', type: 'number', validation: (Rule) => Rule.min(0)}),
+        defineField({name: 'cerrado', title: '¿Cerrada o abierta?', type: 'string', options: {list: [{value: 'cerrada', title: 'Cerrada'}, {value: 'abierta', title: 'Abierta'}], layout: 'radio', direction: 'horizontal'}}),
+        defineField({name: 'planta', title: 'Planta', type: 'string', options: PLANTAS as any}),
+        defineField({name: 'precio', title: 'Precio aparte (€)', type: 'number', description: 'Solo si no va incluida en el precio.', validation: (Rule) => Rule.min(0)}),
+      ],
+    }),
+    defineField({
+      name: 'trastero', title: 'Trastero', type: 'object', group: 'basico', options: {columns: 2}, hidden: sinMarcar('trastero'),
+      description: 'Rellena solo lo que sepas: en la web sale lo que pongas.',
+      fields: [
+        defineField({name: 'metros', title: 'Metros (m²)', type: 'number', validation: (Rule) => Rule.min(0)}),
+        defineField({name: 'planta', title: 'Planta', type: 'string', options: PLANTAS as any}),
+        defineField({name: 'precio', title: 'Precio aparte (€)', type: 'number', description: 'Solo si no va incluido en el precio.', validation: (Rule) => Rule.min(0)}),
+      ],
+    }),
+    defineField({
+      name: 'alturas', title: 'Alturas que se pueden construir', type: 'number', group: 'basico', hidden: ({document}: any) => document?.tipo !== 'solar' || !document?.caracteristicas?.includes('edificable'),
+      validation: (Rule) => Rule.integer().min(1).max(20),
+    }),
+
     // --- Dirección y zona (dos columnas) ---
     defineField({
       name: 'direccion', title: 'Dirección (uso interno, no sale en la web)', type: 'string', group: 'basico', fieldset: 'situacion',
@@ -124,7 +157,7 @@ export const propiedad = defineType({
     }),
     defineField({name: 'provincia', title: 'Provincia', type: 'string', group: 'basico', fieldset: 'situacion', initialValue: 'Pontevedra', options: {list: ['Pontevedra', 'A Coruña', 'Lugo', 'Ourense'].map((p) => ({value: p, title: p}))}}),
     defineField({name: 'municipio', title: 'Municipio', type: 'string', group: 'basico', fieldset: 'situacion', initialValue: 'Sanxenxo', options: {list: MUNICIPIOS.map((m) => ({value: m, title: m}))}, validation: (Rule) => Rule.required()}),
-    defineField({name: 'lugar', title: 'Zona o parroquia', type: 'string', group: 'basico', fieldset: 'situacion', description: 'Lo que ve el cliente: Portonovo, A Lanzada, Bordóns…', validation: (Rule) => Rule.required()}),
+    defineField({name: 'lugar', title: 'Zona o parroquia', type: 'string', group: 'basico', fieldset: 'situacion', components: {input: Zona}, description: 'Lo que ve el cliente: Portonovo, A Lanzada, Bordóns…', validation: (Rule) => Rule.required()}),
     defineField({
       name: 'ubicacion', title: 'Ubicación en el mapa (opcional)', type: 'object', group: 'basico', options: {collapsible: true, collapsed: true, columns: 2},
       description: 'La web nunca enseña el punto exacto: lo mueve unos cientos de metros y dibuja un círculo de zona. Si se deja vacío, usa la zona o el municipio. Para sacar las coordenadas: Google Maps, clic derecho sobre el sitio y copiar los dos números.',
@@ -155,7 +188,7 @@ export const propiedad = defineType({
     // --- Vídeo y 360° (campos nuevos, opcionales) ---
     // Campo antiguo de un solo enlace: se oculta si está vacío (los vídeos nuevos van en la pestaña "Fotos y vídeos"). La web lo sigue leyendo.
     defineField({name: 'video', title: 'Enlace del vídeo (antiguo)', type: 'url', group: 'basico', fieldset: 'multimedia', hidden: ({value}) => !value, description: 'Mejor añade los vídeos en la pestaña "Fotos y vídeos". Este enlace también se muestra en la web.'}),
-    defineField({name: 'tour360', title: 'Enlace del tour 360°', type: 'url', group: 'basico', fieldset: 'multimedia', description: 'Enlace de la visita virtual. La web lo mostrará más adelante.'}),
+    defineField({name: 'tour360', title: 'Enlace del tour 360° (antiguo)', type: 'url', group: 'basico', fieldset: 'multimedia', hidden: ({value}) => !value, description: 'Mejor en «Tours 360°», en la pestaña «Fotos y vídeos». Este enlace también sale en la web.'}),
 
     defineField({name: 'urlAnterior', title: 'Dirección en la web antigua', type: 'string', group: 'basico', readOnly: true, hidden: ({value}) => !value, description: 'Solo para redirigir los enlaces antiguos. No tocar.'}),
 
@@ -167,24 +200,24 @@ export const propiedad = defineType({
 
     // --- Fotos ---
     defineField({
-      name: 'fotos', title: 'Fotos', type: 'array', group: 'fotos',
-      description: 'Arrastra aquí todas las fotos de golpe (se pueden seleccionar varias). La primera es la portada; para cambiar el orden, arrastra.',
-      of: [{type: 'image', options: {hotspot: RECORTE}}],
+      name: 'fotos', title: 'Fotos', type: 'array', group: 'fotos', options: {layout: 'grid'}, components: {input: Fotos},
+      description: 'Puedes elegir todas de golpe. La primera es la portada: para cambiarla, pulsa «Poner de portada» o arrastra.',
+      of: [{type: 'image', options: {hotspot: RECORTE}, components: {item: FotoItem}}],
       validation: (Rule) => Rule.max(100),
     }),
 
     // --- Vídeos: enlace de YouTube/Vimeo o archivo subido ---
     defineField({
       name: 'videos', title: 'Vídeos', type: 'array', group: 'fotos',
-      description: 'Pulsa "Añadir" y elige: "Enlace de YouTube o Vimeo" (lo mejor para vídeos largos) o "Subir vídeo" (un archivo MP4 del móvil, mejor de menos de 1 minuto). Salen en la ficha debajo de las fotos, en este orden.',
+      description: 'Pulsa "Añadir" y elige: "Enlace de vídeo" (YouTube, Vimeo o cualquier otra web) o "Subir vídeo" (un archivo MP4 del móvil, mejor de menos de 1 minuto). Salen en la ficha debajo de las fotos, en este orden.',
       of: [
         defineArrayMember({
-          name: 'videoEnlace', title: 'Enlace de YouTube o Vimeo', type: 'object', icon: LinkIcon,
+          name: 'videoEnlace', title: 'Enlace de vídeo', type: 'object', icon: LinkIcon,
           fields: [
             defineField({
               name: 'url', title: 'Enlace', type: 'url',
-              description: 'Copia el enlace del vídeo, por ejemplo https://youtu.be/… o https://www.youtube.com/watch?v=… (también sirven los Shorts y Vimeo).',
-              validation: (Rule) => Rule.required().custom((v?: string) => !v || /(youtube\.com|youtu\.be|vimeo\.com)\//i.test(v) || 'Tiene que ser un enlace de YouTube o Vimeo'),
+              description: 'Copia el enlace del vídeo, por ejemplo https://youtu.be/… o https://www.youtube.com/watch?v=… Los de YouTube y Vimeo se ven dentro de la ficha; los de otras webs (Drive, Instagram…) salen como un botón que los abre.',
+              validation: (Rule) => Rule.required().uri({scheme: ['https', 'http']}),
             }),
             defineField({name: 'titulo', title: 'Título (opcional)', type: 'string', description: 'Por ejemplo "Recorrido por la vivienda".'}),
           ],
@@ -199,26 +232,52 @@ export const propiedad = defineType({
       ],
       validation: (Rule) => Rule.max(10),
     }),
+
+    // --- Tours 360: enlace de la visita o foto 360 subida ---
+    defineField({
+      name: 'tours', title: 'Tours 360°', type: 'array', group: 'fotos',
+      description: 'Pulsa "Añadir" y elige: "Enlace del tour" (Matterport, Kuula, Floorfy…) o "Subir foto 360" (la que hace una cámara 360: el doble de ancha que de alta).',
+      of: [
+        defineArrayMember({
+          name: 'tourEnlace', title: 'Enlace del tour', type: 'object', icon: LinkIcon,
+          fields: [
+            defineField({name: 'url', title: 'Enlace', type: 'url', description: 'Copia el enlace para compartir, por ejemplo https://my.matterport.com/show/?m=…', validation: (Rule) => Rule.required().uri({scheme: ['https', 'http']})}),
+            defineField({name: 'titulo', title: 'Título (opcional)', type: 'string', description: 'Por ejemplo "Visita por toda la casa".'}),
+          ],
+          preview: {select: {title: 'titulo', subtitle: 'url'}, prepare: ({title, subtitle}) => ({title: title || 'Tour enlazado', subtitle})},
+        }),
+        defineArrayMember({
+          name: 'foto360', title: 'Subir foto 360', type: 'image', icon: ImageIcon,
+          options: {accept: 'image/jpeg,image/png,image/webp'},
+          fields: [defineField({name: 'titulo', title: 'Título (opcional)', type: 'string', description: 'Por ejemplo "Salón".'})],
+          validation: (Rule) => Rule.custom((v: any) => {
+            const m = /-(\d+)x(\d+)-/.exec(v?.asset?._ref ?? '')
+            return !m || Math.abs(Number(m[1]) / Number(m[2]) - 2) < 0.05 || 'Esta foto no es 360: tiene que ser el doble de ancha que de alta. Si es normal, ponla en «Fotos».'
+          }),
+          preview: {select: {title: 'titulo', media: 'asset'}, prepare: ({title, media}) => ({title: title || 'Foto 360', media})},
+        }),
+      ],
+      validation: (Rule) => Rule.max(20),
+    }),
   ],
   orderings: [
     {title: 'Más recientes', name: 'fecha', by: [{field: 'fechaPublicacion', direction: 'desc'}]},
     {title: 'Referencia', name: 'ref', by: [{field: 'ref', direction: 'asc'}]},
     {title: 'Precio (mayor a menor)', name: 'precio', by: [{field: 'precio', direction: 'desc'}]},
     {title: 'Precio (menor a mayor)', name: 'precioAsc', by: [{field: 'precio', direction: 'asc'}]},
-    {title: 'Orden en portada', name: 'orden', by: [{field: 'orden', direction: 'asc'}]},
   ],
   // En las listas se lee como la tabla del panel antiguo: referencia y título; debajo avisos, precio, m², dormitorios y zona.
   preview: {
     select: {
-      ref: 'ref', titulo: 'titulo.es', gancho: 'gancho.es', precio: 'precio', operacion: 'operacion', estado: 'estado', publicado: 'publicado',
+      ref: 'ref', titulo: 'titulo.es', gancho: 'gancho.es', precio: 'precio', operacion: 'operacion', estado: 'estado', publicado: 'publicado', ocultarPrecio: 'ocultarPrecio',
       superficie: 'superficie', dormitorios: 'dormitorios', lugar: 'lugar', municipio: 'municipio', media: 'fotos.0',
     },
-    prepare({ref, titulo, gancho, precio, operacion, estado, publicado, superficie, dormitorios, lugar, municipio, media}) {
+    prepare({ref, titulo, gancho, precio, operacion, estado, publicado, ocultarPrecio, superficie, dormitorios, lugar, municipio, media}) {
       const avisos: string[] = []
       if (publicado === false) avisos.push('NO PUBLICADA')
       if (estado === 'vendido') avisos.push(operacion === 'alquiler' ? 'ALQUILADO' : 'VENDIDO')
       if (estado === 'reservado') avisos.push('Reservado')
-      const p = typeof precio === 'number' && precio > 0 ? `${miles(precio)} €` : 'Consultar precio'
+      const p = typeof precio === 'number' && precio > 0 ? `${miles(precio)} €${ocultarPrecio ? ' (oculto)' : ''}` : 'Consultar precio'
       const datos = [
         operacion === 'alquiler' ? `${p} (alquiler)` : p,
         superficie ? `${miles(superficie)} m²` : '',

@@ -16,10 +16,12 @@ const BASE: Record<string, string[]> = {
   negocio: ['garaje', 'terraza', 'almacen', 'luminoso', 'exterior', 'aireAcondicionado', 'acondicionado', 'accesible', 'salidaHumos'],
 };
 const tiene = new Set(p.caracteristicas);
-if (p.subtipo === 'garaje' && p.garaje) tiene.add('garaje'); // una plaza que se vende suelta también enseña sus datos
+// Una plaza o un trastero que se vende suelto enseña sus datos, y no los «No» de un local.
+const suelto = p.subtipo === 'garaje' || p.subtipo === 'trastero' ? p.subtipo : null;
+if (suelto && p[suelto]) tiene.add(suelto);
 const { quitadas } = await getContenido();
-const lista = (BASE[p.tipo] ?? BASE.piso).filter((k) => !quitadas.includes(k));
-for (const k of p.caracteristicas) if (!lista.includes(k) && !TIPOS_CAR[k]) lista.push(k); // las escritas a mano en el panel también, con el texto tal cual
+const lista = suelto ? [] : (BASE[p.tipo] ?? BASE.piso).filter((k) => !quitadas.includes(k));
+for (const k of tiene) if (!lista.includes(k) && !TIPOS_CAR[k]) lista.push(k); // las escritas a mano en el panel también, con el texto tal cual
 
 const datos: { i: string; n: string; v: string }[] = [{ i: 'ref', n: t(lang, 'referencia'), v: p.ref }];
 if (p.superficie) datos.push({ i: 'ruler', n: t(lang, 'superficie'), v: `${num(p.superficie)} m²` });
@@ -32,12 +34,12 @@ if (p.anoConstruccion) datos.push({ i: 'calendario', n: t(lang, 'ano_construccio
   <h2 class="deth">{t(lang, 'caract_h')}</h2>
   <ul class="casillas">
     {datos.map((d) => <li class="dato"><Icon name={d.i} /><span class="n">{d.n}</span><b>{d.v}</b></li>)}
-    {lista.map((k) => (
-      <li class={tiene.has(k) ? 'si' : 'no'}>
+    {lista.map((k) => { const d = tiene.has(k) ? detalleDe(p, k, lang) : ''; return (
+      <li class={`${tiene.has(k) ? 'si' : 'no'}${d.length > 18 ? ' larga' : ''}`}>
         <Icon name={CAR[k] ? k : 'check'} />
         <span class="n">{nombreCar(p, k, lang)}</span>
-        <b><Icon name={tiene.has(k) ? 'check' : 'x'} size={14} />{(tiene.has(k) && detalleDe(p, k, lang)) || t(lang, tiene.has(k) ? 'si' : 'no')}</b>
+        <b><Icon name={tiene.has(k) ? 'check' : 'x'} size={14} />{d || t(lang, tiene.has(k) ? 'si' : 'no')}</b>
       </li>
-    ))}
+    ); })}
   </ul>
 </section>

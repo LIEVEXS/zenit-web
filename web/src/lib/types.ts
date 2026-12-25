@@ -28,7 +28,7 @@ export type Video =
 
 /** Tour 360: foto 360 subida al panel, enlace que se incrusta o enlace que se abre aparte. */
 export type Tour =
-  | { tipo: 'foto'; url: string; mini: string; titulo: string }
+  | { tipo: 'foto'; url: string; origen: string; mini: string; titulo: string }
   | { tipo: 'incrustado'; url: string; titulo: string }
   | { tipo: 'enlace'; url: string; titulo: string };
 

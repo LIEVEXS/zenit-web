@@ -6,8 +6,14 @@ El panel es la página desde la que se cambia todo lo que sale en la web. Se ent
 
 Dirección: `https://zenit-panel.<cuenta>.workers.dev/inmuebles`. Se entra con la cuenta de Google.
 
-- **Subir uno nuevo**: botón **+ Subir un inmueble** → Piso, Casa, Local, Negocio o Solar → **Elegir fotos** (se pueden elegir todas de golpe), rellenar los datos y pulsar **Subir a la web**.
-- **Quitarlo de la web**: botón **Quitar de la web** → **Sí, quitar**. No se borra: pasa a "Fuera de la web" y se puede **Volver a subir**.
+- **Subir uno nuevo**: botón **+ Subir un inmueble** → Piso, Casa, Local, Negocio, Solar, Garaje o Trastero → **Elegir fotos** (se pueden elegir todas de golpe), rellenar los datos y pulsar **Subir a la web**.
+- **Publicado Sí / No**: cada inmueble tiene su botón. Con **No** deja de verse en la web y se guarda entero; con **Sí** vuelve igual que estaba.
+- **Ordenar la web**: pestaña de arriba. Se arrastran las tarjetas (en el móvil, manteniendo el dedo un momento) y se pulsa **Guardar orden**. Las que llevan ★ salen también en la portada.
+- **Buscar**: por texto, o con los filtros de operación, tipo y zona.
+- **Foto de portada**: debajo de cada foto, **Poner de portada**.
+- **Vídeos y tours 360**: en la ficha, **Añadir** → pegar el enlace o subir el archivo.
+- **Garaje y trastero**: al marcarlos en las características salen sus casillas (plazas, metros, cerrada o abierta, planta y precio aparte). Solo sale en la web lo que se rellena.
+- **Ocultar el precio**: la web pone "Consultar precio" y el número se queda en la ficha.
 - **Cambiar el precio, los datos o las fotos**: tocar el inmueble, cambiarlo y pulsar **Subir a la web**.
 
 La web tarda 1 o 2 minutos en cambiar.
@@ -46,7 +52,7 @@ Mientras no pulses Publicar, lo que escribes se guarda como borrador y no sale e
 2. Cambia el precio, o en **Estado** marca **Vendido / alquilado**: desaparece del listado y la ficha muestra "Vendido".
 3. **Publicar**.
 
-Para que una propiedad salga en la portada: pestaña **Web** → activa **Destacar en portada** y pon un número de orden (1 = la primera). Salen como máximo 7.
+Para que una propiedad salga en la portada: activa **Destacado en portada**. Salen como máximo 7, en el orden que tengan en **Ordenar la web** (menú de la izquierda).
 
 ## Escribir en el blog
 
