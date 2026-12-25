@@ -219,3 +219,26 @@ document.querySelectorAll<HTMLVideoElement>('video[data-src]').forEach((v) => {
   const tras = () => ('requestIdleCallback' in window ? (window as any).requestIdleCallback(arranca, { timeout: 2500 }) : setTimeout(arranca, 1200));
   if (document.readyState === 'complete') tras(); else addEventListener('load', tras, { once: true });
 });
+
+// Aviso de idioma [25/12/2026, orden de Rafa]: si el móvil u ordenador está en otro de nuestros idiomas, lo ofrece sin
+// cambiar la página. Solo sale al entrar (no al navegar por dentro) y no guarda nada en el navegador.
+// No se mira la IP: quien está de vacaciones en Sanxenxo saldría como español.
+const AVISO: Record<string, [string, string]> = {
+  es: ['Ver esta página en español', 'Cerrar'], en: ['View this page in English', 'Close'], fr: ['Voir cette page en français', 'Fermer'],
+  de: ['Diese Seite auf Deutsch ansehen', 'Schließen'], nl: ['Deze pagina in het Nederlands bekijken', 'Sluiten'],
+};
+/** Primer idioma del visitante que tenemos. Quien usa gallego, catalán o euskera también lee español. */
+export function idiomaVisitante(lista: readonly string[]): string | undefined {
+  return lista.map((x) => x.toLowerCase().split('-')[0]).map((x) => (['gl', 'ca', 'eu'].includes(x) ? 'es' : x)).find((x) => x in AVISO);
+}
+const suyo = idiomaVisitante(navigator.languages?.length ? navigator.languages : [navigator.language || '']);
+const desdeDentro = document.referrer.startsWith(location.origin + '/');
+const suEnlace = suyo && document.querySelector<HTMLAnchorElement>(`.langs a[hreflang="${suyo}"]`);
+if (suyo && suEnlace && suyo !== document.documentElement.lang && !desdeDentro) {
+  const caja = document.createElement('aside');
+  caja.className = 'idav'; caja.lang = suyo; caja.setAttribute('aria-label', AVISO[suyo][0]);
+  const a = document.createElement('a'); a.href = suEnlace.pathname + location.search + location.hash; a.hreflang = suyo; a.textContent = AVISO[suyo][0];
+  const x = document.createElement('button'); x.type = 'button'; x.setAttribute('aria-label', AVISO[suyo][1]); x.textContent = '×';
+  x.addEventListener('click', () => caja.remove());
+  caja.append(a, x); document.body.append(caja);
+}

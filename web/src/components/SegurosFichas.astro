@@ -11,15 +11,14 @@ interface Props { lang: Lang; ajustes: Ajustes; seguros: Seguro[] }
 const { lang, ajustes: aj, seguros } = Astro.props;
 const L = (TXT as unknown as Record<string, typeof TXT.es>)[lang] ?? TXT.es;
 const wa = (k: string) => waSeguroCat(lang, aj.segurosWhatsapp, k);
-const ICO: Record<number, string> = { 1: 'coche', 4: 'maletin', 5: 'corazon', 6: 'hucha' };
-// Hogar, comunidades y locales ya van en sus fichas (2 y 3 del panel); de la 3 quedan los barcos.
-const ORDEN = [5, 1, 4, 6];
+const ICO: Record<number, string> = { 4: 'maletin', 5: 'corazon', 6: 'hucha' };
+// Hogar, comunidades y locales ya van en sus fichas (2 y 3 del panel). Coche y barco se quitaron (orden de Rafa, 25/12/2026).
+const ORDEN = [5, 4, 6];
 const puesto = (n: number) => (ORDEN.includes(n) ? ORDEN.indexOf(n) : 100 + n);
 const detalle = (n: number) => (L.seg as Record<string, string[][]>)[n] ?? [];
 const otros = [
-  ...seguros.filter((s) => s.orden !== 2 && s.orden !== 3).sort((a, b) => puesto(a.orden) - puesto(b.orden))
+  ...seguros.filter((s) => s.orden > 3).sort((a, b) => puesto(a.orden) - puesto(b.orden))
     .map((s) => ({ ico: ICO[s.orden] ?? 'escudo', n: ml(s.titulo, lang), k: ml(s.palabraWhatsApp, lang), i: detalle(s.orden), d: ml(s.descripcion, lang) })),
-  { ico: 'barco', n: L.barcos.n, k: L.barcos.k, i: L.barcos.i, d: '' },
 ];
 ---
 <Fichas lang={lang} ajustes={aj} fichas={L.fichas} whatsapp={aj.segurosWhatsapp} mensaje={t(lang, 'wa_seg_cat')} asunto={L.asunto} pre="seguro" />
@@ -58,7 +57,6 @@ const otros = [
   @media (min-width:900px){
     .sf-o{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
   }
-  @media (min-width:1280px){.sf-o{grid-template-columns:repeat(5,minmax(0,1fr))}}
   @media (min-width:1500px){
     .sf-nota{font-size:19px;margin-bottom:44px}
     .sf-o{gap:26px}

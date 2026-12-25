@@ -7,6 +7,7 @@ import Carrusel from '../../components/Carrusel.astro';
 import Icon from '../../components/Icon.astro';
 import Buscador from '../../components/Buscador.astro';
 import Portales from '../../components/Portales.astro';
+import SRV from '../../data/servicios.json';
 import ALQ from '../../data/alquiler.json';
 import { LANGS, TIPOS, TIPO_SLUG, type Lang } from '../../lib/types';
 import { getContenido, destacadas, enVenta, enAlquiler, municipios } from '../../lib/cms';
@@ -100,7 +101,7 @@ const ld = [
         <div class="eyebrow">{t(lang, 'srv_eyebrow')}</div>
         <h2>{t(lang, 'srv_h')}</h2>
         <p class="lead">{t(lang, 'srv_p')}</p>
-        <ul class="srv-list">{[['grafica', 'Valora tu casa'], ['escudo', t(lang, 'seguros')], ['camara', 'Estudio Nadir'], ['caja', 'Vaciados'], ['llave', 'Mientras No Estás']].map(([i, n]) => <li><Icon name={i} size={18} />{n}</li>)}</ul>
+        <ul class="srv-list">{[...SRV[lang].tec.map((x) => [x.ico, x.n]), ['grafica', SRV[lang].val_n], ['camara', SRV[lang].fot_n], ['escudo', SRV[lang].seg_n]].map(([i, n]) => <li><Icon name={i} size={18} />{n}</li>)}</ul>
       </div>
       <a class="btn or srv-btn" href={href(lang, 'servicios')}>{t(lang, 'srv_btn')} <Icon name="next" size={22} /></a>
     </div>

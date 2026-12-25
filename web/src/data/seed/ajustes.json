@@ -15,115 +15,127 @@
  "segurosWhatsapp": "34696994676",
  "faq": [
   {
+   "_key": "q1",
+   "_type": "pregunta",
    "pregunta": {
-    "es": "¿En qué zonas trabajáis?",
-    "en": "Which areas do you cover?",
-    "fr": "Dans quelles zones travaillez-vous ?",
     "de": "In welchen Gegenden sind Sie tätig?",
+    "en": "Which areas do you cover?",
+    "es": "¿En qué zonas trabajáis?",
+    "fr": "Dans quelles zones travaillez-vous ?",
     "nl": "In welke gebieden werken jullie?"
    },
    "respuesta": {
-    "es": "En Sanxenxo y Portonovo sobre todo, y en el resto de O Salnés y las Rías Baixas: Cambados, Meaño, Meis, Poio, O Grove y Pontevedra. Tenemos pisos, casas, locales, negocios y solares.",
-    "en": "Mainly Sanxenxo and Portonovo, plus the rest of O Salnés and the Rías Baixas: Cambados, Meaño, Meis, Poio, O Grove and Pontevedra. Apartments, houses, premises, businesses and plots.",
-    "fr": "Surtout à Sanxenxo et Portonovo, et dans le reste d'O Salnés et des Rías Baixas : Cambados, Meaño, Meis, Poio, O Grove et Pontevedra. Appartements, maisons, locaux, commerces et terrains.",
     "de": "Vor allem in Sanxenxo und Portonovo sowie im übrigen O Salnés und den Rías Baixas: Cambados, Meaño, Meis, Poio, O Grove und Pontevedra. Wohnungen, Häuser, Gewerbeflächen, Betriebe und Grundstücke.",
+    "en": "Mainly Sanxenxo and Portonovo, plus the rest of O Salnés and the Rías Baixas: Cambados, Meaño, Meis, Poio, O Grove and Pontevedra. Apartments, houses, premises, businesses and plots.",
+    "es": "Cubrimos desde Santiago hasta A Guarda. En Sanxenxo y Portonovo sobre todo, y en el resto de O Salnés y las Rías Baixas: Cambados, Meaño, Meis, Poio, O Grove y Pontevedra. Tenemos pisos, casas, locales, negocios y solares.",
+    "fr": "Surtout à Sanxenxo et Portonovo, et dans le reste d'O Salnés et des Rías Baixas : Cambados, Meaño, Meis, Poio, O Grove et Pontevedra. Appartements, maisons, locaux, commerces et terrains.",
     "nl": "Vooral in Sanxenxo en Portonovo, en in de rest van O Salnés en de Rías Baixas: Cambados, Meaño, Meis, Poio, O Grove en Pontevedra. Appartementen, huizen, bedrijfsruimtes, bedrijven en percelen."
    }
   },
   {
+   "_key": "q2",
+   "_type": "pregunta",
    "pregunta": {
-    "es": "¿Cómo puedo visitar una propiedad?",
-    "en": "How can I view a property?",
-    "fr": "Comment visiter un bien ?",
     "de": "Wie kann ich eine Immobilie besichtigen?",
+    "en": "How can I view a property?",
+    "es": "¿Cómo puedo visitar una propiedad?",
+    "fr": "Comment visiter un bien ?",
     "nl": "Hoe kan ik een woning bezichtigen?"
    },
    "respuesta": {
-    "es": "Desde la ficha de cada propiedad puedes pedir una visita eligiendo día y hora, o escribirnos por WhatsApp con la referencia. Te confirmamos enseguida.",
-    "en": "From each listing you can book a viewing by choosing a day and time, or message us on WhatsApp with the reference. We confirm right away.",
-    "fr": "Depuis la fiche de chaque bien, vous pouvez réserver une visite en choisissant un jour et une heure, ou nous écrire sur WhatsApp avec la référence. Nous confirmons rapidement.",
     "de": "In jedem Exposé können Sie eine Besichtigung mit Tag und Uhrzeit buchen oder uns per WhatsApp mit der Referenz schreiben. Wir bestätigen umgehend.",
+    "en": "From each listing you can book a viewing by choosing a day and time, or message us on WhatsApp with the reference. We confirm right away.",
+    "es": "Desde la ficha de cada propiedad puedes pedir una visita eligiendo día y hora, o escribirnos por WhatsApp con la referencia. Te confirmamos enseguida.",
+    "fr": "Depuis la fiche de chaque bien, vous pouvez réserver une visite en choisissant un jour et une heure, ou nous écrire sur WhatsApp avec la référence. Nous confirmons rapidement.",
     "nl": "Vanuit elke woningpagina kunt u een bezichtiging plannen door een dag en tijd te kiezen, of ons via WhatsApp schrijven met de referentie. We bevestigen snel."
    }
   },
   {
+   "_key": "q3",
+   "_type": "pregunta",
    "pregunta": {
-    "es": "¿Gestionáis alquileres?",
-    "en": "Do you handle rentals?",
-    "fr": "Gérez-vous des locations ?",
     "de": "Vermitteln Sie auch Mietobjekte?",
+    "en": "Do you handle rentals?",
+    "es": "¿Gestionáis alquileres?",
+    "fr": "Gérez-vous des locations ?",
     "nl": "Doen jullie ook verhuur?"
    },
    "respuesta": {
-    "es": "Sí, alquiler de todo el año y vacacional. Cuando no hay nada publicado, dinos qué buscas y te avisamos en cuanto entre.",
-    "en": "Yes, year-round and holiday rentals. When nothing is listed, tell us what you need and we will let you know as soon as something comes in.",
-    "fr": "Oui, à l'année et saisonnières. Quand rien n'est publié, dites-nous ce que vous cherchez et nous vous prévenons dès qu'un bien arrive.",
-    "de": "Ja, Ganzjahres- und Ferienvermietung. Wenn nichts gelistet ist, sagen Sie uns, was Sie suchen, und wir melden uns, sobald etwas hereinkommt.",
-    "nl": "Ja, jaar- en vakantieverhuur. Als er niets online staat, vertel ons wat u zoekt en we laten het weten zodra er iets binnenkomt."
+    "de": "Ja, für das ganze Jahr. Ferienvermietung bieten wir nicht an. Wenn nichts gelistet ist, sagen Sie uns, was Sie suchen, und wir melden uns, sobald etwas hereinkommt.",
+    "en": "Yes, year-round rentals. We do not handle holiday rentals. When nothing is listed, tell us what you need and we will let you know as soon as something comes in.",
+    "es": "Sí, alquiler anual, para vivir todo el año. No llevamos alquiler vacacional. Cuando no hay nada publicado, dinos qué buscas y te avisamos en cuanto entre.",
+    "fr": "Oui, à l'année. Nous ne proposons pas de location saisonnière. Quand rien n'est publié, dites-nous ce que vous cherchez et nous vous prévenons dès qu'un bien arrive.",
+    "nl": "Ja, voor het hele jaar. Vakantieverhuur doen we niet. Als er niets online staat, vertel ons wat u zoekt en we laten het weten zodra er iets binnenkomt."
    }
   },
   {
+   "_key": "q4",
+   "_type": "pregunta",
    "pregunta": {
-    "es": "¿Qué hago si quiero vender mi casa?",
-    "en": "What if I want to sell my home?",
-    "fr": "Que faire si je veux vendre ma maison ?",
     "de": "Was tun, wenn ich mein Haus verkaufen möchte?",
+    "en": "What if I want to sell my home?",
+    "es": "¿Qué hago si quiero vender mi casa?",
+    "fr": "Que faire si je veux vendre ma maison ?",
     "nl": "Wat als ik mijn huis wil verkopen?"
    },
    "respuesta": {
-    "es": "Rellena el formulario de «Publica tu inmueble» o llámanos. Vemos la propiedad, te orientamos sobre el precio y nos encargamos de fotos, publicación, visitas y papeleo hasta la notaría.",
-    "en": "Fill in the “List your property” form or call us. We visit the property, advise you on the price and take care of photos, listing, viewings and paperwork right up to the notary.",
-    "fr": "Remplissez le formulaire « Confiez-nous votre bien » ou appelez-nous. Nous visitons le bien, vous conseillons sur le prix et nous occupons des photos, de la publication, des visites et des démarches jusqu'au notaire.",
     "de": "Füllen Sie das Formular „Immobilie anbieten“ aus oder rufen Sie uns an. Wir besichtigen die Immobilie, beraten Sie zum Preis und kümmern uns um Fotos, Veröffentlichung, Besichtigungen und Papierkram bis zum Notar.",
+    "en": "Fill in the “List your property” form or call us. We visit the property, advise you on the price and take care of photos, listing, viewings and paperwork right up to the notary.",
+    "es": "Rellena el formulario de «Publica tu inmueble» o llámanos. Vemos la propiedad, te orientamos sobre el precio y nos encargamos de fotos, publicación, visitas y papeleo hasta la notaría.",
+    "fr": "Remplissez le formulaire « Confiez-nous votre bien » ou appelez-nous. Nous visitons le bien, vous conseillons sur le prix et nous occupons des photos, de la publication, des visites et des démarches jusqu'au notaire.",
     "nl": "Vul het formulier “Uw woning aanbieden” in of bel ons. We bekijken de woning, adviseren over de prijs en regelen foto's, publicatie, bezichtigingen en papierwerk tot aan de notaris."
    }
   },
   {
+   "_key": "q5",
+   "_type": "pregunta",
    "pregunta": {
-    "es": "¿También hacéis seguros?",
-    "en": "Do you also offer insurance?",
-    "fr": "Faites-vous aussi des assurances ?",
     "de": "Bieten Sie auch Versicherungen an?",
+    "en": "Do you also offer insurance?",
+    "es": "¿También hacéis seguros?",
+    "fr": "Faites-vous aussi des assurances ?",
     "nl": "Doen jullie ook verzekeringen?"
    },
    "respuesta": {
-    "es": "Sí: hogar y comunidades, coche, negocios, embarcaciones, empresariales, personales y ahorro. Pide presupuesto sin compromiso.",
-    "en": "Yes: home and owners' associations, motor, business, boats, corporate, personal and savings. Ask for a no-obligation quote.",
-    "fr": "Oui : habitation et copropriétés, auto, commerces, bateaux, entreprises, personnelles et épargne. Demandez un devis sans engagement.",
-    "de": "Ja: Wohnen und Eigentümergemeinschaften, Kfz, Betriebe, Boote, Unternehmen, Privat und Sparen. Fordern Sie ein unverbindliches Angebot an.",
-    "nl": "Ja: woning en VvE's, auto, bedrijven, boten, zakelijk, persoonlijk en sparen. Vraag een vrijblijvende offerte aan."
+    "de": "Ja: Wohnen und Eigentümergemeinschaften, Betriebe, Unternehmen, Privat und Sparen. Fordern Sie ein unverbindliches Angebot an.",
+    "en": "Yes: home and owners' associations, business, corporate, personal and savings. Ask for a no-obligation quote.",
+    "es": "Sí: hogar, comunidades, locales comerciales, empresas, personales y ahorro. Pide presupuesto sin compromiso.",
+    "fr": "Oui : habitation et copropriétés, commerces, entreprises, personnelles et épargne. Demandez un devis sans engagement.",
+    "nl": "Ja: woning en VvE's, bedrijven, zakelijk, persoonlijk en sparen. Vraag een vrijblijvende offerte aan."
    }
   },
   {
+   "_key": "q6",
+   "_type": "pregunta",
    "pregunta": {
-    "es": "¿Puedo escribiros en mi idioma?",
-    "en": "Can I write to you in my language?",
-    "fr": "Puis-je vous écrire dans ma langue ?",
     "de": "Kann ich Ihnen in meiner Sprache schreiben?",
+    "en": "Can I write to you in my language?",
+    "es": "¿Puedo escribiros en mi idioma?",
+    "fr": "Puis-je vous écrire dans ma langue ?",
     "nl": "Kan ik jullie in mijn eigen taal schrijven?"
    },
    "respuesta": {
-    "es": "Esta web está en español, inglés, francés, alemán y neerlandés. Escríbenos por WhatsApp o email en tu idioma y te contestamos.",
-    "en": "This website is in Spanish, English, French, German and Dutch. Message us on WhatsApp or by email in your language and we will reply.",
-    "fr": "Ce site est en espagnol, anglais, français, allemand et néerlandais. Écrivez-nous sur WhatsApp ou par e-mail dans votre langue et nous vous répondrons.",
     "de": "Diese Website gibt es auf Spanisch, Englisch, Französisch, Deutsch und Niederländisch. Schreiben Sie uns per WhatsApp oder E-Mail in Ihrer Sprache, wir antworten.",
+    "en": "This website is in Spanish, English, French, German and Dutch. Message us on WhatsApp or by email in your language and we will reply.",
+    "es": "Esta web está en español, inglés, francés, alemán y neerlandés. Escríbenos por WhatsApp o email en tu idioma y te contestamos.",
+    "fr": "Ce site est en espagnol, anglais, français, allemand et néerlandais. Écrivez-nous sur WhatsApp ou par e-mail dans votre langue et nous vous répondrons.",
     "nl": "Deze website is er in het Spaans, Engels, Frans, Duits en Nederlands. Schrijf ons via WhatsApp of e-mail in uw taal en we antwoorden."
    }
   }
  ],
  "sobre": {
-  "es": "Agencia inmobiliaria en Sanxenxo (Pontevedra), en el corazón de las Rías Baixas, con 38 años de experiencia. Venta y alquiler de pisos, áticos, chalets, casas de piedra, locales, negocios y terrenos en Sanxenxo, Portonovo, A Lanzada, Cambados y O Salnés, y seguros para el hogar, el coche, el negocio y la familia.",
-  "en": "Real estate agency in Sanxenxo (Pontevedra), in the heart of the Rías Baixas, with 38 years of experience. Sale and rental of apartments, penthouses, villas, stone houses, premises, businesses and plots in Sanxenxo, Portonovo, A Lanzada, Cambados and O Salnés, plus insurance for your home, car, business and family.",
-  "fr": "Agence immobilière à Sanxenxo (Pontevedra), au cœur des Rías Baixas, avec 38 ans d'expérience. Vente et location d'appartements, attiques, villas, maisons en pierre, locaux, commerces et terrains à Sanxenxo, Portonovo, A Lanzada, Cambados et O Salnés, et assurances pour la maison, la voiture, l'entreprise et la famille.",
-  "de": "Immobilienbüro in Sanxenxo (Pontevedra), im Herzen der Rías Baixas, mit 38 Jahren Erfahrung. Verkauf und Vermietung von Wohnungen, Penthäusern, Villen, Steinhäusern, Gewerbeflächen, Betrieben und Grundstücken in Sanxenxo, Portonovo, A Lanzada, Cambados und O Salnés sowie Versicherungen für Haus, Auto, Betrieb und Familie.",
-  "nl": "Makelaarskantoor in Sanxenxo (Pontevedra), in het hart van de Rías Baixas, met 38 jaar ervaring. Verkoop en verhuur van appartementen, penthouses, villa's, natuurstenen huizen, bedrijfsruimtes, bedrijven en percelen in Sanxenxo, Portonovo, A Lanzada, Cambados en O Salnés, plus verzekeringen voor huis, auto, bedrijf en gezin."
+  "de": "Immobilienbüro in Sanxenxo (Pontevedra), im Herzen der Rías Baixas, mit mehr als dreißig Jahren Erfahrung. Verkauf und Vermietung von Wohnungen, Penthäusern, Villen, Steinhäusern, Gewerbeflächen, Betrieben und Grundstücken in Sanxenxo, Portonovo, A Lanzada, Cambados und O Salnés.",
+  "en": "Real estate agency in Sanxenxo (Pontevedra), in the heart of the Rías Baixas, with more than thirty years of experience. Sale and rental of apartments, penthouses, villas, stone houses, premises, businesses and plots in Sanxenxo, Portonovo, A Lanzada, Cambados and O Salnés.",
+  "es": "Agencia inmobiliaria en Sanxenxo (Pontevedra), en el corazón de las Rías Baixas, con más de treinta años de experiencia. Venta y alquiler de pisos, áticos, chalets, casas de piedra, locales, negocios y terrenos en Sanxenxo, Portonovo, A Lanzada, Cambados y O Salnés.",
+  "fr": "Agence immobilière à Sanxenxo (Pontevedra), au cœur des Rías Baixas, avec plus de trente ans d'expérience. Vente et location d'appartements, attiques, villas, maisons en pierre, locaux, commerces et terrains à Sanxenxo, Portonovo, A Lanzada, Cambados et O Salnés.",
+  "nl": "Makelaarskantoor in Sanxenxo (Pontevedra), in het hart van de Rías Baixas, met meer dan dertig jaar ervaring. Verkoop en verhuur van appartementen, penthouses, villa's, natuurstenen huizen, bedrijfsruimtes, bedrijven en percelen in Sanxenxo, Portonovo, A Lanzada, Cambados en O Salnés."
  },
  "metaDescripcion": {
-  "es": "Inmobiliaria Zenit, en Sanxenxo (Rías Baixas): pisos, áticos, chalets, locales y solares en venta en Sanxenxo, Portonovo, A Lanzada, Cambados y O Salnés. Alquiler de todo el año y vacacional, seguros. 38 años de experiencia.",
-  "en": "Inmobiliaria Zenit, Sanxenxo (Rías Baixas): apartments, penthouses, villas, premises and plots for sale in Sanxenxo, Portonovo, A Lanzada, Cambados and O Salnés. Year-round and holiday rentals, insurance. 38 years of experience.",
-  "fr": "Inmobiliaria Zenit, Sanxenxo (Rías Baixas) : appartements, attiques, villas, locaux et terrains à vendre à Sanxenxo, Portonovo, A Lanzada, Cambados et O Salnés. Location à l'année et saisonnière, assurances. 38 ans d'expérience.",
-  "de": "Inmobiliaria Zenit, Sanxenxo (Rías Baixas): Wohnungen, Penthäuser, Villen, Gewerbeflächen und Grundstücke zum Verkauf in Sanxenxo, Portonovo, A Lanzada, Cambados und O Salnés. Ganzjahres- und Ferienvermietung, Versicherungen. 38 Jahre Erfahrung.",
-  "nl": "Inmobiliaria Zenit, Sanxenxo (Rías Baixas): appartementen, penthouses, villa's, bedrijfsruimtes en percelen te koop in Sanxenxo, Portonovo, A Lanzada, Cambados en O Salnés. Jaar- en vakantieverhuur, verzekeringen. 38 jaar ervaring."
+  "de": "Inmobiliaria Zenit, Sanxenxo (Rías Baixas): Wohnungen, Penthäuser, Villen, Gewerbeflächen und Grundstücke zum Verkauf in Sanxenxo, Portonovo, A Lanzada, Cambados und O Salnés. Ganzjahresvermietung, Versicherungen. Mehr als 30 Jahre Erfahrung.",
+  "en": "Inmobiliaria Zenit, Sanxenxo (Rías Baixas): apartments, penthouses, villas, premises and plots for sale in Sanxenxo, Portonovo, A Lanzada, Cambados and O Salnés. Year-round rentals, insurance. More than 30 years of experience.",
+  "es": "Inmobiliaria Zenit, en Sanxenxo (Rías Baixas): pisos, áticos, chalets, locales y solares en venta en Sanxenxo, Portonovo, A Lanzada, Cambados y O Salnés. Alquiler de todo el año, seguros. Más de 30 años de experiencia.",
+  "fr": "Inmobiliaria Zenit, Sanxenxo (Rías Baixas) : appartements, attiques, villas, locaux et terrains à vendre à Sanxenxo, Portonovo, A Lanzada, Cambados et O Salnés. Location à l'année, assurances. Plus de 30 ans d'expérience.",
+  "nl": "Inmobiliaria Zenit, Sanxenxo (Rías Baixas): appartementen, penthouses, villa's, bedrijfsruimtes en percelen te koop in Sanxenxo, Portonovo, A Lanzada, Cambados en O Salnés. Jaarverhuur, verzekeringen. Meer dan 30 jaar ervaring."
  },
  "avisoLegal": [
   "NOMBRE EMPRESA. , con CIF número CIF, y con domicilio social en Sanxenxo (Pontevedra), DIRECCION figura inscrita en el Registro Mercantil de Pontevedra, Tomo 2487, Libro 2487, Folio 178, Hoja PO26087, Inscripción 3ª.",

@@ -17,7 +17,7 @@ const aj = c.ajustes;
 const L = (TXT as unknown as Record<string, typeof TXT.es>)[lang] ?? TXT.es;
 const VALORA = 'https://valoradordepropiedades.com';
 const NADIR = 'https://estudionadir.com';
-const FOT = ['camara', 'globo', 'vistas', 'barco'];
+const FOT = ['camara', 'globo', 'vistas'];
 const bloques = [{ id: 'seguros', ico: 'escudo', n: L.seg_n }, { id: 'informes', ico: 'regla', n: L.tec_n }, { id: 'valoracion', ico: 'grafica', n: L.val_n }, { id: 'fotografia', ico: 'camara', n: L.fot_n }];
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: L.meta_title, itemListElement: [[L.seg_n, L.seg_p, site + href(lang, 'seguros')], ...L.tec.map((f) => [f.n.replace(/\u00ad/g, ''), f.p, site + href(lang, 'servicios') + '#servicio-' + f.id]), [L.val_n, L.val_p, VALORA], [L.fot_n, L.fot_p, NADIR]].map(([name, description, url], i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name, description, url } })) }];
@@ -95,6 +95,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: L.met
   @media (min-width:640px){.sv-fot{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (min-width:900px){
     .sv-hero{padding:56px 0 44px}
+    .sv-fot{grid-template-columns:repeat(3,minmax(0,1fr))}
     .sv-ir{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
     .sv-bl{padding:60px 0}
     .sv-pasos{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}

@@ -38,20 +38,6 @@
      "Otros seguros, según a qué te dediques."
     ]
    ],
-   "1": [
-    [
-     "Coche",
-     "El de cada día o el que solo usas en verano."
-    ],
-    [
-     "Moto",
-     "Para ir a diario o los fines de semana."
-    ],
-    [
-     "Furgoneta",
-     "Particular o de trabajo."
-    ]
-   ],
    "6": [
     [
      "Planes",
@@ -143,16 +129,6 @@
     "c": "Agua, incendio, robo, escaparates, maquinaria y daños a clientes."
    }
   ],
-  "barcos": {
-   "n": "Barcos",
-   "k": "barco",
-   "i": [
-    [
-     "Embarcaciones",
-     "Dinos qué barco tienes y lo miramos."
-    ]
-   ]
-  },
   "cubre_t": "Qué puede cubrir",
   "otros_h": "También llevamos",
   "llama": "Llamar",
@@ -270,10 +246,6 @@
    [
     "Vídeo y tour 360",
     "Opcionales, para visitar la casa sin moverse del sofá."
-   ],
-   [
-    "Fotografía náutica",
-    "Barcos en puerto, fondeados y navegando."
    ]
   ],
   "fot_cta": "Ver Estudio Nadir",
@@ -320,20 +292,6 @@
     [
      "Companies and self-employed",
      "Other insurance, depending on what you do."
-    ]
-   ],
-   "1": [
-    [
-     "Car",
-     "Your everyday car or the one you only use in summer."
-    ],
-    [
-     "Motorbike",
-     "For daily use or weekends."
-    ],
-    [
-     "Van",
-     "Private or for work."
     ]
    ],
    "6": [
@@ -427,16 +385,6 @@
     "c": "Water, fire, theft, shop windows, machinery and damage to customers."
    }
   ],
-  "barcos": {
-   "n": "Boats",
-   "k": "boat",
-   "i": [
-    [
-     "Boats",
-     "Tell us what boat you have and we will look into it."
-    ]
-   ]
-  },
   "cubre_t": "What it can cover",
   "otros_h": "We also offer",
   "llama": "Call",
@@ -554,10 +502,6 @@
    [
     "Video and 360 tour",
     "Optional, to visit the home without leaving the sofa."
-   ],
-   [
-    "Nautical photography",
-    "Boats in port, at anchor and under way."
    ]
   ],
   "fot_cta": "See Estudio Nadir",
@@ -604,20 +548,6 @@
     [
      "Entreprises et indépendants",
      "D’autres assurances, selon votre activité."
-    ]
-   ],
-   "1": [
-    [
-     "Voiture",
-     "Celle de tous les jours ou celle de l’été."
-    ],
-    [
-     "Moto",
-     "Au quotidien ou le week-end."
-    ],
-    [
-     "Utilitaire",
-     "Personnel ou professionnel."
     ]
    ],
    "6": [
@@ -711,16 +641,6 @@
     "c": "Eau, incendie, vol, vitrines, machines et dommages aux clients."
    }
   ],
-  "barcos": {
-   "n": "Bateaux",
-   "k": "bateau",
-   "i": [
-    [
-     "Embarcations",
-     "Dites-nous quel bateau vous avez et nous étudions la question."
-    ]
-   ]
-  },
   "cubre_t": "Ce qu'elle peut couvrir",
   "otros_h": "Nous proposons aussi",
   "llama": "Appeler",
@@ -838,10 +758,6 @@
    [
     "Vidéo et visite 360",
     "En option, pour visiter la maison sans quitter son canapé."
-   ],
-   [
-    "Photographie nautique",
-    "Bateaux au port, au mouillage et en navigation."
    ]
   ],
   "fot_cta": "Voir Estudio Nadir",
@@ -888,20 +804,6 @@
     [
      "Unternehmen und Selbstständige",
      "Weitere Versicherungen, je nach Tätigkeit."
-    ]
-   ],
-   "1": [
-    [
-     "Auto",
-     "Für jeden Tag oder nur für den Sommer."
-    ],
-    [
-     "Motorrad",
-     "Für den Alltag oder das Wochenende."
-    ],
-    [
-     "Transporter",
-     "Privat oder beruflich."
     ]
    ],
    "6": [
@@ -995,16 +897,6 @@
     "c": "Wasser, Feuer, Diebstahl, Schaufenster, Maschinen und Schäden bei Kunden."
    }
   ],
-  "barcos": {
-   "n": "Boote",
-   "k": "ein Boot",
-   "i": [
-    [
-     "Boote",
-     "Sagen Sie uns, welches Boot Sie haben, und wir prüfen es."
-    ]
-   ]
-  },
   "cubre_t": "Was versichert sein kann",
   "otros_h": "Außerdem bieten wir",
   "llama": "Anrufen",
@@ -1122,10 +1014,6 @@
    [
     "Video und 360-Grad-Rundgang",
     "Optional, um das Haus vom Sofa aus zu besichtigen."
-   ],
-   [
-    "Nautikfotografie",
-    "Boote im Hafen, vor Anker und in Fahrt."
    ]
   ],
   "fot_cta": "Zu Estudio Nadir",
@@ -1172,20 +1060,6 @@
     [
      "Bedrijven en zzp'ers",
      "Andere verzekeringen, afhankelijk van wat u doet."
-    ]
-   ],
-   "1": [
-    [
-     "Auto",
-     "Voor elke dag of alleen voor de zomer."
-    ],
-    [
-     "Motor",
-     "Voor dagelijks gebruik of het weekend."
-    ],
-    [
-     "Bestelwagen",
-     "Privé of voor het werk."
     ]
    ],
    "6": [
@@ -1279,16 +1153,6 @@
     "c": "Water, brand, diefstal, etalages, machines en schade bij klanten."
    }
   ],
-  "barcos": {
-   "n": "Boten",
-   "k": "een boot",
-   "i": [
-    [
-     "Boten",
-     "Vertel ons welke boot u hebt en we bekijken het."
-    ]
-   ]
-  },
   "cubre_t": "Wat verzekerd kan zijn",
   "otros_h": "Ook bij ons",
   "llama": "Bellen",
@@ -1406,10 +1270,6 @@
    [
     "Video en 360-tour",
     "Optioneel, om het huis vanaf de bank te bezoeken."
-   ],
-   [
-    "Nautische fotografie",
-    "Boten in de haven, voor anker en varend."
    ]
   ],
   "fot_cta": "Bekijk Estudio Nadir",

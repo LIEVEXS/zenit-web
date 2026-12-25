@@ -726,3 +726,12 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 @media (min-width:900px) and (max-width:1199px){.top .nav{display:none}.top .burger{display:flex}.top .logo{height:36px}}
 @media (max-width:899px){.accesos .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.accesos a>*{min-width:0}.accesos b{overflow-wrap:anywhere;hyphens:auto}}
 @media (max-width:389px){.accesos a{padding:10px;column-gap:8px}.accesos .ico{width:30px;height:30px;padding:6px}.accesos b{font-size:15.5px}}
+/* Aviso de idioma (25/12/2026): abajo a la izquierda; en el móvil, encima de la barra de contacto. */
+.idav{position:fixed;z-index:45;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px;background:var(--ink);color:#fff;border-radius:var(--r-2);box-shadow:var(--sh-2);padding:6px 6px 6px 18px;animation:idav .5s var(--ease)}
+.idav a{flex:1;min-height:48px;display:flex;align-items:center;font-size:18px;font-weight:700;line-height:1.25;color:#fff;text-decoration:underline;text-underline-offset:4px}
+.idav button{flex:none;width:48px;height:48px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+@media (hover:hover){.idav a:hover{color:#FFB27A}.idav button:hover{background:rgba(255,255,255,.28)}}
+@media (min-width:900px){.idav{right:auto;left:24px;bottom:24px}.idav a{padding-right:14px}}
+@media print{.idav{display:none}}
+@media (prefers-reduced-motion:reduce){.idav{animation:none}}
+@keyframes idav{from{opacity:0;transform:translateY(16px)}}

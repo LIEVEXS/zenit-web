@@ -26,7 +26,7 @@
    "llamanos": "Llámanos o escríbenos",
    "hero_eyebrow": "Empresa familiar · 38 años en Sanxenxo",
    "hero_h1": "Tu inmobiliaria en Sanxenxo y las Rías Baixas",
-   "hero_p": "Pisos, casas, locales y solares en venta en Sanxenxo y alrededores. Alquiler de todo el año y vacacional, y seguros con Zenit Gestión.",
+   "hero_p": "Pisos, casas, locales y solares en venta en Sanxenxo y alrededores. Alquiler anual, tasaciones, certificados energéticos, topógrafo y seguros.",
    "hero_cta": "Ver propiedades",
    "sel_eyebrow": "Selección",
    "sel_h2": "Propiedades destacadas",
@@ -40,9 +40,9 @@
    "locales": "Locales",
    "negocios": "Negocios",
    "solares": "Solares",
-   "alq_h2": "Alquiler de todo el año y vacacional",
+   "alq_h2": "Alquiler de todo el año",
    "alq_lead": "Gestionamos alquileres en Sanxenxo y alrededores. Cuéntanos qué buscas y te avisamos en cuanto tengamos algo que encaje.",
-   "alq_pisos_p": "Ahora mismo no tenemos pisos en alquiler. Gestionamos alquiler de vivienda habitual y vacacional.",
+   "alq_pisos_p": "Ahora mismo no tenemos pisos en alquiler. Gestionamos alquiler de todo el año.",
    "alq_locales_p": "Ahora mismo no tenemos locales en alquiler. Gestionamos locales para comercio, oficinas y hostelería.",
    "alq_disp": "0 disponibles hoy",
    "alq_cta": "Avísame cuando haya algo",
@@ -53,7 +53,7 @@
    "ven_s1p": "38 años vendiendo y alquilando en Sanxenxo y las Rías Baixas.",
    "ven_s2b": "Fotos y publicación",
    "ven_s2p": "Preparamos tu propiedad, la fotografiamos y la anunciamos para que llegue a quien la está buscando.",
-   "ven_s3b": "Hasta la firma",
+   "ven_s3b": "Te protegemos de errores y problemas",
    "ven_s3p": "Nos ocupamos de las visitas, la negociación y el papeleo, y te acompañamos hasta la firma en la notaría.",
    "f_nombre": "Nombre",
    "f_tel": "Teléfono",
@@ -74,8 +74,8 @@
    "seg_p1": "Coche, moto y furgoneta.",
    "seg_b2": "Hogar y comunidades",
    "seg_p2": "Vivienda, segunda residencia y comunidades de propietarios.",
-   "seg_b3": "Negocios y embarcaciones",
-   "seg_p3": "Locales, negocios, barcos y más.",
+   "seg_b3": "Negocios",
+   "seg_p3": "Locales, negocios y más.",
    "seg_b4": "Empresariales",
    "seg_p4": "Responsabilidad civil, accidentes, etc.",
    "seg_b5": "Personales",
@@ -86,7 +86,7 @@
    "blog_h2": "Guías para comprar y vender en las Rías Baixas",
    "blog_lead": "Artículos breves y prácticos sobre la zona y el mercado inmobiliario, escritos desde Sanxenxo.",
    "con_h2": "Hablemos",
-   "con_lead": "Estamos en Sanxenxo. Llámanos o escríbenos por WhatsApp o por correo electrónico.",
+   "con_lead": "Trato personalizado para ti, directo y al alcance de una llamada. No tenemos oficina para estar a tu lado y llegar donde esté tu propiedad, desde Santiago hasta A Guarda.",
    "l_wa": "WhatsApp",
    "l_tel": "Teléfono",
    "l_mail": "Correo electrónico",
@@ -147,7 +147,7 @@
    "faq": [
     [
      "¿En qué zonas trabajáis?",
-     "Sobre todo en Sanxenxo y Portonovo, y también en el resto de O Salnés y las Rías Baixas: Cambados, Meaño, Meis, Poio, O Grove y Pontevedra. Vendemos pisos, casas, locales, negocios y solares."
+     "Cubrimos desde Santiago hasta A Guarda. Sobre todo Sanxenxo y Portonovo, y también el resto de O Salnés y las Rías Baixas: Cambados, Meaño, Meis, Poio, O Grove y Pontevedra. Vendemos pisos, casas, locales, negocios y solares."
     ],
     [
      "¿Cómo puedo visitar una propiedad?",
@@ -155,7 +155,7 @@
     ],
     [
      "¿Gestionáis alquileres?",
-     "Sí, de todo el año y vacacionales. Si ahora no hay nada publicado, cuéntanos qué buscas y te avisamos en cuanto tengamos algo."
+     "Sí, alquiler anual, para vivir todo el año. No llevamos alquiler vacacional. Si ahora no hay nada publicado, cuéntanos qué buscas y te avisamos en cuanto tengamos algo."
     ],
     [
      "¿Qué hago si quiero vender mi casa?",
@@ -163,7 +163,7 @@
     ],
     [
      "¿También tenéis seguros?",
-     "Sí, con Zenit Gestión, nuestro servicio de seguros: hogar y comunidades, coche, negocios y embarcaciones, empresas, seguros personales y ahorro. Pide presupuesto sin compromiso."
+     "Sí, con Zenit Gestión, nuestro servicio de seguros: hogar, comunidades, locales comerciales, empresas, seguros personales y ahorro. Pide presupuesto sin compromiso."
     ],
     [
      "¿Puedo escribiros en mi idioma?",
@@ -171,8 +171,8 @@
     ]
    ],
    "about_h": "Inmobiliaria Zenit",
-   "about_p": "Somos una inmobiliaria familiar de Sanxenxo (Pontevedra), en plenas Rías Baixas, con 38 años de experiencia. Vendemos y alquilamos pisos, áticos, chalets, casas de piedra, locales, negocios y terrenos en Sanxenxo, Portonovo, A Lanzada, Cambados y el resto de O Salnés. Y, con Zenit Gestión, te ayudamos con los seguros de tu casa, tu coche, tu negocio y tu familia.",
-   "meta_desc": "Inmobiliaria familiar en Sanxenxo (Rías Baixas) con 38 años de experiencia. Pisos, áticos, chalets, locales y solares en venta en Sanxenxo, Portonovo, A Lanzada, Cambados y O Salnés. Alquiler de todo el año y vacacional, y seguros.",
+   "about_p": "Somos una inmobiliaria familiar de Sanxenxo (Pontevedra), en plenas Rías Baixas, con 38 años de experiencia. Vendemos y alquilamos pisos, áticos, chalets, casas de piedra, locales, negocios y terrenos en Sanxenxo, Portonovo, A Lanzada, Cambados y el resto de O Salnés.",
+   "meta_desc": "Inmobiliaria familiar en Sanxenxo (Rías Baixas) con 38 años de experiencia. Pisos, áticos, chalets, locales y solares en venta en Sanxenxo, Portonovo, A Lanzada, Cambados y O Salnés. Alquiler de todo el año, y seguros.",
    "blog_read": "Leer artículo",
    "blog_note": "Artículos de ejemplo para el lanzamiento. En la web definitiva se escriben y publican desde el panel de administración.",
    "blog_more": "Más artículos",
@@ -189,7 +189,7 @@
    "seg_l6": "Ver solares para invertir",
    "seg_k1": "coche o moto",
    "seg_k2": "hogar o comunidad",
-   "seg_k3": "negocio o embarcación",
+   "seg_k3": "negocio",
    "seg_k4": "empresa",
    "seg_k5": "vida, salud o accidentes",
    "seg_k6": "ahorro",
@@ -248,9 +248,9 @@
    "st_idiomas": "idiomas en la web",
    "acc_h": "¿Qué necesitas?",
    "acc_comprar": "propiedades en venta",
-   "acc_alquilar": "Alquiler de todo el año y vacacional",
+   "acc_alquilar": "Alquiler de todo el año",
    "acc_vender": "Vendemos o alquilamos tu casa, local o terreno",
-   "acc_seguros": "Hogar, coche, negocio y familia",
+   "acc_seguros": "Hogar, comunidades y locales",
    "bien_llama": "Llámanos",
    "f_titulo": "Filtrar propiedades",
    "f_todos": "Todos",
@@ -269,16 +269,16 @@
    "dest_corto": "Destacadas",
    "quienes_h": "Quiénes somos",
    "escribenos": "Escríbenos",
-   "hero_p_venta": "Pisos, casas, locales y solares en venta en Sanxenxo y alrededores. Y, con Zenit Gestión, seguros para tu casa, tu coche y tu negocio.",
+   "hero_p_venta": "Pisos, casas, locales y solares en venta en Sanxenxo y alrededores. Y también tasaciones, certificados energéticos, topógrafo y seguros.",
    "srv_eyebrow": "Más servicios",
    "srv_h": "Todo lo que necesita tu casa, en un solo sitio",
-   "srv_p": "Comprar o vender es solo una parte. También te ayudamos a valorar tu casa, asegurarla, fotografiarla, vaciarla o cuidarla mientras no estás.",
+   "srv_p": "Comprar, vender o alquilar es solo una parte. También te ayudamos con las tasaciones, los certificados energéticos, el topógrafo, los seguros y las fotos de tu propiedad.",
    "srv_1": "Seguro de hogar para tu nueva casa",
    "srv_2": "Seguro para tu local o negocio",
    "srv_3": "Segunda residencia y comunidades",
    "srv_btn": "Ver todos los servicios",
    "servicios": "Servicios",
-   "acc_servicios": "Valoración, seguros, fotos, vaciados y cuidado de casas",
+   "acc_servicios": "Tasaciones, certificados energéticos, topógrafo y seguros",
    "mas_servicios": "Más servicios",
    "f_propiedad": "Propiedad",
    "legal_desc": "Aviso legal y política de privacidad de Inmobiliaria Zenit, en Sanxenxo (Pontevedra).",
@@ -305,7 +305,7 @@
    "llamanos": "Call or write to us",
    "hero_eyebrow": "Family business · 38 years in Sanxenxo",
    "hero_h1": "Your estate agent in Sanxenxo and the Rías Baixas",
-   "hero_p": "Apartments, houses, commercial premises and plots for sale in Sanxenxo and the surrounding area. Year-round and holiday rentals, plus insurance through Zenit Gestión.",
+   "hero_p": "Apartments, houses, commercial premises and plots for sale in Sanxenxo and the surrounding area. Year-round rentals, plus insurance through Zenit Gestión.",
    "hero_cta": "View properties",
    "sel_eyebrow": "Selection",
    "sel_h2": "Featured properties",
@@ -319,9 +319,9 @@
    "locales": "Premises",
    "negocios": "Businesses",
    "solares": "Plots",
-   "alq_h2": "Year-round and holiday rentals",
+   "alq_h2": "Year-round rentals",
    "alq_lead": "We manage rentals in Sanxenxo and the surrounding area. Tell us what you are looking for and we will let you know as soon as we have something suitable.",
-   "alq_pisos_p": "We have no apartments for rent right now. We handle both long-term and holiday lets.",
+   "alq_pisos_p": "We have no apartments for rent right now. We handle year-round rentals.",
    "alq_locales_p": "We have no commercial premises for rent right now. We handle premises for retail, offices and hospitality.",
    "alq_disp": "0 available today",
    "alq_cta": "Let me know when something comes up",
@@ -353,8 +353,8 @@
    "seg_p1": "Car, motorbike and van.",
    "seg_b2": "Home and communities",
    "seg_p2": "Main home, second home and owners' associations.",
-   "seg_b3": "Business and boats",
-   "seg_p3": "Premises, businesses, boats and more.",
+   "seg_b3": "Business",
+   "seg_p3": "Premises, businesses and more.",
    "seg_b4": "Corporate",
    "seg_p4": "Public liability, accidents, etc.",
    "seg_b5": "Personal",
@@ -434,7 +434,7 @@
     ],
     [
      "Do you handle rentals?",
-     "Yes, both year-round and holiday rentals. If nothing is listed right now, tell us what you are looking for and we will let you know as soon as something comes up."
+     "Yes, year-round rentals. We do not handle holiday rentals. If nothing is listed right now, tell us what you are looking for and we will let you know as soon as something comes up."
     ],
     [
      "What should I do if I want to sell my home?",
@@ -442,7 +442,7 @@
     ],
     [
      "Do you also offer insurance?",
-     "Yes, through Zenit Gestión, our insurance service: home and owners' communities, motor, business and boats, companies, personal insurance and savings. Ask for a no-obligation quote."
+     "Yes, through Zenit Gestión, our insurance service: home and owners' communities, business, companies, personal insurance and savings. Ask for a no-obligation quote."
     ],
     [
      "Can I write to you in my own language?",
@@ -450,8 +450,8 @@
     ]
    ],
    "about_h": "Inmobiliaria Zenit",
-   "about_p": "We are a family-run estate agency in Sanxenxo (Pontevedra), in the heart of the Rías Baixas, with 38 years of experience. We sell and let apartments, penthouses, villas, stone houses, commercial premises, businesses and plots in Sanxenxo, Portonovo, A Lanzada, Cambados and the rest of O Salnés. And, through Zenit Gestión, we help you insure your home, car, business and family.",
-   "meta_desc": "Family-run estate agency in Sanxenxo (Rías Baixas) with 38 years of experience. Apartments, penthouses, villas, commercial premises and plots for sale in Sanxenxo, Portonovo, A Lanzada, Cambados and O Salnés. Year-round and holiday rentals, plus insurance.",
+   "about_p": "We are a family-run estate agency in Sanxenxo (Pontevedra), in the heart of the Rías Baixas, with 38 years of experience. We sell and let apartments, penthouses, villas, stone houses, commercial premises, businesses and plots in Sanxenxo, Portonovo, A Lanzada, Cambados and the rest of O Salnés.",
+   "meta_desc": "Family-run estate agency in Sanxenxo (Rías Baixas) with 38 years of experience. Apartments, penthouses, villas, commercial premises and plots for sale in Sanxenxo, Portonovo, A Lanzada, Cambados and O Salnés. Year-round rentals, plus insurance.",
    "blog_read": "Read article",
    "blog_note": "Sample articles for the launch. On the final website they are written and published from the admin panel.",
    "blog_more": "More articles",
@@ -468,7 +468,7 @@
    "seg_l6": "See plots to invest in",
    "seg_k1": "car or motorbike",
    "seg_k2": "home or community",
-   "seg_k3": "business or boat",
+   "seg_k3": "business",
    "seg_k4": "company",
    "seg_k5": "life, health or accident",
    "seg_k6": "savings",
@@ -527,9 +527,9 @@
    "st_idiomas": "languages on this site",
    "acc_h": "What are you looking for?",
    "acc_comprar": "properties for sale",
-   "acc_alquilar": "Year-round and holiday rentals",
+   "acc_alquilar": "Year-round rentals",
    "acc_vender": "We sell or let your house, premises or land",
-   "acc_seguros": "Home, car, business and family",
+   "acc_seguros": "Home, business and family",
    "bien_llama": "Call us",
    "f_titulo": "Filter properties",
    "f_todos": "All",
@@ -548,7 +548,7 @@
    "dest_corto": "Featured",
    "quienes_h": "About us",
    "escribenos": "Email us",
-   "hero_p_venta": "Apartments, houses, commercial premises and plots for sale in Sanxenxo and the surrounding area. And, through Zenit Gestión, insurance for your home, car and business.",
+   "hero_p_venta": "Apartments, houses, commercial premises and plots for sale in Sanxenxo and the surrounding area. And, through Zenit Gestión, insurance for your home and business.",
    "srv_eyebrow": "More services",
    "srv_h": "Everything your home needs, in one place",
    "srv_p": "Buying or selling is only part of it. We also help you value your home, insure it, photograph it, clear it or look after it while you are away.",
@@ -584,7 +584,7 @@
    "llamanos": "Appelez-nous ou écrivez-nous",
    "hero_eyebrow": "Entreprise familiale · 38 ans à Sanxenxo",
    "hero_h1": "Votre agence immobilière à Sanxenxo et dans les Rías Baixas",
-   "hero_p": "Appartements, maisons, locaux et terrains à vendre à Sanxenxo et dans ses environs. Location à l'année et saisonnière, et assurances avec Zenit Gestión.",
+   "hero_p": "Appartements, maisons, locaux et terrains à vendre à Sanxenxo et dans ses environs. Location à l'année, et assurances avec Zenit Gestión.",
    "hero_cta": "Voir les biens",
    "sel_eyebrow": "Sélection",
    "sel_h2": "Biens à la une",
@@ -598,9 +598,9 @@
    "locales": "Locaux",
    "negocios": "Commerces",
    "solares": "Terrains",
-   "alq_h2": "Location à l'année et saisonnière",
+   "alq_h2": "Location à l'année",
    "alq_lead": "Nous gérons des locations à Sanxenxo et dans ses environs. Dites-nous ce que vous cherchez et nous vous préviendrons dès qu'un bien correspond.",
-   "alq_pisos_p": "Nous n'avons aucun appartement en location pour le moment. Nous gérons la location à l'année et saisonnière.",
+   "alq_pisos_p": "Nous n'avons aucun appartement en location pour le moment. Nous gérons la location à l'année.",
    "alq_locales_p": "Nous n'avons aucun local en location pour le moment. Nous gérons des locaux pour le commerce, les bureaux et la restauration.",
    "alq_disp": "0 disponible aujourd'hui",
    "alq_cta": "Prévenez-moi dès qu'un bien est disponible",
@@ -632,8 +632,8 @@
    "seg_p1": "Voiture, moto et utilitaire.",
    "seg_b2": "Habitation et copropriétés",
    "seg_p2": "Résidence principale, résidence secondaire et copropriétés.",
-   "seg_b3": "Commerces et bateaux",
-   "seg_p3": "Locaux, commerces, bateaux et plus encore.",
+   "seg_b3": "Commerces",
+   "seg_p3": "Locaux, commerces et plus encore.",
    "seg_b4": "Entreprises",
    "seg_p4": "Responsabilité civile, accidents, etc.",
    "seg_b5": "Personnelles",
@@ -713,7 +713,7 @@
     ],
     [
      "Gérez-vous des locations ?",
-     "Oui, à l'année et saisonnières. Si rien n'est publié pour le moment, dites-nous ce que vous cherchez et nous vous préviendrons dès qu'un bien correspond."
+     "Oui, à l'année. Nous ne proposons pas de location saisonnière. Si rien n'est publié pour le moment, dites-nous ce que vous cherchez et nous vous préviendrons dès qu'un bien correspond."
     ],
     [
      "Que faire si je veux vendre ma maison ?",
@@ -721,7 +721,7 @@
     ],
     [
      "Proposez-vous aussi des assurances ?",
-     "Oui, avec Zenit Gestión, notre service d'assurances : habitation et copropriétés, auto, commerces et bateaux, entreprises, assurances de personnes et épargne. Demandez un devis sans engagement."
+     "Oui, avec Zenit Gestión, notre service d'assurances : habitation et copropriétés, commerces, entreprises, assurances de personnes et épargne. Demandez un devis sans engagement."
     ],
     [
      "Puis-je vous écrire dans ma langue ?",
@@ -729,8 +729,8 @@
     ]
    ],
    "about_h": "Inmobiliaria Zenit",
-   "about_p": "Nous sommes une agence immobilière familiale de Sanxenxo (Pontevedra), au cœur des Rías Baixas, avec 38 ans d'expérience. Nous vendons et louons appartements, attiques, villas, maisons en pierre, locaux, commerces et terrains à Sanxenxo, Portonovo, A Lanzada, Cambados et dans le reste d'O Salnés. Et, avec Zenit Gestión, nous vous aidons à assurer votre maison, votre voiture, votre entreprise et votre famille.",
-   "meta_desc": "Agence immobilière familiale à Sanxenxo (Rías Baixas), avec 38 ans d'expérience. Appartements, attiques, villas, locaux et terrains à vendre à Sanxenxo, Portonovo, A Lanzada, Cambados et O Salnés. Location à l'année et saisonnière, et assurances.",
+   "about_p": "Nous sommes une agence immobilière familiale de Sanxenxo (Pontevedra), au cœur des Rías Baixas, avec 38 ans d'expérience. Nous vendons et louons appartements, attiques, villas, maisons en pierre, locaux, commerces et terrains à Sanxenxo, Portonovo, A Lanzada, Cambados et dans le reste d'O Salnés.",
+   "meta_desc": "Agence immobilière familiale à Sanxenxo (Rías Baixas), avec 38 ans d'expérience. Appartements, attiques, villas, locaux et terrains à vendre à Sanxenxo, Portonovo, A Lanzada, Cambados et O Salnés. Location à l'année, et assurances.",
    "blog_read": "Lire l'article",
    "blog_note": "Articles d'exemple pour le lancement. Sur le site définitif, ils sont rédigés et publiés depuis le panneau d'administration.",
    "blog_more": "Plus d'articles",
@@ -747,7 +747,7 @@
    "seg_l6": "Voir terrains pour investir",
    "seg_k1": "auto ou moto",
    "seg_k2": "habitation ou copropriété",
-   "seg_k3": "commerce ou bateau",
+   "seg_k3": "commerce",
    "seg_k4": "entreprise",
    "seg_k5": "vie, santé ou accidents",
    "seg_k6": "épargne",
@@ -806,9 +806,9 @@
    "st_idiomas": "langues sur le site",
    "acc_h": "Que recherchez-vous ?",
    "acc_comprar": "biens à vendre",
-   "acc_alquilar": "Location à l'année et saisonnière",
+   "acc_alquilar": "Location à l'année",
    "acc_vender": "Nous vendons ou louons votre maison, votre local ou votre terrain",
-   "acc_seguros": "Maison, voiture, entreprise et famille",
+   "acc_seguros": "Maison, entreprise et famille",
    "bien_llama": "Appelez-nous",
    "f_titulo": "Filtrer les biens",
    "f_todos": "Tous",
@@ -827,7 +827,7 @@
    "dest_corto": "À la une",
    "quienes_h": "Qui sommes-nous",
    "escribenos": "Écrivez-nous",
-   "hero_p_venta": "Appartements, maisons, locaux et terrains à vendre à Sanxenxo et dans ses environs. Et, avec Zenit Gestión, des assurances pour votre maison, votre voiture et votre entreprise.",
+   "hero_p_venta": "Appartements, maisons, locaux et terrains à vendre à Sanxenxo et dans ses environs. Et, avec Zenit Gestión, des assurances pour votre maison et votre entreprise.",
    "srv_eyebrow": "Plus de services",
    "srv_h": "Tout ce dont votre maison a besoin, au même endroit",
    "srv_p": "Acheter ou vendre n'est qu'une étape. Nous vous aidons aussi à estimer votre maison, l'assurer, la photographier, la débarrasser ou la surveiller en votre absence.",
@@ -863,7 +863,7 @@
    "llamanos": "Rufen Sie uns an oder schreiben Sie uns",
    "hero_eyebrow": "Familienunternehmen · Seit 38 Jahren in Sanxenxo",
    "hero_h1": "Ihr Immobilienbüro in Sanxenxo und den Rías Baixas",
-   "hero_p": "Wohnungen, Häuser, Gewerbeflächen und Grundstücke zum Verkauf in Sanxenxo und Umgebung. Ganzjahres- und Ferienvermietung sowie Versicherungen über Zenit Gestión.",
+   "hero_p": "Wohnungen, Häuser, Gewerbeflächen und Grundstücke zum Verkauf in Sanxenxo und Umgebung. Ganzjahresvermietung sowie Versicherungen über Zenit Gestión.",
    "hero_cta": "Immobilien ansehen",
    "sel_eyebrow": "Auswahl",
    "sel_h2": "Ausgewählte Immobilien",
@@ -877,9 +877,9 @@
    "locales": "Gewerbe",
    "negocios": "Betriebe",
    "solares": "Grundstücke",
-   "alq_h2": "Ganzjahres- und Ferienvermietung",
+   "alq_h2": "Ganzjahresvermietung",
    "alq_lead": "Wir vermitteln Mietobjekte in Sanxenxo und Umgebung. Sagen Sie uns, was Sie suchen, und wir melden uns, sobald etwas Passendes hereinkommt.",
-   "alq_pisos_p": "Derzeit haben wir keine Mietwohnungen im Angebot. Wir vermitteln Dauer- und Ferienvermietung.",
+   "alq_pisos_p": "Derzeit haben wir keine Mietwohnungen im Angebot. Wir vermitteln Ganzjahresvermietung.",
    "alq_locales_p": "Derzeit haben wir keine Gewerbeflächen zur Miete im Angebot. Wir vermitteln Flächen für Handel, Büro und Gastronomie.",
    "alq_disp": "Heute 0 verfügbar",
    "alq_cta": "Bei neuen Angeboten benachrichtigen",
@@ -911,8 +911,8 @@
    "seg_p1": "Auto, Motorrad und Transporter.",
    "seg_b2": "Wohnen und Eigentümergemeinschaften",
    "seg_p2": "Hauptwohnsitz, Zweitwohnsitz und Eigentümergemeinschaften.",
-   "seg_b3": "Betriebe und Boote",
-   "seg_p3": "Gewerbeflächen, Betriebe, Boote und mehr.",
+   "seg_b3": "Betriebe",
+   "seg_p3": "Gewerbeflächen, Betriebe und mehr.",
    "seg_b4": "Unternehmen",
    "seg_p4": "Haftpflicht, Unfall usw.",
    "seg_b5": "Privat",
@@ -992,7 +992,7 @@
     ],
     [
      "Vermitteln Sie auch Mietobjekte?",
-     "Ja, Ganzjahres- und Ferienvermietung. Wenn gerade nichts im Angebot ist, sagen Sie uns, was Sie suchen, und wir melden uns, sobald etwas Passendes frei wird."
+     "Ja, für das ganze Jahr. Ferienvermietung bieten wir nicht an. Wenn gerade nichts im Angebot ist, sagen Sie uns, was Sie suchen, und wir melden uns, sobald etwas Passendes frei wird."
     ],
     [
      "Was muss ich tun, wenn ich mein Haus verkaufen möchte?",
@@ -1000,7 +1000,7 @@
     ],
     [
      "Bieten Sie auch Versicherungen an?",
-     "Ja, über Zenit Gestión, unseren Versicherungsservice: Haus und Eigentümergemeinschaften, Kfz, Betriebe und Boote, Unternehmen, Personenversicherungen und Sparen. Fordern Sie ein unverbindliches Angebot an."
+     "Ja, über Zenit Gestión, unseren Versicherungsservice: Haus und Eigentümergemeinschaften, Betriebe, Unternehmen, Personenversicherungen und Sparen. Fordern Sie ein unverbindliches Angebot an."
     ],
     [
      "Kann ich Ihnen in meiner Sprache schreiben?",
@@ -1008,8 +1008,8 @@
     ]
    ],
    "about_h": "Inmobiliaria Zenit",
-   "about_p": "Wir sind ein familiengeführtes Immobilienbüro in Sanxenxo (Pontevedra), im Herzen der Rías Baixas, mit 38 Jahren Erfahrung. Wir verkaufen und vermieten Wohnungen, Penthäuser, Villen, Steinhäuser, Gewerbeflächen, Betriebe und Grundstücke in Sanxenxo, Portonovo, A Lanzada, Cambados und im übrigen O Salnés. Über Zenit Gestión helfen wir Ihnen außerdem, Haus, Auto, Betrieb und Familie zu versichern.",
-   "meta_desc": "Familiengeführtes Immobilienbüro in Sanxenxo (Rías Baixas) mit 38 Jahren Erfahrung. Wohnungen, Penthäuser, Villen, Gewerbeflächen und Grundstücke zum Verkauf in Sanxenxo, Portonovo, A Lanzada, Cambados und O Salnés. Ganzjahres- und Ferienvermietung sowie Versicherungen.",
+   "about_p": "Wir sind ein familiengeführtes Immobilienbüro in Sanxenxo (Pontevedra), im Herzen der Rías Baixas, mit 38 Jahren Erfahrung. Wir verkaufen und vermieten Wohnungen, Penthäuser, Villen, Steinhäuser, Gewerbeflächen, Betriebe und Grundstücke in Sanxenxo, Portonovo, A Lanzada, Cambados und im übrigen O Salnés.",
+   "meta_desc": "Familiengeführtes Immobilienbüro in Sanxenxo (Rías Baixas) mit 38 Jahren Erfahrung. Wohnungen, Penthäuser, Villen, Gewerbeflächen und Grundstücke zum Verkauf in Sanxenxo, Portonovo, A Lanzada, Cambados und O Salnés. Ganzjahresvermietung sowie Versicherungen.",
    "blog_read": "Artikel lesen",
    "blog_note": "Beispielartikel für den Start. Auf der endgültigen Website werden sie im Verwaltungsbereich geschrieben und veröffentlicht.",
    "blog_more": "Weitere Artikel",
@@ -1026,7 +1026,7 @@
    "seg_l6": "Grundstücke zum Investieren ansehen",
    "seg_k1": "Auto oder Motorrad",
    "seg_k2": "Haus oder Eigentümergemeinschaft",
-   "seg_k3": "Geschäft oder Boot",
+   "seg_k3": "Geschäft",
    "seg_k4": "Unternehmen",
    "seg_k5": "Leben, Gesundheit oder Unfall",
    "seg_k6": "Sparen",
@@ -1085,9 +1085,9 @@
    "st_idiomas": "Sprachen auf der Website",
    "acc_h": "Was suchen Sie?",
    "acc_comprar": "Immobilien zum Verkauf",
-   "acc_alquilar": "Ganzjahres- und Ferienvermietung",
+   "acc_alquilar": "Ganzjahresvermietung",
    "acc_vender": "Wir verkaufen oder vermieten Ihr Haus, Ihre Gewerbefläche oder Ihr Grundstück",
-   "acc_seguros": "Haus, Auto, Betrieb und Familie",
+   "acc_seguros": "Haus, Betrieb und Familie",
    "bien_llama": "Rufen Sie uns an",
    "f_titulo": "Immobilien filtern",
    "f_todos": "Alle",
@@ -1106,7 +1106,7 @@
    "dest_corto": "Empfehlungen",
    "quienes_h": "Über uns",
    "escribenos": "Schreiben Sie uns",
-   "hero_p_venta": "Wohnungen, Häuser, Gewerbeflächen und Grundstücke zum Verkauf in Sanxenxo und Umgebung. Dazu über Zenit Gestión Versicherungen für Haus, Auto und Betrieb.",
+   "hero_p_venta": "Wohnungen, Häuser, Gewerbeflächen und Grundstücke zum Verkauf in Sanxenxo und Umgebung. Dazu über Zenit Gestión Versicherungen für Haus und Betrieb.",
    "srv_eyebrow": "Weitere Leistungen",
    "srv_h": "Alles, was Ihr Zuhause braucht, an einem Ort",
    "srv_p": "Kauf oder Verkauf ist nur ein Teil. Wir helfen Ihnen auch dabei, Ihr Haus bewerten, versichern, fotografieren, entrümpeln oder während Ihrer Abwesenheit betreuen zu lassen.",
@@ -1142,7 +1142,7 @@
    "llamanos": "Bel ons of stuur een bericht",
    "hero_eyebrow": "Familiebedrijf · Al 38 jaar in Sanxenxo",
    "hero_h1": "Uw makelaar in Sanxenxo en de Rías Baixas",
-   "hero_p": "Appartementen, huizen, bedrijfsruimtes en percelen te koop in Sanxenxo en omgeving. Jaar- en vakantieverhuur, en verzekeringen via Zenit Gestión.",
+   "hero_p": "Appartementen, huizen, bedrijfsruimtes en percelen te koop in Sanxenxo en omgeving. Jaarverhuur, en verzekeringen via Zenit Gestión.",
    "hero_cta": "Woningen bekijken",
    "sel_eyebrow": "Selectie",
    "sel_h2": "Uitgelichte woningen",
@@ -1156,9 +1156,9 @@
    "locales": "Bedrijfsruimtes",
    "negocios": "Bedrijven",
    "solares": "Percelen",
-   "alq_h2": "Jaar- en vakantieverhuur",
+   "alq_h2": "Jaarverhuur",
    "alq_lead": "Wij beheren verhuur in Sanxenxo en omgeving. Vertel ons wat u zoekt en we laten het weten zodra er iets passends binnenkomt.",
-   "alq_pisos_p": "Op dit moment hebben we geen huurappartementen in ons aanbod. Wij bemiddelen bij vaste en vakantieverhuur.",
+   "alq_pisos_p": "Op dit moment hebben we geen huurappartementen in ons aanbod. Wij bemiddelen bij verhuur voor het hele jaar.",
    "alq_locales_p": "Op dit moment hebben we geen bedrijfsruimtes te huur. Wij bemiddelen bij ruimtes voor winkel, kantoor en horeca.",
    "alq_disp": "Vandaag 0 beschikbaar",
    "alq_cta": "Laat het me weten als er iets vrijkomt",
@@ -1190,8 +1190,8 @@
    "seg_p1": "Auto, motor en bestelwagen.",
    "seg_b2": "Woning en VvE's",
    "seg_p2": "Eerste woning, tweede woning en verenigingen van eigenaren.",
-   "seg_b3": "Bedrijven en boten",
-   "seg_p3": "Bedrijfsruimtes, bedrijven, boten en meer.",
+   "seg_b3": "Bedrijven",
+   "seg_p3": "Bedrijfsruimtes, bedrijven en meer.",
    "seg_b4": "Zakelijk",
    "seg_p4": "Aansprakelijkheid, ongevallen, enz.",
    "seg_b5": "Persoonlijk",
@@ -1271,7 +1271,7 @@
     ],
     [
      "Bemiddelt u ook bij verhuur?",
-     "Ja, bij jaar- en vakantieverhuur. Staat er nu niets online? Vertel ons wat u zoekt, dan laten we het u weten zodra er iets binnenkomt."
+     "Ja, voor het hele jaar. Vakantieverhuur doen we niet. Staat er nu niets online? Vertel ons wat u zoekt, dan laten we het u weten zodra er iets binnenkomt."
     ],
     [
      "Wat moet ik doen als ik mijn huis wil verkopen?",
@@ -1279,7 +1279,7 @@
     ],
     [
      "Biedt u ook verzekeringen aan?",
-     "Ja, via Zenit Gestión, onze verzekeringsdienst: woning en VvE's, auto, bedrijven en boten, ondernemingen, persoonlijke verzekeringen en sparen. Vraag een vrijblijvende offerte aan."
+     "Ja, via Zenit Gestión, onze verzekeringsdienst: woning en VvE's, bedrijven, ondernemingen, persoonlijke verzekeringen en sparen. Vraag een vrijblijvende offerte aan."
     ],
     [
      "Kan ik u in mijn eigen taal schrijven?",
@@ -1287,8 +1287,8 @@
     ]
    ],
    "about_h": "Inmobiliaria Zenit",
-   "about_p": "Wij zijn een familiebedrijf uit Sanxenxo (Pontevedra), in het hart van de Rías Baixas, met 38 jaar ervaring als makelaar. We verkopen en verhuren appartementen, penthouses, villa's, natuurstenen huizen, bedrijfsruimtes, bedrijven en percelen in Sanxenxo, Portonovo, A Lanzada, Cambados en de rest van O Salnés. En via Zenit Gestión helpen we u met de verzekering van uw huis, auto, bedrijf en gezin.",
-   "meta_desc": "Makelaar en familiebedrijf in Sanxenxo (Rías Baixas) met 38 jaar ervaring. Appartementen, penthouses, villa's, bedrijfsruimtes en percelen te koop in Sanxenxo, Portonovo, A Lanzada, Cambados en O Salnés. Jaar- en vakantieverhuur en verzekeringen.",
+   "about_p": "Wij zijn een familiebedrijf uit Sanxenxo (Pontevedra), in het hart van de Rías Baixas, met 38 jaar ervaring als makelaar. We verkopen en verhuren appartementen, penthouses, villa's, natuurstenen huizen, bedrijfsruimtes, bedrijven en percelen in Sanxenxo, Portonovo, A Lanzada, Cambados en de rest van O Salnés.",
+   "meta_desc": "Makelaar en familiebedrijf in Sanxenxo (Rías Baixas) met 38 jaar ervaring. Appartementen, penthouses, villa's, bedrijfsruimtes en percelen te koop in Sanxenxo, Portonovo, A Lanzada, Cambados en O Salnés. Jaarverhuur en verzekeringen.",
    "blog_read": "Artikel lezen",
    "blog_note": "Voorbeeldartikelen voor de lancering. Op de definitieve website worden ze geschreven en gepubliceerd vanuit het beheerpaneel.",
    "blog_more": "Meer artikelen",
@@ -1305,7 +1305,7 @@
    "seg_l6": "Bekijk percelen om te investeren",
    "seg_k1": "auto of motor",
    "seg_k2": "woning of VvE",
-   "seg_k3": "bedrijf of boot",
+   "seg_k3": "bedrijf",
    "seg_k4": "onderneming",
    "seg_k5": "leven, gezondheid of ongevallen",
    "seg_k6": "sparen",
@@ -1364,9 +1364,9 @@
    "st_idiomas": "talen op de website",
    "acc_h": "Wat zoekt u?",
    "acc_comprar": "woningen te koop",
-   "acc_alquilar": "Jaar- en vakantieverhuur",
+   "acc_alquilar": "Jaarverhuur",
    "acc_vender": "Wij verkopen of verhuren uw huis, bedrijfsruimte of perceel",
-   "acc_seguros": "Huis, auto, bedrijf en gezin",
+   "acc_seguros": "Huis, bedrijf en gezin",
    "bien_llama": "Bel ons",
    "f_titulo": "Woningen filteren",
    "f_todos": "Alle",
@@ -1385,7 +1385,7 @@
    "dest_corto": "Uitgelicht",
    "quienes_h": "Over ons",
    "escribenos": "Mail ons",
-   "hero_p_venta": "Appartementen, huizen, bedrijfsruimtes en percelen te koop in Sanxenxo en omgeving. En via Zenit Gestión verzekeringen voor uw huis, auto en bedrijf.",
+   "hero_p_venta": "Appartementen, huizen, bedrijfsruimtes en percelen te koop in Sanxenxo en omgeving. En via Zenit Gestión verzekeringen voor uw huis en bedrijf.",
    "srv_eyebrow": "Meer diensten",
    "srv_h": "Alles wat uw huis nodig heeft, op één plek",
    "srv_p": "Kopen of verkopen is maar een deel. We helpen u ook uw huis te laten taxeren, verzekeren, fotograferen, ontruimen of bewaken als u er niet bent.",
