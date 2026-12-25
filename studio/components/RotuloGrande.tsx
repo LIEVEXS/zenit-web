@@ -9,7 +9,7 @@ export function RotuloGrande(props: FieldProps) {
 const Grande = styled.div`
   margin-top: 12px;
   /* solo el rótulo del campo, no el de «Traducciones» que lleva dentro */
-  > fieldset > [data-ui='Flex'] legend [data-ui='Text'] {
+  && fieldset[data-level='1'] > [data-ui='Flex'] legend [data-ui='Text'] {
     font-size: 26px;
     line-height: 1.25;
     font-weight: 700;
