@@ -2,7 +2,7 @@ import {useCallback, useEffect, useMemo, useState} from 'react'
 import {useClient} from 'sanity'
 import {IntentLink} from 'sanity/router'
 import styled from 'styled-components'
-import {apiVersion} from '../env'
+import {apiVersion, enlaceWeb} from '../env'
 import {TIPOS} from '../schemaTypes/propiedad'
 
 // Pantalla única de la oficina: subir un inmueble, quitarlo de la web y volver a subirlo.
@@ -137,6 +137,11 @@ export function Inicio() {
                 </span>
               </IntentLink>
               <div className="botones">
+                {situacion === 'web' && i.ref && confirmando !== i.id && ocupado !== i.id ? (
+                  <a className="ver" href={enlaceWeb(i.ref)} target="_blank" rel="noreferrer" aria-label={`Ver ${i.titulo || i.ref} en la web`}>
+                    Ver en la web ↗
+                  </a>
+                ) : null}
                 {ocupado === i.id ? (
                   <span>Guardando…</span>
                 ) : confirmando === i.id ? (
@@ -354,7 +359,28 @@ const Ficha = styled.li`
     display: flex;
     gap: 8px;
   }
-  @container (max-width: 560px) {
+  .ver {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 14px;
+    border: 2px solid ${AZUL};
+    border-radius: 8px;
+    color: ${AZUL};
+    font: 700 16px/1.2 ${FUENTE};
+    text-align: center;
+    text-decoration: none;
+  }
+  .ver:hover {
+    background: #e3eef5;
+  }
+  .ver:focus-visible {
+    outline: 3px solid #e8762c;
+    outline-offset: 2px;
+  }
+  @container (max-width: 680px) {
     flex-direction: column;
     align-items: stretch;
     .botones > * {

@@ -39,7 +39,7 @@ function desdeSemilla(): Contenido {
   const articulos: Articulo[] = (semillaArts as any[]).map((a) => ({ ...a, portada: a.portada ?? null }));
   const hero = byRef['P000337']?.fotos[1] ?? propiedades[0]?.fotos[0] ?? null;
   const ajustes: Ajustes = { ...(semillaAjustes as any), hero };
-  return { propiedades: ordenar(propiedades), articulos: ordenarArts(articulos), seguros: seguros.sort((a, b) => a.orden - b.orden), ajustes, origen: 'semilla' };
+  return { propiedades: ordenar(propiedades), articulos: ordenarArts(articulos), seguros: seguros.sort((a, b) => a.orden - b.orden), ajustes, quitadas: [], origen: 'semilla' };
 }
 
 /* ---------- Sanity ---------- */
@@ -67,6 +67,7 @@ async function desdeSanity(): Promise<Contenido> {
     "seguros": *[_type == "seguro" && !(_id in path("drafts.**"))] | order(orden asc) {
       orden, titulo, descripcion, palabraWhatsApp, enlaceTipo, "foto": foto{ ..., asset->{ _id, url, metadata { dimensions } } }
     },
+    "quitadas": *[_id == "opcionesPanel"][0].quitadas,
     "ajustes": *[_type == "ajustes" && _id == "ajustes"][0] {
       ..., "hero": heroFoto{ ..., asset->{ _id, url, metadata { dimensions } } }
     }
@@ -114,7 +115,7 @@ async function desdeSanity(): Promise<Contenido> {
     empresa: aj.empresa ?? (semillaAjustes as any).empresa,
     hero: foto(aj.hero) ?? destacada?.fotos[0] ?? null,
   };
-  return { propiedades: ordenar(propiedades), articulos: ordenarArts(articulos), seguros, ajustes, origen: 'sanity' };
+  return { propiedades: ordenar(propiedades), articulos: ordenarArts(articulos), seguros, ajustes, quitadas: r.quitadas ?? [], origen: 'sanity' };
 }
 
 /* ---------- Certificado energético ---------- */

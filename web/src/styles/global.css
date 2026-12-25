@@ -364,11 +364,6 @@ footer .cols{grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
   .car-btn{display:flex}
   .intro{padding:72px 0 48px}
   .intro h1{font-size:55px;max-width:16ch}
-  .listado{display:grid;grid-template-columns:minmax(0,1fr) 42%;column-gap:32px;align-items:start}
-  .listado .filters,.listado .zfilters{grid-column:1/-1}
-  .listado .rows{grid-column:1;grid-row:3;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .listado .lmapa{grid-column:2;grid-row:3;position:-webkit-sticky;position:sticky;top:100px;margin-top:36px}
-  .listado .lmapa .mapa-wrap{margin-top:0}
 }
 @media (min-width:900px){.nav{gap:18px;font-size:11px;letter-spacing:.14em}.nav a.cta{padding:11px 16px}}
 @media (min-width:1180px){.nav{gap:26px;font-size:11.5px}}

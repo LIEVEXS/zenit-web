@@ -5,6 +5,8 @@ import {LinkIcon} from '@sanity/icons/Link'
 import {PlayIcon} from '@sanity/icons/Play'
 import {apiVersion} from '../env'
 import {Caracteristicas} from '../components/Caracteristicas'
+import {CampoQuitable} from '../components/quitadas'
+import {FichaConEnlace} from '../components/EnlaceWeb'
 import {RotuloGrande} from '../components/RotuloGrande'
 import {Tipologia} from '../components/Tipologia'
 import {SUBTIPOS} from './tipologias'
@@ -35,6 +37,7 @@ export const propiedad = defineType({
   title: 'Propiedad',
   type: 'document',
   icon: HomeIcon,
+  components: {input: FichaConEnlace},
   groups: [
     {name: 'basico', title: 'Información', default: true},
     {name: 'textos', title: 'Descripción'},
@@ -103,7 +106,7 @@ export const propiedad = defineType({
     defineField({name: 'banos', title: 'Baños', type: 'number', group: 'basico', fieldset: 'medidas'}),
     defineField({name: 'superficieParcela', title: 'Superficie del terreno (m²)', type: 'number', group: 'basico', fieldset: 'medidas'}),
     defineField({
-      name: 'anoConstruccion', title: 'Año de construcción', type: 'number', group: 'basico', fieldset: 'medidas',
+      name: 'anoConstruccion', title: 'Año de construcción', type: 'number', group: 'basico', fieldset: 'medidas', components: {field: CampoQuitable},
       description: 'Opcional, con las cuatro cifras. Si lo dejas vacío, no sale nada en la web.',
       validation: (Rule) => Rule.integer().min(1000).max(new Date().getFullYear() + 10).error('Escribe el año con cuatro cifras, por ejemplo 1998, o déjalo vacío'),
     }),

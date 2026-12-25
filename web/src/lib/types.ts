@@ -115,6 +115,8 @@ export interface Contenido {
   articulos: Articulo[];
   seguros: Seguro[];
   ajustes: Ajustes;
+  /** Características borradas de la lista en el panel: no se enseña su «No». */
+  quitadas: string[];
   /** 'sanity' si los datos vienen del panel, 'semilla' si vienen de los JSON locales */
   origen: 'sanity' | 'semilla';
 }

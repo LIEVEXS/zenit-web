@@ -1,6 +1,7 @@
 ---
 // "Casillitas" de características, como en la web antigua: cada característica en su recuadro con icono y Sí / No.
 import Icon from './Icon.astro';
+import { getContenido } from '../lib/cms';
 import type { Lang, Propiedad } from '../lib/types';
 import { CAR, TIPOS_CAR, nombreCar, num, t, tiposDe } from '../lib/i18n';
 interface Props { lang: Lang; p: Propiedad }
@@ -15,7 +16,8 @@ const BASE: Record<string, string[]> = {
   negocio: ['garaje', 'terraza', 'almacen', 'luminoso', 'exterior', 'aireAcondicionado', 'acondicionado', 'accesible', 'salidaHumos'],
 };
 const tiene = new Set(p.caracteristicas);
-const lista = [...(BASE[p.tipo] ?? BASE.piso)];
+const { quitadas } = await getContenido();
+const lista = (BASE[p.tipo] ?? BASE.piso).filter((k) => !quitadas.includes(k));
 for (const k of p.caracteristicas) if (!lista.includes(k) && !TIPOS_CAR[k]) lista.push(k); // las escritas a mano en el panel también, con el texto tal cual
 
 const datos: { i: string; n: string; v: string }[] = [{ i: 'ref', n: t(lang, 'referencia'), v: p.ref }];
