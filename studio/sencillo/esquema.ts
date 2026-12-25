@@ -1,0 +1,52 @@
+import type {SchemaTypeDefinition} from 'sanity'
+import {comunes} from '../schemaTypes/comunes'
+import {propiedad} from '../schemaTypes/propiedad'
+import {Fotos} from './Fotos'
+
+// Ficha corta para la oficina: los mismos datos que la ficha completa, pero enseñando solo lo imprescindible.
+// Lo que no se enseña (traducciones, textos comerciales, portada…) se conserva tal cual: solo se oculta.
+type Campo = {name: string; [k: string]: any}
+
+const tipoEs =
+  (...tipos: string[]) =>
+  ({document}: {document?: any}) =>
+    !tipos.includes(document?.tipo)
+
+// En este orden salen en la pantalla.
+const VISIBLES: Record<string, Partial<Campo>> = {
+  fotos: {title: 'Fotos', description: 'Puedes elegir todas de golpe. La primera es la portada; para cambiar el orden, arrástralas.', options: {layout: 'grid'}, components: {input: Fotos}},
+  titulo: {title: 'Título', description: 'Corto: "Piso en Portonovo, luminoso y con terraza"'},
+  operacion: {title: '¿Se vende o se alquila?'},
+  precio: {title: 'Precio (€)', description: 'Solo el número, sin puntos: 365000. Si lo dejas vacío, la web pone "Consultar precio".'},
+  municipio: {title: 'Municipio'},
+  lugar: {title: 'Zona', description: 'Portonovo, A Lanzada, Bordóns…'},
+  superficie: {title: 'Metros construidos', hidden: ({document}: any) => document?.tipo === 'solar'},
+  superficieParcela: {title: 'Metros de terreno', hidden: tipoEs('casa', 'solar', 'negocio')},
+  dormitorios: {title: 'Dormitorios', description: undefined, hidden: tipoEs('piso', 'casa', 'negocio')},
+  banos: {title: 'Baños', hidden: ({document}: any) => document?.tipo === 'solar'},
+  caracteristicas: {title: 'Marca lo que tenga', description: undefined},
+  descripcion: {title: 'Descripción', description: 'Cuenta cómo es: distribución, estado, qué hay cerca…'},
+  energia: {title: 'Certificado energético', description: 'La letra y el número de la etiqueta.'},
+  ref: {title: 'Referencia', description: 'Se pone sola, no hace falta tocarla.'},
+}
+
+function fichaCorta(tipo: any): any {
+  const campos: Campo[] = tipo.fields
+  const limpio = ({group: _g, fieldset: _f, ...c}: Campo) => c
+  const vistos = Object.entries(VISIBLES).map(([name, cambios]) => ({...limpio(campos.find((c) => c.name === name)!), ...cambios}))
+  const ocultos = campos.filter((c) => !(c.name in VISIBLES)).map((c) => ({...limpio(c), hidden: true}))
+  const {groups: _groups, fieldsets: _fieldsets, ...resto} = tipo
+  return {...resto, title: 'Inmueble', fields: [...vistos, ...ocultos]}
+}
+
+// Los textos en varios idiomas enseñan solo el español.
+function soloEspanol(tipo: any): any {
+  if (!tipo.fields?.some((c: Campo) => c.name === 'es')) return tipo
+  return {
+    ...tipo,
+    fieldsets: undefined,
+    fields: tipo.fields.map(({fieldset: _f, ...c}: Campo) => (c.name === 'es' ? {...c, title: 'Texto', description: undefined} : {...c, hidden: true})),
+  }
+}
+
+export const esquemaSencillo: SchemaTypeDefinition[] = [...(comunes as any[]).map(soloEspanol), fichaCorta(propiedad)]

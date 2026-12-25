@@ -1,4 +1,4 @@
-import {defineConfig} from 'sanity'
+import {defineConfig, type WorkspaceOptions} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {esESLocale} from '@sanity/locale-es-es'
 import {schemaTypes} from './schemaTypes'
@@ -7,29 +7,58 @@ import {templates} from './templates'
 import {projectId, dataset} from './env'
 import {zenitTheme} from './theme'
 import {ZenitIcon} from './components/ZenitLogo'
-import {ZenitNavbar} from './components/ZenitNavbar'
+import {ZenitNavbar, ZenitNavbarSencilla} from './components/ZenitNavbar'
+import {Inicio} from './sencillo/Inicio'
+import {esquemaSencillo} from './sencillo/esquema'
+import {soloSubir} from './sencillo/acciones'
 
-// Panel de administración de la web. Se abre en el navegador (npm run dev) o en https://<nombre>.sanity.studio tras "npm run deploy".
-// Aspecto y menú copiados del panel antiguo (barra azul, logo ZENIT, "Ver pisos", "Ver casas"…) para que resulte familiar.
-export default defineConfig({
-  name: 'zenit',
-  title: 'Zenit',
+// Dos entradas a los mismos datos:
+//  - /inmuebles: la de la oficina. Una sola pantalla para subir y quitar inmuebles (carpeta "sencillo").
+//  - /panel: el panel completo (blog, seguros, portada, configuración…), con el aspecto del panel antiguo.
+const comun = {
   icon: ZenitIcon,
   theme: zenitTheme,
   projectId,
   dataset,
-  plugins: [structureTool({structure, title: 'Inmuebles'}), esESLocale()],
-  studio: {
-    components: {navbar: ZenitNavbar},
+  // Extras de Sanity que la oficina no usa y que salían en inglés (Releases, anuncios, tareas).
+  releases: {enabled: false},
+  scheduledDrafts: {enabled: false},
+  announcements: {enabled: false},
+  tasks: {enabled: false},
+} satisfies Partial<WorkspaceOptions>
+
+export default defineConfig([
+  {
+    ...comun,
+    name: 'inmuebles',
+    title: 'Zenit · Inmuebles',
+    basePath: '/inmuebles',
+    plugins: [structureTool({structure: (S) => S.component(Inicio).id('inicio').title('Inmuebles'), title: 'Inmuebles'}), esESLocale()],
+    studio: {components: {navbar: ZenitNavbarSencilla}},
+    schema: {types: esquemaSencillo, templates},
+    document: {
+      comments: {enabled: false},
+      actions: soloSubir,
+      inspectors: [],
+    },
   },
-  schema: {
-    types: schemaTypes,
-    // Las plantillas "Nuevo piso / Nueva casa / …" sustituyen a la genérica de propiedad y calculan la referencia.
-    templates: (prev) => [...templates, ...prev.filter((t) => t.schemaType !== 'propiedad' && t.schemaType !== 'ajustes')],
+  {
+    ...comun,
+    name: 'zenit',
+    title: 'Zenit · Panel completo',
+    basePath: '/panel',
+    plugins: [structureTool({structure, title: 'Inmuebles'}), esESLocale()],
+    studio: {components: {navbar: ZenitNavbar}},
+    schema: {
+      types: schemaTypes,
+      // Las plantillas "Nuevo piso / Nueva casa / …" sustituyen a la genérica de propiedad y calculan la referencia.
+      templates: (prev) => [...templates, ...prev.filter((t) => t.schemaType !== 'propiedad' && t.schemaType !== 'ajustes')],
+    },
+    document: {
+      comments: {enabled: false},
+      // Ajustes es un documento único: no se duplica ni se borra.
+      actions: (prev, {schemaType}) =>
+        schemaType === 'ajustes' ? prev.filter((a) => !['unpublish', 'delete', 'duplicate'].includes(a.action ?? '')) : prev,
+    },
   },
-  document: {
-    // Ajustes es un documento único: no se duplica ni se borra.
-    actions: (prev, {schemaType}) =>
-      schemaType === 'ajustes' ? prev.filter((a) => !['unpublish', 'delete', 'duplicate'].includes(a.action ?? '')) : prev,
-  },
-})
+])
