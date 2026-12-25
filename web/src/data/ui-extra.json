@@ -162,6 +162,20 @@
       "f_ok_visita": "We hebben uw aanvraag ontvangen en bellen u om de bezichtiging te bevestigen."
     }
   },
+  "tiposCar": {
+    "terraza:descubierta": {"es": "Descubierta", "en": "Open-air", "fr": "Découverte", "de": "Offen", "nl": "Open"},
+    "terraza:cubierta": {"es": "Cubierta", "en": "Covered", "fr": "Couverte", "de": "Überdacht", "nl": "Overdekt"},
+    "terraza:acristalada": {"es": "Acristalada", "en": "Glazed", "fr": "Vitrée", "de": "Verglast", "nl": "Beglaasd"},
+    "terraza:azotea": {"es": "Azotea o solárium", "en": "Rooftop or solarium", "fr": "Toit-terrasse ou solarium", "de": "Dachterrasse oder Solarium", "nl": "Dakterras of solarium"},
+    "calefaccion:gas": {"es": "Gas natural", "en": "Mains gas", "fr": "Gaz naturel", "de": "Erdgas", "nl": "Aardgas"},
+    "calefaccion:propano": {"es": "Propano o butano", "en": "Propane or butane", "fr": "Propane ou butane", "de": "Propan oder Butan", "nl": "Propaan of butaan"},
+    "calefaccion:gasoleo": {"es": "Gasóleo", "en": "Oil", "fr": "Fioul", "de": "Heizöl", "nl": "Stookolie"},
+    "calefaccion:electrica": {"es": "Eléctrica", "en": "Electric", "fr": "Électrique", "de": "Elektrisch", "nl": "Elektrisch"},
+    "calefaccion:aerotermia": {"es": "Aerotermia o bomba de calor", "en": "Heat pump", "fr": "Pompe à chaleur", "de": "Wärmepumpe", "nl": "Warmtepomp"},
+    "calefaccion:sueloRadiante": {"es": "Suelo radiante", "en": "Underfloor heating", "fr": "Plancher chauffant", "de": "Fußbodenheizung", "nl": "Vloerverwarming"},
+    "calefaccion:biomasa": {"es": "Leña o pellets", "en": "Firewood or pellets", "fr": "Bois ou granulés", "de": "Holz oder Pellets", "nl": "Hout of pellets"},
+    "calefaccion:central": {"es": "Central (del edificio)", "en": "Communal (whole building)", "fr": "Collective (immeuble)", "de": "Zentral (Gebäude)", "nl": "Centraal (gebouw)"}
+  },
   "subtipos": {
     "piso": {
       "es": "Piso",

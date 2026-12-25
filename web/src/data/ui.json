@@ -1482,11 +1482,32 @@
    "nl": "Ingericht"
   },
   "accesible": {
-   "es": "Accesible",
-   "en": "Accessible",
-   "fr": "Accessible",
-   "de": "Barrierefrei",
-   "nl": "Toegankelijk"
+   "es": "Vivienda adaptada para personas con movilidad reducida",
+   "en": "Home adapted for people with reduced mobility",
+   "fr": "Logement adapté aux personnes à mobilité réduite",
+   "de": "Barrierefreie Wohnung für Menschen mit eingeschränkter Mobilität",
+   "nl": "Woning aangepast voor mensen met beperkte mobiliteit"
+  },
+  "accesibleLocal": {
+   "es": "Adaptado para personas con movilidad reducida",
+   "en": "Adapted for people with reduced mobility",
+   "fr": "Adapté aux personnes à mobilité réduite",
+   "de": "Barrierefrei für Menschen mit eingeschränkter Mobilität",
+   "nl": "Aangepast voor mensen met beperkte mobiliteit"
+  },
+  "balcon": {
+   "es": "Balcón",
+   "en": "Balcony",
+   "fr": "Balcon",
+   "de": "Balkon",
+   "nl": "Balkon"
+  },
+  "placasSolares": {
+   "es": "Placas solares",
+   "en": "Solar panels",
+   "fr": "Panneaux solaires",
+   "de": "Solaranlage",
+   "nl": "Zonnepanelen"
   },
   "salidaHumos": {
    "es": "Salida de humos",

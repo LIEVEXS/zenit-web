@@ -308,10 +308,10 @@ footer .cols{grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
 /* ---------- Casillitas de características ---------- */
 .caract{margin-top:24px}
 .casillas{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.casillas li{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:#fff}
+.casillas li{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;align-content:center;padding:11px 12px;border:1px solid var(--line);border-radius:4px;background:#fff}
 .casillas li>.ico{grid-row:1/3;color:var(--or)}
 .casillas .n{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);line-height:1.2}
-.casillas b{display:inline-flex;align-items:center;gap:4px;font-size:14.5px;font-weight:600;color:var(--ink)}
+.casillas b{line-height:1.3;display:inline-flex;align-items:center;gap:4px;font-size:14.5px;font-weight:600;color:var(--ink)}
 .casillas li.si b{color:#1d7a3e}
 .casillas li.no{background:var(--bg2);border-color:transparent}
 .casillas li.no>.ico{color:#b9b6b0}

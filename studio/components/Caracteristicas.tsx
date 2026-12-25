@@ -1,4 +1,4 @@
-import {useEffect, useState} from 'react'
+import {Fragment, useEffect, useState} from 'react'
 import {set, unset, useClient, type ArrayOfPrimitivesInputProps} from 'sanity'
 import styled from 'styled-components'
 import {apiVersion} from '../env'
@@ -7,7 +7,9 @@ import {CARACTERISTICAS} from '../schemaTypes/caracteristicas'
 // Características para marcar, más un recuadro para escribir las que falten. Las escritas a mano se guardan tal cual
 // (la web las enseña así en todos los idiomas) y desde entonces salen también en los demás inmuebles.
 const igual = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
-const TITULOS = new Map(CARACTERISTICAS.map((c) => [c.value, c.title]))
+const PRINCIPALES = CARACTERISTICAS.map((c) => c.value)
+const TITULOS = new Map(CARACTERISTICAS.flatMap((c) => [[c.value, c.title] as const, ...(c.tipos ?? []).map((x) => [`${c.value}:${x.value}`, x.title] as const)]))
+const TIPOS = new Map(CARACTERISTICAS.map((c) => [c.value, (c.tipos ?? []).map((x) => `${c.value}:${x.value}`)]))
 
 export function Caracteristicas(props: ArrayOfPrimitivesInputProps) {
   const client = useClient({apiVersion})
@@ -26,29 +28,43 @@ export function Caracteristicas(props: ArrayOfPrimitivesInputProps) {
     }
   }, [client])
 
-  const opciones = [...new Set([...TITULOS.keys(), ...[...propias, ...marcadas].filter((c) => !TITULOS.has(c)).sort((a, b) => a.localeCompare(b, 'es'))])]
+  const opciones = [...new Set([...PRINCIPALES, ...[...propias, ...marcadas].filter((c) => !TITULOS.has(c)).sort((a, b) => a.localeCompare(b, 'es'))])]
   const guardar = (lista: string[]) => props.onChange(lista.length ? set(lista) : unset())
-  const alternar = (c: string) => guardar(marcadas.includes(c) ? marcadas.filter((x) => x !== c) : [...marcadas, c])
+  // Marcar un tipo marca también su característica; quitar la característica quita sus tipos.
+  const marcar = (c: string) => guardar([...new Set([...marcadas, ...(TITULOS.has(c) ? [c.split(':')[0]] : []), c])])
+  const alternar = (c: string) => (marcadas.includes(c) ? guardar(marcadas.filter((x) => x !== c && !TIPOS.get(c)?.includes(x))) : marcar(c))
 
   const anadir = () => {
     const limpio = texto.trim().replace(/\s+/g, ' ')
     if (!limpio) return
     const nueva = limpio[0].toUpperCase() + limpio.slice(1)
     // Si ya existe con otro nombre interno o sin tilde, se marca esa en vez de duplicarla.
-    const clave = opciones.find((o) => igual(TITULOS.get(o) ?? o) === igual(nueva)) ?? nueva
-    if (!marcadas.includes(clave)) guardar([...marcadas, clave])
+    const clave = [...opciones, ...TITULOS.keys()].find((o) => igual(TITULOS.get(o) ?? o) === igual(nueva)) ?? nueva
+    if (!marcadas.includes(clave)) marcar(clave)
     if (!TITULOS.has(clave)) setPropias((p) => (p.includes(clave) ? p : [...p, clave]))
     setTexto('')
   }
+
+  const casilla = (c: string) => (
+    <label key={c}>
+      <input type="checkbox" checked={marcadas.includes(c)} disabled={props.readOnly} onChange={() => alternar(c)} />
+      {TITULOS.get(c) ?? c}
+    </label>
+  )
 
   return (
     <Caja>
       <div className="lista">
         {opciones.map((c) => (
-          <label key={c}>
-            <input type="checkbox" checked={marcadas.includes(c)} disabled={props.readOnly} onChange={() => alternar(c)} />
-            {TITULOS.get(c) ?? c}
-          </label>
+          <Fragment key={c}>
+            {casilla(c)}
+            {marcadas.includes(c) && !!TIPOS.get(c)?.length && (
+              <fieldset>
+                <legend>{`${TITULOS.get(c)}: ¿de qué tipo?`}</legend>
+                <div className="lista">{TIPOS.get(c)!.map((x) => casilla(x))}</div>
+              </fieldset>
+            )}
+          </Fragment>
         ))}
       </div>
       <div className="nueva">
@@ -82,6 +98,7 @@ const Caja = styled.div`
   .lista {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    grid-auto-flow: dense; /* los tipos ocupan la fila entera sin dejar huecos */
     gap: 2px 14px;
   }
   label {
@@ -99,6 +116,18 @@ const Caja = styled.div`
     margin: 0;
     appearance: auto; /* Sanity las deja sin dibujar */
     accent-color: #285f82;
+  }
+  fieldset {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin: 4px 0 10px;
+    padding: 8px 14px 10px;
+    border: 1px solid #c6d3db;
+    border-radius: 8px;
+  }
+  legend {
+    padding: 0 6px;
+    font-weight: 700;
   }
   .nueva {
     display: flex;

@@ -2,7 +2,7 @@
 // "Casillitas" de características, como en la web antigua: cada característica en su recuadro con icono y Sí / No.
 import Icon from './Icon.astro';
 import type { Lang, Propiedad } from '../lib/types';
-import { CAR, ml, num, t } from '../lib/i18n';
+import { CAR, TIPOS_CAR, nombreCar, num, t, tiposDe } from '../lib/i18n';
 interface Props { lang: Lang; p: Propiedad }
 const { lang, p } = Astro.props;
 
@@ -16,7 +16,7 @@ const BASE: Record<string, string[]> = {
 };
 const tiene = new Set(p.caracteristicas);
 const lista = [...(BASE[p.tipo] ?? BASE.piso)];
-for (const k of p.caracteristicas) if (!lista.includes(k)) lista.push(k); // las escritas a mano en el panel también, con el texto tal cual
+for (const k of p.caracteristicas) if (!lista.includes(k) && !TIPOS_CAR[k]) lista.push(k); // las escritas a mano en el panel también, con el texto tal cual
 
 const datos: { i: string; n: string; v: string }[] = [{ i: 'ref', n: t(lang, 'referencia'), v: p.ref }];
 if (p.superficie) datos.push({ i: 'ruler', n: t(lang, 'superficie'), v: `${num(p.superficie)} m²` });
@@ -31,8 +31,8 @@ if (p.banos) datos.push({ i: 'bath', n: t(lang, 'banos_l'), v: String(p.banos) }
     {lista.map((k) => (
       <li class={tiene.has(k) ? 'si' : 'no'}>
         <Icon name={CAR[k] ? k : 'check'} />
-        <span class="n">{CAR[k] ? ml(CAR[k], lang) : k}</span>
-        <b><Icon name={tiene.has(k) ? 'check' : 'x'} size={14} />{t(lang, tiene.has(k) ? 'si' : 'no')}</b>
+        <span class="n">{nombreCar(p, k, lang)}</span>
+        <b><Icon name={tiene.has(k) ? 'check' : 'x'} size={14} />{(tiene.has(k) && tiposDe(p, k, lang)) || t(lang, tiene.has(k) ? 'si' : 'no')}</b>
       </li>
     ))}
   </ul>

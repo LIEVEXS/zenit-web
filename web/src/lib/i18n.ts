@@ -7,6 +7,8 @@ const UI = data.ui as Record<Lang, Dict>;
 const UI2 = extra.ui as Record<Lang, Dict>;
 export const SUBTIPOS = extra.subtipos as Record<string, ML>;
 export const CAR = data.car as Record<string, ML>;
+/** Tipos de una característica («calefaccion:gas»), como los guarda el panel. */
+export const TIPOS_CAR = extra.tiposCar as Record<string, ML>;
 export const WA_MSG = data.wa as Record<Lang, Record<string, string>>;
 export const TIPOS_PROP = data.tipos_prop as Record<Lang, string[]>;
 export const LOCALIDADES = data.localidades as string[];
@@ -84,8 +86,20 @@ export function specs(p: Propiedad, lang: Lang): { v: string; u: string }[] {
   if (p.banos) out.push({ v: String(p.banos), u: t(lang, p.banos === 1 ? 'bano' : 'banos') });
   return out;
 }
+/** Nombre de una característica; las escritas a mano en el panel van tal cual. En locales y negocios no se dice «vivienda». */
+export function nombreCar(p: Propiedad, k: string, lang: Lang): string {
+  const c = CAR[k === 'accesible' && (p.tipo === 'local' || p.tipo === 'negocio') ? 'accesibleLocal' : k];
+  return c ? ml(c, lang) : k;
+}
+/** Los tipos marcados de una característica, juntos: «Gas natural · Suelo radiante». Vacío si no hay ninguno. */
+export function tiposDe(p: Propiedad, k: string, lang: Lang): string {
+  return p.caracteristicas.filter((x) => TIPOS_CAR[x] && x.startsWith(`${k}:`)).map((x) => ml(TIPOS_CAR[x], lang)).join(' · ');
+}
 export function tags(p: Propiedad, lang: Lang): string[] {
-  const out = p.caracteristicas.map((k) => (CAR[k] ? ml(CAR[k], lang) : k));
+  const out = p.caracteristicas.filter((k) => !TIPOS_CAR[k]).map((k) => {
+    const tipos = tiposDe(p, k, lang);
+    return tipos ? `${nombreCar(p, k, lang)}: ${tipos}` : nombreCar(p, k, lang);
+  });
   if (p.tipoNegocio) out.unshift(p.tipoNegocio);
   return out;
 }
