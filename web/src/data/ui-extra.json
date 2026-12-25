@@ -163,6 +163,13 @@
     }
   },
   "subtipos": {
+    "piso": {
+      "es": "Piso",
+      "en": "Apartment",
+      "fr": "Appartement",
+      "de": "Wohnung",
+      "nl": "Appartement"
+    },
     "apartamento": {
       "es": "Apartamento",
       "en": "Apartment",

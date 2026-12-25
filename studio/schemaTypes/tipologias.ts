@@ -2,6 +2,7 @@
 // usa el buscador de la web; la tipología es lo que se lee en la ficha y en los listados).
 // Si añades una, ponla también con sus cinco idiomas en web/src/data/ui-extra.json › "subtipos"; si no, la web enseña el tipo general.
 export const SUBTIPOS: {value: string; title: string; tipos: string[]}[] = [
+  {value: 'piso', title: 'Piso', tipos: ['piso']},
   {value: 'apartamento', title: 'Apartamento', tipos: ['piso']},
   {value: 'atico', title: 'Ático', tipos: ['piso']},
   {value: 'duplex', title: 'Dúplex', tipos: ['piso', 'casa']},
