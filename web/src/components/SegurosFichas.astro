@@ -1,0 +1,105 @@
+---
+// Seguros (25/12/2026, orden de Rafa): tres fichas grandes, una al lado de otra (Hogar, Comunidades y Locales comerciales),
+// cada una con sus seguros debajo, su explicación y su contacto. Después, más pequeños, los demás que ya llevaba el panel.
+// Se usa en Servicios y en la página de Seguros. Textos: data/servicios.json. Nunca promete coberturas: «puede cubrir», según póliza.
+import Icon from './Icon.astro';
+import TXT from '../data/servicios.json';
+import type { Ajustes, Lang, Seguro } from '../lib/types';
+import { fmt, mailUrl, ml, t, waSeguroCat } from '../lib/i18n';
+interface Props { lang: Lang; ajustes: Ajustes; seguros: Seguro[] }
+const { lang, ajustes: aj, seguros } = Astro.props;
+const L = (TXT as unknown as Record<string, typeof TXT.es>)[lang] ?? TXT.es;
+const tel = 'tel:+34' + aj.telefonos[0].replace(/\s/g, '');
+const wa = (k: string) => waSeguroCat(lang, aj.segurosWhatsapp, k);
+const correo = (k: string) => mailUrl(aj.email, fmt(L.asunto, { k }), fmt(t(lang, 'wa_seg_cat'), { k }));
+const ICO: Record<number, string> = { 1: 'coche', 4: 'maletin', 5: 'corazon', 6: 'hucha' };
+// Hogar, comunidades y locales ya van en sus fichas (2 y 3 del panel); de la 3 quedan los barcos.
+const ORDEN = [5, 1, 4, 6];
+const puesto = (n: number) => (ORDEN.includes(n) ? ORDEN.indexOf(n) : 100 + n);
+const detalle = (n: number) => (L.seg as Record<string, string[][]>)[n] ?? [];
+const otros = [
+  ...seguros.filter((s) => s.orden !== 2 && s.orden !== 3).sort((a, b) => puesto(a.orden) - puesto(b.orden))
+    .map((s) => ({ ico: ICO[s.orden] ?? 'escudo', n: ml(s.titulo, lang), k: ml(s.palabraWhatsApp, lang), i: detalle(s.orden), d: ml(s.descripcion, lang) })),
+  { ico: 'barco', n: L.barcos.n, k: L.barcos.k, i: L.barcos.i, d: '' },
+];
+---
+<div class="sf">
+  {L.fichas.map((f) => (
+    <article class="sf-c" id={`seguro-${f.id}`}>
+      <div class="sf-top"><span class="sf-ico" aria-hidden="true"><Icon name={f.ico} size={34} /></span><h3>{f.n}</h3></div>
+      <p class="sf-p">{f.p}</p>
+      <ul>{f.i.map(([n, p]) => <li><b>{n}</b><span>{p}</span></li>)}</ul>
+      <p class="sf-cub"><b>{L.cubre_t}</b>{f.c}</p>
+      <div class="sf-con">
+        <a class="btn wa" href={wa(f.k)} aria-label={`${L.pedir}: ${f.n}`}><Icon name="wa" size={20} />{L.pedir}</a>
+        <a class="btn ghost" href={tel} aria-label={`${L.llama} ${aj.telefonos[0]}`}><Icon name="tel" size={18} />{L.llama}</a>
+        <a class="btn ghost" href={correo(f.k)} aria-label={`${L.correo}: ${f.n}`}><Icon name="mail" size={18} />{L.correo}</a>
+      </div>
+    </article>
+  ))}
+</div>
+<p class="sf-nota">{L.seg_nota}</p>
+
+<h3 class="sf-h">{L.otros_h}</h3>
+<div class="sf-o">
+  {otros.map((s) => (
+    <article>
+      <div class="sf-top"><span class="sf-ico" aria-hidden="true"><Icon name={s.ico} size={24} /></span><h4>{s.n}</h4></div>
+      {s.i.length ? <ul>{s.i.map(([n, p]) => <li><b>{n}</b><span>{p}</span></li>)}</ul> : <p>{s.d}</p>}
+      <a class="sf-go" href={wa(s.k)} aria-label={`${L.pedir}: ${s.n}`}><Icon name="wa" size={20} /><span>{L.pedir}</span><Icon name="flechaDer" size={18} /></a>
+    </article>
+  ))}
+</div>
+
+<style>
+  .sf,.sf-o{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin:24px 0 18px}
+  .sf-c,.sf-o article{min-width:0;display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:var(--r-2);box-shadow:var(--sh-1);padding:22px 20px;overflow-wrap:break-word}
+  .sf-c{border-top:6px solid var(--or);scroll-margin-top:96px}
+  .sf-top{display:flex;align-items:center;gap:14px}
+  .sf-ico{width:64px;height:64px;border-radius:50%;background:var(--or-soft);color:var(--or);display:flex;align-items:center;justify-content:center;flex:none}
+  .sf h3{font-family:var(--serif);font-size:clamp(27px,2vw,44px);font-weight:700;line-height:1.1;color:var(--ink);min-width:0;hyphens:auto}
+  .sf-p{font-size:18px;line-height:1.5;color:var(--txt);margin:16px 0 14px}
+  .sf-c ul,.sf-o ul{list-style:none;margin:0;padding:0}
+  .sf-c li{padding:14px 0;border-top:1px solid var(--line)}
+  .sf-c li b{display:block;font-size:20px;line-height:1.25;color:var(--ink)}
+  .sf-c li span{display:block;font-size:17px;line-height:1.45;color:var(--mut);margin-top:3px}
+  .sf-cub{background:var(--bg2);border-radius:var(--r-1);padding:14px 16px;margin:8px 0 18px;font-size:17px;line-height:1.45;color:var(--txt)}
+  .sf-cub b{display:block;color:var(--ink)}
+  .sf-con{margin-top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .sf-con .btn{width:100%;justify-content:center;padding-left:10px;padding-right:10px}
+  .sf-con .btn.wa{grid-column:1/-1}
+  .sf-con .btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+  .sf-nota{font-size:16px;color:var(--mut);margin:0 0 30px}
+  .sf-h{font-family:var(--serif);font-size:clamp(25px,1.9vw,40px);font-weight:700;line-height:1.15;color:var(--ink)}
+  .sf-o article{padding:18px}
+  .sf-o .sf-ico{width:48px;height:48px}
+  .sf-o h4{font-family:var(--serif);font-size:22px;font-weight:700;line-height:1.15;color:var(--ink);min-width:0;hyphens:auto}
+  .sf-o ul{margin:10px 0 14px}
+  .sf-o li{padding:7px 0}
+  .sf-o li b{display:block;font-size:17px;color:var(--ink)}
+  .sf-o li span{display:block;font-size:16px;line-height:1.4;color:var(--mut)}
+  .sf-go{margin-top:auto;display:flex;align-items:center;gap:8px;min-height:44px;padding-top:12px;border-top:1px solid var(--line);font-size:16px;font-weight:700;color:var(--ink)}
+  .sf-go span{flex:1}
+  .sf-go :global(svg){color:var(--or);flex:none}
+  @media (hover:hover){.sf-con .btn.ghost:hover{border-color:var(--or);color:var(--or-d)}.sf-go:hover{color:var(--or-d)}}
+  @media (min-width:640px){.sf-o{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (min-width:900px){
+    .sf{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    /* Cada parte a la misma altura en las tres fichas */
+    @supports (grid-template-rows:subgrid){.sf-c{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 5;gap:0}.sf-con{align-self:end}}
+    .sf-o{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  }
+  @media (min-width:900px) and (max-width:1279px){.sf-c{padding:20px 16px}.sf-c .sf-top{flex-direction:column;align-items:flex-start;gap:12px}.sf-c .sf-ico{width:48px;height:48px}.sf h3{font-size:clamp(21px,2.3vw,28px)}.sf-con .btn{font-size:15px;gap:6px;padding-left:6px;padding-right:6px}}
+  @media (min-width:1280px){.sf-o{grid-template-columns:repeat(5,minmax(0,1fr))}}
+  @media (min-width:1500px){
+    .sf{gap:clamp(30px,2.2vw,56px);margin:36px 0 24px}
+    .sf-c{padding:36px}
+    .sf-ico{width:80px;height:80px}
+    .sf-p{font-size:21px}
+    .sf-c li b{font-size:24px}
+    .sf-c li span,.sf-cub{font-size:20px}
+    .sf-nota{font-size:19px;margin-bottom:44px}
+    .sf-o{gap:26px}
+    .sf-o article{padding:24px}
+  }
+</style>

@@ -10,20 +10,6 @@
   "seg_nota": "Lo que cubre cada seguro depende de la póliza. Te lo explicamos antes de que decidas.",
   "seg_cta": "Más sobre los seguros",
   "seg": {
-   "2": [
-    [
-     "Vivienda habitual",
-     "El piso o la casa donde vives, y lo que tienes dentro."
-    ],
-    [
-     "Segunda residencia",
-     "La casa de verano, que pasa meses vacía."
-    ],
-    [
-     "Comunidades de propietarios",
-     "El edificio y sus zonas comunes."
-    ]
-   ],
    "5": [
     [
      "Vida",
@@ -36,16 +22,6 @@
     [
      "Accidentes",
      "Un respaldo económico si tienes un accidente."
-    ]
-   ],
-   "3": [
-    [
-     "Locales y negocios",
-     "La tienda, el bar, la oficina o el almacén."
-    ],
-    [
-     "Barcos",
-     "Dinos qué embarcación tienes y lo miramos."
     ]
    ],
    "4": [
@@ -87,6 +63,101 @@
     ]
    ]
   },
+  "fichas": [
+   {
+    "id": "hogar",
+    "ico": "casa",
+    "n": "Hogar",
+    "k": "hogar",
+    "p": "Para la casa donde vives, la de verano o la que tienes alquilada. Dinos cómo es y buscamos el seguro que le va.",
+    "i": [
+     [
+      "Vivienda habitual",
+      "El piso o la casa donde vives, con todo lo que tienes dentro."
+     ],
+     [
+      "Segunda residencia",
+      "La casa de vacaciones, que pasa meses vacía y necesita otra protección."
+     ],
+     [
+      "Piso o casa que alquilas a otros",
+      "Para que un daño en tu vivienda no se quede a tu cargo."
+     ],
+     [
+      "Si vives de alquiler",
+      "Tus muebles y tus cosas, y los daños que puedas causar en la vivienda."
+     ]
+    ],
+    "c": "Agua, incendio, robo, cristales, daños a vecinos y reparaciones urgentes."
+   },
+   {
+    "id": "comunidades",
+    "ico": "edificio",
+    "n": "Comunidades",
+    "k": "comunidad de propietarios",
+    "p": "Para edificios y urbanizaciones. Si eres presidente o administrador, cuéntanos cómo es la comunidad y preparamos el presupuesto.",
+    "i": [
+     [
+      "El edificio",
+      "Fachada, tejado y estructura."
+     ],
+     [
+      "Zonas comunes",
+      "Portal, escaleras, garaje, jardín o piscina."
+     ],
+     [
+      "Instalaciones",
+      "Tuberías generales, electricidad, ascensor o portero automático."
+     ],
+     [
+      "Responsabilidad civil",
+      "Daños que la comunidad pueda causar a un vecino o a alguien que pasa."
+     ]
+    ],
+    "c": "Agua, incendio, viento y lluvia, cristales y robo en zonas comunes."
+   },
+   {
+    "id": "locales",
+    "ico": "tienda",
+    "n": "Locales comerciales",
+    "k": "local comercial",
+    "p": "Para el local donde trabajas o el que tienes alquilado. Dinos a qué se dedica y te preparamos el presupuesto.",
+    "i": [
+     [
+      "Tiendas",
+      "El local, el mobiliario y la mercancía."
+     ],
+     [
+      "Bares y restaurantes",
+      "La cocina, la sala, la maquinaria y la terraza."
+     ],
+     [
+      "Oficinas y almacenes",
+      "El espacio, los equipos y lo que guardas dentro."
+     ],
+     [
+      "Local alquilado a otros",
+      "Para el propietario que no lleva el negocio."
+     ]
+    ],
+    "c": "Agua, incendio, robo, escaparates, maquinaria y daños a clientes."
+   }
+  ],
+  "barcos": {
+   "n": "Barcos",
+   "k": "barco",
+   "i": [
+    [
+     "Embarcaciones",
+     "Dinos qué barco tienes y lo miramos."
+    ]
+   ]
+  },
+  "cubre_t": "Qué puede cubrir",
+  "otros_h": "También llevamos",
+  "llama": "Llamar",
+  "correo": "Correo",
+  "asunto": "Seguro: {k}",
   "val_n": "Valoración de propiedades",
   "val_p": "¿Cuánto vale tu piso, tu casa, tu local o tu terreno? Te lo decimos para que decidas con datos si quieres vender.",
   "val": [
@@ -142,20 +213,6 @@
   "seg_nota": "What each insurance covers depends on the policy. We explain it before you decide.",
   "seg_cta": "More about insurance",
   "seg": {
-   "2": [
-    [
-     "Main home",
-     "The apartment or house you live in, and what is inside."
-    ],
-    [
-     "Second home",
-     "The summer house that stands empty for months."
-    ],
-    [
-     "Owners' associations",
-     "The building and its shared areas."
-    ]
-   ],
    "5": [
     [
      "Life",
@@ -168,16 +225,6 @@
     [
      "Accidents",
      "Financial support if you have an accident."
-    ]
-   ],
-   "3": [
-    [
-     "Premises and businesses",
-     "The shop, bar, office or storage unit."
-    ],
-    [
-     "Boats",
-     "Tell us what boat you have and we will look into it."
     ]
    ],
    "4": [
@@ -219,6 +266,101 @@
     ]
    ]
   },
+  "fichas": [
+   {
+    "id": "hogar",
+    "ico": "casa",
+    "n": "Home",
+    "k": "home",
+    "p": "For the home you live in, your summer house or the one you rent out. Tell us what it is like and we will find the right insurance.",
+    "i": [
+     [
+      "Main home",
+      "The apartment or house you live in, with everything inside it."
+     ],
+     [
+      "Second home",
+      "The holiday house that stands empty for months and needs different protection."
+     ],
+     [
+      "A home you rent out",
+      "So that damage to your property is not left for you to pay."
+     ],
+     [
+      "If you are a tenant",
+      "Your furniture and belongings, and any damage you may cause to the home."
+     ]
+    ],
+    "c": "Water, fire, theft, glass, damage to neighbours and urgent repairs."
+   },
+   {
+    "id": "comunidades",
+    "ico": "edificio",
+    "n": "Residential communities",
+    "k": "residents' association",
+    "p": "For apartment buildings and housing estates. If you are the president or the administrator, tell us about the community and we will prepare a quote.",
+    "i": [
+     [
+      "The building",
+      "Façade, roof and structure."
+     ],
+     [
+      "Shared areas",
+      "Entrance hall, stairs, garage, garden or pool."
+     ],
+     [
+      "Installations",
+      "Main pipes, electricity, lift or entry phone."
+     ],
+     [
+      "Liability",
+      "Damage the community may cause to a neighbour or a passer-by."
+     ]
+    ],
+    "c": "Water, fire, wind and rain, glass and theft in shared areas."
+   },
+   {
+    "id": "locales",
+    "ico": "tienda",
+    "n": "Commercial premises",
+    "k": "commercial premises",
+    "p": "For the premises where you work or the ones you rent out. Tell us what they are used for and we will prepare a quote.",
+    "i": [
+     [
+      "Shops",
+      "The premises, the furniture and the stock."
+     ],
+     [
+      "Bars and restaurants",
+      "Kitchen, dining area, equipment and terrace."
+     ],
+     [
+      "Offices and warehouses",
+      "The space, the equipment and what you keep inside."
+     ],
+     [
+      "Premises rented to others",
+      "For owners who do not run the business."
+     ]
+    ],
+    "c": "Water, fire, theft, shop windows, machinery and damage to customers."
+   }
+  ],
+  "barcos": {
+   "n": "Boats",
+   "k": "boat",
+   "i": [
+    [
+     "Boats",
+     "Tell us what boat you have and we will look into it."
+    ]
+   ]
+  },
+  "cubre_t": "What it can cover",
+  "otros_h": "We also offer",
+  "llama": "Call",
+  "correo": "Email",
+  "asunto": "Insurance: {k}",
   "val_n": "Property valuation",
   "val_p": "How much is your apartment, house, premises or plot worth? We tell you, so you can decide whether to sell based on facts.",
   "val": [
@@ -274,20 +416,6 @@
   "seg_nota": "Ce que couvre chaque assurance dépend du contrat. Nous vous l’expliquons avant que vous décidiez.",
   "seg_cta": "En savoir plus sur les assurances",
   "seg": {
-   "2": [
-    [
-     "Résidence principale",
-     "L’appartement ou la maison où vous vivez, et ce qui s’y trouve."
-    ],
-    [
-     "Résidence secondaire",
-     "La maison d’été, vide pendant des mois."
-    ],
-    [
-     "Copropriétés",
-     "L’immeuble et ses parties communes."
-    ]
-   ],
    "5": [
     [
      "Vie",
@@ -300,16 +428,6 @@
     [
      "Accidents",
      "Un soutien financier en cas d’accident."
-    ]
-   ],
-   "3": [
-    [
-     "Locaux et commerces",
-     "La boutique, le bar, le bureau ou l’entrepôt."
-    ],
-    [
-     "Bateaux",
-     "Dites-nous quel bateau vous avez et nous regardons."
     ]
    ],
    "4": [
@@ -351,6 +469,101 @@
     ]
    ]
   },
+  "fichas": [
+   {
+    "id": "hogar",
+    "ico": "casa",
+    "n": "Habitation",
+    "k": "habitation",
+    "p": "Pour la maison où vous vivez, celle des vacances ou celle que vous louez. Dites-nous comment elle est et nous cherchons l'assurance qui lui convient.",
+    "i": [
+     [
+      "Résidence principale",
+      "L'appartement ou la maison où vous vivez, avec tout ce qu'il y a dedans."
+     ],
+     [
+      "Résidence secondaire",
+      "La maison de vacances, vide pendant des mois, qui demande une autre protection."
+     ],
+     [
+      "Logement que vous louez à d'autres",
+      "Pour qu'un dégât dans votre bien ne reste pas à votre charge."
+     ],
+     [
+      "Si vous êtes locataire",
+      "Vos meubles et vos affaires, et les dégâts que vous pourriez causer dans le logement."
+     ]
+    ],
+    "c": "Eau, incendie, vol, vitres, dommages aux voisins et réparations urgentes."
+   },
+   {
+    "id": "comunidades",
+    "ico": "edificio",
+    "n": "Copropriétés",
+    "k": "copropriété",
+    "p": "Pour les immeubles et les résidences. Si vous êtes président ou syndic, parlez-nous de la copropriété et nous préparons le devis.",
+    "i": [
+     [
+      "L'immeuble",
+      "Façade, toiture et structure."
+     ],
+     [
+      "Parties communes",
+      "Hall, escaliers, garage, jardin ou piscine."
+     ],
+     [
+      "Installations",
+      "Canalisations générales, électricité, ascenseur ou interphone."
+     ],
+     [
+      "Responsabilité civile",
+      "Dommages que la copropriété peut causer à un voisin ou à un passant."
+     ]
+    ],
+    "c": "Eau, incendie, vent et pluie, vitres et vol dans les parties communes."
+   },
+   {
+    "id": "locales",
+    "ico": "tienda",
+    "n": "Locaux commerciaux",
+    "k": "local commercial",
+    "p": "Pour le local où vous travaillez ou celui que vous louez. Dites-nous quelle est l'activité et nous préparons le devis.",
+    "i": [
+     [
+      "Boutiques",
+      "Le local, le mobilier et la marchandise."
+     ],
+     [
+      "Bars et restaurants",
+      "La cuisine, la salle, les machines et la terrasse."
+     ],
+     [
+      "Bureaux et entrepôts",
+      "L'espace, les équipements et ce que vous y gardez."
+     ],
+     [
+      "Local loué à d'autres",
+      "Pour le propriétaire qui ne tient pas le commerce."
+     ]
+    ],
+    "c": "Eau, incendie, vol, vitrines, machines et dommages aux clients."
+   }
+  ],
+  "barcos": {
+   "n": "Bateaux",
+   "k": "bateau",
+   "i": [
+    [
+     "Embarcations",
+     "Dites-nous quel bateau vous avez et nous étudions la question."
+    ]
+   ]
+  },
+  "cubre_t": "Ce qu'elle peut couvrir",
+  "otros_h": "Nous proposons aussi",
+  "llama": "Appeler",
+  "correo": "E-mail",
+  "asunto": "Assurance : {k}",
   "val_n": "Estimation de biens",
   "val_p": "Combien vaut votre appartement, maison, local ou terrain ? Nous vous le disons pour que vous décidiez de vendre en connaissance de cause.",
   "val": [
@@ -406,20 +619,6 @@
   "seg_nota": "Was eine Versicherung abdeckt, hängt von der Police ab. Wir erklären es Ihnen, bevor Sie sich entscheiden.",
   "seg_cta": "Mehr zu den Versicherungen",
   "seg": {
-   "2": [
-    [
-     "Hauptwohnsitz",
-     "Die Wohnung oder das Haus, in dem Sie leben, samt Inhalt."
-    ],
-    [
-     "Zweitwohnsitz",
-     "Das Sommerhaus, das monatelang leer steht."
-    ],
-    [
-     "Eigentümergemeinschaften",
-     "Das Gebäude und seine Gemeinschaftsflächen."
-    ]
-   ],
    "5": [
     [
      "Leben",
@@ -432,16 +631,6 @@
     [
      "Unfall",
      "Finanzielle Unterstützung nach einem Unfall."
-    ]
-   ],
-   "3": [
-    [
-     "Gewerbeflächen und Betriebe",
-     "Laden, Bar, Büro oder Lager."
-    ],
-    [
-     "Boote",
-     "Sagen Sie uns, welches Boot Sie haben, und wir prüfen es."
     ]
    ],
    "4": [
@@ -483,6 +672,101 @@
     ]
    ]
   },
+  "fichas": [
+   {
+    "id": "hogar",
+    "ico": "casa",
+    "n": "Wohnen",
+    "k": "mein Zuhause",
+    "p": "Für das Haus, in dem Sie wohnen, das Ferienhaus oder die Wohnung, die Sie vermieten. Sagen Sie uns, wie es ist, und wir suchen die passende Versicherung.",
+    "i": [
+     [
+      "Hauptwohnsitz",
+      "Die Wohnung oder das Haus, in dem Sie leben, mit allem, was darin ist."
+     ],
+     [
+      "Zweitwohnsitz",
+      "Das Ferienhaus, das monatelang leer steht und anderen Schutz braucht."
+     ],
+     [
+      "Vermietete Wohnung",
+      "Damit Sie auf einem Schaden an Ihrer Immobilie nicht sitzen bleiben."
+     ],
+     [
+      "Wenn Sie zur Miete wohnen",
+      "Ihre Möbel und Sachen sowie Schäden, die Sie in der Wohnung verursachen."
+     ]
+    ],
+    "c": "Wasser, Feuer, Diebstahl, Glas, Schäden bei Nachbarn und dringende Reparaturen."
+   },
+   {
+    "id": "comunidades",
+    "ico": "edificio",
+    "n": "Eigentümer­gemein­schaften",
+    "k": "eine Eigentümergemeinschaft",
+    "p": "Für Wohnhäuser und Wohnanlagen. Wenn Sie Vorsitz oder Verwaltung haben, erzählen Sie uns von der Gemeinschaft, und wir erstellen das Angebot.",
+    "i": [
+     [
+      "Das Gebäude",
+      "Fassade, Dach und Bausubstanz."
+     ],
+     [
+      "Gemeinschafts­bereiche",
+      "Eingang, Treppenhaus, Garage, Garten oder Pool."
+     ],
+     [
+      "Anlagen",
+      "Hauptleitungen, Strom, Aufzug oder Sprechanlage."
+     ],
+     [
+      "Haftpflicht",
+      "Schäden, die die Gemeinschaft Nachbarn oder Passanten zufügen kann."
+     ]
+    ],
+    "c": "Wasser, Feuer, Wind und Regen, Glas und Diebstahl in Gemeinschaftsbereichen."
+   },
+   {
+    "id": "locales",
+    "ico": "tienda",
+    "n": "Gewerbe­räume",
+    "k": "Gewerberäume",
+    "p": "Für die Räume, in denen Sie arbeiten oder die Sie vermieten. Sagen Sie uns, wofür sie genutzt werden, und wir erstellen das Angebot.",
+    "i": [
+     [
+      "Geschäfte",
+      "Die Räume, die Einrichtung und die Ware."
+     ],
+     [
+      "Bars und Restaurants",
+      "Küche, Gastraum, Geräte und Terrasse."
+     ],
+     [
+      "Büros und Lager",
+      "Die Räume, die Geräte und was Sie dort aufbewahren."
+     ],
+     [
+      "Vermietete Gewerberäume",
+      "Für Eigentümer, die das Geschäft nicht selbst führen."
+     ]
+    ],
+    "c": "Wasser, Feuer, Diebstahl, Schaufenster, Maschinen und Schäden bei Kunden."
+   }
+  ],
+  "barcos": {
+   "n": "Boote",
+   "k": "ein Boot",
+   "i": [
+    [
+     "Boote",
+     "Sagen Sie uns, welches Boot Sie haben, und wir prüfen es."
+    ]
+   ]
+  },
+  "cubre_t": "Was versichert sein kann",
+  "otros_h": "Außerdem bieten wir",
+  "llama": "Anrufen",
+  "correo": "E-Mail",
+  "asunto": "Versicherung: {k}",
   "val_n": "Immobilienbewertung",
   "val_p": "Was ist Ihre Wohnung, Ihr Haus, Ihre Gewerbefläche oder Ihr Grundstück wert? Wir sagen es Ihnen, damit Sie fundiert über einen Verkauf entscheiden.",
   "val": [
@@ -538,20 +822,6 @@
   "seg_nota": "Wat een verzekering dekt, hangt af van de polis. Wij leggen het uit voordat u beslist.",
   "seg_cta": "Meer over de verzekeringen",
   "seg": {
-   "2": [
-    [
-     "Eerste woning",
-     "Het appartement of huis waar u woont, met wat erin staat."
-    ],
-    [
-     "Tweede woning",
-     "Het zomerhuis dat maandenlang leegstaat."
-    ],
-    [
-     "Verenigingen van eigenaren",
-     "Het gebouw en de gemeenschappelijke ruimtes."
-    ]
-   ],
    "5": [
     [
      "Leven",
@@ -564,16 +834,6 @@
     [
      "Ongevallen",
      "Financiële steun bij een ongeval."
-    ]
-   ],
-   "3": [
-    [
-     "Bedrijfsruimtes en bedrijven",
-     "De winkel, de bar, het kantoor of het magazijn."
-    ],
-    [
-     "Boten",
-     "Vertel ons welke boot u heeft, dan bekijken we het."
     ]
    ],
    "4": [
@@ -615,6 +875,101 @@
     ]
    ]
   },
+  "fichas": [
+   {
+    "id": "hogar",
+    "ico": "casa",
+    "n": "Woning",
+    "k": "een woning",
+    "p": "Voor het huis waar u woont, uw vakantiehuis of de woning die u verhuurt. Vertel ons hoe het is en we zoeken de verzekering die erbij past.",
+    "i": [
+     [
+      "Eerste woning",
+      "Het appartement of huis waar u woont, met alles wat erin staat."
+     ],
+     [
+      "Tweede woning",
+      "Het vakantiehuis dat maanden leegstaat en andere bescherming nodig heeft."
+     ],
+     [
+      "Woning die u verhuurt",
+      "Zodat schade aan uw woning niet voor uw rekening blijft."
+     ],
+     [
+      "Als u huurt",
+      "Uw meubels en spullen, en schade die u in de woning kunt veroorzaken."
+     ]
+    ],
+    "c": "Water, brand, diefstal, glas, schade bij buren en dringende reparaties."
+   },
+   {
+    "id": "comunidades",
+    "ico": "edificio",
+    "n": "Verenigingen van eigenaren",
+    "k": "een vereniging van eigenaren",
+    "p": "Voor appartementengebouwen en woonparken. Bent u voorzitter of beheerder, vertel ons dan over de vereniging en we maken een offerte.",
+    "i": [
+     [
+      "Het gebouw",
+      "Gevel, dak en constructie."
+     ],
+     [
+      "Gemeenschappelijke ruimtes",
+      "Hal, trappenhuis, garage, tuin of zwembad."
+     ],
+     [
+      "Installaties",
+      "Hoofdleidingen, elektriciteit, lift of intercom."
+     ],
+     [
+      "Aansprakelijkheid",
+      "Schade die de vereniging aan een buur of voorbijganger kan toebrengen."
+     ]
+    ],
+    "c": "Water, brand, wind en regen, glas en diefstal in gemeenschappelijke ruimtes."
+   },
+   {
+    "id": "locales",
+    "ico": "tienda",
+    "n": "Bedrijfsruimtes",
+    "k": "een bedrijfsruimte",
+    "p": "Voor de ruimte waar u werkt of die u verhuurt. Vertel ons waarvoor ze wordt gebruikt en we maken een offerte.",
+    "i": [
+     [
+      "Winkels",
+      "De ruimte, het meubilair en de voorraad."
+     ],
+     [
+      "Bars en restaurants",
+      "Keuken, zaal, apparatuur en terras."
+     ],
+     [
+      "Kantoren en magazijnen",
+      "De ruimte, de apparatuur en wat u er bewaart."
+     ],
+     [
+      "Verhuurde bedrijfsruimte",
+      "Voor eigenaren die de zaak niet zelf runnen."
+     ]
+    ],
+    "c": "Water, brand, diefstal, etalages, machines en schade bij klanten."
+   }
+  ],
+  "barcos": {
+   "n": "Boten",
+   "k": "een boot",
+   "i": [
+    [
+     "Boten",
+     "Vertel ons welke boot u hebt en we bekijken het."
+    ]
+   ]
+  },
+  "cubre_t": "Wat verzekerd kan zijn",
+  "otros_h": "Ook bij ons",
+  "llama": "Bellen",
+  "correo": "E-mail",
+  "asunto": "Verzekering: {k}",
   "val_n": "Waardebepaling van vastgoed",
   "val_p": "Wat is uw appartement, huis, bedrijfsruimte of perceel waard? Wij vertellen het u, zodat u goed geïnformeerd over verkoop beslist.",
   "val": [

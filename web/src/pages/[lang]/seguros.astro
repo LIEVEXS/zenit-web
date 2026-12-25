@@ -5,9 +5,10 @@
 // Textos de la página: src/data/seguros-landing.json (5 idiomas). Categorías y WhatsApp de seguros: del panel (getContenido).
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
+import SegurosFichas from '../../components/SegurosFichas.astro';
 import { LANGS, type Lang } from '../../lib/types';
 import { getContenido } from '../../lib/cms';
-import { WA_MSG, fmt, href, mailUrl, ml, t, waSeguroCat, waUrl } from '../../lib/i18n';
+import { WA_MSG, fmt, href, mailUrl, ml, t, waUrl } from '../../lib/i18n';
 import TXT from '../../data/seguros-landing.json';
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
 const lang = Astro.params.lang as Lang;
@@ -20,8 +21,6 @@ const wa = waUrl(aj.segurosWhatsapp, WA_MSG[lang].seg);
 const tel = 'tel:+34' + aj.telefonos[0].replace(/\s/g, '');
 const mail = mailUrl(aj.email, L.mail_subject, f(L.mail_body));
 const [mailUser, mailDom] = aj.email.split('@');
-const ICO: Record<number, string> = { 1: 'coche', 2: 'casa', 3: 'barco', 4: 'maletin', 5: 'corazon', 6: 'hucha' };
-const seguros = [...c.seguros].sort((a, b) => a.orden - b.orden);
 const PASOS = ['charla', 'documento', 'escudo'];
 const PORQUE = ['pin', 'persona', 'globo'];
 const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: t(lang, 'seg_h1'), itemListElement: c.seguros.map((s, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Service', name: ml(s.titulo, lang), description: ml(s.descripcion, lang), provider: { '@type': 'Organization', name: aj.nombre } } })) }];
@@ -67,18 +66,7 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: t(lan
     <div class="eyebrow">{L.cats_eyebrow}</div>
     <h2>{L.cats_h2}</h2>
     <p class="lead">{L.cats_lead}</p>
-    <div class="zg-grid">
-      {seguros.map((s) => (
-        <article class="zg-cat">
-          <div class="zg-cath">
-            <span class="zg-ic"><Icon name={ICO[s.orden] ?? 'escudo'} size={26} /></span>
-            <div><h3>{ml(s.titulo, lang)}</h3><p class="zg-short">{ml(s.descripcion, lang)}</p></div>
-          </div>
-          {L.cat[s.orden - 1] && <p class="zg-catp">{L.cat[s.orden - 1]}</p>}
-          <a class="zg-go" href={waSeguroCat(lang, aj.segurosWhatsapp, ml(s.palabraWhatsApp, lang))}><Icon name="wa" size={20} /><span>{L.cat_cta}</span><Icon name="flechaDer" size={18} /></a>
-        </article>
-      ))}
-    </div>
+    <SegurosFichas lang={lang} ajustes={aj} seguros={c.seguros} />
   </div></section>
 
   <!-- Así de fácil -->
@@ -173,26 +161,8 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: t(lan
 
   /* ---------- Categorías ---------- */
   .zg-cats{background:var(--bg);padding:44px 0}
-  .zg-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:24px}
-  .zg-cat{min-width:0;overflow-wrap:break-word;hyphens:auto}
-  .zg-cat > *,.zg-cath > div{min-width:0}
-  .zg-cat :global(h3),.zg-hero-txt :global(h1){overflow-wrap:break-word;hyphens:auto}
+  .zg-hero-txt :global(h1){overflow-wrap:break-word;hyphens:auto}
   .zg-hero-in > *{min-width:0}
-  .zg-cat{display:flex;flex-direction:column;gap:12px;background:#fff;border:1px solid var(--line);border-radius:var(--r-2);box-shadow:var(--sh-1);padding:20px;
-    transition:transform var(--dur-1) var(--ease),box-shadow var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease)}
-  .zg-cath{display:flex;align-items:center;gap:14px}
-  .zg-cat h3{font-family:var(--serif);font-size:27px;font-weight:600;line-height:1.1;color:var(--ink)}
-  .zg-short{font-size:16px;font-weight:600;color:var(--mut);margin-top:2px;line-height:1.35}
-  .zg-catp{font-size:17px;line-height:1.55;color:var(--txt);margin:0}
-  .zg-go{margin-top:auto;display:flex;align-items:center;gap:8px;padding-top:14px;border-top:1px solid var(--line);font-size:16px;font-weight:700;color:var(--ink);transition:color var(--dur-1) var(--ease)}
-  .zg-go span{flex:1}
-  .zg-go :global(svg:first-child){color:var(--or)}
-  .zg-go :global(svg:last-child){color:var(--or);transition:transform var(--dur-1) var(--ease)}
-  @media (hover:hover){
-    .zg-cat:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:var(--or)}
-    .zg-go:hover{color:var(--or-d)}
-    .zg-go:hover :global(svg:last-child){transform:translateX(4px)}
-  }
 
   /* ---------- Así de fácil ---------- */
   .zg-steps{background:var(--bg2);padding:44px 0}
@@ -219,7 +189,6 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: t(lan
   @media (min-width:600px){
     .zg-barnav .zg-props{display:inline-flex}
     .zg-hero-txt .btn.ghost{display:inline-flex}
-    .zg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .zg-btns{flex-direction:row;flex-wrap:wrap}
     .zg-btns .btn{width:auto;flex:1 1 auto}
   }
@@ -232,9 +201,6 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: t(lan
     .zg-btns .btn{flex:none}
     .zg-card{padding:28px 28px 18px}
     .zg-cats,.zg-steps,.zg-why,.zg-end{padding:56px 0}
-    .zg-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:30px}
-    .zg-cat{padding:24px}
-    .zg-cath{flex-direction:column;align-items:flex-start;gap:12px}
     .zg-pic{background:var(--or-soft);box-shadow:none}
     .zg-pasos,.zg-porque{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
     .zg-pasos li{flex-direction:column;gap:14px;background:#fff;border:1px solid var(--line);border-radius:var(--r-2);box-shadow:var(--sh-1);padding:24px}
@@ -243,7 +209,6 @@ const ld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: t(lan
   }
 
   @media (prefers-reduced-motion:reduce){
-    .zg-cat,.zg-go,.zg-barnav a,.zg-ways b{transition:none}
-    .zg-cat:hover{transform:none}
+    .zg-barnav a,.zg-ways b{transition:none}
   }
 </style>
