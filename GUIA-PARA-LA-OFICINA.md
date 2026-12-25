@@ -4,7 +4,7 @@ El panel es la página desde la que se cambia todo lo que sale en la web. Se ent
 
 ## Subir y quitar inmuebles (lo de cada día)
 
-Dirección: `https://zenit-inmobiliaria.sanity.studio/inmuebles`. Se entra con la cuenta de Google.
+Dirección: `https://zenit-panel.<cuenta>.workers.dev/inmuebles`. Se entra con la cuenta de Google.
 
 - **Subir uno nuevo**: botón **+ Subir un inmueble** → Piso, Casa, Local, Negocio o Solar → **Elegir fotos** (se pueden elegir todas de golpe), rellenar los datos y pulsar **Subir a la web**.
 - **Quitarlo de la web**: botón **Quitar de la web** → **Sí, quitar**. No se borra: pasa a "Fuera de la web" y se puede **Volver a subir**.
@@ -16,11 +16,11 @@ La web tarda 1 o 2 minutos en cambiar.
 
 # Panel completo
 
-Lo que sigue es para el panel completo (blog, seguros, portada y configuración): `https://zenit-inmobiliaria.sanity.studio/panel`.
+Lo que sigue es para el panel completo (blog, seguros, portada y configuración): `https://zenit-panel.<cuenta>.workers.dev/panel`.
 
 ## Entrar
 
-1. Abre la dirección del panel (te la pasamos; termina en `.sanity.studio`).
+1. Abre la dirección del panel (te la pasamos; termina en `/panel`).
 2. Pulsa **Entrar con Google** (o el enlace que llega al correo). No hay contraseña que recordar.
 
 ## Añadir una propiedad nueva

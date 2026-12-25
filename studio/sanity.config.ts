@@ -8,6 +8,7 @@ import {projectId, dataset} from './env'
 import {zenitTheme} from './theme'
 import {ZenitIcon} from './components/ZenitLogo'
 import {ZenitNavbar, ZenitNavbarSencilla} from './components/ZenitNavbar'
+import {sesionPropia} from './components/Entrada'
 import {Inicio} from './sencillo/Inicio'
 import {esquemaSencillo} from './sencillo/esquema'
 import {soloSubir} from './sencillo/acciones'
@@ -16,6 +17,8 @@ import {soloSubir} from './sencillo/acciones'
 //  - /inmuebles: la de la oficina. Una sola pantalla para subir y quitar inmuebles (carpeta "sencillo").
 //  - /panel: el panel completo (blog, seguros, portada, configuración…), con el aspecto del panel antiguo.
 const comun = {
+  // En su dirección propia (publicar-panel.mjs) la pantalla de entrada es la nuestra, en español.
+  ...(process.env.SANITY_STUDIO_SUELTO ? {auth: sesionPropia()} : {}),
   icon: ZenitIcon,
   theme: zenitTheme,
   projectId,

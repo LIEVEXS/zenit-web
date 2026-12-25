@@ -1,0 +1,8 @@
+// Panel de Inmobiliaria Zenit en su dirección propia. Se sube con: node publicar-panel.mjs
+{
+  "name": "zenit-panel",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": { "directory": "dist-panel", "not_found_handling": "single-page-application" }
+}

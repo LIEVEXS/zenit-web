@@ -12,7 +12,7 @@ zenit-web/
 
 ## Cómo funciona
 
-1. Tu padre entra en el panel (`https://zenit-inmobiliaria.sanity.studio`, o el nombre que elijamos), añade o edita una propiedad, sube las fotos y pulsa **Publicar**.
+1. Tu padre entra en el panel (`https://zenit-panel.<cuenta>.workers.dev/inmuebles`; se publica con `node publicar-panel.mjs` dentro de `studio/`), añade o edita una propiedad, sube las fotos y pulsa **Publicar**.
 2. Sanity avisa a Cloudflare Pages (webhook) y Cloudflare vuelve a generar la web entera en 1–2 minutos.
 3. La web que ve el público son páginas estáticas: no hay base de datos expuesta, nada que hackear, nada que mantener.
 
