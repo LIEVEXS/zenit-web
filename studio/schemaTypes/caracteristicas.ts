@@ -1,6 +1,7 @@
 // Las primeras, en el mismo orden que los Sí/No del panel antiguo (garaje, terraza, amueblado, animales, vistas, piscina, playa, vacacional).
+// «menosEn»: tipos de inmueble a los que no se les ofrece.
 // «tipos»: salen debajo al marcarla y se guardan en la misma lista como «calefaccion:gas». Sus textos en la web, en ui-extra.json.
-export const CARACTERISTICAS: {value: string; title: string; tipos?: {value: string; title: string}[]}[] = [
+export const CARACTERISTICAS: {value: string; title: string; tipos?: {value: string; title: string}[]; menosEn?: string[]}[] = [
   {value: 'garaje', title: 'Garaje'},
   {
     value: 'terraza',
@@ -44,5 +45,5 @@ export const CARACTERISTICAS: {value: string; title: string; tipos?: {value: str
   {value: 'almacen', title: 'Almacén'},
   {value: 'acondicionado', title: 'Acondicionado'},
   {value: 'accesible', title: 'Vivienda adaptada para personas con movilidad reducida'},
-  {value: 'salidaHumos', title: 'Salida de humos'},
+  {value: 'salidaHumos', title: 'Salida de humos', menosEn: ['piso']},
 ]

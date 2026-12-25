@@ -1,5 +1,5 @@
 import {Fragment, useEffect, useState} from 'react'
-import {set, unset, useClient, type ArrayOfPrimitivesInputProps} from 'sanity'
+import {set, unset, useClient, useFormValue, type ArrayOfPrimitivesInputProps} from 'sanity'
 import styled from 'styled-components'
 import {apiVersion} from '../env'
 import {CARACTERISTICAS} from '../schemaTypes/caracteristicas'
@@ -7,7 +7,6 @@ import {CARACTERISTICAS} from '../schemaTypes/caracteristicas'
 // Características para marcar, más un recuadro para escribir las que falten. Las escritas a mano se guardan tal cual
 // (la web las enseña así en todos los idiomas) y desde entonces salen también en los demás inmuebles.
 const igual = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
-const PRINCIPALES = CARACTERISTICAS.map((c) => c.value)
 const TITULOS = new Map(CARACTERISTICAS.flatMap((c) => [[c.value, c.title] as const, ...(c.tipos ?? []).map((x) => [`${c.value}:${x.value}`, x.title] as const)]))
 const TIPOS = new Map(CARACTERISTICAS.map((c) => [c.value, (c.tipos ?? []).map((x) => `${c.value}:${x.value}`)]))
 
@@ -16,6 +15,9 @@ export function Caracteristicas(props: ArrayOfPrimitivesInputProps) {
   const [propias, setPropias] = useState<string[]>([])
   const [texto, setTexto] = useState('')
   const marcadas = (props.value ?? []) as string[]
+  const tipo = useFormValue(['tipo']) as string | undefined
+  // Si ya estaba marcada se sigue viendo, para poder quitarla.
+  const principales = CARACTERISTICAS.filter((c) => !(tipo && c.menosEn?.includes(tipo)) || marcadas.includes(c.value)).map((c) => c.value)
 
   useEffect(() => {
     let vivo = true
@@ -28,7 +30,7 @@ export function Caracteristicas(props: ArrayOfPrimitivesInputProps) {
     }
   }, [client])
 
-  const opciones = [...new Set([...PRINCIPALES, ...[...propias, ...marcadas].filter((c) => !TITULOS.has(c)).sort((a, b) => a.localeCompare(b, 'es'))])]
+  const opciones = [...new Set([...principales, ...[...propias, ...marcadas].filter((c) => !TITULOS.has(c)).sort((a, b) => a.localeCompare(b, 'es'))])]
   const guardar = (lista: string[]) => props.onChange(lista.length ? set(lista) : unset())
   // Marcar un tipo marca también su característica; quitar la característica quita sus tipos.
   const marcar = (c: string) => guardar([...new Set([...marcadas, ...(TITULOS.has(c) ? [c.split(':')[0]] : []), c])])
