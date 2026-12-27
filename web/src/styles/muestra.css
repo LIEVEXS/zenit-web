@@ -157,9 +157,100 @@ html.menu-3d .drawer :focus-visible{outline:3px solid var(--or);outline-offset:2
 /* Volver al inicio: con cinco botones en el móvil, algo más juntos */
 @media (max-width:899px){
   .bar.con-inicio{gap:6px;padding-left:8px;padding-right:8px}
-  .bar.con-inicio .btn.wa{flex:1.18 1 0}
+  .bar.con-inicio .btn.wa:not(#n){flex:1.25 1 0}
 }
 @media (max-width:480px){.bar.con-inicio .btn:not(#n){font-size:12px;letter-spacing:-.01em}}
 @media (max-width:359px){.bar.con-inicio{gap:4px;padding-left:5px;padding-right:5px}.bar.con-inicio .btn:not(#n){font-size:11px}}
 /* En el PC los botones flotan a la derecha: el carrusel les deja sitio */
 @media (min-width:900px){.pc-nav{padding-right:56px}}
+
+/* ================= Aire Apple (Rafa, 28/12/2026: «todo muy Apple») =================
+   Blanco y gris limpio, una sola letra, titulares grandes y centrados, mucho aire, botones redondos y tarjetas sin sombra.
+   El naranja se queda para lo que se pulsa y poco más. */
+:root{--bg:#fff;--bg2:#F5F5F7;--ink:#1D1D1F;--txt:#1D1D1F;--mut:#6E6E73;--line:#E3E3E8;
+  --sans:"Manrope",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r-1:14px;--r-2:24px;--sh-1:none;--sh-2:0 18px 50px rgba(0,0,0,.10);--track-label:0;--fs-label:17px;
+  --fs-h2:clamp(34px,4.6vw,60px);--fs-lead:clamp(19px,1.6vw,24px)}
+section.alt:before{display:none}
+.home>section{padding:clamp(72px,8.5vw,136px) 0}
+.home>section h2:not(#n){font-size:var(--fs-h2)}
+.home>section h2,h1.pg{font-weight:700;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+h2:after{display:none}
+.eyebrow:not(#n){text-transform:none;letter-spacing:-.01em;font-size:18px;font-weight:700;gap:0}
+.eyebrow:before,.eyebrow:after{display:none!important}
+.lead{color:var(--mut);letter-spacing:-.012em;line-height:1.45}
+.btn:not(#n){border-radius:999px;box-shadow:none}
+
+/* Secciones de la portada, centradas */
+.home>section>.wrap>.eyebrow{justify-content:center;text-align:center}
+.home>section>.wrap>h2{text-align:center;margin-left:auto;margin-right:auto;max-width:20ch}
+.home>section>.wrap>.lead{text-align:center;margin-left:auto;margin-right:auto;max-width:46ch}
+.home>section>.wrap>.ctas{justify-content:center;margin-top:30px}
+
+/* Portada */
+.hvid h1{letter-spacing:-.045em;font-weight:700}
+.hvid .eyebrow:not(#n){font-size:clamp(17px,1.4vw,21px);font-weight:600;margin-top:16px}
+
+/* Los cuatro accesos */
+.accesos a:not(#n){border:0;border-radius:22px;box-shadow:none}
+.accesos .ico{background:none;color:#FF7A45;padding:0}
+@media (hover:hover){.accesos a:not(#n):hover{transform:none;background:#2C2C2E}.accesos a:hover .ico{background:none;color:#FF7A45}}
+
+/* Buscador y fichas */
+.bfil:not(#n){background:none;border:0;padding:0;max-width:1080px;margin:40px auto 0}
+.bfil label{color:var(--mut)}
+.bfil select{border-color:transparent;border-radius:14px;background-color:#fff;height:54px}
+.bcount{justify-content:center;margin-top:26px}
+.blimpia{margin-left:0}
+.pcar{margin-top:18px}
+.card:not(#n){border:0;border-radius:28px;background:#fff;box-shadow:none;overflow:hidden}
+.card .cb:not(#n){padding:22px 24px 0}
+.card .price:not(#n){background:none;color:var(--ink);padding:0;border-radius:0;font-weight:700;letter-spacing:-.03em}
+.card .ti:not(#n){color:var(--mut);font-weight:500;letter-spacing:-.012em}
+.card .cf:not(#n){background:none;color:var(--ink);padding:14px 24px 24px}
+.card .cf:not(#n) *{color:inherit}
+.card .cf:not(#n) .ico{color:var(--or-btn)}
+@media (hover:hover){.card:hover{transform:none;box-shadow:var(--sh-2)}}
+.pc-b{background:#E8E8ED;color:var(--ink)}
+.pc-b:disabled{opacity:.45}
+@media (hover:hover){.pc-b:not(:disabled):hover{background:#DCDCE1}}
+.pc-bar{background:#E3E3E8}
+
+/* Más servicios, preguntas y blog */
+.srv:not(#n){background:var(--bg2);border:0;box-shadow:none;border-radius:32px}
+.srv:before,.srv:after{display:none}
+.srv-ico{background:none}
+.srv-btn:not(#n){box-shadow:none}
+.post:not(#n){border:0;border-radius:28px;background:#fff;box-shadow:none}
+@media (hover:hover){.post:hover{transform:none;box-shadow:var(--sh-2)}}
+.post *{letter-spacing:-.012em;text-transform:none}
+.portales a{box-shadow:none;border-color:var(--line)}
+footer:before,footer:after{display:none}
+footer{background-image:none}
+
+/* Secciones blancas seguidas: que no se sume el hueco de las dos */
+.home>section:not(.alt)+section:not(.alt){padding-top:0}
+.post:not(#n) small,.post:not(#n) .n{text-transform:none;letter-spacing:-.01em;font-size:16px;font-weight:600}
+footer .cols b:not(#n),footer .pt-h:not(#n){text-transform:none;letter-spacing:-.01em;font-size:16px;font-weight:600}
+.art h1{letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+.art h2{letter-spacing:-.025em}
+.art-q:not(#n){border:0;border-radius:24px;background:var(--bg2)}
+
+/* Páginas interiores, con el mismo aire */
+.fbody .pr:not(#n),.row .pr:not(#n){background:none;color:var(--ink);padding:0;border-radius:0;font-weight:700;letter-spacing:-.035em}
+.filters a[aria-current]:not(#n){background:var(--ink);border-color:var(--ink);color:#fff}
+.filters a[aria-current]:not(#n) i{color:#FF8A57}
+.filters:not(#n),.zfilters:not(#n){flex-wrap:wrap}
+.row .tp:not(#n),.crumbs:not(#n) *,.cee-h:not(#n),.specs:not(#n) span,.casillas:not(#n) .n,.more .deth:not(#n),.contact label:not(#n),form label:not(#n){text-transform:none;letter-spacing:-.01em}
+.crumbs:not(#n) *{font-size:16px;font-weight:600}
+.row .ph,.gx-main{border-radius:24px;overflow:hidden}
+.bl:not(#n),.ct-tel:not(#n),.sf-c:not(#n){border-top-width:1px;border-top-color:var(--line);border-radius:28px;box-shadow:none}
+.db:not(#n),.segx:not(#n){border:0;border-radius:18px;background:var(--bg2);padding:20px}
+.sell>div:not(#n){border-left:0;padding-left:0}
+.art h2:not(#n){border-left:0;padding-left:0}
+.art strong:not(#n){background:none;font-weight:700}
+input:not([type=checkbox]):not([type=radio]):not(#n),textarea:not(#n){border-radius:14px}
+/* Botones de abajo en el móvil: rectángulos suaves, que el texto no se corte */
+@media (max-width:899px){.bar .btn:not(#n){border-radius:18px}}
+/* Palabras muy largas (alemán, holandés) en pantallas estrechas */
+.rows>*,.row>*{min-width:0}.row .ti,.row .tp{overflow-wrap:anywhere;hyphens:auto}

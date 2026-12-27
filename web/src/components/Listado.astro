@@ -10,8 +10,8 @@ const { lang, todas, tipo = null } = Astro.props;
 const lista = tipo ? todas.filter((p) => p.tipo === tipo) : todas;
 const counts = Object.fromEntries(TIPOS.map((x) => [x, todas.filter((p) => p.tipo === x).length]));
 const munis = municipios(lista);
-const zcss = munis.map((m) => `#z-${slug(m.nombre)}:checked~.rows .row:not(.z-${slug(m.nombre)}){display:none}#z-${slug(m.nombre)}:checked~.zfilters label[for=z-${slug(m.nombre)}]{background:var(--or);color:#fff;border-color:var(--or)}`).join('') +
-  '#z-todas:checked~.zfilters label[for=z-todas]{background:var(--or);color:#fff;border-color:var(--or)}';
+const zcss = munis.map((m) => `#z-${slug(m.nombre)}:checked~.rows .row:not(.z-${slug(m.nombre)}){display:none}#z-${slug(m.nombre)}:checked~.zfilters label[for=z-${slug(m.nombre)}]{background:var(--ink);color:#fff;border-color:var(--ink)}`).join('') +
+  '#z-todas:checked~.zfilters label[for=z-todas]{background:var(--ink);color:#fff;border-color:var(--ink)}';
 ---
 <style set:html={zcss}></style>
 <div class="listado">

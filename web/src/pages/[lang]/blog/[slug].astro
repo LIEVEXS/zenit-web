@@ -1,11 +1,11 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import { LANGS, type Articulo, type Lang } from '../../../lib/types';
-import { getContenido } from '../../../lib/cms';
+import { articulosDe, getContenido } from '../../../lib/cms';
 import { href, ml, mlList, t } from '../../../lib/i18n';
 export async function getStaticPaths() {
   const c = await getContenido();
-  return LANGS.flatMap((lang) => c.articulos.map((a) => ({ params: { lang, slug: a.slug }, props: { a } })));
+  return LANGS.flatMap((lang) => articulosDe(c, lang).map((a) => ({ params: { lang, slug: a.slug }, props: { a } })));
 }
 const lang = Astro.params.lang as Lang;
 const a = Astro.props.a as Articulo;
@@ -13,7 +13,7 @@ const c = await getContenido();
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const url = site + Astro.url.pathname;
 const cuerpo = mlList(a.cuerpo, lang);
-const otros = c.articulos.filter((x) => x.slug !== a.slug).slice(0, 3);
+const otros = articulosDe(c, lang).filter((x) => x.slug !== a.slug).slice(0, 3);
 // Bloques del texto (18/12/2026): «# » subtítulo, «## » pregunta o subapartado, «- » lista, «> » recuadro con la idea clave, **negrita** dentro de la línea.
 type Trozo = { t: string; b: boolean };
 type Bloque = { k: 'h2' | 'h3' | 'p' | 'q'; t: Trozo[] } | { k: 'ul'; items: Trozo[][] };

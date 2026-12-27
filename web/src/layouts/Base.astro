@@ -9,7 +9,7 @@ import Footer from '../components/Footer.astro';
 import BottomBar from '../components/BottomBar.astro';
 import { getContenido } from '../lib/cms';
 import { LANGS, type Lang, type Propiedad } from '../lib/types';
-import { OG_LOCALE, WA_MSG, switchLang, t } from '../lib/i18n';
+import { OG_LOCALE, WA_MSG, soloEn, switchLang, t } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
@@ -67,8 +67,8 @@ const ldAll = [
 <meta name="robots" content={ocultar ? 'noindex,nofollow' : path === '/' ? 'noindex,follow' : 'index,follow,max-image-preview:large'}>
 <meta name="geo.region" content="ES-PO"><meta name="geo.placename" content="Sanxenxo, Pontevedra"><meta name="geo.position" content="42.4006;-8.8069"><meta name="ICBM" content="42.4006, -8.8069">
 <link rel="canonical" href={canonical}>
-{path !== '/' && LANGS.map((l) => <link rel="alternate" hreflang={l} href={site + switchLang(path, l)} />)}
-{path !== '/' && <link rel="alternate" hreflang="x-default" href={site + switchLang(path, 'es')} />}
+{path !== '/' && LANGS.filter((l) => !soloEn(path) || l === soloEn(path)).map((l) => <link rel="alternate" hreflang={l} href={site + switchLang(path, l)} />)}
+{path !== '/' && !soloEn(path) && <link rel="alternate" hreflang="x-default" href={site + switchLang(path, 'es')} />}
 <meta property="og:type" content="website"><meta property="og:site_name" content={aj.nombre}><meta property="og:locale" content={OG_LOCALE[lang]}><meta property="og:url" content={canonical}>
 <meta property="og:title" content={title}><meta property="og:description" content={description}>
 {img && <meta property="og:image" content={img} />}

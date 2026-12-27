@@ -99,6 +99,8 @@ export interface Articulo {
   /** Párrafos; una línea que empieza por "# " es un subtítulo. */
   cuerpo: MLList;
   portada: Foto | null;
+  /** Artículo escrito solo para un idioma: no sale en los demás. */
+  idioma?: Lang;
 }
 
 export interface Seguro {

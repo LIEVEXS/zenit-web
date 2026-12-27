@@ -1,5 +1,6 @@
 import data from '../data/ui.json';
 import extra from '../data/ui-extra.json';
+import artsIdioma from '../data/articulos-idioma.json';
 import { LANGS, TIPO_SLUG, type Lang, type ML, type Tipo, type Propiedad } from './types';
 
 type Dict = Record<string, any>;
@@ -68,8 +69,15 @@ export function hrefTipo(lang: Lang, tipo: Tipo): string {
 export function hrefProp(lang: Lang, p: Pick<Propiedad, 'ref'>): string {
   return href(lang, 'propiedad', p.ref);
 }
-/** La misma página en otro idioma. */
+/** Idioma del artículo cuando solo existe en uno («/de/blog/…»); si no, null. */
+export function soloEn(pathname: string): Lang | null {
+  const m = pathname.match(/^\/[a-z]{2}\/blog\/([^/]+)\/?$/);
+  return (m && (artsIdioma.find((a) => a.slug === m[1])?.idioma as Lang)) || null;
+}
+/** La misma página en otro idioma. Un artículo que solo existe en un idioma lleva al blog del otro. */
 export function switchLang(pathname: string, to: Lang): string {
+  const solo = soloEn(pathname);
+  if (solo && solo !== to) return href(to, 'blog');
   const parts = pathname.split('/');
   if (isLang(parts[1])) parts[1] = to;
   else return href(to);

@@ -1,9 +1,10 @@
 // Capa de datos. Si hay un proyecto de Sanity configurado (SANITY_PROJECT_ID en .env), la web se construye con lo que
 // hay publicado en el panel. Si no, usa los datos semilla locales (la cartera de la web antigua, el blog y los seguros),
 // que son exactamente los documentos que el script de importación sube a Sanity la primera vez.
-import type { Ajustes, Articulo, Contenido, Foto, Propiedad, Seguro, Tour, Video } from './types';
+import type { Ajustes, Articulo, Contenido, Foto, Lang, Propiedad, Seguro, Tour, Video } from './types';
 import semillaProps from '../data/seed/propiedades.json';
 import semillaArts from '../data/seed/articulos.json';
+import artsIdioma from '../data/articulos-idioma.json';
 import semillaSegs from '../data/seed/seguros.json';
 import semillaAjustes from '../data/seed/ajustes.json';
 import { coordsAprox } from './geo';
@@ -13,9 +14,15 @@ const DATASET = (import.meta.env.SANITY_DATASET as string | undefined) || 'produ
 const API_VERSION = (import.meta.env.SANITY_API_VERSION as string | undefined) || '2026-07-01';
 const TOKEN = import.meta.env.SANITY_READ_TOKEN as string | undefined;
 
+// Zona que cubrimos (Rafa, 28/12/2026): de Pontevedra a Santiago. El panel aún dice «desde Santiago hasta A Guarda»;
+// cuando se cambie allí, esto sobra.
+const zona = (c: Contenido): Contenido => ({
+  ...c,
+  ajustes: { ...c.ajustes, faq: c.ajustes.faq.map((q) => ({ ...q, respuesta: { ...q.respuesta, es: (q.respuesta.es || '').replace('desde Santiago hasta A Guarda', 'desde Pontevedra hasta Santiago de Compostela') } })) },
+});
 let cache: Promise<Contenido> | null = null;
 export function getContenido(): Promise<Contenido> {
-  if (!cache) cache = PROJECT ? desdeSanity() : Promise.resolve(desdeSemilla());
+  if (!cache) cache = (PROJECT ? desdeSanity() : Promise.resolve(desdeSemilla())).then(zona);
   return cache;
 }
 
@@ -193,6 +200,10 @@ function ordenarArts(as: Articulo[]): Articulo[] {
 }
 
 /* ---------- Ayudas de consulta ---------- */
+/** Artículos de un idioma: los comunes y los escritos solo para él (Rafa, 28/12/2026), con el más nuevo primero. */
+export function articulosDe(c: Contenido, lang: Lang): Articulo[] {
+  return ordenarArts([...(artsIdioma as unknown as Articulo[]).filter((a) => a.idioma === lang), ...c.articulos]);
+}
 export function enVenta(c: Contenido): Propiedad[] {
   return c.propiedades.filter((p) => p.operacion === 'venta' && p.estado !== 'vendido');
 }

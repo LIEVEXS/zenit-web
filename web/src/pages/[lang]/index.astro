@@ -3,13 +3,12 @@ import Base from '../../layouts/Base.astro';
 import PropCard from '../../components/PropCard.astro';
 import PostCard from '../../components/PostCard.astro';
 import Faq from '../../components/Faq.astro';
-import Carrusel from '../../components/Carrusel.astro';
 import Icon from '../../components/Icon.astro';
 import Buscador from '../../components/Buscador.astro';
 import Portales from '../../components/Portales.astro';
 import ALQ from '../../data/alquiler.json';
 import { LANGS, TIPOS, TIPO_SLUG, type Lang } from '../../lib/types';
-import { getContenido, destacadas, enVenta, municipios } from '../../lib/cms';
+import { articulosDe, getContenido, destacadas, enVenta, municipios } from '../../lib/cms';
 import { href, hrefProp, hrefTipo, ml, precio, t, waUrl, mailUrl, WA_MSG } from '../../lib/i18n';
 
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
@@ -104,12 +103,6 @@ const ld = [
 
   <Faq lang={lang} ajustes={ajPortada} />
 
-  <section class="destc alt" id="seleccion"><div class="wrap">
-    <div class="eyebrow">{t(lang, 'dest_corto')}</div>
-    <h2>{t(lang, 'sel_h2')}</h2>
-    <Carrusel lang={lang} props={dest} />
-  </div></section>
-
   <section id="contacto"><div class="wrap">
     <div class="eyebrow">{t(lang, 'contacto')}</div>
     <h2>{t(lang, 'con_h2')}</h2>
@@ -120,7 +113,7 @@ const ld = [
     <section class="alt" id="blog"><div class="wrap">
       <div class="eyebrow">{t(lang, 'blog')}</div>
       <h2>{t(lang, 'blog_h2')}</h2>
-      <div class="posts tres">{c.articulos.slice(0, 3).map((a) => <PostCard lang={lang} a={a} corta />)}</div>
+      <div class="posts tres">{articulosDe(c, lang).slice(0, 3).map((a) => <PostCard lang={lang} a={a} corta />)}</div>
     </div></section>
   )}
   </div>
