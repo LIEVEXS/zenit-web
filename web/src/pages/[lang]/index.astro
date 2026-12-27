@@ -7,7 +7,6 @@ import Carrusel from '../../components/Carrusel.astro';
 import Icon from '../../components/Icon.astro';
 import Buscador from '../../components/Buscador.astro';
 import Portales from '../../components/Portales.astro';
-import Honorarios from '../../components/Honorarios.astro';
 import ALQ from '../../data/alquiler.json';
 import { LANGS, TIPOS, TIPO_SLUG, type Lang } from '../../lib/types';
 import { getContenido, destacadas, enVenta, municipios } from '../../lib/cms';
@@ -88,7 +87,6 @@ const ld = [
     <div class="eyebrow">{t(lang, 'ven_eyebrow')}</div>
     <h2>{t(lang, 'ven_h2')}</h2>
     <p class="lead">{t(lang, 'ven_lead')}</p>
-    <Honorarios lang={lang} />
     <div class="ctas"><a class="btn or" href={href(lang, 'vender')}>{t(lang, 'publica')}</a></div>
   </div></section>
 
