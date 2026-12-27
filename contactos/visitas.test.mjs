@@ -25,7 +25,7 @@ function entorno({ visitas = null, rol = 'editor', caido = false } = {}) {
 const pedirHuecos = async (env, sitio = SITIO) => (await w.fetch(new Request(sitio + '/api/visitas'), env, {})).json();
 async function enviar(env, campos = {}) {
   const espera = [];
-  const r = await w.fetch(new Request(SITIO + '/api/contacto', { method: 'POST', headers: { accept: 'application/json', origin: SITIO }, body: new URLSearchParams({ formulario: 'visita', calendario: '1', nombre: 'Persona Inventada', telefono: '600000000', referencia: 'P000001', ...campos }) }), env, { waitUntil: (p) => espera.push(p) });
+  const r = await w.fetch(new Request(SITIO + '/api/contacto', { method: 'POST', headers: { accept: 'application/json', origin: SITIO }, body: new URLSearchParams({ formulario: 'visita', calendario: '1', nombre: 'Persona Inventada', telefono: '600000000', email: 'persona@example.com', referencia: 'P000001', ...campos }) }), env, { waitUntil: (p) => espera.push(p) });
   await Promise.all(espera); return r;
 }
 const oficina = (env, cuerpo, pase = PASE) => w.fetch(new Request('https://panel.example/api/panel/visitas', { method: cuerpo ? 'POST' : 'GET', headers: { authorization: pase }, body: cuerpo && JSON.stringify(cuerpo) }), env, {});
@@ -87,6 +87,12 @@ test('sin calendario (otros idiomas) se sigue pudiendo pedir, aunque no se pueda
   const { env, bd } = entorno({ caido: true }); assert.equal((await enviar(env, { calendario: '', idioma: 'de', fecha: '2027-01-02', hora: '13:00' })).status, 200);
   assert.equal((await enviar(env, { fecha: '2027-01-05', hora: '10:00' })).status, 200, 'mejor una petición de más que perder a un cliente');
   assert.equal(bd.prepare('SELECT count(*) n FROM contactos').get().n, 2); assert.equal((await w.fetch(new Request(SITIO + '/api/visitas'), env, {})).status, 503);
+});
+test('una visita pide nombre, teléfono y correo, y la oficina ve los tres', async () => {
+  const { env, bd } = entorno(); const { dias: [{ fecha, horas: [hora] }] } = await pedirHuecos(env);
+  for (const falta of ['nombre', 'telefono', 'email']) assert.equal((await enviar(env, { fecha, hora, [falta]: '' })).status, 400, falta);
+  assert.equal((await enviar(env, { fecha, hora, email: 'sin-arroba' })).status, 400); assert.equal(bd.prepare('SELECT count(*) n FROM contactos').get().n, 0);
+  await enviar(env, { fecha, hora }); const { visitas: [v] } = await (await oficina(env)).json(); assert.deepEqual([v.nombre, v.telefono, v.email], ['Persona Inventada', '600000000', 'persona@example.com']);
 });
 test('la lista con nombres y teléfonos solo la ve la oficina', async () => {
   const { env } = entorno(); await enviar(env, { calendario: '', fecha: '2027-01-02', hora: '13:00' });

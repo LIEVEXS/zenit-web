@@ -111,7 +111,7 @@ export function Visitas({visible = true, alContar}: {visible?: boolean; alContar
           {v.hora ? ` · ${v.hora}` : ''}
         </p>
         <p className="quien">
-          <strong>{v.nombre}</strong> · {v.telefono || v.email}
+          <strong>{v.nombre}</strong> · {[v.telefono, v.email].filter(Boolean).join(' · ')}
           {IDIOMAS[v.idioma] ? ` · escribe en ${IDIOMAS[v.idioma]}` : ''}
         </p>
         {v.referencia ? (

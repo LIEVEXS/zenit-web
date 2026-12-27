@@ -17,6 +17,8 @@ const ERRORES = {
   datos: { es: 'Revisa el nombre y deja un teléfono o un correo correctos.', en: 'Please check your name and leave a valid phone number or email.', fr: 'Vérifiez votre nom et indiquez un téléphone ou un e-mail valide.', de: 'Bitte prüfen Sie Ihren Namen und geben Sie eine gültige Telefonnummer oder E-Mail-Adresse an.', nl: 'Controleer uw naam en vul een geldig telefoonnummer of e-mailadres in.' },
   acepto: { es: 'Falta aceptar el aviso legal y la política de privacidad.', en: 'Please accept the legal notice and privacy policy.', fr: 'Veuillez accepter les mentions légales et la politique de confidentialité.', de: 'Bitte akzeptieren Sie das Impressum und die Datenschutzerklärung.', nl: 'Ga akkoord met de juridische informatie en het privacybeleid.' },
   muchos: { es: 'Demasiados envíos seguidos. Espera un minuto o llámanos.', en: 'Too many messages in a row. Wait a minute or call us.', fr: 'Trop d’envois à la suite. Patientez une minute ou appelez-nous.', de: 'Zu viele Nachrichten hintereinander. Warten Sie eine Minute oder rufen Sie uns an.', nl: 'Te veel berichten achter elkaar. Wacht een minuut of bel ons.' },
+  // Las visitas piden las tres cosas (Rafa, 27/12/2026). En los demás idiomas lo exige el propio formulario.
+  visita: { es: 'Para pedir la visita necesitamos tu nombre, tu teléfono y tu correo electrónico.' },
   // Solo en español: el calendario de visitas aún no está traducido.
   ocupado: { es: 'Ese hueco se acaba de ocupar. Elige otro, por favor.' },
   fallo: { es: 'No hemos podido guardar tu mensaje. Escríbenos por WhatsApp o llámanos al 644 340 223.', en: 'We could not save your message. Please use WhatsApp or call us on +34 644 340 223.', fr: 'Nous n’avons pas pu enregistrer votre message. Écrivez-nous sur WhatsApp ou appelez le +34 644 340 223.', de: 'Ihre Nachricht konnte nicht gespeichert werden. Schreiben Sie uns per WhatsApp oder rufen Sie +34 644 340 223 an.', nl: 'We konden uw bericht niet opslaan. Stuur een WhatsApp-bericht of bel +34 644 340 223.' },
@@ -68,6 +70,7 @@ async function recibir(req, env, ctx) {
     spam: linea(d.get('web'), 200) ? 1 : 0,
   };
   if (!c.nombre || (c.telefono && !telOk(c.telefono)) || (c.email && !mailOk(c.email)) || (!c.telefono && !c.email)) return responder(req, idioma, 400, 'datos');
+  if (formulario === 'visita' && idioma === 'es' && !(c.telefono && c.email)) return responder(req, idioma, 400, 'visita');
   if (formulario !== 'visita' && !d.get('acepto')) return responder(req, idioma, 400, 'acepto');
 
   // Pedida desde el calendario: el hueco tiene que ser uno de los que se ofrecen. Sin calendario (otros idiomas o sin

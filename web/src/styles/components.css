@@ -777,7 +777,7 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 }
 
 /* Calendario para pedir visita [27/12/2026] */
-.bookf .cal,.bookf .privn{grid-column:1/-1}
+.bookf .cal,.bookf .privn,.bookf .full{grid-column:1/-1}
 .cal[hidden],.bookf .btn[hidden],.bookf .brow[hidden],.bookf .calx[hidden],.cal-horas[hidden]{display:none}
 .cal-dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:460px}
 .cal-mes{grid-column:1/-1;margin:0 0 4px;font-size:17px;font-weight:700;color:var(--ink)}

@@ -24,6 +24,7 @@ const wa0 = waUrl(aj.whatsapp, fmt(t(lang, 'v_msg'), { ref: p.ref, t: titulo, d:
     <div class="brow"><label>{t(lang, 'v_fecha')}<input type="date" name="fecha" required></label><label>{t(lang, 'v_hora')}<select name="hora">{horas.map((h) => <option>{h}:00</option>)}</select></label></div>
     <label>{t(lang, 'v_nombre')}<input name="nombre" required autocomplete="name"></label>
     <label>{t(lang, 'f_tel')}<input name="telefono" type="tel" required autocomplete="tel"></label>
+    <label class="full">{t(lang, 'f_email')}<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
     <button class="btn or" type="submit">{cal ? 'Pedir visita' : t(lang, 'v_confirmar_form')}</button>
     <a class="btn ghost wabook" href={wa0}>{t(lang, 'v_confirmar')}</a>
     <p class="calx" hidden={cal}><span>{t(lang, 'v_cal')}:</span> <button type="button" class="gcal lnk" disabled>{t(lang, 'v_gcal')}</button> · <button type="button" class="ics lnk" data-file={`visita-${p.ref}.ics`} disabled>{t(lang, 'v_ics')}</button></p>
