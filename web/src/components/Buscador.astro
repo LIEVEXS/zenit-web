@@ -1,10 +1,8 @@
 ---
 // Todas las propiedades en la portada (orden de Rafa, 17/12/2026: «la landing es donde irán todas y deben ser visibles»),
 // con un filtro sencillo: tipo, zona, precio máximo y orden. El de salida es el puesto a mano en el panel.
-// Van en un carrusel (Rafa, 28/12/2026): se pasa con el dedo, las flechas o el teclado, y nunca se mueve solo.
 // Sin JavaScript se ven todas; con JavaScript se filtra al momento, sin recargar.
 import PropCard from './PropCard.astro';
-import Icon from './Icon.astro';
 import { TIPOS, TIPO_SLUG, type Lang, type Propiedad } from '../lib/types';
 import { municipios } from '../lib/cms';
 import { num, t } from '../lib/i18n';
@@ -27,18 +25,10 @@ const m2 = (p: Propiedad) => p.superficie || p.superficieParcela || 0;
     <select name="orden"><option value="dest">{t(lang, 'o_dest')}</option><option value="pasc">{t(lang, 'o_pasc')}</option><option value="pdesc">{t(lang, 'o_pdesc')}</option><option value="m2">{t(lang, 'o_m2')}</option></select></label>
 </div>
 <p class="bcount" aria-live="polite"><b data-n>{lista.length}</b> <span data-de hidden>/ {lista.length}</span> {t(lang, 'f_props')} <button type="button" class="blimpia" hidden>{t(lang, 'f_limpiar')}</button></p>
-<div class="pcar" role="region" aria-roledescription="carousel" aria-label={t(lang, 'sel_h2')}>
-<div class="cards todas" tabindex="0" role="group" aria-label={t(lang, 'sel_h2')}>
+<div class="cards todas">
   {lista.map((p, i) => (
     <div class="bk" data-tipo={p.tipo} data-zona={p.municipio} data-precio={p.precio ?? 0} data-m2={m2(p)} data-i={i}><PropCard lang={lang} p={p} /></div>
   ))}
-</div>
-<div class="pc-nav" hidden>
-  <button class="pc-b" type="button" data-pc="-1" aria-label={t(lang, 'anterior')}><Icon name="prev" size={24} /></button>
-  <span class="pc-bar" aria-hidden="true"><i></i></span>
-  <span class="pc-n"><b>1</b> / <span>{lista.length}</span></span>
-  <button class="pc-b" type="button" data-pc="1" aria-label={t(lang, 'siguiente')}><Icon name="next" size={24} /></button>
-</div>
 </div>
 <p class="bnada" hidden>{t(lang, 'f_nada')}</p>
 
@@ -51,39 +41,6 @@ const m2 = (p: Propiedad) => p.superficie || p.superficieParcela || 0;
     const de = document.querySelector<HTMLElement>('[data-de]')!;
     const limpia = document.querySelector<HTMLButtonElement>('.blimpia')!;
     const nada = document.querySelector<HTMLElement>('.bnada')!;
-    // Carrusel: avanza tantas fichas como se vean enteras; la barra y el número dicen por dónde vas.
-    const nav = document.querySelector<HTMLElement>('.pc-nav')!;
-    const barra = nav.querySelector<HTMLElement>('.pc-bar i')!;
-    const pos = nav.querySelector<HTMLElement>('.pc-n b')!;
-    const tot = nav.querySelector<HTMLElement>('.pc-n span')!;
-    const [ant, sig] = [...nav.querySelectorAll<HTMLButtonElement>('.pc-b')];
-    const suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-    const visibles = () => ([...grid.children] as HTMLElement[]).filter((el) => !el.hidden);
-    const paso = (v: HTMLElement[]) => (v.length > 1 ? v[1].offsetLeft - v[0].offsetLeft : grid.clientWidth);
-    const pintar = () => {
-      const v = visibles(), max = grid.scrollWidth - grid.clientWidth, x = grid.scrollLeft;
-      const fin = x >= max - 4;
-      const i = fin && max > 4 ? v.length : Math.min(v.length, Math.round(x / paso(v)) + 1);
-      nav.hidden = v.length < 2 || max <= 4;
-      pos.textContent = String(i); tot.textContent = String(v.length);
-      const ancho = Math.max(0.08, Math.min(1, grid.clientWidth / grid.scrollWidth));
-      barra.style.width = ancho * 100 + '%';
-      barra.style.left = (max > 0 ? Math.min(1, x / max) : 0) * (1 - ancho) * 100 + '%';
-      ant.disabled = x <= 4; sig.disabled = fin;
-    };
-    const mover = (d: number) => {
-      const p = paso(visibles());
-      grid.scrollBy({ left: d * p * Math.max(1, Math.floor(grid.clientWidth / p)), behavior: suave });
-    };
-    ant.addEventListener('click', () => mover(-1));
-    sig.addEventListener('click', () => mover(1));
-    grid.addEventListener('keydown', (e) => {
-      if (e.target !== grid || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
-      e.preventDefault(); mover(e.key === 'ArrowRight' ? 1 : -1);
-    });
-    let raf = 0;
-    grid.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(pintar); }, { passive: true });
-    new ResizeObserver(pintar).observe(grid);
     const aplicar = () => {
       const v: Record<string, string> = {};
       f.querySelectorAll<HTMLSelectElement>('select').forEach((s) => (v[s.name] = s.value));
@@ -103,7 +60,6 @@ const m2 = (p: Propiedad) => p.superficie || p.superficieParcela || 0;
       const filtrado = !!(v.tipo || v.zona || v.precio);
       de.hidden = !filtrado; limpia.hidden = !(filtrado || v.orden !== 'dest');
       nada.hidden = vis > 0;
-      grid.scrollLeft = 0; pintar();
     };
     f.addEventListener('change', aplicar);
     limpia.addEventListener('click', () => { f.querySelectorAll<HTMLSelectElement>('select').forEach((s) => (s.selectedIndex = 0)); aplicar(); });

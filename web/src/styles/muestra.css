@@ -86,29 +86,28 @@
   .quienes .qs-portales{order:6;justify-content:center;margin-top:24px}
 }
 
-/* Todas las propiedades en un carrusel (Rafa, 28/12/2026). La siguiente ficha siempre asoma para que se vea que hay más.
-   --g es el margen de la página: la fila llega hasta el borde y las fichas empiezan a la altura del título. */
-#propiedades{--g:22px;--w:84vw;--h:16px;overflow-x:clip}
-@media (min-width:640px){#propiedades{--g:24px;--w:44vw;--h:22px}}
-@media (min-width:900px){#propiedades{--g:max(76px,3.6vw);--w:40vw}}
-@media (min-width:1200px){#propiedades{--w:27vw}}
-@media (min-width:1500px){#propiedades{--g:clamp(76px,3.6vw,110px);--w:21.5vw;--h:28px}}
-.pcar .cards.todas:not(#n){display:flex;gap:var(--h);margin:14px calc(-1*var(--g)) 0;padding:8px var(--g) 26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);overscroll-behavior-x:contain;scrollbar-width:none}
-.pcar .cards.todas::-webkit-scrollbar{display:none}
-.pcar .cards.todas:focus-visible{outline:3px solid var(--or);outline-offset:-3px}
-.pcar .bk:not([hidden]){flex:0 0 var(--w);min-width:0;scroll-snap-align:start}
-.pcar .bk>.card{min-width:0;display:flex;flex-direction:column}
-.pcar .card .cb{flex:1}
+/* Destacadas: fichas que flotan (Rafa, 28/12/2026). La del centro se levanta; las de los lados, detrás. */
+#seleccion{overflow-x:clip;--w:78vw;--h:14px}
+@media (min-width:640px){#seleccion{--w:52vw;--h:26px}}
+@media (min-width:900px){#seleccion{--w:42vw;--h:34px}}
+@media (min-width:1200px){#seleccion{--w:clamp(400px,30vw,600px);--h:44px}}
+.pc-fila{position:relative;display:flex;align-items:stretch;gap:var(--h);padding:34px calc(50% - var(--w)/2) 74px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.pc-fila::-webkit-scrollbar{display:none}
+.pc-fila:focus-visible{outline:3px solid var(--ink);outline-offset:-3px}
+.fl{flex:0 0 var(--w);min-width:0;display:flex;scroll-snap-align:center}
+.fl>.card:not(#n){flex:1;min-width:0;box-shadow:0 14px 34px rgba(0,0,0,.12);transition:transform .5s cubic-bezier(.2,.75,.2,1),box-shadow .5s}
+.listo .fl:not(.on)>.card:not(#n){transform:translateY(12px) scale(.93)}
+.fl.on>.card:not(#n){transform:translateY(-12px);box-shadow:0 34px 60px -8px rgba(0,0,0,.28)}
+@media (prefers-reduced-motion:reduce){.fl>.card:not(#n){transition:none}}
+.fl .card .cb{flex:1}
 /* El dedo pasa de propiedad; las fotos de cada una se cambian con sus flechas */
 .pcar .sl .sl-track{overflow:hidden}
-.pc-nav{display:flex;align-items:center;gap:16px}
+.pc-nav{display:flex;align-items:center;justify-content:center;gap:16px}
 .pc-nav[hidden]{display:none}
 .pc-b{flex:none;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border:0;border-radius:50%;background:var(--ink);color:#fff;cursor:pointer;transition:background-color .2s,opacity .2s}
 .pc-b:disabled{opacity:.28;cursor:default}
 .pc-b:focus-visible{outline:3px solid var(--or);outline-offset:3px}
 @media (hover:hover){.pc-b:not(:disabled):hover{background:var(--or-btn)}}
-.pc-bar{position:relative;flex:1;height:5px;border-radius:999px;background:rgba(31,26,21,.14);overflow:hidden}
-.pc-bar i{position:absolute;top:0;bottom:0;left:0;width:10%;border-radius:999px;background:var(--or)}
 .pc-n{flex:none;min-width:62px;text-align:center;font-family:var(--serif);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
 
 /* Botones siempre a mano (Rafa, 28/12/2026): llamar en naranja y el menú como cuarto botón */
@@ -167,8 +166,6 @@ html.menu-3d .drawer :focus-visible{outline:3px solid var(--ink);outline-offset:
 }
 @media (max-width:480px){.bar.con-inicio .btn:not(#n){font-size:12px;letter-spacing:-.01em}}
 @media (max-width:359px){.bar.con-inicio{gap:4px;padding-left:5px;padding-right:5px}.bar.con-inicio .btn:not(#n){font-size:11px}}
-/* En el PC los botones flotan a la derecha: el carrusel les deja sitio */
-@media (min-width:900px){.pc-nav{padding-right:56px}}
 
 /* ================= Aire Apple (Rafa, 28/12/2026: «todo muy Apple») =================
    Blanco y gris limpio, una sola letra, titulares grandes y centrados, mucho aire, botones redondos y tarjetas sin sombra.
@@ -211,16 +208,15 @@ h2:after{display:none}
 .pcar{margin-top:18px}
 .card:not(#n){border:0;border-radius:28px;background:#fff;box-shadow:none;overflow:hidden}
 .card .cb:not(#n){padding:22px 24px 0}
-.card .price:not(#n){background:none;color:var(--ink);padding:0;border-radius:0;font-weight:700;letter-spacing:-.03em}
+.card .price:not(#n),.row .pr:not(#n),.fbody .pr:not(#n){background:var(--or);color:#fff;padding:9px 14px 8px;border-radius:10px;border:0;font-weight:700;letter-spacing:-.03em}
 .card .ti:not(#n){color:var(--mut);font-weight:500;letter-spacing:-.012em}
-.card .cf:not(#n){background:none;color:var(--ink);padding:14px 24px 24px}
+.card .cf:not(#n){background:var(--ink);color:#fff;padding:15px 24px 17px}
 .card .cf:not(#n) *{color:inherit}
-.card .cf:not(#n) .ico{color:var(--or-btn)}
+.card .cf:not(#n) .ico{color:#FF7A45}
 @media (hover:hover){.card:hover{transform:none;box-shadow:var(--sh-2)}}
 .pc-b{background:#E8E8ED;color:var(--ink)}
 .pc-b:disabled{opacity:.45}
 @media (hover:hover){.pc-b:not(:disabled):hover{background:#DCDCE1}}
-.pc-bar{background:#E3E3E8}
 
 /* Más servicios, preguntas y blog */
 .srv:not(#n){background:var(--bg2);border:0;box-shadow:none;border-radius:32px}
@@ -243,7 +239,6 @@ footer .cols b:not(#n),footer .pt-h:not(#n){text-transform:none;letter-spacing:-
 .art-q:not(#n){border:0;border-radius:24px;background:var(--bg2)}
 
 /* Páginas interiores, con el mismo aire */
-.fbody .pr:not(#n),.row .pr:not(#n){background:none;color:var(--ink);padding:0;border-radius:0;font-weight:700;letter-spacing:-.035em}
 .filters a[aria-current]:not(#n){background:var(--ink);border-color:var(--ink);color:#fff}
 .filters a[aria-current]:not(#n) i{color:#FF8A57}
 .filters:not(#n),.zfilters:not(#n){flex-wrap:wrap}
@@ -272,3 +267,24 @@ footer .logo:not(#n){color:var(--or)}
 :is(a,button,input,select,textarea,summary,label,[tabindex]):not(#n):not(#m):focus-visible,.bfil select:not(#n):not(#m):focus,.cal-horas input:not(#n):not(#m):focus-visible+span{outline-color:var(--ink)}
 :is(footer,.gx):not(#n):not(#m) :is(a,button):focus-visible{outline-color:#fff}
 @media (hover:hover){.btn.ghost:not(#n):not(#m):hover,.sv-ir a:not(#n):hover{border-color:transparent}}
+
+/* Comprar, en gris y con todas a la vista (Rafa, 28/12/2026) */
+#propiedades,#comprar,.accesos{--bg2:#E8E8ED;--mut:#5C5C62}
+
+/* En el móvil, los botones saltan desde uno solo al darle un toque. Sin JavaScript se queda la barra de siempre. */
+.b-mas{display:none}
+@media (max-width:899px) and (scripting:enabled){
+  .bar:not(#n){left:auto;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));padding:0;gap:12px;flex-direction:column;align-items:flex-end;background:none;border:0;pointer-events:none}
+  .bar:before{content:"";position:fixed;inset:0;z-index:-1;background:rgba(232,232,237,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+  .bar.ab:not(#n){pointer-events:auto}
+  .bar.ab:before{opacity:1;visibility:visible;transition:opacity .25s}
+  .b-mas{order:9;position:relative;display:block;width:62px;height:62px;border:0;border-radius:50%;background:var(--or-btn);color:#fff;box-shadow:0 10px 26px rgba(0,0,0,.28);cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent;transition:background-color .25s,transform .2s}
+  .b-mas:active{transform:scale(.92)}
+  .b-mas i{position:absolute;inset:19px;background:linear-gradient(currentColor 0 0) 50% 50%/100% 3px no-repeat,linear-gradient(currentColor 0 0) 50% 50%/3px 100% no-repeat;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+  .bar.ab .b-mas{background:var(--ink)}
+  .bar.ab .b-mas i{transform:rotate(135deg)}
+  .bar .btn:not(#n):not(#m){flex:none;flex-direction:row;justify-content:flex-start;gap:12px;width:auto;min-width:148px;height:54px;padding:0 22px 0 19px;border-radius:999px;font-size:17px;letter-spacing:-.01em;box-shadow:0 8px 22px rgba(0,0,0,.18);opacity:0;visibility:hidden;transform:translateY(calc(var(--n)*30px)) scale(.5);transform-origin:100% 100%;transition:transform .2s,opacity .15s,visibility 0s .2s}
+  .bar.ab .btn:not(#n):not(#m){opacity:1;visibility:visible;transform:none;transition:transform .42s cubic-bezier(.3,1.5,.5,1) calc(var(--n)*35ms),opacity .2s calc(var(--n)*35ms)}
+  .bar .b-tel{--n:1;order:8}.bar .b-wa{--n:2;order:7}.bar .b-mail{--n:3;order:6}.bar .b-menu{--n:4;order:5}.bar .b-inicio{--n:5;order:4}
+}
+@media (prefers-reduced-motion:reduce){.bar .btn:not(#n):not(#m),.bar.ab .btn:not(#n):not(#m),.b-mas,.b-mas i,.bar:before{transition:none!important}}

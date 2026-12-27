@@ -5,6 +5,7 @@ import PostCard from '../../components/PostCard.astro';
 import Faq from '../../components/Faq.astro';
 import Icon from '../../components/Icon.astro';
 import Buscador from '../../components/Buscador.astro';
+import Flotante from '../../components/Flotante.astro';
 import Portales from '../../components/Portales.astro';
 import ALQ from '../../data/alquiler.json';
 import { LANGS, TIPOS, TIPO_SLUG, type Lang } from '../../lib/types';
@@ -67,7 +68,7 @@ const ld = [
 
   <section class="alt" id="propiedades"><div class="wrap">
     <div class="eyebrow">{venta.length} {t(lang, 'acc_comprar')}</div>
-    <h2>{t(lang, 'sel_h2')}</h2>
+    <h2>{t(lang, 'comprar_h2')}</h2>
     <Buscador lang={lang} props={venta} />
   </div></section>
 
@@ -102,6 +103,11 @@ const ld = [
 
 
   <Faq lang={lang} ajustes={ajPortada} />
+
+  <section class="destc" id="seleccion">
+    <div class="wrap"><h2>{t(lang, 'sel_h2')}</h2></div>
+    <Flotante lang={lang} props={dest} />
+  </section>
 
   <section id="contacto"><div class="wrap">
     <div class="eyebrow">{t(lang, 'contacto')}</div>

@@ -1,0 +1,56 @@
+---
+// Destacadas en un carrusel de fichas que flotan (Rafa, 28/12/2026): la del centro se levanta y las de los lados quedan detrás.
+// Se pasa con el dedo, las flechas o el teclado y nunca se mueve solo. Sin JavaScript se desliza igual.
+import PropCard from './PropCard.astro';
+import Icon from './Icon.astro';
+import type { Lang, Propiedad } from '../lib/types';
+import { t } from '../lib/i18n';
+interface Props { lang: Lang; props: Propiedad[] }
+const { lang, props } = Astro.props;
+---
+<div class="pcar" role="region" aria-roledescription="carousel" aria-label={t(lang, 'sel_h2')}>
+  <div class="pc-fila" tabindex="0" role="group" aria-label={t(lang, 'sel_h2')}>
+    {props.map((p) => <div class="fl"><PropCard lang={lang} p={p} /></div>)}
+  </div>
+  <div class="pc-nav" hidden>
+    <button class="pc-b" type="button" data-pc="-1" aria-label={t(lang, 'anterior')}><Icon name="prev" size={24} /></button>
+    <span class="pc-n"><b>1</b> / {props.length}</span>
+    <button class="pc-b" type="button" data-pc="1" aria-label={t(lang, 'siguiente')}><Icon name="next" size={24} /></button>
+  </div>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.pcar').forEach((car) => {
+    const fila = car.querySelector<HTMLElement>('.pc-fila')!;
+    const fichas = [...fila.children] as HTMLElement[];
+    const nav = car.querySelector<HTMLElement>('.pc-nav')!;
+    const pos = nav.querySelector<HTMLElement>('.pc-n b')!;
+    const [ant, sig] = [...nav.querySelectorAll<HTMLButtonElement>('.pc-b')];
+    if (!fichas.length) return;
+    const suave = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    const centro = (el: HTMLElement) => el.offsetLeft + el.offsetWidth / 2 - fila.clientWidth / 2;
+    let i = -1;
+    const pintar = () => {
+      let c = 0;
+      fichas.forEach((el, j) => { if (Math.abs(centro(el) - fila.scrollLeft) < Math.abs(centro(fichas[c]) - fila.scrollLeft)) c = j; });
+      if (c === i) return;
+      i = c;
+      fichas.forEach((el, j) => el.classList.toggle('on', j === c));
+      pos.textContent = String(c + 1); ant.disabled = c === 0; sig.disabled = c === fichas.length - 1;
+    };
+    const ir = (j: number, behavior: ScrollBehavior = suave) => fila.scrollTo({ left: centro(fichas[Math.max(0, Math.min(fichas.length - 1, j))]), behavior });
+    nav.hidden = fichas.length < 2;
+    car.classList.add('listo');
+    ant.addEventListener('click', () => ir(i - 1));
+    sig.addEventListener('click', () => ir(i + 1));
+    fila.addEventListener('keydown', (e) => {
+      if (e.target !== fila || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+      e.preventDefault(); ir(i + (e.key === 'ArrowRight' ? 1 : -1));
+    });
+    let raf = 0;
+    fila.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(pintar); }, { passive: true });
+    // En pantallas anchas se empieza por la segunda, para que haya ficha a los dos lados
+    if (fila.clientWidth >= 900 && fichas.length > 2) ir(1, 'instant' as ScrollBehavior);
+    pintar();
+  });
+</script>

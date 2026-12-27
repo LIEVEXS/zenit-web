@@ -180,6 +180,7 @@ document.querySelectorAll<HTMLFormElement>('form.refsearch').forEach((rs) => {
   const lienzo = document.getElementById('lienzo');
   const cajon = document.getElementById('menu');
   const barra = document.querySelector<HTMLElement>('.bar');
+  const mas = document.querySelector<HTMLElement>('.b-mas');
   if (lienzo && cajon) {
     let y = 0, abierto = false, origen: HTMLElement | null = null, fin = 0;
     const suelta = () => {
@@ -191,7 +192,7 @@ document.querySelectorAll<HTMLFormElement>('form.refsearch').forEach((rs) => {
       if (abierto) return;
       const seguia = raiz.classList.contains('menu-3d');
       clearTimeout(fin);
-      abierto = true; origen = b;
+      abierto = true; origen = barra?.contains(b) && mas?.offsetWidth ? mas : b;
       if (!seguia) {
         y = scrollY;
         lienzo.style.width = raiz.clientWidth + 'px';
@@ -223,6 +224,19 @@ document.querySelectorAll<HTMLFormElement>('form.refsearch').forEach((rs) => {
     addEventListener('resize', () => { if (abierto) lienzo.style.width = raiz.clientWidth + 'px'; });
     // Al volver a esta página con «atrás», el menú no se queda abierto
     addEventListener('pageshow', (e) => { if (e.persisted && abierto) { cerrar(); clearTimeout(fin); suelta(); } });
+  }
+}
+
+// Botón flotante del móvil (Rafa, 28/12/2026): un toque y saltan los demás; se cierra al elegir, al tocar fuera o con Escape.
+{
+  const barra = document.querySelector<HTMLElement>('.bar');
+  const mas = barra?.querySelector<HTMLButtonElement>('.b-mas');
+  if (barra && mas) {
+    const pon = (v: boolean) => { barra.classList.toggle('ab', v); mas.setAttribute('aria-expanded', String(v)); };
+    mas.addEventListener('click', () => pon(!barra.classList.contains('ab')));
+    barra.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('.b-mas')) pon(false); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && barra.classList.contains('ab')) { pon(false); mas.focus({ preventScroll: true }); } });
+    addEventListener('pageshow', () => pon(false));
   }
 }
 
