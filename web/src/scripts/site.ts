@@ -150,8 +150,9 @@ document.querySelectorAll<HTMLFormElement>('form.pubform, form.bookf').forEach((
       if (r.ok && j.ok) {
         if (f.dataset.ok) { b.textContent = rotulo; aviso(f.dataset.ok, false); return; } // aviso de alquiler: se queda en la página
         if (f.matches('.pubform')) { location.href = CFG.base + 'gracias/'; return; }
-        b.textContent = rotulo; aviso(CFG.ui.f_ok_visita, false); return; // la visita se queda en la ficha: ahí puede guardarla en su calendario
+        b.textContent = rotulo; aviso(CFG.ui.f_ok_visita, false); f.querySelector('.calx')?.removeAttribute('hidden'); return; // la visita se queda en la ficha: ahí puede guardarla en su calendario
       }
+      if (r.status === 409) { b.disabled = false; b.textContent = rotulo; id = ''; f.dispatchEvent(new Event('hueco')); return; } // visita: ese hueco se acaba de ocupar
       if (j.error) error = j.error;
     } catch { /* sin conexión o sin respuesta: vale el aviso general */ }
     b.disabled = false; b.textContent = rotulo;

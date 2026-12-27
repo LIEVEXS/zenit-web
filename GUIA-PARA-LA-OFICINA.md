@@ -69,3 +69,13 @@ Para que una propiedad salga en la portada: activa **Destacado en portada**. Sal
 
 - Si tras publicar la web no cambia en 5 minutos, recarga con Ctrl+F5. Si sigue igual, avisa a Rafa.
 - Nada se pierde: el panel guarda el historial de cada propiedad y se puede volver atrás (menú ⋮ → "Revisar cambios").
+
+## Visitas
+
+En la ficha de cada propiedad el cliente puede pedir visita eligiendo día y hora. Es una solicitud: la cita la cierras tú.
+
+1. Te llega un correo y la petición sale en el panel, en la pestaña «Visitas», en «Por confirmar».
+2. Llama al cliente. **El programa no le avisa de nada**, ni al confirmar, ni al cambiar, ni al anular.
+3. Pulsa «Confirmar», «Cambiar día u hora» o «Anular». Una hora confirmada deja de ofrecerse en la web para todas las propiedades.
+
+Más abajo, en «Horario de visitas», marcas las horas en las que enseñas propiedades y los días cerrados. Mientras ponga que es de EJEMPLO, nadie lo ha decidido todavía, y la web oficial no lo ofrecerá.

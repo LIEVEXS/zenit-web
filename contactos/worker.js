@@ -4,6 +4,8 @@
 // Si el aviso a la oficina falla, va a la dirección de respaldo; si también falla, se reintenta cada media hora (clase Repaso).
 // Vale con JavaScript (responde JSON) y sin él (lleva a la página de gracias).
 
+import { LIBRE, esPrueba, libres, panel, paramsLibre, publicarHuecos } from './visitas.js';
+
 const IDIOMAS = { es: 'español', en: 'inglés', fr: 'francés', de: 'alemán', nl: 'neerlandés' };
 const FORMULARIOS = { contacto: 'Contacto', vender: 'Quiere vender o alquilar', visita: 'Pide una visita', alquiler: 'Quiere aviso de alquiler anual' };
 const DATOS = ['referencia', 'propiedad', 'fecha', 'hora', 'localidad', 'tipo', 'operacion'];
@@ -15,6 +17,8 @@ const ERRORES = {
   datos: { es: 'Revisa el nombre y deja un teléfono o un correo correctos.', en: 'Please check your name and leave a valid phone number or email.', fr: 'Vérifiez votre nom et indiquez un téléphone ou un e-mail valide.', de: 'Bitte prüfen Sie Ihren Namen und geben Sie eine gültige Telefonnummer oder E-Mail-Adresse an.', nl: 'Controleer uw naam en vul een geldig telefoonnummer of e-mailadres in.' },
   acepto: { es: 'Falta aceptar el aviso legal y la política de privacidad.', en: 'Please accept the legal notice and privacy policy.', fr: 'Veuillez accepter les mentions légales et la politique de confidentialité.', de: 'Bitte akzeptieren Sie das Impressum und die Datenschutzerklärung.', nl: 'Ga akkoord met de juridische informatie en het privacybeleid.' },
   muchos: { es: 'Demasiados envíos seguidos. Espera un minuto o llámanos.', en: 'Too many messages in a row. Wait a minute or call us.', fr: 'Trop d’envois à la suite. Patientez une minute ou appelez-nous.', de: 'Zu viele Nachrichten hintereinander. Warten Sie eine Minute oder rufen Sie uns an.', nl: 'Te veel berichten achter elkaar. Wacht een minuut of bel ons.' },
+  // Solo en español: el calendario de visitas aún no está traducido.
+  ocupado: { es: 'Ese hueco se acaba de ocupar. Elige otro, por favor.' },
   fallo: { es: 'No hemos podido guardar tu mensaje. Escríbenos por WhatsApp o llámanos al 644 340 223.', en: 'We could not save your message. Please use WhatsApp or call us on +34 644 340 223.', fr: 'Nous n’avons pas pu enregistrer votre message. Écrivez-nous sur WhatsApp ou appelez le +34 644 340 223.', de: 'Ihre Nachricht konnte nicht gespeichert werden. Schreiben Sie uns per WhatsApp oder rufen Sie +34 644 340 223 an.', nl: 'We konden uw bericht niet opslaan. Stuur een WhatsApp-bericht of bel +34 644 340 223.' },
 };
 
@@ -31,10 +35,10 @@ const fechaES = (f) => /^\d{4}-\d{2}-\d{2}$/.test(f) ? f.split('-').reverse().jo
 function responder(req, idioma, estado, clave) {
   const ok = estado === 200;
   if ((req.headers.get('accept') || '').includes('application/json'))
-    return Response.json(ok ? { ok: true } : { ok: false, error: ERRORES[clave][idioma] }, { status: estado, headers: { 'cache-control': 'no-store' } });
+    return Response.json(ok ? { ok: true } : { ok: false, error: (ERRORES[clave][idioma] || ERRORES[clave].es) }, { status: estado, headers: { 'cache-control': 'no-store' } });
   if (ok) return new Response(null, { status: 303, headers: { location: `/${idioma}/gracias/`, 'cache-control': 'no-store' } });
   const volver = { es: 'Volver', en: 'Go back', fr: 'Retour', de: 'Zurück', nl: 'Terug' }[idioma];
-  return new Response(`<!doctype html><html lang="${idioma}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Inmobiliaria Zenit</title><body style="font:18px/1.5 system-ui,sans-serif;max-width:34rem;margin:15vh auto;padding:0 1.2rem;color:#1F1A15"><p>${esc(ERRORES[clave][idioma])}</p><p><a href="/${idioma}/contacto/" style="color:#C23700">${volver}</a></p></body></html>`,
+  return new Response(`<!doctype html><html lang="${idioma}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Inmobiliaria Zenit</title><body style="font:18px/1.5 system-ui,sans-serif;max-width:34rem;margin:15vh auto;padding:0 1.2rem;color:#1F1A15"><p>${esc((ERRORES[clave][idioma] || ERRORES[clave].es))}</p><p><a href="/${idioma}/contacto/" style="color:#C23700">${volver}</a></p></body></html>`,
     { status: estado, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
 }
 
@@ -66,10 +70,26 @@ async function recibir(req, env, ctx) {
   if (!c.nombre || (c.telefono && !telOk(c.telefono)) || (c.email && !mailOk(c.email)) || (!c.telefono && !c.email)) return responder(req, idioma, 400, 'datos');
   if (formulario !== 'visita' && !d.get('acepto')) return responder(req, idioma, 400, 'acepto');
 
+  // Pedida desde el calendario: el hueco tiene que ser uno de los que se ofrecen. Sin calendario (otros idiomas o sin
+  // JavaScript) es una petición libre, como hasta ahora: la oficina decide.
+  if (formulario === 'visita') c.datos.estado = 'pedida';
+  let cond = '1', extra = [];
+  if (formulario === 'visita' && d.get('calendario') === '1') {
+    const { h, dias } = await libres(env, sitio).catch((e) => { console.error('huecos', e?.message); return {}; });
+    if (dias && !dias.some((x) => x.fecha === c.datos.fecha && x.horas.includes(c.datos.hora))) {
+      // Si es el mismo envío repetido, ya está guardado: se da por bueno.
+      const ya = await env.DB.prepare('SELECT 1 AS si FROM contactos WHERE id=?').bind(c.id).first();
+      return ya ? responder(req, idioma, 200) : responder(req, idioma, 409, 'ocupado');
+    }
+    if (dias) { cond = LIBRE; extra = paramsLibre(c.datos.fecha, c.datos.hora, h.duracion, c.id); }
+  }
+
   try {
     // Mismo «envio» dos veces (doble pulsación o reintento): se queda el primero y no se avisa otra vez.
-    const r = await env.DB.prepare('INSERT INTO contactos (id,formulario,idioma,nombre,telefono,email,mensaje,datos,sitio,spam) VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING')
-      .bind(c.id, formulario, idioma, c.nombre, c.telefono, c.email, c.mensaje, JSON.stringify(c.datos), sitio, c.spam).run();
+    const r = await env.DB.prepare('INSERT INTO contactos (id,formulario,idioma,nombre,telefono,email,mensaje,datos,sitio,spam) SELECT ?,?,?,?,?,?,?,?,?,? WHERE ' + cond + ' ON CONFLICT(id) DO NOTHING')
+      .bind(c.id, formulario, idioma, c.nombre, c.telefono, c.email, c.mensaje, JSON.stringify(c.datos), sitio, c.spam, ...extra).run();
+    // Confirmada para otra persona en este mismo instante
+    if (!r.meta.changes && extra.length && !(await env.DB.prepare('SELECT 1 AS si FROM contactos WHERE id=?').bind(c.id).first())) return responder(req, idioma, 409, 'ocupado');
     if (r.meta.changes) ctx.waitUntil(Promise.allSettled([despertar(env), c.spam ? null : avisar(env, c)]));
   } catch (e) {
     console.error('guardar', e?.message);
@@ -79,7 +99,7 @@ async function recibir(req, env, ctx) {
 }
 
 export function componer(c) {
-  const d = c.datos, pruebas = c.sitio.endsWith('.pages.dev') || c.sitio.startsWith('localhost') || c.sitio.startsWith('127.');
+  const d = c.datos, pruebas = esPrueba(c.sitio);
   const filas = [
     ['Nombre', c.nombre], ['Teléfono', c.telefono], ['Correo', c.email],
     ['Propiedad', [d.referencia, d.propiedad].filter(Boolean).join(' · ')],
@@ -94,6 +114,7 @@ export function componer(c) {
     + `<table style="border-collapse:collapse">${filas.map(([a, b]) => `<tr><td style="padding:4px 14px 4px 0;color:#5B5248;vertical-align:top">${a}</td><td style="padding:4px 0"><b>${esc(b)}</b></td></tr>`).join('')}</table>`
     + (c.mensaje ? `<p style="white-space:pre-line;background:#F5EEE4;padding:14px;border-radius:8px">${esc(c.mensaje)}</p>` : '')
     + `<p style="margin:18px 0 0">${c.telefono ? boton('tel:' + c.telefono.replace(/[^\d+]/g, ''), 'Llamar', '#1F1A15') : ''}${wa ? boton(wa, 'WhatsApp', '#117F3C') : ''}</p>`
+    + (c.formulario === 'visita' ? '<p>Llama al cliente para cerrarla y márcala como confirmada en el panel, en «Visitas»: ese hueco dejará de ofrecerse en la web.</p>' : '')
     + `<p style="font-size:13px;color:#5B5248">Enviado desde la web de Inmobiliaria Zenit. ${c.email ? 'Si respondes a este correo, le llega al cliente.' : 'No ha dejado correo: contéstale por teléfono o WhatsApp.'}</p></div>`;
   const text = [titulo, '', ...filas.map(([a, b]) => `${a}: ${b}`), c.mensaje ? `\n${c.mensaje}` : '', wa ? `\nWhatsApp: ${wa}` : ''].join('\n');
   return { asunto, html, text };
@@ -155,6 +176,10 @@ const despertar = (env) => vigilante(env).fetch('https://vigilante/despertar');
 
 export default {
   async fetch(req, env, ctx) {
+    const ruta = new URL(req.url).pathname;
+    if (ruta === '/api/visitas' || ruta === '/api/panel/visitas') {
+      try { return await (ruta === '/api/visitas' ? publicarHuecos : panel)(req, env); } catch (e) { console.error(ruta, e?.message); return Response.json({ error: 'No se ha podido conectar. Vuelve a intentarlo.' }, { status: 503, headers: { 'cache-control': 'no-store' } }); }
+    }
     try { return await recibir(req, env, ctx); } catch (e) { console.error('recibir', e?.stack); return responder(req, 'es', 500, 'fallo'); }
   },
 };

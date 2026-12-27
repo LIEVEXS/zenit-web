@@ -5,6 +5,7 @@ import styled from 'styled-components'
 import {apiVersion, enlaceWeb} from '../env'
 import {Orden} from '../components/Orden'
 import {SiNo, ponerPublicado} from '../components/Publicado'
+import {Visitas} from '../components/Visitas'
 import {TIPOS} from '../schemaTypes/propiedad'
 
 // Pantalla única de la oficina: subir un inmueble, publicarlo o no, y ordenar cómo salen en la web.
@@ -62,7 +63,8 @@ export function Inicio() {
   const [ocupado, setOcupado] = useState('')
   const [buscar, setBuscar] = useState('')
   const [filtro, setFiltro] = useState({operacion: '', tipo: '', zona: ''})
-  const [vista, setVista] = useState<'lista' | 'orden'>('lista')
+  const [vista, setVista] = useState<'lista' | 'orden' | 'visitas'>('lista')
+  const [porConfirmar, setPorConfirmar] = useState(0)
   const [abierta, setAbierta] = useState(false) // la galería: una vez abierta no se desmonta, para no perder lo movido sin guardar
   const [sinGuardar, setSinGuardar] = useState(false)
 
@@ -187,6 +189,9 @@ export function Inicio() {
       <button type="button" aria-pressed={vista === 'orden'} onClick={() => (setAbierta(true), setVista('orden'))}>
         Ordenar la web{sinGuardar && vista === 'lista' ? ' (sin guardar)' : ''}
       </button>
+      <button type="button" aria-pressed={vista === 'visitas'} onClick={() => setVista('visitas')}>
+        Visitas{porConfirmar ? ` (${porConfirmar})` : ''}
+      </button>
     </Pestanas>
   )
   const elegir = (campo: keyof typeof filtro, nombre: string, opciones: [string, string][]) => (
@@ -208,6 +213,7 @@ export function Inicio() {
           <Orden visible={vista === 'orden'} alCambiar={setSinGuardar} />
         </div>
       ) : null}
+      <Visitas visible={vista === 'visitas'} alContar={setPorConfirmar} />
     <Pagina hidden={vista !== 'lista'}>
       <div className="dentro">
         <Subir type="button" aria-expanded={eligiendo} onClick={() => setEligiendo((v) => !v)}>
@@ -310,7 +316,7 @@ const Partida = styled.div`
 
 const Pestanas = styled.nav`
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1.4fr 1fr;
   gap: 4px;
   margin-bottom: 14px;
   padding: 4px;

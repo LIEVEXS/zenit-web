@@ -14,7 +14,9 @@ import {DocumentTextIcon} from '@sanity/icons/DocumentText'
 import {CheckmarkCircleIcon} from '@sanity/icons/CheckmarkCircle'
 import {CogIcon} from '@sanity/icons/Cog'
 import {createElement, type ComponentType} from 'react'
+import {CalendarIcon} from '@sanity/icons/Calendar'
 import {Orden} from './components/Orden'
+import {Visitas} from './components/Visitas'
 import {TIPOS} from './schemaTypes/propiedad'
 
 // Menú lateral copiado del panel antiguo (ClickViviendas): "Ver pisos", "Ver casas"… en el mismo orden,
@@ -63,6 +65,7 @@ export const structure: StructureResolver = (S) =>
           ),
       ),
       S.listItem().id('ordenar').title('Ordenar la web').icon(ThLargeIcon).child(S.component(() => createElement(Orden)).id('orden-web').title('Ordenar la web')),
+      S.listItem().id('visitas').title('Visitas').icon(CalendarIcon).child(S.component(() => createElement(Visitas)).id('visitas-web').title('Visitas')),
       S.listItem()
         .id('destacados')
         .title('Gestionar destacados')

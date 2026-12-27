@@ -775,3 +775,28 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
   .hvid:after{background:linear-gradient(90deg,rgba(31,26,21,.5) 0%,rgba(31,26,21,.28) 32%,rgba(31,26,21,0) 58%),linear-gradient(180deg,rgba(31,26,21,.1) 0%,rgba(31,26,21,.2) 45%,rgba(31,26,21,.66) 100%)}
   .hvid .eyebrow{text-shadow:0 1px 6px rgba(0,0,0,.75)}
 }
+
+/* Calendario para pedir visita [27/12/2026] */
+.bookf .cal,.bookf .privn{grid-column:1/-1}
+.cal[hidden],.bookf .btn[hidden],.bookf .brow[hidden],.bookf .calx[hidden],.cal-horas[hidden]{display:none}
+.cal-dias{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:460px}
+.cal-mes{grid-column:1/-1;margin:0 0 4px;font-size:17px;font-weight:700;color:var(--ink)}
+.cal-mes:first-letter{text-transform:uppercase}
+.cal-sem{text-align:center;font-size:13px;font-weight:600;color:var(--mut);padding:2px 0}
+.cal-no,.cal-si{display:grid;place-content:center;justify-items:center;min-height:50px;border-radius:8px;font-size:16px;line-height:1.1}
+.cal-no{color:var(--mut);opacity:.55}
+.cal-si{border:1px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;padding:0;cursor:pointer;transition:background .15s,border-color .15s}
+.cal-si b{font-size:18px}.cal-si small{font-size:12px;color:var(--mut)}
+.cal-si:hover{border-color:var(--ink)}
+.cal-si[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}.cal-si[aria-pressed=true] small{color:#fff}
+.cal-si:focus-visible,.cal-horas input:focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.cal-horas{margin:16px 0 0;padding:0;border:0;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px;max-width:460px}
+.cal-horas legend{padding:0;margin-bottom:8px;font-size:16px;font-weight:700;color:var(--ink)}
+.bookf .cal-horas label{position:relative;font-size:16px;letter-spacing:0;text-transform:none;font-weight:600;color:var(--ink)}
+.bookf .cal-horas input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.cal-horas span{display:grid;place-items:center;min-height:46px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.cal-horas input:hover+span{border-color:var(--ink)}
+.cal-horas input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.cal-est{margin:0;font-size:16px;line-height:1.45;color:var(--ink)}
+.cal-est:not(:empty){margin:14px 0 4px;font-weight:600}
+@media (prefers-reduced-motion:reduce){.cal-si{transition:none}}

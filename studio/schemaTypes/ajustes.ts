@@ -46,6 +46,18 @@ export const ajustes = defineType({
     // Los escriben los paneles (components/enAjustes.ts), no se rellenan a mano.
     defineField({name: 'ordenWeb', title: 'Orden de los inmuebles', type: 'array', of: [{type: 'string'}], group: 'contacto', hidden: true}),
     defineField({name: 'quitadas', title: 'Características borradas de la lista', type: 'array', of: [{type: 'string'}], group: 'contacto', hidden: true}),
+    // Lo escribe la pantalla «Visitas» (components/Visitas.tsx). Solo días y horas: los datos de los clientes no están aquí.
+    defineField({
+      name: 'visitas', title: 'Horario de visitas', type: 'object', group: 'contacto', hidden: true,
+      fields: [
+        defineField({name: 'ejemplo', title: 'Es de ejemplo', type: 'boolean'}),
+        defineField({name: 'duracion', title: 'Minutos por visita', type: 'number'}),
+        defineField({name: 'antelacion', title: 'Horas de antelación', type: 'number'}),
+        defineField({name: 'dias', title: 'Días vista', type: 'number'}),
+        defineField({name: 'cerrados', title: 'Días cerrados', type: 'array', of: [{type: 'date'}]}),
+        defineField({name: 'semana', title: 'Horas de cada día', type: 'array', of: [{type: 'object', name: 'dia', fields: [{name: 'dia', title: 'Día', type: 'number'}, {name: 'horas', title: 'Horas', type: 'array', of: [{type: 'string'}]}]}]}),
+      ],
+    }),
   ],
   preview: {prepare: () => ({title: 'Ajustes de la web'})},
 })
