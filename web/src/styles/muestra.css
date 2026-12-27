@@ -19,9 +19,9 @@
   .btn.ghost:not(.onvid):not(#n):hover{background:var(--or-btn);border-color:var(--or-btn);color:#fff}
 }
 
-/* Cabecera (Rafa, 28/12/2026): los idiomas van a la altura del menú, una franja naranja muy tenue marca el
+/* Cabecera (Rafa, 28/12/2026): los idiomas van a la altura del menú, una franja con el naranja de Zenit marca el
    borde de arriba, la cabecera no sigue al bajar y todo el menú usa la misma letra. */
-.top{position:relative;border-top:7px solid #FFD6C2;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+.top{position:relative;border-top:7px solid var(--or);background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 .top .wrap:not(#n){height:72px;gap:16px}
 .top .brandlink{margin-right:auto;flex:none}
 .galw{top:24px}
