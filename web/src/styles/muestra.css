@@ -124,35 +124,41 @@
   .bar .btn.b-menu:not(#n) span{display:inline}
 }
 
-/* El menú: la página gira hacia la izquierda, como una puerta, y el menú queda a la derecha */
-html{--mw:min(74vw,330px);--mx:-64vw;--mr:24deg;--me:.84}
-@media (min-width:640px){html{--mw:min(50vw,420px);--mx:-38vw;--mr:26deg;--me:.8}}
-@media (min-width:1100px){html{--mw:460px;--mx:-19vw;--mr:28deg;--me:.78}}
-html.menu-3d,html.menu-3d body{height:100%;overflow:hidden;background:var(--ink)}
-html.menu-3d #lienzo{position:fixed;top:0;left:0;height:100%;overflow:hidden;z-index:1;background:var(--bg);transform-origin:50% 50%;transform:perspective(1500px);transition:transform .55s cubic-bezier(.2,.75,.2,1),border-radius .55s,box-shadow .55s;will-change:transform}
-html.menu-ab #lienzo{transform:perspective(1500px) translate3d(var(--mx),0,0) rotateY(var(--mr)) scale(var(--me));border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);cursor:pointer}
+/* El menú: la página gira hacia la izquierda, como una puerta, y el menú queda a la derecha.
+   Gira sobre su borde derecho, que se para siempre a --mw + --mg del borde de la pantalla: así nunca pisa el menú.
+   Fondo gris claro con letra oscura (Rafa, 28/12/2026: el negro contrastaba demasiado). */
+html{--mw:min(72vw,320px);--mg:14px;--mr:16deg;--me:.86}
+@media (min-width:640px){html{--mw:min(50vw,400px);--mg:32px;--mr:18deg;--me:.84}}
+@media (min-width:1000px){html{--mw:460px;--mg:48px;--me:.82}}
+html.menu-3d,html.menu-3d body{height:100%;overflow:hidden;background:#E8E8ED}
+html.menu-3d #lienzo{position:fixed;top:0;left:0;height:100%;overflow:hidden;z-index:1;background:var(--bg);transform-origin:100% 50%;transform:perspective(1800px);transition:transform .55s cubic-bezier(.2,.75,.2,1),border-radius .55s,box-shadow .55s;will-change:transform}
+html.menu-ab #lienzo{transform:perspective(1800px) translate3d(calc(-1*(var(--mw) + var(--mg))),0,0) rotateY(var(--mr)) scale(var(--me));border-radius:28px;box-shadow:0 24px 70px rgba(0,0,0,.16);cursor:pointer}
 .bar{transition:transform .35s,opacity .35s}
 html.menu-ab .bar{transform:translateY(120%);opacity:0;pointer-events:none}
 html.menu-ab .idav{display:none}
-html.menu-3d .drawer{display:block;left:auto;width:var(--mw);z-index:2;background:none;color:#fff;opacity:0;transform:translateX(50px);transition:opacity .3s,transform .55s cubic-bezier(.2,.75,.2,1)}
+html.menu-3d .drawer{display:block;left:auto;width:var(--mw);z-index:2;background:none;color:var(--ink);opacity:0;transform:translateX(50px);transition:opacity .3s,transform .55s cubic-bezier(.2,.75,.2,1)}
 html.menu-ab .drawer{opacity:1;transform:none}
-html.menu-3d .dwrap{padding:0 24px 40px 14px}
-html.menu-3d .dhead{border:0;margin-bottom:8px;justify-content:flex-end}
+html.menu-3d .drawer:focus{outline:none}
+html.menu-3d .dwrap{padding:12px 22px 56px 0}
+html.menu-3d .dhead{border:0;margin-bottom:18px;justify-content:flex-end}
 html.menu-3d .dhead .logo{display:none}
-html.menu-3d .dhead .close:not(#n){color:#fff;padding:0 16px;border:2px solid var(--or);border-radius:999px}
-html.menu-3d .dnav>a:not(#n){color:#fff;border-color:rgba(255,255,255,.16)}
-html.menu-3d .dnav>a b,html.menu-3d .dnav .sub a i{color:#FF8A57}
-html.menu-3d .dnav .sub{border-color:rgba(255,255,255,.16)}
-html.menu-3d .dnav .sub a:not(#n),html.menu-3d .dlangs a:not(#n){color:#fff;border-color:rgba(255,255,255,.34)}
-html.menu-3d .dlangs a[aria-current]:not(#n){border-color:var(--or-btn)}
-html.menu-3d .refsearch{flex-wrap:wrap}
-html.menu-3d .refsearch input{min-width:0;flex:1 1 100%}
-html.menu-3d .refsearch button:not(#n){flex:1;background:var(--or-btn)}
-html.menu-3d .dfoot,html.menu-3d .dlegal{color:rgba(255,255,255,.8)}
-html.menu-3d .dfoot a:not(#n),html.menu-3d .dlegal a:not(#n){color:#fff;overflow-wrap:anywhere}
-html.menu-3d .drawer :focus-visible{outline:3px solid var(--or);outline-offset:2px}
-@media (hover:hover){html.menu-3d .dnav>a:not(#n):hover,html.menu-3d .dfoot a:not(#n):hover{color:#FF8A57}}
-@media (prefers-reduced-motion:reduce){html{--mr:0deg;--me:1}html.menu-3d #lienzo,html.menu-3d .drawer,.bar{transition:none}}
+html.menu-3d .dhead .close:not(#n){background:#fff;color:var(--ink);padding:0 20px;border-radius:999px}
+html.menu-3d .dnav>a:not(#n){border:0;padding:12px 0;letter-spacing:-.02em}
+html.menu-3d .dnav .sub{border:0;padding:4px 0 14px}
+html.menu-3d .dnav .sub a:not(#n),html.menu-3d .dlangs a:not([aria-current]):not(#n){background:#fff;border-color:transparent;color:var(--ink)}
+html.menu-3d .dnav .sub a i{color:var(--or-btn)}
+html.menu-3d .refsearch{flex-wrap:wrap;margin-top:30px}
+html.menu-3d .refsearch input:not(#n){min-width:0;flex:1 1 100%;border-color:transparent}
+html.menu-3d .refsearch button:not(#n){flex:1;border-radius:999px}
+html.menu-3d .dfoot a:not(#n){overflow-wrap:anywhere}
+html.menu-3d .drawer :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (min-width:640px){
+  html.menu-3d .dwrap{padding:20px 36px 64px 0}
+  html.menu-3d .dnav>a:not(#n){font-size:25px;padding:14px 0}
+}
+@media (min-width:1000px){html.menu-3d .dwrap{padding-right:56px}}
+@media (hover:hover){html.menu-3d .dnav>a:not(#n):hover,html.menu-3d .dfoot a:not(#n):hover{color:var(--or-btn)}}
+@media (prefers-reduced-motion:reduce){html{--mr:0deg}html.menu-3d #lienzo,html.menu-3d .drawer,.bar{transition:none}}
 
 /* Volver al inicio: con cinco botones en el móvil, algo más juntos */
 @media (max-width:899px){
@@ -256,3 +262,13 @@ input:not([type=checkbox]):not([type=radio]):not(#n),textarea:not(#n){border-rad
 .rows>*,.row>*{min-width:0}.row .ti,.row .tp{overflow-wrap:anywhere;hyphens:auto}
 /* Logo del pie: las letras en naranja (Rafa, 28/12/2026) */
 footer .logo:not(#n){color:var(--or)}
+
+/* Sin rebordes naranjas en el menú ni en los botones (Rafa, 28/12/2026).
+   El aro del teclado se queda, porque hace falta para moverse sin ratón, pero en negro (blanco sobre el pie oscuro). */
+.langs:not(#n){border-color:transparent;background:var(--bg2)}
+.langm summary:not(#n){border-color:transparent;background:var(--bg2)}
+.langm nav:not(#n){border:1px solid var(--line)}
+.gx-thumbs button[aria-current]:not(#n){outline-color:var(--ink)}
+:is(a,button,input,select,textarea,summary,label,[tabindex]):not(#n):not(#m):focus-visible,.bfil select:not(#n):not(#m):focus,.cal-horas input:not(#n):not(#m):focus-visible+span{outline-color:var(--ink)}
+:is(footer,.gx):not(#n):not(#m) :is(a,button):focus-visible{outline-color:#fff}
+@media (hover:hover){.btn.ghost:not(#n):not(#m):hover,.sv-ir a:not(#n):hover{border-color:transparent}}

@@ -202,7 +202,7 @@ document.querySelectorAll<HTMLFormElement>('form.refsearch').forEach((rs) => {
       raiz.classList.add('menu-ab');
       lienzo.inert = true; if (barra) barra.inert = true;
       history.pushState({ menu: 1 }, '');
-      cajon.querySelector<HTMLElement>('.close')?.focus({ preventScroll: true });
+      cajon.tabIndex = -1; cajon.focus({ preventScroll: true });
     };
     const cerrar = () => {
       if (!abierto) return;
