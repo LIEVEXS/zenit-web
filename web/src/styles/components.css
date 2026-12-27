@@ -351,7 +351,7 @@ h2:after{content:"";display:block;width:56px;height:3px;border-radius:3px;backgr
   .bar .b-tel:hover span,.bar .b-mail:hover span{display:inline}
 }
 @media (min-width:1280px){.cards.todas{grid-template-columns:repeat(4,1fr)}.cards.todas .card .ti{font-size:20px}.cards.todas .card .price{font-size:28px}}
-@media (prefers-reduced-motion:reduce){.hvid video{display:none}.hvid{background:#2a2420 url(/ambiente/sanxenxo.jpg) center/cover}}
+@media (prefers-reduced-motion:reduce){.hvid video{display:none}.hvid{background:#2a2420 url(/ambiente/sanxenxo-puerto.jpg) center/cover}}
 .accesos .wrap[style*="--n:3"]>a:last-child{grid-column:1/-1}
 @media (min-width:900px){.accesos .wrap{grid-template-columns:repeat(var(--n,4),1fr)}.accesos .wrap[style*="--n:3"]>a:last-child{grid-column:auto}}
 .cards.todas .dets{gap:4px 12px;font-size:14px}
@@ -768,4 +768,10 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
   footer .cols,footer .cols a,footer .cols p{font-size:clamp(16px,.8vw,18px)}
   /* El pase de destacadas no puede ser más alto que la pantalla */
   .destc .car-slide{aspect-ratio:auto;height:clamp(460px,64svh,820px)}
+}
+
+/* Vídeo del puerto (27/12/2026, lo eligió Rafa): en pantallas anchas el rótulo cae sobre los barcos; sombra suave a la izquierda */
+@media (min-width:900px){
+  .hvid:after{background:linear-gradient(90deg,rgba(31,26,21,.5) 0%,rgba(31,26,21,.28) 32%,rgba(31,26,21,0) 58%),linear-gradient(180deg,rgba(31,26,21,.1) 0%,rgba(31,26,21,.2) 45%,rgba(31,26,21,.66) 100%)}
+  .hvid .eyebrow{text-shadow:0 1px 6px rgba(0,0,0,.75)}
 }
