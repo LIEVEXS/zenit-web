@@ -72,6 +72,11 @@ const ld = [
     <Buscador lang={lang} props={venta} />
   </div></section>
 
+  <section class="destc" id="seleccion">
+    <div class="wrap"><h2>{t(lang, 'sel_h2')}</h2></div>
+    <Flotante lang={lang} props={dest} />
+  </section>
+
   <section class="quienes"><div class="wrap">
     <div class="qs-txt">
       <div class="eyebrow">{t(lang, 'quienes_h')}</div>
@@ -103,11 +108,6 @@ const ld = [
 
 
   <Faq lang={lang} ajustes={ajPortada} />
-
-  <section class="destc" id="seleccion">
-    <div class="wrap"><h2>{t(lang, 'sel_h2')}</h2></div>
-    <Flotante lang={lang} props={dest} />
-  </section>
 
   <section id="contacto"><div class="wrap">
     <div class="eyebrow">{t(lang, 'contacto')}</div>
