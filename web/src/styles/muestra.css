@@ -311,3 +311,14 @@ footer .logo:not(#n){color:var(--or)}
   #propiedades .card .cf:not(#n){padding:12px 16px 13px;font-size:14px}
 }
 @media (min-width:1200px){#propiedades .cards.todas:not(#n){grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}}
+
+/* Portada compacta (Rafa, 28/12/2026): menos aire entre bloques y las tres cifras en una fila */
+.home>section:not(#n):not(#propiedades){padding-top:52px;padding-bottom:52px}
+.home>#seleccion:not(#n){padding-bottom:30px}
+.home>section.quienes:not(#n){padding-top:26px}
+.home .pc-fila{padding-top:26px;padding-bottom:58px}
+.quienes .stats:not(#n){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:639px){.quienes .stats dt{font-size:14px;line-height:1.25}.home .post:not(#n){padding:18px 20px}.home .posts:not(#n){gap:12px}}
+@media (min-width:900px){.home>section:not(#n):not(#propiedades){padding-top:72px;padding-bottom:72px}.home>#seleccion:not(#n){padding-bottom:36px}.home>section.quienes:not(#n){padding-top:36px}}
+.home .quienes .stats:not(#n){margin-top:22px}
+@media (min-width:900px){.home .quienes .stats:not(#n){margin-top:0}.home .posts.tres:not(#n){grid-template-columns:repeat(3,minmax(0,1fr))}}

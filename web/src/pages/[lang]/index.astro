@@ -6,7 +6,6 @@ import Faq from '../../components/Faq.astro';
 import Icon from '../../components/Icon.astro';
 import Buscador from '../../components/Buscador.astro';
 import Flotante from '../../components/Flotante.astro';
-import Portales from '../../components/Portales.astro';
 import ALQ from '../../data/alquiler.json';
 import { LANGS, TIPOS, TIPO_SLUG, type Lang } from '../../lib/types';
 import { articulosDe, getContenido, destacadas, enVenta, municipios } from '../../lib/cms';
@@ -27,13 +26,12 @@ const [h1a, h1b] = h1.includes('Rías Baixas') ? h1.split('Rías Baixas') : [h1,
 // Cifras: solo datos reales que ya salen en la web (38 años, dato confirmado por Rafa el 18/12/2026, propiedades y municipios del CMS, idiomas de la web).
 const cifras = [
   { n: 38, suf: '', k: 'st_anos' },
-  { n: venta.length, suf: '', k: 'st_venta' },
   { n: munis.length, suf: '', k: 'st_munis' },
   { n: LANGS.length, suf: '', k: 'st_idiomas' },
 ];
+// Portada compacta (Rafa, 28/12/2026): cada cosa se dice una vez. Servicios y contacto están en los accesos, los botones fijos, el menú y el pie.
 // Portada con la mitad de texto (orden de Rafa, 27/12/2026): aquí va lo justo y el detalle sigue en su página interior
-// (servicios, vender, contacto y blog). De los textos largos se enseña solo la primera frase.
-const frase1 = (s: string) => s.split(/(?<=\.)\s/)[0];
+// (servicios, vender, contacto y blog).
 const ajPortada = { ...aj, faq: aj.faq.filter((q) => q.pregunta[lang]).slice(0, 3) };
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const ld = [
@@ -67,7 +65,6 @@ const ld = [
   </div></nav>
 
   <section class="alt" id="propiedades"><div class="wrap">
-    <div class="eyebrow">{venta.length} {t(lang, 'acc_comprar')}</div>
     <h2>{t(lang, 'comprar_h2')}</h2>
     <Buscador lang={lang} props={venta} />
   </div></section>
@@ -81,9 +78,7 @@ const ld = [
     <div class="qs-txt">
       <div class="eyebrow">{t(lang, 'quienes_h')}</div>
       <h2>{aj.nombre}</h2>
-      <p class="lead">{frase1(ml(aj.sobre, lang))}</p>
-      <div class="ctas"><a class="btn ghost" href={href(lang, 'quienes-somos')}>{t(lang, 'conocenos')}</a><a class="btn ghost" href={href(lang, 'zonas', 'portonovo')}>{t(lang, 'zona_portonovo')}</a></div>
-      <Portales lang={lang} clase="qs-portales" />
+      <div class="ctas"><a class="btn ghost" href={href(lang, 'quienes-somos')}>{t(lang, 'conocenos')}</a></div>
     </div>
     <dl class="stats">{cifras.map((x) => <div><dt>{t(lang, x.k)}</dt><dd><span data-count={x.n}>{x.n}</span>{x.suf && <i>{x.suf}</i>}</dd></div>)}</dl>
   </div></section>
@@ -92,29 +87,11 @@ const ld = [
     <div class="eyebrow">{t(lang, 'ven_eyebrow')}</div>
     <h2>{t(lang, 'ven_h2')}</h2>
     <p class="lead">{t(lang, 'ven_lead')}</p>
-    <div class="ctas"><a class="btn or" href={href(lang, 'vender')}>{t(lang, 'publica')}</a></div>
+    <div class="ctas"><a class="btn or" href={href(lang, 'vender')}>{t(lang, 'publica')}</a><a class="btn ghost" href={href(lang, 'contacto')}>{t(lang, 'contacto')}</a></div>
   </div></section>
-
-  <section id="servicios"><div class="wrap">
-    <div class="srv">
-      <div class="srv-ico" aria-hidden="true"><Icon name="escudo" size={44} /></div>
-      <div class="srv-txt">
-        <div class="eyebrow">{t(lang, 'srv_eyebrow')}</div>
-        <h2>{t(lang, 'srv_h')}</h2>
-      </div>
-      <a class="btn or srv-btn" href={href(lang, 'servicios')}>{t(lang, 'srv_btn')} <Icon name="next" size={22} /></a>
-    </div>
-  </div></section>
-
 
   <Faq lang={lang} ajustes={ajPortada} />
 
-  <section id="contacto"><div class="wrap">
-    <div class="eyebrow">{t(lang, 'contacto')}</div>
-    <h2>{t(lang, 'con_h2')}</h2>
-    <p class="lead">{frase1(t(lang, 'con_lead'))}</p>
-    <div class="ctas"><a class="btn or" href={href(lang, 'contacto')}>{t(lang, 'contacto')}</a><a class="btn ghost" href={'tel:+34' + aj.telefonos[0].replace(/\s/g, '')}>{aj.telefonos[0]}</a></div>
-  </div></section>
   {c.articulos.length > 0 && (
     <section class="alt" id="blog"><div class="wrap">
       <div class="eyebrow">{t(lang, 'blog')}</div>
