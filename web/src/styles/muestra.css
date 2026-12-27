@@ -288,3 +288,6 @@ footer .logo:not(#n){color:var(--or)}
   .bar .b-tel{--n:1;order:8}.bar .b-wa{--n:2;order:7}.bar .b-mail{--n:3;order:6}.bar .b-menu{--n:4;order:5}.bar .b-inicio{--n:5;order:4}
 }
 @media (prefers-reduced-motion:reduce){.bar .btn:not(#n):not(#m),.bar.ab .btn:not(#n):not(#m),.b-mas,.b-mas i,.bar:before{transition:none!important}}
+
+/* Bajo la franja naranja de arriba, una línea negra (Rafa, 28/12/2026) */
+.top:not(#n){box-shadow:inset 0 4px 0 var(--ink);padding-top:4px}
