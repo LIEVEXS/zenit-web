@@ -227,6 +227,17 @@ document.querySelectorAll<HTMLFormElement>('form.refsearch').forEach((rs) => {
   }
 }
 
+// «Inicio» (Rafa, 28/12/2026): si se viene de la portada, vuelve a ella en el punto donde se estaba; si no, va a la portada.
+{
+  const largo = history.length;
+  document.querySelectorAll<HTMLAnchorElement>('.volver a, .bar .b-inicio').forEach((a) => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button || history.length !== largo || largo < 2) return;
+    const nav = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    if (nav?.type !== 'navigate' || !document.referrer || document.referrer.split(/[?#]/)[0] !== a.href) return;
+    e.preventDefault(); history.back();
+  }));
+}
+
 // Botón flotante del móvil (Rafa, 28/12/2026): un toque y saltan los demás; se cierra al elegir, al tocar fuera o con Escape.
 {
   const barra = document.querySelector<HTMLElement>('.bar');

@@ -50,7 +50,6 @@ if (faq.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', 
 ---
 <Base lang={lang} title={`${ml(a.titulo, lang)} · Blog · Inmobiliaria Zenit`} description={ml(a.extracto, lang)} image={a.portada?.big ?? null} ld={ld} activo="blog">
   <article class="wrap art">
-    <div class="crumbs"><a href={href(lang, 'blog')}>&larr; {t(lang, 'blog')}</a></div>
     {a.portada && <div class="cover"><img src={a.portada.big} width={a.portada.w} height={a.portada.h} alt="" /></div>}
     <h1>{ml(a.titulo, lang)}</h1>
     <p class="meta">{fecha} · {ml(a.lectura, lang)} · {c.ajustes.nombre}</p>

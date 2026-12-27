@@ -62,6 +62,8 @@ const m2 = (p: Propiedad) => p.superficie || p.superficieParcela || 0;
       nada.hidden = vis > 0;
     };
     f.addEventListener('change', aplicar);
+    // Al volver atrás, el navegador recuerda lo elegido en los filtros: se aplica también a la lista
+    addEventListener('pageshow', () => { if ([...f.querySelectorAll<HTMLSelectElement>('select')].some((x) => x.selectedIndex > 0)) aplicar(); });
     limpia.addEventListener('click', () => { f.querySelectorAll<HTMLSelectElement>('select').forEach((s) => (s.selectedIndex = 0)); aplicar(); });
   }
 </script>

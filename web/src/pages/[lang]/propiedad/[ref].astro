@@ -60,7 +60,7 @@ const metaDesc = `${precioDe(p, lang)} · ${lugar(p)}${sp.length ? ' · ' + sp.m
 ---
 <Base lang={lang} title={`${gancho} · ${precioDe(p, lang)} · Inmobiliaria Zenit`} description={metaDesc} image={ogImg} ld={ld} prop={p} activo="comprar">
   <div class="wrap fpage">
-    <div class="crumbs"><a href={hrefTipo(lang, p.tipo)}>&larr; {t(lang, TIPO_SLUG[p.tipo])}</a><span class="rf">{t(lang, 'ref')} {p.ref}</span></div>
+    <div class="crumbs"><span class="rf">{t(lang, 'ref')} {p.ref}</span></div>
     <div class="galw">
       <Galeria lang={lang} fotos={p.fotos} titulo={titulo} />
     </div>

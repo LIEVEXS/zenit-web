@@ -348,15 +348,20 @@ footer .logo:not(#n){color:var(--or)}
 @media (max-width:639px) and (scripting:enabled){html.con-ck .bar:not(#n):not(.ab){bottom:calc(28px + var(--ck,0px) + env(safe-area-inset-bottom))}html.con-ck .bar.ab{z-index:31}}
 @media print{.ckx{display:none}}
 
-/* El botón que despliega los demás lleva una casita (Rafa, 28/12/2026); abierto, una «×» */
+/* El botón que despliega los demás pone «Menú» (Rafa, 28/12/2026); abierto, una «×» */
+.bar .btn .mv:not(#n):not(#m){display:none}
 @media (max-width:899px) and (scripting:enabled){
-  .b-mas:not(#n){width:66px;height:66px}
-  .b-mas .ico:not(#n){position:absolute;inset:0;margin:auto;width:32px;height:32px;stroke-width:2.1;color:#fff;transition:transform .3s cubic-bezier(.3,1.6,.5,1),opacity .15s}
-  .b-mas i{inset:21px;opacity:0;transform:rotate(0) scale(.4);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .15s}
-  .bar.ab .b-mas .ico:not(#n){opacity:0;transform:scale(.4)}
-  .bar.ab .b-mas i{opacity:1;transform:rotate(135deg)}
+  .bar .btn .mv:not(#n):not(#m){display:inline}.bar .btn .pc:not(#n):not(#m){display:none}
+  .b-mas:not(#n){width:auto;min-width:58px;height:58px;padding:0 24px 0 21px;border-radius:999px;font:600 18px/1 var(--serif);letter-spacing:-.01em}
+  .b-mas span{display:flex;align-items:center;gap:11px;transition:opacity .15s}
+  .b-mas i.rayas:not(#n){position:static;inset:auto;flex:none;width:21px;height:15px;opacity:1;transform:none;background:linear-gradient(currentColor 0 0) 0 0/100% 2.5px no-repeat,linear-gradient(currentColor 0 0) 0 50%/100% 2.5px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 2.5px no-repeat}
+  .b-mas i.equis:not(#n){inset:0;margin:auto;width:23px;height:23px;opacity:0;transform:scale(.4);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .15s}
+  .bar.ab .b-mas span{opacity:0}
+  .bar.ab .b-mas i.equis:not(#n){opacity:1;transform:rotate(135deg)}
 }
-@media (prefers-reduced-motion:reduce){.b-mas .ico:not(#n){transition:none}}
+@media (prefers-reduced-motion:reduce){.b-mas span,.b-mas i.equis:not(#n){transition:none}}
+/* En la ficha, solo la referencia */
+.crumbs:not(#n){justify-content:flex-end}
 
 /* Volver al inicio, arriba a la izquierda en todas las páginas menos la portada (Rafa, 28/12/2026) */
 .volver{padding:16px 0 0;background:var(--bg)}
@@ -372,3 +377,4 @@ footer .logo:not(#n){color:var(--or)}
 .volver:has(+.aq),.volver:has(+.zg-bar){padding-bottom:16px}
 .volver+section.aq:not(#n):not(#m){padding-top:44px}
 .zg-back:not(#n){display:none}
+.volver+* .crumbs:not(#n),.volver+.crumbs:not(#n){margin:-44px 0 16px;padding:0;min-height:44px;align-items:center;pointer-events:none}
