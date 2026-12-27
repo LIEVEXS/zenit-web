@@ -2,6 +2,7 @@
 import '../styles/tokens.css';
 import '../styles/global.css';
 import '../styles/components.css';
+import '../styles/muestra.css'; // muestra negro y naranja, solo en esta rama
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BottomBar from '../components/BottomBar.astro';
@@ -81,7 +82,6 @@ const ldAll = [
 </head>
 <body>
 <a class="skip" href="#contenido">{t(lang, 'saltar')}</a>
-{pruebas && <div style="background:#FF4800;color:#fff;text-align:center;font-size:12px;letter-spacing:.06em;padding:6px 12px;padding-top:calc(6px + env(safe-area-inset-top))">Versión de pruebas · la web oficial sigue en inmobiliariazenit.com</div>}
 <Header lang={lang} ajustes={aj} activo={activo} />
 <main id="contenido">
 <slot />
