@@ -9,6 +9,9 @@ const hueco = (s: string) => `<mark>[${s}]</mark>`;
 
 export function pintaLegal(p: string, aj: Ajustes): string {
   const e = aj.empresa || ({} as Ajustes['empresa']);
+  // El aviso de cookies guarda una cookie técnica: la frase del panel se corrige aquí hasta que se cambie allí.
+  p = p.replace('Esta web no usa cookies propias ni cookies de análisis o publicidad, y no guarda nada en tu navegador.',
+    'Esta web no usa cookies de análisis ni de publicidad. Solo guarda una cookie técnica propia, «zenit_aviso», cuando cierras el aviso de cookies: sirve para no volver a enseñártelo y dura 6 meses.');
   let s = esc(p).replace(/\[PENDIENTE:[^\]]*\]/g, (m) => `<mark>${m}</mark>`); // huecos escritos en el panel
   s = s.replace(/\{TITULAR\}/g, e.nombreFiscal ? esc(e.nombreFiscal) : hueco('PENDIENTE: titular'));
   s = s.replace(/\{NIF\}/g, e.cif ? esc(e.cif) : hueco('PENDIENTE: NIF'));

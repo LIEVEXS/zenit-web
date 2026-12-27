@@ -336,3 +336,39 @@ footer .logo:not(#n){color:var(--or)}
   #propiedades .card .cf .ico{width:18px;height:18px}
   #propiedades .card .cf-d{gap:4px 14px}
 }
+
+/* Aviso de cookies: ficha blanca abajo; en el móvil, el botón «+» se sube encima */
+.ckx{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:29;padding:18px 20px;border-radius:22px;background:#fff;color:var(--ink);box-shadow:0 16px 50px rgba(0,0,0,.24)}
+.ckx[hidden],html.menu-3d .ckx{display:none}
+.ckx p{margin:0;font-size:15.5px;line-height:1.45}
+.ckx div{display:flex;align-items:center;gap:18px;margin-top:14px}
+.ckx-ok{height:46px;padding:0 24px;border:0;border-radius:999px;background:var(--ink);color:#fff;font:600 16px/1 var(--serif);cursor:pointer}
+.ckx a{display:inline-flex;align-items:center;min-height:44px;font-size:15.5px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media (min-width:640px){.ckx{right:auto;left:24px;bottom:24px;width:400px}}
+@media (max-width:639px) and (scripting:enabled){html.con-ck .bar:not(#n):not(.ab){bottom:calc(28px + var(--ck,0px) + env(safe-area-inset-bottom))}html.con-ck .bar.ab{z-index:31}}
+@media print{.ckx{display:none}}
+
+/* El botón que despliega los demás lleva una casita (Rafa, 28/12/2026); abierto, una «×» */
+@media (max-width:899px) and (scripting:enabled){
+  .b-mas:not(#n){width:66px;height:66px}
+  .b-mas .ico:not(#n){position:absolute;inset:0;margin:auto;width:32px;height:32px;stroke-width:2.1;color:#fff;transition:transform .3s cubic-bezier(.3,1.6,.5,1),opacity .15s}
+  .b-mas i{inset:21px;opacity:0;transform:rotate(0) scale(.4);transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .15s}
+  .bar.ab .b-mas .ico:not(#n){opacity:0;transform:scale(.4)}
+  .bar.ab .b-mas i{opacity:1;transform:rotate(135deg)}
+}
+@media (prefers-reduced-motion:reduce){.b-mas .ico:not(#n){transition:none}}
+
+/* Volver al inicio, arriba a la izquierda en todas las páginas menos la portada (Rafa, 28/12/2026) */
+.volver{padding:16px 0 0;background:var(--bg)}
+.volver:has(+section.alt){background:#F5F5F7}
+.volver:has(+section#comprar){background:#E8E8ED}
+.volver a{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 19px 0 13px;border-radius:999px;background:var(--ink);color:#fff;font:600 16px/1 var(--serif);text-decoration:none}
+.volver .ico{color:#fff}
+@media (hover:hover){.volver a:hover{background:#3A3A3C}}
+.volver+section:not(#n):not(#m){padding-top:26px}
+.volver+.art,.volver+.wrap{margin-top:0}
+@media (min-width:900px){.volver{padding-top:22px}.volver+section:not(#n):not(#m){padding-top:36px}}
+@media print{.volver{display:none}}
+.volver:has(+.aq),.volver:has(+.zg-bar){padding-bottom:16px}
+.volver+section.aq:not(#n):not(#m){padding-top:44px}
+.zg-back:not(#n){display:none}

@@ -1,0 +1,24 @@
+---
+// Aviso de cookies (Rafa, 28/12/2026). Es informativo: la web no usa cookies de análisis ni de publicidad, así que no hay nada que aceptar o rechazar.
+// Al cerrarlo se guarda una cookie técnica propia (zenit_aviso, 6 meses) solo para no repetirlo. Si algún día se añade
+// analítica, píxeles o anuncios, este aviso NO basta: hay que pedir permiso antes, con «Aceptar» y «Rechazar» igual de visibles.
+// De momento solo en español: los demás idiomas esperan a que Rafa lo diga.
+import { href } from '../lib/i18n';
+---
+<aside class="ckx" aria-label="Aviso de cookies" hidden>
+  <p><b>Aquí no te seguimos.</b> Esta web no usa cookies de análisis ni de publicidad. Los vídeos de YouTube o Vimeo pueden usar las suyas, solo si los reproduces.</p>
+  <div><button type="button" class="ckx-ok">Entendido</button><a href={href('es', 'privacidad') + '#cookies'}>Más información</a></div>
+</aside>
+<script>
+  const av = document.querySelector<HTMLElement>('.ckx');
+  if (av && !/(?:^|; )zenit_aviso=1/.test(document.cookie)) {
+    const raiz = document.documentElement;
+    av.hidden = false;
+    const mide = () => raiz.style.setProperty('--ck', av.offsetHeight + 'px');
+    raiz.classList.add('con-ck'); mide(); addEventListener('resize', mide);
+    av.querySelector('.ckx-ok')!.addEventListener('click', () => {
+      document.cookie = 'zenit_aviso=1; path=/; max-age=15552000; SameSite=Lax' + (location.protocol === 'https:' ? '; Secure' : '');
+      av.hidden = true; raiz.classList.remove('con-ck'); removeEventListener('resize', mide);
+    });
+  }
+</script>
