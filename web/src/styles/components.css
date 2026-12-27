@@ -273,7 +273,7 @@ h2:after{content:"";display:block;width:56px;height:3px;border-radius:3px;backgr
 /* Texto en su propia capa por encima del vídeo [18/12/2026]: en el iPhone el vídeo, con z-index negativo,
    tapaba el titular y los botones normales y solo se veían los que tienen desenfoque (capa propia). */
 .hv-txt{position:relative;z-index:2;width:100%;padding-bottom:84px;-webkit-transform:translateZ(0);transform:translateZ(0)}
-.hvid .eyebrow{color:#fff}
+.hvid .eyebrow{color:#fff;margin:18px 0 0}
 .hvid .eyebrow:before{box-shadow:0 0 0 4px rgba(255,255,255,.2)}
 .hvid h1{color:#fff;font-size:clamp(34px,4.64vw,64px);line-height:1.02;max-width:15ch;text-shadow:0 2px 24px rgba(0,0,0,.25)}
 .hvid h1 em{font-style:normal;color:#FFB48A}

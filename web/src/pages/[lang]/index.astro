@@ -10,7 +10,7 @@ import Portales from '../../components/Portales.astro';
 import Honorarios from '../../components/Honorarios.astro';
 import ALQ from '../../data/alquiler.json';
 import { LANGS, TIPOS, TIPO_SLUG, type Lang } from '../../lib/types';
-import { getContenido, destacadas, enVenta, enAlquiler, municipios } from '../../lib/cms';
+import { getContenido, destacadas, enVenta, municipios } from '../../lib/cms';
 import { href, hrefProp, hrefTipo, ml, precio, t, waUrl, mailUrl, WA_MSG } from '../../lib/i18n';
 
 export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
@@ -18,7 +18,6 @@ const lang = (Astro.params.lang ?? 'es') as Lang; // en la raíz «/» se pinta 
 const c = await getContenido();
 const aj = c.ajustes;
 const venta = enVenta(c);
-const hayAlq = enAlquiler(c).length > 0;
 const dest = destacadas(c, 7);
 const rejilla = dest.slice(0, 6); // múltiplo de 2 y de 3: sin tarjetas sueltas
 const munis = municipios(venta);
@@ -51,9 +50,8 @@ const ld = [
     <video muted loop playsinline preload="none" data-src="/ambiente/sanxenxo-puerto.mp4" aria-hidden="true"></video>
     <button class="hv-pausa" type="button" aria-pressed="false" data-pausa={t(lang, 'video_pausa')} data-play={t(lang, 'video_play')} aria-label={t(lang, 'video_pausa')}><span aria-hidden="true"></span></button>
     <div class="wrap hv-txt">
-      <div class="eyebrow">{t(lang, 'hero_eyebrow')}</div>
       <h1>{h1a}{h1b !== null && <><em>Rías Baixas</em>{h1b}</>}</h1>
-      <p class="lead">{t(lang, hayAlq ? 'hero_p' : 'hero_p_venta')}</p>
+      <div class="eyebrow">{t(lang, 'hero_eyebrow')}</div>
       <div class="ctas">
         <a class="btn or" href="#propiedades">{t(lang, 'hero_cta')} ({venta.length})</a>
         <a class="btn wa" href={waUrl(aj.whatsapp, WA_MSG[lang].generic)}><Icon name="wa" size={17} /> WhatsApp</a>
