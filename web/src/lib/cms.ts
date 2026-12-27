@@ -200,9 +200,11 @@ function ordenarArts(as: Articulo[]): Articulo[] {
 }
 
 /* ---------- Ayudas de consulta ---------- */
+// Los artículos por idioma están escritos pero guardados hasta que Rafa lo diga (28/12/2026). Para sacarlos: true.
+const ARTS_IDIOMA: boolean = false;
 /** Artículos de un idioma: los comunes y los escritos solo para él (Rafa, 28/12/2026), con el más nuevo primero. */
 export function articulosDe(c: Contenido, lang: Lang): Articulo[] {
-  return ordenarArts([...(artsIdioma as unknown as Articulo[]).filter((a) => a.idioma === lang), ...c.articulos]);
+  return ordenarArts([...(artsIdioma as unknown as Articulo[]).filter((a) => ARTS_IDIOMA && a.idioma === lang), ...c.articulos]);
 }
 export function enVenta(c: Contenido): Propiedad[] {
   return c.propiedades.filter((p) => p.operacion === 'venta' && p.estado !== 'vendido');
