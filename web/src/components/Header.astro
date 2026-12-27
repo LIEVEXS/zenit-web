@@ -22,10 +22,7 @@ const nav = [
   ['blog', t(lang, 'blog'), href(lang, 'blog')],
 ];
 ---
-<aside class="topbar" aria-label={t(lang, 'tel_idiomas')}><div class="wrap">
-  <a href={tel(aj.telefonos[0])}>{aj.telefonos[0]}</a>
-  {aj.telefonos[1] && <><span class="sep">·</span><a href={tel(aj.telefonos[1])}>{aj.telefonos[1]}</a></>}
-  <a class="mail" href={'mailto:' + aj.email}>{aj.email}</a>
+<aside class="topbar" aria-label={t(lang, 'idioma')}><div class="wrap">
   <nav class="langs" aria-label={t(lang, 'idioma')}>{LANGS.map((l) => <a href={switchLang(path, l)} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}</nav>
 </div></aside>
 <header class="top" id="top"><div class="wrap">
