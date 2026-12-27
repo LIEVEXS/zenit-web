@@ -254,3 +254,5 @@ input:not([type=checkbox]):not([type=radio]):not(#n),textarea:not(#n){border-rad
 @media (max-width:899px){.bar .btn:not(#n){border-radius:18px}}
 /* Palabras muy largas (alemán, holandés) en pantallas estrechas */
 .rows>*,.row>*{min-width:0}.row .ti,.row .tp{overflow-wrap:anywhere;hyphens:auto}
+/* Logo del pie: las letras en naranja (Rafa, 28/12/2026) */
+footer .logo:not(#n){color:var(--or)}
