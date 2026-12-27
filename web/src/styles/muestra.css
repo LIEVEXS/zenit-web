@@ -19,18 +19,68 @@
   .btn.ghost:not(.onvid):not(#n):hover{background:var(--or-btn);border-color:var(--or-btn);color:#fff}
 }
 
-/* Cabecera pegada: en el iPhone, dentro de WhatsApp o Telegram, queda por debajo de la barra del navegador
-   y encima asomaba la foto con el título cortado. Se tapa con el negro de la franja de arriba. */
-.top:before{content:"";position:absolute;left:0;right:0;bottom:100%;height:140px;background:var(--ink);pointer-events:none;z-index:-1}
-.topbar{position:relative;z-index:21}
+/* Cabecera (Rafa, 28/12/2026): los idiomas van a la altura del menú, una franja naranja muy tenue marca el
+   borde de arriba, la cabecera no sigue al bajar y todo el menú usa la misma letra. */
+.top{position:relative;border-top:7px solid #FFD6C2;background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+.top .wrap:not(#n){height:72px;gap:16px}
+.top .brandlink{margin-right:auto;flex:none}
+.galw{top:24px}
 
-/* Franja de arriba (Rafa, 28/12/2026): fuera teléfonos y correo; blanca, con los idiomas en una
-   cápsula de reborde naranja. */
-.topbar{background:#fff;color:var(--ink);overflow:hidden}
-.topbar .wrap,.topbar .wrap:not(#n){height:56px;justify-content:flex-end;overflow:visible}
-.top:before{background:#fff}
-.langs{margin-left:auto;gap:2px;padding:3px;border-radius:999px;background:#fff;border:2px solid var(--or);box-shadow:0 3px 8px rgba(30,26,20,.14)}
-.langs a:not(#n){display:flex;align-items:center;justify-content:center;min-width:40px;min-height:32px;padding:0 8px;border:0;border-radius:999px;font-size:12px;letter-spacing:.08em;color:var(--ink)}
-.langs a[aria-current]:not(#n){background:var(--or-btn);color:#fff}
-@media (hover:hover){.langs a:not([aria-current]):not(#n):hover{color:var(--or-btn);background:rgba(255,80,0,.1)}}
-@media (max-width:480px){.topbar .wrap:not(#n){justify-content:center}.langs{margin:0 auto}}
+.top .nav:not(#n),.top .nav a:not(#n),.top .burger:not(#n),.langs a:not(#n),.langm:not(#n),.drawer a:not(#n),.drawer button:not(#n),.drawer input:not(#n),.dfoot,.dlegal{font-family:var(--serif);letter-spacing:0;text-transform:none}
+.top .nav a:not(#n){font-size:17px;font-weight:600;color:var(--ink);line-height:1.2}
+.top .nav a.cta:not(#n){color:#fff;font-weight:700}
+.top .burger:not(#n){font-size:17px;font-weight:600;min-height:44px}
+
+.langs{display:flex;flex:none;margin:0;gap:0;padding:2px;border-radius:999px;background:#fff;border:2px solid var(--or)}
+.langs a:not(#n){display:flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;padding:0 6px;border:0;border-radius:999px;font-size:15px;font-weight:600;color:var(--ink)}
+.langs a[aria-current]:not(#n),.langm a[aria-current]:not(#n){background:var(--or-btn);color:#fff}
+@media (hover:hover){.langs a:not([aria-current]):not(#n):hover{color:var(--or-btn);background:#FFF0E8}}
+
+/* En el móvil no caben los cinco: se ve el idioma puesto y al tocarlo salen los demás */
+.langm{display:none;position:relative;flex:none;font-size:16px;font-weight:600}
+.langm summary{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 13px;border:2px solid var(--or);border-radius:999px;cursor:pointer;list-style:none}
+.langm summary::-webkit-details-marker{display:none}
+.langm summary:after{content:"";width:7px;height:7px;border:solid var(--or-btn);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.langm nav{position:absolute;right:0;top:calc(100% + 6px);z-index:5;padding:5px;background:#fff;border:2px solid var(--or);border-radius:18px;box-shadow:var(--sh-2)}
+.langm a:not(#n){display:flex;align-items:center;justify-content:center;min-width:64px;min-height:44px;border-radius:12px;font-size:16px;font-weight:600}
+@media (max-width:639px){.langs{display:none}.langm{display:block}.top .wrap:not(#n){gap:12px}}
+@media (max-width:359px){.top .logo{height:25px}.top .burger:not(#n){font-size:0;gap:0}}
+
+/* Con menos ancho el menú no cabe entero en una línea: sale el botón «Menú» */
+@media (min-width:900px) and (max-width:1399px){.top .nav{display:none}.top .burger{display:flex}.top .logo{height:38px}}
+@media (min-width:1400px){.top .nav{gap:22px}.top .nav a.cta:not(#n){padding:14px 18px}.top .wrap:not(#n){height:88px;gap:22px}}
+@media (min-width:1600px){.top .nav{gap:30px}.top .nav a:not(#n){font-size:18px}}
+
+/* Menú desplegado: dos tamaños y una sola letra */
+.dhead .close:not(#n){font-size:17px;font-weight:600;min-height:44px;display:flex;align-items:center}
+.dnav>a:not(#n){font-size:22px;font-weight:600;line-height:1.25;padding:13px 0;color:var(--ink)}
+.dnav>a b{font-weight:600;color:var(--or-btn)}
+.dnav .sub a:not(#n),.dlangs a:not(#n),.dfoot a:not(#n),.refsearch button:not(#n),.refsearch input:not(#n){font-size:17px;font-weight:600}
+.dnav .sub a:not(#n),.dlangs a:not(#n){color:var(--ink);padding:10px 15px}
+.dlangs a[aria-current]:not(#n){background:var(--or-btn);border-color:var(--or-btn);color:#fff}
+.dfoot,.dlegal,.dlegal a:not(#n){font-size:17px}
+.dfoot a:not(#n){display:flex;align-items:center;min-height:44px}
+
+/* Francés y holandés tienen palabras más largas: el menú entero, solo en pantallas más anchas */
+@media (min-width:900px) and (max-width:1519px){:lang(fr) .top .nav{display:none}:lang(fr) .top .burger{display:flex}}
+
+/* «Inmobiliaria Zenit» (Rafa, 28/12/2026): los números, con sombreado naranja */
+.quienes .stats{display:grid;gap:12px;border:0;background:none;box-shadow:none}
+.quienes .stats>div:not(#n){align-items:center;justify-content:flex-end;text-align:center;gap:8px;padding:20px 12px;border:1px solid #FFD6C2;border-radius:var(--r-2);background:linear-gradient(160deg,#FFE3D5,#FFF5EF);box-shadow:0 8px 20px rgba(255,72,0,.16)}
+.quienes .stats dd{line-height:1}
+.quienes .stats dt{font-family:var(--serif);font-size:16px;font-weight:600;letter-spacing:0;line-height:1.3;color:var(--ink)}
+
+/* La misma sección en el móvil: centrada, título a lo ancho, números antes que los botones y botones enteros */
+@media (max-width:899px){
+  .quienes .wrap{gap:0;text-align:center}
+  .quienes .qs-txt{display:contents}
+  .quienes .eyebrow{justify-content:center;justify-self:center;order:1}
+  .quienes h2{order:2;font-size:clamp(31px,9.4vw,46px);line-height:1.1;margin:10px 0 0;justify-self:center}
+  .quienes h2:after{margin-left:auto;margin-right:auto}
+  .quienes .lead{order:3;margin:18px auto 24px;max-width:34ch;font-family:var(--serif);font-size:18px;line-height:1.5;color:var(--ink);text-wrap:balance}
+  .quienes .stats{order:4}
+  .quienes .stats dd{font-size:46px}
+  .quienes .ctas{order:5;display:grid;gap:12px;margin:24px 0 0}
+  .quienes .ctas .btn{width:100%;font-size:17px}
+  .quienes .qs-portales{order:6;justify-content:center;margin-top:24px}
+}

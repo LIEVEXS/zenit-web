@@ -22,15 +22,14 @@ const nav = [
   ['blog', t(lang, 'blog'), href(lang, 'blog')],
 ];
 ---
-<aside class="topbar" aria-label={t(lang, 'idioma')}><div class="wrap">
-  <nav class="langs" aria-label={t(lang, 'idioma')}>{LANGS.map((l) => <a href={switchLang(path, l)} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}</nav>
-</div></aside>
 <header class="top" id="top"><div class="wrap">
   <a class="brandlink" href={href(lang)} aria-label={aj.nombre}><Logo kind="h" /></a>
   <nav class="nav" aria-label="Principal">
     {nav.map(([k, label, h]) => <a href={h} aria-current={activo === k ? 'page' : undefined}>{label}</a>)}
     <a class="cta" href={href(lang, 'vender')}>{t(lang, 'publica')}</a>
   </nav>
+  <nav class="langs" aria-label={t(lang, 'idioma')}>{LANGS.map((l) => <a href={switchLang(path, l)} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}</nav>
+  <details class="langm"><summary aria-label={t(lang, 'idioma')}>{lang.toUpperCase()}</summary><nav aria-label={t(lang, 'idioma')}>{LANGS.map((l) => <a href={switchLang(path, l)} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}</nav></details>
   <a class="burger" href="#menu" aria-label={t(lang, 'abrir_menu')}>{t(lang, 'menu')} <i></i></a>
 </div></header>
 
@@ -50,5 +49,5 @@ const nav = [
   <form class="refsearch" role="search" action={href(lang, 'comprar')} method="get"><input name="ref" placeholder={t(lang, 'buscar_ph')} aria-label={t(lang, 'ref')}><button type="submit">{t(lang, 'buscar')}</button></form>
   <p class="dlegal"><a href={href(lang, 'aviso-legal')}>{t(lang, 'aviso')}</a> · <a href={href(lang, 'privacidad')}>{t(lang, 'privacidad')}</a></p>
   <div class="dlangs">{LANGS.map((l) => <a href={switchLang(path, l)} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}</div>
-  <div class="dfoot">{t(lang, 'llamanos')}{aj.telefonos.map((x) => <a href={tel(x)}>{x}</a>)}<a href={'mailto:' + aj.email} style="font-size:19px">{aj.email}</a></div>
+  <div class="dfoot">{t(lang, 'llamanos')}{aj.telefonos.map((x) => <a href={tel(x)}>{x}</a>)}<a href={'mailto:' + aj.email}>{aj.email}</a></div>
 </div></div>
