@@ -4,6 +4,7 @@ import '../styles/global.css';
 import '../styles/components.css';
 import '../styles/muestra.css'; // muestra negro y naranja, solo en esta rama
 import Header from '../components/Header.astro';
+import Menu from '../components/Menu.astro';
 import Footer from '../components/Footer.astro';
 import BottomBar from '../components/BottomBar.astro';
 import { getContenido } from '../lib/cms';
@@ -82,11 +83,14 @@ const ldAll = [
 </head>
 <body>
 <a class="skip" href="#contenido">{t(lang, 'saltar')}</a>
+<div id="lienzo">
 <Header lang={lang} ajustes={aj} activo={activo} />
 <main id="contenido">
 <slot />
 </main>
 <Footer lang={lang} ajustes={aj} />
+</div>
+<Menu lang={lang} ajustes={aj} />
 <BottomBar lang={lang} ajustes={aj} prop={prop} seguros={Astro.url.pathname.includes('/seguros/')} />
 <script src="../scripts/site.ts"></script>
 </body>

@@ -1,0 +1,35 @@
+---
+// Menú desplegado. Va fuera de #lienzo (Base.astro): al abrirlo, la página gira hacia un lado y el menú queda al otro.
+import Logo from './Logo.astro';
+import { LANGS, TIPOS, TIPO_SLUG, type Ajustes, type Lang } from '../lib/types';
+import ALQ from '../data/alquiler.json';
+import { getContenido, enVenta } from '../lib/cms';
+import { href, hrefTipo, switchLang, t } from '../lib/i18n';
+
+interface Props { lang: Lang; ajustes: Ajustes }
+const { lang, ajustes: aj } = Astro.props;
+const c = await getContenido();
+const venta = enVenta(c);
+// «Alquiler anual» sale siempre en el menú: si no queda nada, su página ofrece avisar (orden de Rafa, 25/12/2026).
+const counts = Object.fromEntries(TIPOS.map((x) => [x, venta.filter((p) => p.tipo === x).length]));
+const path = Astro.url.pathname;
+const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
+---
+<div class="drawer" id="menu" hidden><div class="dwrap">
+  <div class="dhead"><Logo kind="h" /><a class="close" href="#top">{t(lang, 'cerrar')}</a></div>
+  <nav class="dnav">
+    <a href={href(lang)}>{t(lang, 'inicio')}</a>
+    <a href={href(lang, 'comprar')}>{t(lang, 'comprar')}</a>
+    <div class="sub">{TIPOS.map((x) => <a href={hrefTipo(lang, x)}>{t(lang, TIPO_SLUG[x])} <i>{counts[x]}</i></a>)}<a href={href(lang, 'zonas', 'portonovo')}>{t(lang, 'zona_portonovo')}</a></div>
+    <a href={href(lang, 'alquiler')}>{ALQ[lang].menu}</a>
+    <a href={href(lang, 'vender')} set:html={t(lang, 'publica_b')}></a>
+    <a href={href(lang, 'servicios')}>{t(lang, 'servicios')}</a>
+    <a href={href(lang, 'quienes-somos')}>{t(lang, 'quienes_h')}</a>
+    <a href={href(lang, 'contacto')}>{t(lang, 'contacto')}</a>
+    <a href={href(lang, 'blog')}>{t(lang, 'blog')}</a>
+  </nav>
+  <form class="refsearch" role="search" action={href(lang, 'comprar')} method="get"><input name="ref" placeholder={t(lang, 'buscar_ph')} aria-label={t(lang, 'ref')}><button type="submit">{t(lang, 'buscar')}</button></form>
+  <p class="dlegal"><a href={href(lang, 'aviso-legal')}>{t(lang, 'aviso')}</a> · <a href={href(lang, 'privacidad')}>{t(lang, 'privacidad')}</a></p>
+  <div class="dlangs">{LANGS.map((l) => <a href={switchLang(path, l)} hreflang={l} aria-current={l === lang ? 'true' : undefined}>{l.toUpperCase()}</a>)}</div>
+  <div class="dfoot">{t(lang, 'llamanos')}{aj.telefonos.map((x) => <a href={tel(x)}>{x}</a>)}<a href={'mailto:' + aj.email}>{aj.email}</a></div>
+</div></div>

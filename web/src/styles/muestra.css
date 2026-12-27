@@ -26,10 +26,9 @@
 .top .brandlink{margin-right:auto;flex:none}
 .galw{top:24px}
 
-.top .nav:not(#n),.top .nav a:not(#n),.top .burger:not(#n),.langs a:not(#n),.langm:not(#n),.drawer a:not(#n),.drawer button:not(#n),.drawer input:not(#n),.dfoot,.dlegal{font-family:var(--serif);letter-spacing:0;text-transform:none}
+.top .nav:not(#n),.top .nav a:not(#n),.langs a:not(#n),.langm:not(#n),.drawer a:not(#n),.drawer button:not(#n),.drawer input:not(#n),.dfoot,.dlegal{font-family:var(--serif);letter-spacing:0;text-transform:none}
 .top .nav a:not(#n){font-size:17px;font-weight:600;color:var(--ink);line-height:1.2}
 .top .nav a.cta:not(#n){color:#fff;font-weight:700}
-.top .burger:not(#n){font-size:17px;font-weight:600;min-height:44px}
 
 .langs{display:flex;flex:none;margin:0;gap:0;padding:2px;border-radius:999px;background:#fff;border:2px solid var(--or)}
 .langs a:not(#n){display:flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;padding:0 6px;border:0;border-radius:999px;font-size:15px;font-weight:600;color:var(--ink)}
@@ -44,10 +43,11 @@
 .langm nav{position:absolute;right:0;top:calc(100% + 6px);z-index:5;padding:5px;background:#fff;border:2px solid var(--or);border-radius:18px;box-shadow:var(--sh-2)}
 .langm a:not(#n){display:flex;align-items:center;justify-content:center;min-width:64px;min-height:44px;border-radius:12px;font-size:16px;font-weight:600}
 @media (max-width:639px){.langs{display:none}.langm{display:block}.top .wrap:not(#n){gap:12px}}
-@media (max-width:359px){.top .logo{height:25px}.top .burger:not(#n){font-size:0;gap:0}}
+@media (max-width:359px){.top .logo{height:25px}}
 
-/* Con menos ancho el menú no cabe entero en una línea: sale el botón «Menú» */
-@media (min-width:900px) and (max-width:1399px){.top .nav{display:none}.top .burger{display:flex}.top .logo{height:38px}}
+/* Con menos ancho el menú no cabe entero en una línea: queda el cuarto botón, «Menú» */
+@media (min-width:900px) and (max-width:1239px){.top .nav{display:none}.top .logo{height:38px}}
+@media (min-width:1240px) and (max-width:1399px){.top .nav{gap:15px}.top .nav a:not(#n){font-size:16px}.top .nav a.cta:not(#n){padding:12px 13px}.top .logo{height:34px}.top .wrap:not(#n){height:80px;gap:15px}}
 @media (min-width:1400px){.top .nav{gap:22px}.top .nav a.cta:not(#n){padding:14px 18px}.top .wrap:not(#n){height:88px;gap:22px}}
 @media (min-width:1600px){.top .nav{gap:30px}.top .nav a:not(#n){font-size:18px}}
 
@@ -62,7 +62,7 @@
 .dfoot a:not(#n){display:flex;align-items:center;min-height:44px}
 
 /* Francés y holandés tienen palabras más largas: el menú entero, solo en pantallas más anchas */
-@media (min-width:900px) and (max-width:1519px){:lang(fr) .top .nav{display:none}:lang(fr) .top .burger{display:flex}}
+@media (min-width:900px) and (max-width:1519px){:lang(fr) .top .nav{display:none}}
 
 /* «Inmobiliaria Zenit» (Rafa, 28/12/2026): sin recuadros; solo un trazo naranja fino y redondeado detrás de cada número */
 .quienes .stats{display:grid;gap:26px 12px;border:0;background:none;box-shadow:none}
@@ -85,3 +85,81 @@
   .quienes .ctas .btn{width:100%;font-size:17px}
   .quienes .qs-portales{order:6;justify-content:center;margin-top:24px}
 }
+
+/* Todas las propiedades en un carrusel (Rafa, 28/12/2026). La siguiente ficha siempre asoma para que se vea que hay más.
+   --g es el margen de la página: la fila llega hasta el borde y las fichas empiezan a la altura del título. */
+#propiedades{--g:22px;--w:84vw;--h:16px;overflow-x:clip}
+@media (min-width:640px){#propiedades{--g:24px;--w:44vw;--h:22px}}
+@media (min-width:900px){#propiedades{--g:max(76px,3.6vw);--w:40vw}}
+@media (min-width:1200px){#propiedades{--w:27vw}}
+@media (min-width:1500px){#propiedades{--g:clamp(76px,3.6vw,110px);--w:21.5vw;--h:28px}}
+.pcar .cards.todas:not(#n){display:flex;gap:var(--h);margin:14px calc(-1*var(--g)) 0;padding:8px var(--g) 26px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--g);overscroll-behavior-x:contain;scrollbar-width:none}
+.pcar .cards.todas::-webkit-scrollbar{display:none}
+.pcar .cards.todas:focus-visible{outline:3px solid var(--or);outline-offset:-3px}
+.pcar .bk:not([hidden]){flex:0 0 var(--w);min-width:0;scroll-snap-align:start}
+.pcar .bk>.card{min-width:0;display:flex;flex-direction:column}
+.pcar .card .cb{flex:1}
+/* El dedo pasa de propiedad; las fotos de cada una se cambian con sus flechas */
+.pcar .sl .sl-track{overflow:hidden}
+.pc-nav{display:flex;align-items:center;gap:16px}
+.pc-nav[hidden]{display:none}
+.pc-b{flex:none;display:flex;align-items:center;justify-content:center;width:52px;height:52px;border:0;border-radius:50%;background:var(--ink);color:#fff;cursor:pointer;transition:background-color .2s,opacity .2s}
+.pc-b:disabled{opacity:.28;cursor:default}
+.pc-b:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+@media (hover:hover){.pc-b:not(:disabled):hover{background:var(--or-btn)}}
+.pc-bar{position:relative;flex:1;height:5px;border-radius:999px;background:rgba(31,26,21,.14);overflow:hidden}
+.pc-bar i{position:absolute;top:0;bottom:0;left:0;width:10%;border-radius:999px;background:var(--or)}
+.pc-n{flex:none;min-width:62px;text-align:center;font-family:var(--serif);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* Botones siempre a mano (Rafa, 28/12/2026): llamar en naranja y el menú como cuarto botón */
+.bar .btn.b-tel:not(#n){background:var(--or-btn);border-color:var(--or-btn);color:#fff}
+.bar .btn .rayas{flex:none;display:block;width:20px;height:14px;background:linear-gradient(currentColor 0 0) 0 0/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 50%/100% 2px no-repeat,linear-gradient(currentColor 0 0) 0 100%/100% 2px no-repeat}
+@media (max-width:899px){
+  .bar{gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+  .bar .btn:not(#n){flex:1 1 0;flex-direction:column;justify-content:center;gap:5px;height:58px;min-width:0;padding:0 2px;font-family:var(--serif);font-size:13px;font-weight:600;line-height:1}
+  .bar .btn .ico{width:20px;height:20px}
+}
+@media (min-width:900px) and (max-width:1239px){
+  .bar .btn.b-menu:not(#n){width:auto;height:52px;padding:0 20px;gap:10px;font-family:var(--serif);font-size:16px;font-weight:600}
+  .bar .btn.b-menu:not(#n) span{display:inline}
+}
+
+/* El menú: la página gira hacia la izquierda, como una puerta, y el menú queda a la derecha */
+html{--mw:min(74vw,330px);--mx:-64vw;--mr:24deg;--me:.84}
+@media (min-width:640px){html{--mw:min(50vw,420px);--mx:-38vw;--mr:26deg;--me:.8}}
+@media (min-width:1100px){html{--mw:460px;--mx:-19vw;--mr:28deg;--me:.78}}
+html.menu-3d,html.menu-3d body{height:100%;overflow:hidden;background:var(--ink)}
+html.menu-3d #lienzo{position:fixed;top:0;left:0;height:100%;overflow:hidden;z-index:1;background:var(--bg);transform-origin:50% 50%;transform:perspective(1500px);transition:transform .55s cubic-bezier(.2,.75,.2,1),border-radius .55s,box-shadow .55s;will-change:transform}
+html.menu-ab #lienzo{transform:perspective(1500px) translate3d(var(--mx),0,0) rotateY(var(--mr)) scale(var(--me));border-radius:22px;box-shadow:0 30px 80px rgba(0,0,0,.6);cursor:pointer}
+.bar{transition:transform .35s,opacity .35s}
+html.menu-ab .bar{transform:translateY(120%);opacity:0;pointer-events:none}
+html.menu-ab .idav{display:none}
+html.menu-3d .drawer{display:block;left:auto;width:var(--mw);z-index:2;background:none;color:#fff;opacity:0;transform:translateX(50px);transition:opacity .3s,transform .55s cubic-bezier(.2,.75,.2,1)}
+html.menu-ab .drawer{opacity:1;transform:none}
+html.menu-3d .dwrap{padding:0 24px 40px 14px}
+html.menu-3d .dhead{border:0;margin-bottom:8px;justify-content:flex-end}
+html.menu-3d .dhead .logo{display:none}
+html.menu-3d .dhead .close:not(#n){color:#fff;padding:0 16px;border:2px solid var(--or);border-radius:999px}
+html.menu-3d .dnav>a:not(#n){color:#fff;border-color:rgba(255,255,255,.16)}
+html.menu-3d .dnav>a b,html.menu-3d .dnav .sub a i{color:#FF8A57}
+html.menu-3d .dnav .sub{border-color:rgba(255,255,255,.16)}
+html.menu-3d .dnav .sub a:not(#n),html.menu-3d .dlangs a:not(#n){color:#fff;border-color:rgba(255,255,255,.34)}
+html.menu-3d .dlangs a[aria-current]:not(#n){border-color:var(--or-btn)}
+html.menu-3d .refsearch{flex-wrap:wrap}
+html.menu-3d .refsearch input{min-width:0;flex:1 1 100%}
+html.menu-3d .refsearch button:not(#n){flex:1;background:var(--or-btn)}
+html.menu-3d .dfoot,html.menu-3d .dlegal{color:rgba(255,255,255,.8)}
+html.menu-3d .dfoot a:not(#n),html.menu-3d .dlegal a:not(#n){color:#fff;overflow-wrap:anywhere}
+html.menu-3d .drawer :focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (hover:hover){html.menu-3d .dnav>a:not(#n):hover,html.menu-3d .dfoot a:not(#n):hover{color:#FF8A57}}
+@media (prefers-reduced-motion:reduce){html{--mr:0deg;--me:1}html.menu-3d #lienzo,html.menu-3d .drawer,.bar{transition:none}}
+
+/* Volver al inicio: con cinco botones en el móvil, algo más juntos */
+@media (max-width:899px){
+  .bar.con-inicio{gap:6px;padding-left:8px;padding-right:8px}
+  .bar.con-inicio .btn.wa{flex:1.18 1 0}
+}
+@media (max-width:480px){.bar.con-inicio .btn:not(#n){font-size:12px;letter-spacing:-.01em}}
+@media (max-width:359px){.bar.con-inicio{gap:4px;padding-left:5px;padding-right:5px}.bar.con-inicio .btn:not(#n){font-size:11px}}
+/* En el PC los botones flotan a la derecha: el carrusel les deja sitio */
+@media (min-width:900px){.pc-nav{padding-right:56px}}

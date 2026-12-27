@@ -29,7 +29,7 @@ if (!REDUCE && !TACTIL && 'IntersectionObserver' in window) {
   const vh = innerHeight;
   const orden = new Map<Element, number>();
   document.querySelectorAll<HTMLElement>(RV).forEach((el) => {
-    if (el.closest('.carrusel, .mapa-wrap, .drawer, .gx') || el.getBoundingClientRect().top < vh) return;
+    if (el.closest('.carrusel, .pcar, .mapa-wrap, .drawer, .gx') || el.getBoundingClientRect().top < vh) return;
     // Escalonado: cada hermano entra 70 ms después del anterior (máximo 6 pasos)
     const p = el.parentElement!;
     const k = orden.get(p) ?? 0;
@@ -172,6 +172,59 @@ document.querySelectorAll<HTMLFormElement>('form.refsearch').forEach((rs) => {
     if (v) location.href = CFG.base + 'propiedad/' + v + '/';
   });
 });
+
+// Menú (Rafa, 28/12/2026): la página gira hacia un lado, como una puerta, y el menú queda al otro.
+// Sin JavaScript, «#menu» lo abre a pantalla completa. El botón «atrás» del móvil también lo cierra.
+{
+  const raiz = document.documentElement;
+  const lienzo = document.getElementById('lienzo');
+  const cajon = document.getElementById('menu');
+  const barra = document.querySelector<HTMLElement>('.bar');
+  if (lienzo && cajon) {
+    let y = 0, abierto = false, origen: HTMLElement | null = null, fin = 0;
+    const suelta = () => {
+      raiz.classList.remove('menu-3d');
+      lienzo.style.width = '';
+      scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
+    };
+    const abrir = (b: HTMLElement) => {
+      if (abierto) return;
+      const seguia = raiz.classList.contains('menu-3d');
+      clearTimeout(fin);
+      abierto = true; origen = b;
+      if (!seguia) {
+        y = scrollY;
+        lienzo.style.width = raiz.clientWidth + 'px';
+        raiz.classList.add('menu-3d');
+        lienzo.scrollTop = y;
+        void lienzo.offsetWidth;
+      }
+      raiz.classList.add('menu-ab');
+      lienzo.inert = true; if (barra) barra.inert = true;
+      history.pushState({ menu: 1 }, '');
+      cajon.querySelector<HTMLElement>('.close')?.focus({ preventScroll: true });
+    };
+    const cerrar = () => {
+      if (!abierto) return;
+      abierto = false;
+      raiz.classList.remove('menu-ab');
+      lienzo.inert = false; if (barra) barra.inert = false;
+      fin = window.setTimeout(() => { suelta(); origen?.focus({ preventScroll: true }); }, REDUCE ? 0 : 560);
+    };
+    const pide = () => { if (history.state?.menu) history.back(); else cerrar(); };
+    document.addEventListener('click', (e) => {
+      const el = e.target as HTMLElement;
+      const b = el.closest<HTMLElement>('a[href="#menu"]');
+      if (b) { e.preventDefault(); abrir(b); return; }
+      if (abierto && (el.closest('.drawer .close') || !el.closest('.drawer'))) { e.preventDefault(); pide(); }
+    });
+    addEventListener('popstate', cerrar);
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && abierto) pide(); });
+    addEventListener('resize', () => { if (abierto) lienzo.style.width = raiz.clientWidth + 'px'; });
+    // Al volver a esta página con «atrás», el menú no se queda abierto
+    addEventListener('pageshow', (e) => { if (e.persisted && abierto) { cerrar(); clearTimeout(fin); suelta(); } });
+  }
+}
 
 // Cerrar el menú volviendo atrás en el historial cuando se puede
 document.querySelectorAll<HTMLAnchorElement>('.drawer .close').forEach((a) => {
