@@ -18,3 +18,8 @@
   .accesos a:hover .ico{background:#fff;color:var(--or-btn)}
   .btn.ghost:not(.onvid):not(#n):hover{background:var(--or-btn);border-color:var(--or-btn);color:#fff}
 }
+
+/* Cabecera pegada: en el iPhone, dentro de WhatsApp o Telegram, queda por debajo de la barra del navegador
+   y encima asomaba la foto con el título cortado. Se tapa con el negro de la franja de arriba. */
+.top:before{content:"";position:absolute;left:0;right:0;bottom:100%;height:140px;background:var(--ink);pointer-events:none;z-index:-1}
+.topbar{position:relative;z-index:21}
