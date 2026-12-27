@@ -1,47 +1,20 @@
-/* MUESTRA 28/12/2026 · «cuadros resaltados» en los colores de Zenit: negro y naranja.
-   Se carga la última (:not(#n) solo sirve para ganar a los estilos propios de cada página). Los fondos claros y el resto de la web quedan como están. */
+/* MUESTRA 28/12/2026 · Solo los botones, con los tonos de Zenit que ya están en la web. El resto queda como está.
+   Principal: naranja (sin cambios). Los demás: negro. WhatsApp: su verde (sin cambios).
+   Se carga la última (:not(#n) solo sirve para ganar a los estilos propios de cada página). */
 
-/* Botones secundarios: negro lleno (antes blanco sobre blanco, no se veían) */
-.btn.ghost:not(.onvid):not(#n){background:var(--ink);border-color:var(--ink);color:#fff}
+/* Los cuatro de la portada: Comprar, Alquiler anual, Confíanos tu propiedad y Más servicios */
+.accesos a{background:var(--ink);border-color:var(--or) var(--ink) var(--ink);box-shadow:inset 0 2px 0 var(--or),var(--sh-1)}
+.accesos b{color:#fff}
+.accesos span{color:rgba(255,255,255,.86)}
+.accesos .ico{background:var(--or-btn);color:#fff}
+
+/* Botones secundarios (antes blancos sobre claro) */
+.btn.ghost:not(.onvid):not(#n),.bar .btn.ghost,.bar .b-tel,.bar .b-mail{background:var(--ink);border-color:var(--ink);color:#fff}
 .btn.ghost:not(.onvid):not(#n) .ico{color:#fff}
 
-/* Buscador de propiedades */
-.bfil{background:var(--ink);border-color:var(--ink)}
-.bfil label{color:#fff}
-
-/* Quiénes somos (portada): bloque negro, con las cifras en su cuadro blanco */
-.home .quienes{background:var(--ink);color:rgba(255,255,255,.86)}
-.home .quienes h2{color:#fff}
-.home .quienes .lead,.home .quienes p{color:rgba(255,255,255,.86)}
-.home .quienes .eyebrow{color:#fff}
-.home .quienes .eyebrow:before{box-shadow:0 0 0 4px rgba(255,255,255,.18)}
-.home .quienes .portales,.home .quienes .portales>span{color:rgba(255,255,255,.86)}
-.home .quienes .btn.ghost:not(#n){background:#fff;border-color:#fff;color:var(--ink)}
-.home .quienes .stats{border-color:transparent;overflow:hidden}
-
-/* ¿Quieres vender o alquilar? (portada): bloque naranja entero */
-.home #vender{background:var(--or-btn);color:#fff}
-.home #vender:before{display:none}
-.home #vender h2,.home #vender .lead,.home #vender p:not(.honor),.home #vender .eyebrow{color:#fff}
-.home #vender .honor{background:#fff}
-.home #vender h2:after{background:#fff}
-.home #vender .eyebrow:before{background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
-.home #vender .btn.or{background:var(--ink);border-color:var(--ink);color:#fff}
-
-/* Barra de contacto */
-.bar .btn.ghost,.bar .b-tel,.bar .b-mail{background:var(--ink);border-color:var(--ink);color:#fff}
-
 @media (hover:hover){
-  .btn.ghost:not(.onvid):not(#n):hover,.bar .btn.ghost:not(#n):hover{background:var(--or-btn);border-color:var(--or-btn);color:#fff}
-  .home #vender .btn.or:hover,.home .quienes .btn.ghost:not(#n):hover{background:#fff;border-color:#fff;color:var(--or-d)}
+  .accesos a:hover{background:var(--or-btn);border-color:var(--or-btn);box-shadow:var(--sh-2)}
+  .accesos a:hover span{color:#fff}
+  .accesos a:hover .ico{background:#fff;color:var(--or-btn)}
+  .btn.ghost:not(.onvid):not(#n):hover{background:var(--or-btn);border-color:var(--or-btn);color:#fff}
 }
-
-/* Quiénes somos (página): las cifras, en un cuadro negro */
-.pz-hero .stats{background:var(--ink);border:0;border-radius:var(--r-2);overflow:hidden}
-.pz-hero .stats>div,.pz-hero .stats>div:first-child{border-color:var(--on-ink-line);padding:22px 24px}
-.pz-hero .stats dd{color:#fff}
-.pz-hero .stats dt{color:rgba(255,255,255,.8)}
-
-/* Letra pequeña en naranja y números blancos sobre naranja: el tono que se lee bien */
-.filters,.zfilters,.post,.zg-pic{--or:var(--or-btn)}
-.filters a[aria-current]{--or:#FF4800}
