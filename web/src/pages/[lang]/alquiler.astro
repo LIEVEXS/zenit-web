@@ -20,7 +20,7 @@ const alq = enAlquiler(await getContenido());
       <div class="eyebrow">{L.menu}</div>
       <h1 class="pg">{L.h1_hay}</h1>
       <p class="lead">{L.lead_hay}</p>
-      <div class="rows">{alq.map((p) => <PropRow lang={lang} p={p} />)}</div>
+      <div class:list={['rows', { pocas: alq.length <= 3 }]}>{alq.map((p) => <PropRow lang={lang} p={p} />)}</div>
     </div></section>
   )}
   <section class="aq" id="aviso">

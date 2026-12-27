@@ -671,7 +671,8 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 .casillas li.larga{grid-column:1/-1}
 
 /* ---------- Todo el ancho y cuadrículas extra grandes (25/12/2026, orden de Rafa) ----------
-   La web ocupa siempre la pantalla entera; en las grandes crecen también la letra y las tarjetas, no solo los huecos. */
+   La web ocupa siempre la pantalla entera; desde el 27/12/2026, al ensanchar caben MÁS tarjetas por fila
+   en vez de crecer (ver «Más propiedades por fila», al final). */
 .wrap,.dwrap{max-width:none}
 @media (min-width:640px){.wrap{padding-left:24px;padding-right:24px}}
 /* En el PC, el margen deja sitio a los tres botones flotantes: así nunca tapan una tarjeta ni un botón. */
@@ -735,3 +736,36 @@ h1,h2,h3{overflow-wrap:break-word;hyphens:auto}
 @media print{.idav{display:none}}
 @media (prefers-reduced-motion:reduce){.idav{animation:none}}
 @keyframes idav{from{opacity:0;transform:translateY(16px)}}
+
+/* ---------- Más propiedades por fila (27/12/2026, orden de Rafa) ----------
+   La web sigue ocupando todo el ancho, pero la tarjeta tiene un tamaño tope (de 340 a unos 550 px): si sobra sitio,
+   entra otra en la fila. Letras, huecos y márgenes también dejan de crecer. */
+@media (min-width:640px){
+  .cards,.cards.todas{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:26px}
+}
+@media (min-width:900px){
+  .cards,.cards.todas,.rows,.posts{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:26px}
+  .card .cb,.cards.todas .card .cb{padding:16px 20px 0}
+  .card .cb .price,.cards.todas .card .cb .price{font-size:26px}
+  .card .cb .ti,.cards.todas .card .cb .ti{font-size:21px;line-height:1.25}
+  .card .cf{font-size:16.5px;padding:13px 20px 14px}
+  .card .cf .ico{width:18px;height:18px}
+  .row .pr{font-size:26px}.row .ti{font-size:21px}.row .tp{font-size:14px}.row .dets,.row .dets *{font-size:16px}
+  .sl-b{width:44px;height:44px;margin-top:-22px}
+}
+.srv-btn{position:relative;z-index:1}
+@media (min-width:900px){.faq:has(>details:nth-child(3):last-child){columns:3}}
+@media (min-width:1500px){
+  .wrap{padding-left:clamp(76px,3.6vw,110px);padding-right:clamp(76px,3.6vw,110px)}
+  .cards,.cards.todas,.rows,.posts{grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:28px}
+  .grid3{gap:28px}
+  /* Con tres propiedades o menos, tarjetas algo más anchas para que la fila no quede coja */
+  .rows.pocas{grid-template-columns:repeat(auto-fill,560px)}
+  .posts.tres{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1800px}
+  section>.wrap>h2{font-size:clamp(44px,2.6vw,54px)}
+  .hvid h1{font-size:clamp(64px,4.2vw,88px)}
+  .faq{max-width:1800px}
+  footer .cols,footer .cols a,footer .cols p{font-size:clamp(16px,.8vw,18px)}
+  /* El pase de destacadas no puede ser más alto que la pantalla */
+  .destc .car-slide{aspect-ratio:auto;height:clamp(460px,64svh,820px)}
+}

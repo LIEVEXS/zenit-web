@@ -25,7 +25,7 @@ const zcss = munis.map((m) => `#z-${slug(m.nombre)}:checked~.rows .row:not(.z-${
     <label for="z-todas">{t(lang, 'toda_zona')}</label>
     {munis.map((m) => <label for={`z-${slug(m.nombre)}`}>{m.nombre} <i>{m.n}</i></label>)}
   </div>
-  <div class="rows">
+  <div class:list={['rows', { pocas: lista.length <= 3 }]}>
     {lista.length ? lista.map((p, i) => <PropRow lang={lang} p={p} primera={i === 0} />) : <p class="empty">{t(lang, 'alq_disp')}</p>}
   </div>
 </div>

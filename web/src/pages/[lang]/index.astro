@@ -8,7 +8,6 @@ import Icon from '../../components/Icon.astro';
 import Buscador from '../../components/Buscador.astro';
 import Portales from '../../components/Portales.astro';
 import Honorarios from '../../components/Honorarios.astro';
-import SRV from '../../data/servicios.json';
 import ALQ from '../../data/alquiler.json';
 import { LANGS, TIPOS, TIPO_SLUG, type Lang } from '../../lib/types';
 import { getContenido, destacadas, enVenta, enAlquiler, municipios } from '../../lib/cms';
@@ -34,11 +33,15 @@ const cifras = [
   { n: munis.length, suf: '', k: 'st_munis' },
   { n: LANGS.length, suf: '', k: 'st_idiomas' },
 ];
+// Portada con la mitad de texto (orden de Rafa, 27/12/2026): aquí va lo justo y el detalle sigue en su página interior
+// (servicios, vender, contacto y blog). De los textos largos se enseña solo la primera frase.
+const frase1 = (s: string) => s.split(/(?<=\.)\s/)[0];
+const ajPortada = { ...aj, faq: aj.faq.filter((q) => q.pregunta[lang]).slice(0, 3) };
 const site = Astro.site?.toString().replace(/\/$/, '') ?? '';
 const ld = [
   { '@context': 'https://schema.org', '@type': 'ItemList', name: t(lang, 'sel_h2'), numberOfItems: dest.length,
     itemListElement: dest.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: site + hrefProp(lang, p), name: ml(p.gancho, lang) || ml(p.titulo, lang) })) },
-  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: aj.faq.filter((q) => q.pregunta[lang]).map((q) => ({ '@type': 'Question', name: ml(q.pregunta, lang), acceptedAnswer: { '@type': 'Answer', text: ml(q.respuesta, lang) } })) },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: ajPortada.faq.map((q) => ({ '@type': 'Question', name: ml(q.pregunta, lang), acceptedAnswer: { '@type': 'Answer', text: ml(q.respuesta, lang) } })) },
 ];
 ---
 <Base lang={lang} title={t(lang, 'title')} description={ml(aj.metaDescripcion, lang)} ld={ld} activo="inicio">
@@ -76,7 +79,7 @@ const ld = [
     <div class="qs-txt">
       <div class="eyebrow">{t(lang, 'quienes_h')}</div>
       <h2>{aj.nombre}</h2>
-      <p class="lead">{ml(aj.sobre, lang)}</p>
+      <p class="lead">{frase1(ml(aj.sobre, lang))}</p>
       <div class="ctas"><a class="btn ghost" href={href(lang, 'quienes-somos')}>{t(lang, 'conocenos')}</a><a class="btn ghost" href={href(lang, 'zonas', 'portonovo')}>{t(lang, 'zona_portonovo')}</a></div>
       <Portales lang={lang} clase="qs-portales" />
     </div>
@@ -88,11 +91,6 @@ const ld = [
     <h2>{t(lang, 'ven_h2')}</h2>
     <p class="lead">{t(lang, 'ven_lead')}</p>
     <Honorarios lang={lang} />
-    <div class="sell">
-      <div><b>{t(lang, 'ven_s1b')}</b><p>{t(lang, 'ven_s1p')}</p></div>
-      <div><b>{t(lang, 'ven_s2b')}</b><p>{t(lang, 'ven_s2p')}</p></div>
-      <div><b>{t(lang, 'ven_s3b')}</b><p>{t(lang, 'ven_s3p')}</p></div>
-    </div>
     <div class="ctas"><a class="btn or" href={href(lang, 'vender')}>{t(lang, 'publica')}</a></div>
   </div></section>
 
@@ -102,15 +100,13 @@ const ld = [
       <div class="srv-txt">
         <div class="eyebrow">{t(lang, 'srv_eyebrow')}</div>
         <h2>{t(lang, 'srv_h')}</h2>
-        <p class="lead">{t(lang, 'srv_p')}</p>
-        <ul class="srv-list">{[...SRV[lang].tec.map((x) => [x.ico, x.n]), ['grafica', SRV[lang].val_n], ['camara', SRV[lang].fot_n], ['escudo', SRV[lang].seg_n]].map(([i, n]) => <li><Icon name={i} size={18} />{n}</li>)}</ul>
       </div>
       <a class="btn or srv-btn" href={href(lang, 'servicios')}>{t(lang, 'srv_btn')} <Icon name="next" size={22} /></a>
     </div>
   </div></section>
 
 
-  <Faq lang={lang} ajustes={aj} />
+  <Faq lang={lang} ajustes={ajPortada} />
 
   <section class="destc alt" id="seleccion"><div class="wrap">
     <div class="eyebrow">{t(lang, 'dest_corto')}</div>
@@ -121,15 +117,14 @@ const ld = [
   <section id="contacto"><div class="wrap">
     <div class="eyebrow">{t(lang, 'contacto')}</div>
     <h2>{t(lang, 'con_h2')}</h2>
-    <p class="lead">{t(lang, 'con_lead')}</p>
+    <p class="lead">{frase1(t(lang, 'con_lead'))}</p>
     <div class="ctas"><a class="btn or" href={href(lang, 'contacto')}>{t(lang, 'contacto')}</a><a class="btn ghost" href={'tel:+34' + aj.telefonos[0].replace(/\s/g, '')}>{aj.telefonos[0]}</a></div>
   </div></section>
   {c.articulos.length > 0 && (
     <section class="alt" id="blog"><div class="wrap">
       <div class="eyebrow">{t(lang, 'blog')}</div>
       <h2>{t(lang, 'blog_h2')}</h2>
-      <p class="lead">{t(lang, 'blog_lead')}</p>
-      <div class="posts">{c.articulos.slice(0, 3).map((a) => <PostCard lang={lang} a={a} />)}</div>
+      <div class="posts tres">{c.articulos.slice(0, 3).map((a) => <PostCard lang={lang} a={a} corta />)}</div>
     </div></section>
   )}
   </div>
