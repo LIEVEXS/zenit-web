@@ -23,6 +23,8 @@ const VISIBLES: Record<string, Partial<Campo>> = {
   ocultarPrecio: {},
   municipio: {title: 'Municipio'},
   lugar: {title: 'Zona', description: 'Portonovo, A Lanzada, Bordóns…'},
+  ubicacion: {},
+  planta: {title: 'Planta'},
   superficie: {title: 'Metros construidos', hidden: ({document}: any) => document?.tipo === 'solar'},
   superficieParcela: {title: 'Metros de terreno', hidden: tipoEs('casa', 'solar', 'negocio')},
   dormitorios: {title: 'Dormitorios', description: undefined, hidden: tipoEs('piso', 'casa', 'negocio')},

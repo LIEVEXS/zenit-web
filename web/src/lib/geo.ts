@@ -1,27 +1,28 @@
-// Punto aproximado de cada propiedad para el mapa. Nunca se publica la casa exacta:
-// se parte de la ubicación del panel (si la hay), de la calle o zona del anuncio, o del municipio,
-// y se desplaza de forma fija (según la referencia) unos 150–350 m, y se redondea a ~100 m.
+// Círculo de zona de cada propiedad para el mapa. La dirección exacta nunca llega aquí: el panel la guarda aparte,
+// cerrada, y solo escribe en la ficha el centro del círculo, ya movido al azar (studio/components/Direccion.tsx).
+// Con dirección puesta: círculo de 250 m que contiene la casa. Sin ella, solo se sabe la calle, la zona o el municipio,
+// y el círculo es mayor para no decir que está donde no se sabe.
 import zonas from '../data/zonas.json';
 import type { Propiedad } from './types';
 
 type LL = [number, number];
-const Z = zonas as { ref: Record<string, LL | null>; zona: Record<string, LL | null>; municipio: Record<string, LL | null> };
-const SANXENXO: LL = [42.401, -8.806];
+const Z = zonas as unknown as { ref: Record<string, LL | null>; zona: Record<string, LL | null>; municipio: Record<string, LL | null> };
+export const RADIO = 250;
 
 function hash(s: string): number {
   let h = 2166136261;
   for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619);
   return h >>> 0;
 }
-
-export function coordsAprox(p: Pick<Propiedad, 'ref' | 'lugar' | 'municipio' | 'ubicacion'>): LL {
-  const base: LL =
-    (p.ubicacion && Number.isFinite(p.ubicacion.lat) && Number.isFinite(p.ubicacion.lng) ? [p.ubicacion.lat, p.ubicacion.lng] : null) ??
-    Z.ref[p.ref] ?? Z.zona[p.lugar] ?? Z.municipio[p.municipio] ?? SANXENXO;
-  const h = hash(p.ref);
-  const ang = ((h % 360) * Math.PI) / 180;
-  const dist = 150 + ((h >>> 9) % 200); // metros
-  const dLat = (dist * Math.cos(ang)) / 111_320;
-  const dLng = (dist * Math.sin(ang)) / (111_320 * Math.cos((base[0] * Math.PI) / 180));
-  return [Math.round((base[0] + dLat) * 1000) / 1000, Math.round((base[1] + dLng) * 1000) / 1000];
+/** Las que comparten zona se separan un poco para que no caigan una encima de otra. */
+function separa(b: LL, ref: string): LL {
+  const h = hash(ref), ang = ((h % 360) * Math.PI) / 180, d = 60 + ((h >>> 9) % 140);
+  return [+(b[0] + (d * Math.cos(ang)) / 111_320).toFixed(4), +(b[1] + (d * Math.sin(ang)) / (111_320 * Math.cos((b[0] * Math.PI) / 180))).toFixed(4)];
+}
+export function zonaMapa(p: Pick<Propiedad, 'ref' | 'lugar' | 'municipio' | 'ubicacion'>): { coords: LL | null; radio: number } {
+  const u = p.ubicacion;
+  if (u && Number.isFinite(u.lat) && Number.isFinite(u.lng)) return { coords: [u.lat, u.lng], radio: RADIO };
+  const lugar = p.lugar?.trim(), municipio = p.municipio?.trim();
+  const [base, radio] = Z.ref[p.ref] ? [Z.ref[p.ref], 500] : lugar !== municipio && Z.zona[lugar] ? [Z.zona[lugar], 800] : [Z.municipio[municipio] ?? null, 1500];
+  return { coords: base ? separa(base, p.ref) : null, radio };
 }

@@ -6,6 +6,7 @@ import {apiVersion, enlaceWeb} from '../env'
 import {Orden} from '../components/Orden'
 import {SiNo, ponerPublicado} from '../components/Publicado'
 import {Visitas} from '../components/Visitas'
+import {idPrivado} from '../components/direccionPrivada'
 import {TIPOS} from '../schemaTypes/propiedad'
 
 // Pantalla única de la oficina: subir un inmueble, publicarlo o no, y ordenar cómo salen en la web.
@@ -114,6 +115,7 @@ export function Inicio() {
     try {
       if (accion === 'borrar') {
         await client.delete(`drafts.${i.id}`)
+        await client.delete(idPrivado(i.id)).catch(() => undefined)
         setAviso('Borrador borrado.')
       } else {
         await ponerPublicado(client, i, accion === 'subir')

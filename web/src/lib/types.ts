@@ -74,9 +74,13 @@ export interface Propiedad {
   alturas?: number | null;
   urlAnterior?: string | null;
   fechaPublicacion: string;
-  /** Ubicación exacta opcional que se pone en el panel; nunca se publica tal cual. */
+  /** Planta del piso o local, tal como se lee: «Bajo», «3.ª planta»… */
+  planta?: string | null;
+  /** Centro del círculo de zona que calcula el panel (ya desplazado al azar). La dirección exacta no sale nunca del panel. */
   ubicacion?: { lat: number; lng: number } | null;
-  /** Punto APROXIMADO para el mapa (zona o calle, desplazado unos cientos de metros). */
+  /** Radio en metros del círculo del mapa: 250 si la oficina ha puesto la dirección; más si solo se sabe la zona. */
+  radio: number;
+  /** Centro del círculo del mapa. Nunca es la casa. */
   coords: [number, number] | null;
 }
 

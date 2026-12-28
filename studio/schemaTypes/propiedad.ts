@@ -9,6 +9,7 @@ import {Caracteristicas} from '../components/Caracteristicas'
 import {CampoQuitable} from '../components/quitadas'
 import {FichaConEnlace} from '../components/FichaConEnlace'
 import {Zona} from '../components/Zona'
+import {Direccion} from '../components/Direccion'
 import {Fotos} from '../sencillo/Fotos'
 import {RotuloGrande} from '../components/RotuloGrande'
 import {Tipologia} from '../components/Tipologia'
@@ -151,20 +152,21 @@ export const propiedad = defineType({
     }),
 
     // --- Dirección y zona (dos columnas) ---
-    defineField({
-      name: 'direccion', title: 'Dirección (uso interno, no sale en la web)', type: 'string', group: 'basico', fieldset: 'situacion',
-      description: 'Calle y número, para la oficina. La web nunca la muestra.',
-    }),
+    // La base de datos se puede leer desde fuera: aquí no se escribe ninguna dirección. Va aparte, cerrada (components/Direccion.tsx).
+    defineField({name: 'direccion', title: 'Dirección (sin uso)', type: 'string', group: 'basico', hidden: true, readOnly: true}),
     defineField({name: 'provincia', title: 'Provincia', type: 'string', group: 'basico', fieldset: 'situacion', initialValue: 'Pontevedra', options: {list: ['Pontevedra', 'A Coruña', 'Lugo', 'Ourense'].map((p) => ({value: p, title: p}))}}),
     defineField({name: 'municipio', title: 'Municipio', type: 'string', group: 'basico', fieldset: 'situacion', initialValue: 'Sanxenxo', options: {list: MUNICIPIOS.map((m) => ({value: m, title: m}))}, validation: (Rule) => Rule.required()}),
     defineField({name: 'lugar', title: 'Zona o parroquia', type: 'string', group: 'basico', fieldset: 'situacion', components: {input: Zona}, description: 'Lo que ve el cliente: Portonovo, A Lanzada, Bordóns…', validation: (Rule) => Rule.required()}),
     defineField({
-      name: 'ubicacion', title: 'Ubicación en el mapa (opcional)', type: 'object', group: 'basico', options: {collapsible: true, collapsed: true, columns: 2},
-      description: 'La web nunca enseña el punto exacto: lo mueve unos cientos de metros y dibuja un círculo de zona. Si se deja vacío, usa la zona o el municipio. Para sacar las coordenadas: Google Maps, clic derecho sobre el sitio y copiar los dos números.',
-      fields: [
-        defineField({name: 'lat', title: 'Latitud (p. ej. 42.401)', type: 'number', validation: (Rule) => Rule.min(41).max(44)}),
-        defineField({name: 'lng', title: 'Longitud (p. ej. -8.806)', type: 'number', validation: (Rule) => Rule.min(-10).max(-6)}),
-      ],
+      name: 'planta', title: 'Planta', type: 'string', group: 'basico', fieldset: 'situacion', hidden: ({document}: any) => !['piso', 'local', 'negocio'].includes(document?.tipo),
+      description: 'Sale en la web y en el mapa. Si no la sabes, déjala vacía.',
+      options: {list: ['Bajo', 'Entreplanta', ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => `${n}.ª planta`), 'Última planta'].map((p) => ({value: p, title: p}))},
+    }),
+    // lat y lng son el centro del círculo de 250 m que enseña la web, movido al azar: nunca la casa.
+    defineField({
+      name: 'ubicacion', title: 'Dirección exacta (privada)', type: 'object', group: 'basico', components: {input: Direccion},
+      description: 'Solo se ve en este panel. En la web sale un círculo de 250 m de radio, sin decir la calle ni el número.',
+      fields: [defineField({name: 'lat', type: 'number'}), defineField({name: 'lng', type: 'number'})],
     }),
 
     // --- Certificado energético (18/12/2026) ---

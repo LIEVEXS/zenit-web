@@ -71,13 +71,14 @@ export function hrefProp(lang: Lang, p: Pick<Propiedad, 'ref'>): string {
 }
 /** Idioma del artículo cuando solo existe en uno («/de/blog/…»); si no, null. */
 export function soloEn(pathname: string): Lang | null {
+  if (/^\/[a-z]{2}\/mapa\/?$/.test(pathname)) return 'es'; // el mapa, de momento solo en español
   const m = pathname.match(/^\/[a-z]{2}\/blog\/([^/]+)\/?$/);
   return (m && (artsIdioma.find((a) => a.slug === m[1])?.idioma as Lang)) || null;
 }
 /** La misma página en otro idioma. Un artículo que solo existe en un idioma lleva al blog del otro. */
 export function switchLang(pathname: string, to: Lang): string {
   const solo = soloEn(pathname);
-  if (solo && solo !== to) return href(to, 'blog');
+  if (solo && solo !== to) return href(to, pathname.includes('/mapa') ? 'comprar' : 'blog');
   const parts = pathname.split('/');
   if (isLang(parts[1])) parts[1] = to;
   else return href(to);

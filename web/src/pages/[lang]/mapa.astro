@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import Mapa from '../../components/Mapa.astro';
+import { getContenido, enVenta } from '../../lib/cms';
+// Solo en español hasta que Rafa diga lo de los idiomas; los demás van a Comprar (public/_redirects).
+export function getStaticPaths() { return [{ params: { lang: 'es' } }]; }
+const venta = enVenta(await getContenido());
+const n = venta.filter((p) => p.coords).length;
+---
+<Base lang="es" title="Mapa de propiedades · Inmobiliaria Zenit Sanxenxo" description="Casas, pisos, locales y solares en venta en Sanxenxo y alrededores, en el mapa. Mira en qué zona está cada propiedad." activo="mapa">
+  <div class="wrap mapa-p">
+    <div class="mapa-h"><h1>Mapa</h1><button type="button" class="btn ghost mapa-todas">Ver las {n}</button></div>
+    <Mapa props={venta} modo="todas" />
+    <noscript><p>Para ver el mapa hace falta JavaScript. <a href="/es/comprar/">Ver las propiedades en lista</a></p></noscript>
+  </div>
+</Base>

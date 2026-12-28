@@ -1,0 +1,63 @@
+---
+// Mapa de propiedades (Rafa, 28/12/2026). Cada una es un círculo de zona, nunca la dirección: el centro no es la casa.
+// OpenStreetMap + Leaflet, que solo se cargan cuando el mapa va a verse. En la ficha, solo su zona; en /es/mapa/, todas.
+import type { Propiedad } from '../lib/types';
+import { hrefProp, lugar, ml, num, precioDe, tipoDe } from '../lib/i18n';
+interface Props { props: Propiedad[]; modo: 'ficha' | 'todas' }
+const { props, modo } = Astro.props;
+const puntos = props.filter((p) => p.coords).map((p) => ({
+  c: p.coords, r: p.radio, url: hrefProp('es', p), foto: p.fotos[0]?.src ?? '', precio: precioDe(p, 'es'),
+  corto: p.precio ? (p.precio >= 1e6 ? (p.precio / 1e6).toFixed(2).replace(/\.?0+$/, '').replace('.', ',') + ' M€' : p.precio < 1e4 ? num(p.precio) + ' €' : Math.round(p.precio / 1000) + ' mil €') : tipoDe(p, 'es'),
+  t: ml(p.gancho, 'es') || ml(p.titulo, 'es'),
+  d: [[tipoDe(p, 'es'), p.planta].filter(Boolean).join(', '), lugar(p).trim(), p.superficie || p.superficieParcela ? num((p.superficie || p.superficieParcela)!) + ' m²' : ''].filter(Boolean).join(' · '),
+}));
+const uno = puntos[0];
+---
+{puntos.length > 0 && (
+  <div class={`mapa-w ${modo}`}>
+    <div class="mapa" data-mapa={JSON.stringify({ modo, puntos })} role="region" aria-label={modo === 'ficha' ? 'Mapa de la zona' : 'Mapa de propiedades'}></div>
+    <p class="mapa-n">{modo === 'ficha'
+      ? `${uno.d}. ${uno.r === 250 ? 'Está dentro del círculo.' : 'El círculo indica la zona aproximada.'} La dirección te la damos al pedir la visita.`
+      : 'Los círculos indican la zona, no la dirección exacta. Te la damos al pedir la visita.'}</p>
+  </div>
+)}
+<script>
+  import 'leaflet/dist/leaflet.css';
+  type P = { c: [number, number]; r: number; url: string; foto: string; precio: string; corto: string; t: string; d: string };
+  const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const pinta = async (el: HTMLElement) => {
+    const L = (await import('leaflet')).default;
+    const { modo, puntos } = JSON.parse(el.dataset.mapa!) as { modo: string; puntos: P[] };
+    const ficha = modo === 'ficha', dedo = matchMedia('(pointer:coarse)').matches;
+    const map = L.map(el, { scrollWheelZoom: !ficha, dragging: !(ficha && dedo), zoomControl: false, maxZoom: 16, minZoom: 8 });
+    L.control.zoom({ position: 'topright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(map);
+    map.attributionControl.setPrefix(false).setPosition('bottomleft');
+    map.on('popupopen popupclose', (e) => el.classList.toggle('con-ficha', e.type === 'popupopen'));
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 16, attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(map);
+    for (const p of puntos) L.circle(p.c, { radius: p.r, color: '#FF4800', weight: 2, fillColor: '#FF4800', fillOpacity: ficha ? 0.16 : 0.1, interactive: false }).addTo(map);
+    if (ficha) { map.fitBounds(L.latLng(puntos[0].c).toBounds(puntos[0].r * 3.2)); return; }
+
+    const tarjeta = (p: P) => `<a class="mp" href="${esc(p.url)}">${p.foto ? `<img src="${esc(p.foto)}" alt="">` : ''}<span><b>${esc(p.precio)}</b><span>${esc(p.t)}</span><small>${esc(p.d)}</small></span></a>`;
+    const capa = L.layerGroup().addTo(map);
+    // Las que caen juntas en pantalla se agrupan en un número; al tocarlo se acerca o, si ya no se separan, salen en lista.
+    const grupos = () => {
+      capa.clearLayers();
+      const g: { x: L.Point; ps: P[] }[] = [];
+      for (const p of puntos) { const x = map.latLngToLayerPoint(p.c), y = g.find((q) => Math.abs(q.x.x - x.x) < 84 && Math.abs(q.x.y - x.y) < 44); if (y) y.ps.push(p); else g.push({ x, ps: [p] }); }
+      for (const { ps } of g) {
+        const n = ps.length, centro = L.latLngBounds(ps.map((p) => p.c)).getCenter();
+        const m = L.marker(n > 1 ? centro : ps[0].c, { alt: n > 1 ? `${n} propiedades` : `${ps[0].t}, ${ps[0].precio}`, icon: L.divIcon({ className: '', iconSize: [0, 0], html: `<span class="mpin${n > 1 ? ' mg' : ''}">${n > 1 ? n : esc(ps[0].corto)}</span>` }) }).addTo(capa);
+        const lista = () => L.popup({ maxWidth: 290, minWidth: 250, maxHeight: 330, autoPanPadding: [16, 16] }).setLatLng(m.getLatLng()).setContent(ps.map(tarjeta).join('')).openOn(map);
+        m.on('click', () => { if (n === 1 || map.getZoom() >= 16) lista(); else map.fitBounds(L.latLngBounds(ps.map((p) => p.c)).pad(0.35), { maxZoom: Math.max(map.getZoom() + 2, 14) }); });
+      }
+    };
+    map.on('zoomend', grupos);
+    // Se abre en Sanxenxo y alrededores; las demás se ven al alejar
+    const cerca = puntos.filter((p) => p.c[0] > 42.36 && p.c[0] < 42.54 && p.c[1] < -8.7);
+    map.fitBounds(L.latLngBounds((cerca.length ? cerca : puntos).map((p) => p.c)), { padding: [40, 40] });
+    grupos();
+    document.querySelector('.mapa-todas')?.addEventListener('click', () => map.fitBounds(L.latLngBounds(puntos.map((p) => p.c)), { padding: [40, 40] }));
+  };
+  const ob = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { ob.unobserve(e.target); void pinta(e.target as HTMLElement); } }), { rootMargin: '300px' });
+  document.querySelectorAll<HTMLElement>('.mapa[data-mapa]').forEach((el) => ob.observe(el));
+</script>

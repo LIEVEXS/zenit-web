@@ -7,7 +7,7 @@ import semillaArts from '../data/seed/articulos.json';
 import artsIdioma from '../data/articulos-idioma.json';
 import semillaSegs from '../data/seed/seguros.json';
 import semillaAjustes from '../data/seed/ajustes.json';
-import { coordsAprox } from './geo';
+import { zonaMapa } from './geo';
 
 const PROJECT = import.meta.env.SANITY_PROJECT_ID as string | undefined;
 const DATASET = (import.meta.env.SANITY_DATASET as string | undefined) || 'production';
@@ -36,7 +36,7 @@ function desdeSemilla(): Contenido {
     fotos: (p.fotos as { n: number; w: number; h: number }[]).map((f) => fotoLocal(p.ref, f.n, f.w, f.h)),
     videos: p.videos ?? [],
     energia: leerEnergia(p.energia),
-    coords: coordsAprox(p),
+    ...zonaMapa(p),
   }));
   const byRef = Object.fromEntries(propiedades.map((p) => [p.ref, p]));
   const seguros: Seguro[] = (semillaSegs as any[]).map((s) => ({
@@ -66,7 +66,7 @@ async function desdeSanity(): Promise<Contenido> {
       "id": _id, ref, tipo, operacion, estado, destacado, orden, titulo, gancho, entradilla, lomejor, descripcion, lugar, municipio, provincia,
       "precio": select(ocultarPrecio == true => null, precio), garaje, trastero, alturas, tour360,
       "tours": tours[]{ _type, url, titulo, "foto": asset->url },
-      superficie, superficieParcela, dormitorios, banos, anoConstruccion, caracteristicas, tipoNegocio, subtipo, energia, urlAnterior, fechaPublicacion, ubicacion,
+      superficie, superficieParcela, dormitorios, banos, anoConstruccion, caracteristicas, tipoNegocio, subtipo, energia, urlAnterior, fechaPublicacion, ubicacion, planta,
       "fotos": fotos[]{ ..., asset->{ _id, url, metadata { dimensions } } },
       video, "videos": videos[]{ _type, url, titulo, "archivo": asset->{ url, mimeType } }
     },
@@ -111,7 +111,8 @@ async function desdeSanity(): Promise<Contenido> {
     tours: leerTours(p),
     fechaPublicacion: p.fechaPublicacion ?? '',
     ubicacion: p.ubicacion ?? null,
-    coords: coordsAprox({ ref: p.ref, lugar: p.lugar, municipio: p.municipio, ubicacion: p.ubicacion ?? null }),
+    planta: p.planta ?? null,
+    ...zonaMapa({ ref: p.ref, lugar: p.lugar, municipio: p.municipio, ubicacion: p.ubicacion ?? null }),
   }));
   const articulos: Articulo[] = (r.articulos ?? []).map((a: any) => ({ ...a, cuerpo: splitText(a.cuerpo), portada: foto(a.portada) }));
   const seguros: Seguro[] = (r.seguros ?? []).map((s: any) => ({ ...s, foto: foto(s.foto) }));

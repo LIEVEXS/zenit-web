@@ -21,6 +21,7 @@ const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
     <a href={href(lang)}>{t(lang, 'inicio')}</a>
     <a href={href(lang, 'comprar')}>{t(lang, 'comprar')}</a>
     <div class="sub">{TIPOS.map((x) => <a href={hrefTipo(lang, x)}>{t(lang, TIPO_SLUG[x])} <i>{counts[x]}</i></a>)}<a href={href(lang, 'zonas', 'portonovo')}>{t(lang, 'zona_portonovo')}</a></div>
+    {lang === 'es' && <a href="/es/mapa/">Mapa</a>}
     <a href={href(lang, 'alquiler')}>{ALQ[lang].menu}</a>
     <a href={href(lang, 'vender')} set:html={t(lang, 'publica_b')}></a>
     <a href={href(lang, 'servicios')}>{t(lang, 'servicios')}</a>

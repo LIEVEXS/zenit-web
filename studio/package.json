@@ -19,12 +19,14 @@
     "@sanity/locale-es-es": "^1",
     "@sanity/ui": "^4.4.16",
     "@sanity/vision": "^6.27.0",
+    "leaflet": "^1.9.4",
     "react": "^19",
     "react-dom": "^19",
     "sanity": "^6.27.0",
     "styled-components": "^6"
   },
   "devDependencies": {
+    "@types/leaflet": "^1.9.23",
     "@types/node": "^26.6.11",
     "typescript": "^5"
   }

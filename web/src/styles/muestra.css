@@ -461,3 +461,33 @@ html.menu-3d .favp .dhead:not(#n){justify-content:flex-start;margin-bottom:10px}
 @media (max-width:379px){.fav-t{width:46px;padding:0}.fav-t span{display:none}}
 @media (max-width:899px){.fbody .fav-t{top:26px}.fbody>.fav-t+.eyebrow{padding-top:32px;padding-right:130px}}
 @media (min-width:900px){.fav-t{top:0}}
+
+/* Mapa (Rafa, 28/12/2026) */
+.mapa{position:relative;z-index:0;isolation:isolate;overflow:hidden;border-radius:24px;background:#E8E8ED}
+.mapa-w.ficha .mapa{height:320px}
+.mapa-w.todas .mapa{height:max(420px,calc(100svh - 270px))}
+.mapa-n{margin:12px 2px 0;font-size:15px;line-height:1.45;color:#5C5C62}
+.mapaf{margin-top:34px}
+.mapa-p{padding-bottom:56px}
+.mapa-h{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0 16px}
+.mapa-h h1{margin:0}
+.mapa-h .btn:not(#n){width:auto;height:46px;padding:0 20px;font-size:16px}
+.mpin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;height:36px;padding:0 13px;border-radius:999px;background:#FF4800;color:#111;font:700 15px/1 var(--serif);white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.28);cursor:pointer}
+.mpin.mg{min-width:44px;height:44px;padding:0 8px;background:#1D1D1F;color:#fff;font-size:17px}
+.leaflet-marker-icon:focus-visible{outline:none}
+.leaflet-marker-icon:focus-visible .mpin{outline:3px solid #1D1D1F;outline-offset:3px}
+.leaflet-container{font:15px/1.4 var(--serif)}
+.leaflet-popup-content-wrapper:not(#n){border-radius:20px;padding:0;overflow:hidden}
+.leaflet-popup-content:not(#n){margin:0;font-size:15px;line-height:1.3}
+.leaflet-container a.leaflet-popup-close-button:not(#n){top:8px;right:8px;z-index:2;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.94);color:#1D1D1F;font:400 24px/34px var(--serif)}
+.mp:not(#n){display:block;color:#1D1D1F;text-decoration:none}
+.mp+.mp{border-top:1px solid var(--line)}
+.mp img{display:block;width:100%;height:140px;object-fit:cover}
+.mp>span{display:block;padding:12px 16px 15px}
+.mp b{display:block;font-size:20px;letter-spacing:-.02em}
+.mp span span{display:block;margin-top:3px}
+.mp small{display:block;margin-top:5px;font-size:13.5px;color:#5C5C62}
+.leaflet-bar:not(#n){border:0;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.18)}
+.leaflet-bar a:not(#n){width:42px;height:42px;font:400 22px/42px var(--serif);color:#1D1D1F}
+@media (max-width:639px){.con-ficha .leaflet-control-zoom{display:none}}
+.leaflet-tile-pane{filter:saturate(.55) brightness(1.04)}

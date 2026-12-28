@@ -14,8 +14,7 @@
 /aviso_legal.php  /es/aviso-legal/  301
 /blog.php  /es/blog/  301
 
-# Mapa eliminado el 18/12/2026: sus direcciones van a Comprar
-/es/mapa/  /es/comprar/  301
+# El mapa vuelve el 28/12/2026, solo en español: en los demás idiomas va a Comprar
 /en/mapa/  /en/comprar/  301
 /fr/mapa/  /fr/comprar/  301
 /de/mapa/  /de/comprar/  301
