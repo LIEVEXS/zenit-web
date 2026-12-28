@@ -13,5 +13,5 @@ if (p.dormitorios) items.push({ i: 'bed', v: String(p.dormitorios), title: t(lan
 if (p.banos) items.push({ i: 'bath', v: String(p.banos), title: t(lang, 'banos_l') });
 ---
 {items.length > 0 && (
-  <ul class="dets">{items.map((x) => <li title={x.title}><Icon name={x.i} size={16} /><span>{x.v}</span></li>)}</ul>
+  <ul class="dets">{items.map((x) => <li class={`d-${x.i}`} title={x.title}><Icon name={x.i} size={16} /><span>{x.v}</span></li>)}</ul>
 )}

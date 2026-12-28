@@ -9,6 +9,7 @@ import Footer from '../components/Footer.astro';
 import BottomBar from '../components/BottomBar.astro';
 import Icon from '../components/Icon.astro';
 import Cookies from '../components/Cookies.astro';
+import Favoritos from '../components/Favoritos.astro';
 import { getContenido } from '../lib/cms';
 import { LANGS, type Lang, type Propiedad } from '../lib/types';
 import { href, OG_LOCALE, WA_MSG, soloEn, switchLang, t } from '../lib/i18n';
@@ -97,6 +98,7 @@ const esPortada = Astro.url.pathname.replace(/\/$/, '') === href(lang).replace(/
 </div>
 <Menu lang={lang} ajustes={aj} />
 <BottomBar lang={lang} ajustes={aj} prop={prop} seguros={Astro.url.pathname.includes('/seguros/')} />
+{lang === 'es' && <Favoritos whatsapp={aj.whatsapp} />}
 {lang === 'es' && <Cookies />}
 <script src="../scripts/site.ts"></script>
 </body>

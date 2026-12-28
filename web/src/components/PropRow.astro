@@ -1,5 +1,6 @@
 ---
 import Detalles from './Detalles.astro';
+import Fav from './Fav.astro';
 import type { Lang, Propiedad } from '../lib/types';
 import { hrefProp, lugar, ml, precioDe, slug, t, tipoDe } from '../lib/i18n';
 interface Props { lang: Lang; p: Propiedad; primera?: boolean }
@@ -7,7 +8,7 @@ const { lang, p, primera = false } = Astro.props;
 const f = p.fotos[0];
 const vendido = p.estado === 'vendido';
 ---
-<a class={`row ${p.tipo} z-${slug(p.municipio)}${vendido ? ' vendido' : ''}`} href={hrefProp(lang, p)} data-ref={p.ref}>
+<div class={`row ${p.tipo} z-${slug(p.municipio)}${vendido ? ' vendido' : ''}`} data-ref={p.ref}><a class="rl" href={hrefProp(lang, p)}>
   {f ? (
     <div class="ph"><img src={f.src} srcset={`${f.src} 800w, ${f.big} 1600w`} sizes="(min-width:900px) 560px, 45vw" width={f.w} height={f.h} alt={`${ml(p.titulo, lang)} · Inmobiliaria Zenit`} loading={primera ? 'eager' : 'lazy'} fetchpriority={primera ? 'high' : undefined}>{vendido && <b class="badge sold">{t(lang, 'vendido')}</b>}</div>
   ) : (
@@ -19,4 +20,4 @@ const vendido = p.estado === 'vendido';
     <div class="ti">{ml(p.gancho, lang) || ml(p.titulo, lang)}</div>
     <Detalles lang={lang} p={p} conLugar={false} />
   </div>
-</a>
+</a>{!vendido && <Fav lang={lang} ref_={p.ref} titulo={ml(p.gancho, lang) || ml(p.titulo, lang)} />}</div>

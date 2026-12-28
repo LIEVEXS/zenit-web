@@ -3,6 +3,7 @@
 // y pie negro con la zona y los datos (sin mapa desde el 18/12/2026).
 // Sin la etiqueta del tipo sobre la foto: el tipo ya se lee en el titular y en la ficha.
 import Icon from './Icon.astro';
+import Fav from './Fav.astro';
 import type { Lang, Propiedad } from '../lib/types';
 import { hrefProp, lugar, ml, num, precioDe, t } from '../lib/i18n';
 interface Props { lang: Lang; p: Propiedad; primera?: boolean }
@@ -36,12 +37,13 @@ if (p.banos) datos.push({ i: 'bath', v: String(p.banos), title: t(lang, 'banos_l
   ) : (
     <a class="ph nop" href={url} tabindex="-1"><span>{t(lang, 'fotos_prox')}</span></a>
   )}
+  <Fav lang={lang} ref_={p.ref} titulo={tit} />
   <a class="cb" href={url}>
     <span class="price">{precioDe(p, lang)}</span>
     <span class="ti">{tit}</span>
   </a>
   <div class="cf">
     <span class="cf-loc"><Icon name="pin" size={16} /><span>{lugar(p)}</span></span>
-    {datos.length > 0 && <ul class="cf-d">{datos.map((x) => <li title={x.title}><Icon name={x.i} size={15} /><span>{x.v}</span></li>)}</ul>}
+    {datos.length > 0 && <ul class="cf-d">{datos.map((x) => <li class={`d-${x.i}`} title={x.title}><Icon name={x.i} size={15} /><span>{x.v}</span></li>)}</ul>}
   </div>
 </article>

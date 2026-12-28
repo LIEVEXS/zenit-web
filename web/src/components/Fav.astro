@@ -1,0 +1,8 @@
+---
+// Corazón para guardar una propiedad en favoritos. Lo mueve Favoritos.astro. De momento, solo en español.
+import Icon from './Icon.astro';
+import type { Lang } from '../lib/types';
+interface Props { lang: Lang; ref_: string; titulo: string; texto?: boolean }
+const { lang, ref_, titulo, texto = false } = Astro.props;
+---
+{lang === 'es' && <button type="button" class:list={['fav', { 'fav-t': texto }]} data-fav={ref_} aria-pressed="false" aria-label={`Guardar en favoritos: ${titulo}`}><Icon name="fav" size={22} />{texto && <span>Guardar</span>}</button>}

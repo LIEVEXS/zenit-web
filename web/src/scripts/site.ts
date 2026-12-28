@@ -178,18 +178,23 @@ document.querySelectorAll<HTMLFormElement>('form.refsearch').forEach((rs) => {
 {
   const raiz = document.documentElement;
   const lienzo = document.getElementById('lienzo');
-  const cajon = document.getElementById('menu');
+  const menu = document.getElementById('menu');
+  const favs = document.getElementById('favoritos'); // sale por la izquierda y la página gira a la derecha
+  const bfav = document.querySelector<HTMLElement>('.b-fav');
   const barra = document.querySelector<HTMLElement>('.bar');
   const mas = document.querySelector<HTMLElement>('.b-mas');
-  if (lienzo && cajon) {
+  if (lienzo && menu) {
     let y = 0, abierto = false, origen: HTMLElement | null = null, fin = 0;
     const suelta = () => {
-      raiz.classList.remove('menu-3d');
+      raiz.classList.remove('menu-3d', 'lado-f');
       lienzo.style.width = '';
       scrollTo({ top: y, behavior: 'instant' as ScrollBehavior });
     };
     const abrir = (b: HTMLElement) => {
       if (abierto) return;
+      const aFavs = b.getAttribute('href') === '#favoritos' && !!favs, cajon = aFavs ? favs! : menu;
+      if (raiz.classList.contains('menu-3d') && raiz.classList.contains('lado-f') !== aFavs) { clearTimeout(fin); suelta(); }
+      raiz.classList.toggle('lado-f', aFavs);
       const seguia = raiz.classList.contains('menu-3d');
       clearTimeout(fin);
       abierto = true; origen = barra?.contains(b) && mas?.offsetWidth ? mas : b;
@@ -201,7 +206,7 @@ document.querySelectorAll<HTMLFormElement>('form.refsearch').forEach((rs) => {
         void lienzo.offsetWidth;
       }
       raiz.classList.add('menu-ab');
-      lienzo.inert = true; if (barra) barra.inert = true;
+      lienzo.inert = true; if (barra) barra.inert = true; if (bfav) bfav.inert = true;
       history.pushState({ menu: 1 }, '');
       cajon.tabIndex = -1; cajon.focus({ preventScroll: true });
     };
@@ -209,18 +214,18 @@ document.querySelectorAll<HTMLFormElement>('form.refsearch').forEach((rs) => {
       if (!abierto) return;
       abierto = false;
       raiz.classList.remove('menu-ab');
-      lienzo.inert = false; if (barra) barra.inert = false;
+      lienzo.inert = false; if (barra) barra.inert = false; if (bfav) bfav.inert = false;
       fin = window.setTimeout(() => { suelta(); origen?.focus({ preventScroll: true }); }, REDUCE ? 0 : 560);
     };
     const pide = () => { if (history.state?.menu) history.back(); else cerrar(); };
     document.addEventListener('click', (e) => {
       const el = e.target as HTMLElement;
-      const b = el.closest<HTMLElement>('a[href="#menu"]');
+      const b = el.closest<HTMLElement>('a[href="#menu"], a[href="#favoritos"]');
       if (b) { e.preventDefault(); abrir(b); return; }
-      if (abierto && (el.closest('.drawer .close') || !el.closest('.drawer'))) { e.preventDefault(); pide(); }
+      if (abierto && (el.closest('.drawer .close') || !e.composedPath().some((x) => x === menu || x === favs))) { e.preventDefault(); pide(); }
     });
     addEventListener('popstate', cerrar);
-    addEventListener('keydown', (e) => { if (e.key === 'Escape' && abierto) pide(); });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && abierto && !document.querySelector('dialog[open]')) pide(); });
     addEventListener('resize', () => { if (abierto) lienzo.style.width = raiz.clientWidth + 'px'; });
     // Al volver a esta página con «atrás», el menú no se queda abierto
     addEventListener('pageshow', (e) => { if (e.persisted && abierto) { cerrar(); clearTimeout(fin); suelta(); } });

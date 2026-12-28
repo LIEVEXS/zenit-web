@@ -3,6 +3,7 @@ import Base from '../../../layouts/Base.astro';
 import Booking from '../../../components/Booking.astro';
 import Caracteristicas from '../../../components/Caracteristicas.astro';
 import Galeria from '../../../components/Galeria.astro';
+import Fav from '../../../components/Fav.astro';
 import Videos from '../../../components/Videos.astro';
 import Tours from '../../../components/Tours.astro';
 import Icon from '../../../components/Icon.astro';
@@ -65,6 +66,7 @@ const metaDesc = `${precioDe(p, lang)} · ${lugar(p)}${sp.length ? ' · ' + sp.m
       <Galeria lang={lang} fotos={p.fotos} titulo={titulo} />
     </div>
     <div class="fbody">
+      {!vendido && <Fav lang={lang} ref_={p.ref} titulo={gancho} texto />}
       <div class="eyebrow">{tipoDe(p, lang)} · {lugar(p)}{p.operacion === 'alquiler' ? ' · ' + t(lang, 'alquilar') : ''}</div>
       <div class={`pr${vendido ? ' sold' : ''}`}>{vendido ? t(lang, 'vendido') : precioDe(p, lang)}</div>
       <h1>{gancho}</h1>

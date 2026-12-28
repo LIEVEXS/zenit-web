@@ -1,0 +1,120 @@
+---
+// Favoritos (Rafa, 28/12/2026): se marcan con el corazón, sin cuenta ni registro. El botón de abajo a la izquierda solo existe si hay alguno.
+// La lista sale por la izquierda y la página gira hacia la derecha (site.ts). Se pueden comparar y mandar por WhatsApp:
+// quien abre el enlace ve la misma lista. Se guardan en una cookie propia (zenit_fav, 6 meses), sin datos personales.
+import Icon from './Icon.astro';
+interface Props { whatsapp: string }
+const { whatsapp } = Astro.props;
+---
+<a class="b-fav" href="#favoritos" hidden><Icon name="fav" size={22} /><span class="bf-t">Favoritos</span><b>0</b></a>
+<div class="drawer favp" id="favoritos" data-wa={whatsapp} aria-label="Favoritos" hidden><div class="dwrap">
+  <div class="dhead"><a class="close" href="#top">Cerrar</a></div>
+  <h2>Favoritos</h2>
+  <p class="fv-av" role="status" hidden></p>
+  <ul class="fv-l"></ul>
+  <div class="fv-b">
+    <button type="button" class="btn ghost fv-cmp">Comparar</button>
+    <a class="btn wa fv-env" target="_blank" rel="noopener"><Icon name="wa" size={20} />Enviar la lista</a>
+    <a class="fv-preg" target="_blank" rel="noopener">Preguntar a Zenit por ellas</a>
+  </div>
+  <dialog class="cmp" aria-label="Comparar favoritos">
+    <div class="cmp-h"><b>Comparar</b><button type="button" class="cmp-x">Cerrar</button></div>
+    <div class="cmp-s" tabindex="0"><table></table></div>
+    <p class="cmp-n">«—» quiere decir que la ficha no lo indica. Pregúntanos y te lo confirmamos.</p>
+  </dialog>
+</div></div>
+<script>
+  type P = { ref: string; url: string; foto: string | null; titulo: string; precio: number | null; precioTxt: string; tipo: string; solar: boolean; zona: string; estado: string; m2: number | null; parcela: number | null; dorm: number | null; banos: number | null; ano: number | null; cee: string | null; car: string[] };
+  const $ = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+  const panel = $('.favp'), boton = $('.b-fav'), lista = $('.fv-l'), aviso = $('.fv-av'), dlg = $<HTMLDialogElement>('.cmp'), tabla = $('.cmp table');
+  const VALE = /^[A-Za-z0-9-]{2,16}$/;
+  const lee = () => (document.cookie.match(/(?:^|; )zenit_fav=([^;]*)/)?.[1] ?? '').split('.').filter((r) => VALE.test(r));
+  const guarda = (r: string[]) => { document.cookie = `zenit_fav=${r.slice(0, 40).join('.')}; path=/; max-age=${r.length ? 15552000 : 0}; SameSite=Lax` + (location.protocol === 'https:' ? '; Secure' : ''); };
+  const el = (t: string, c = '', x = '') => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
+  const miles = (n: number) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const metros = (p: P) => (p.solar ? p.parcela || p.m2 : p.m2);
+  let datos: Promise<P[]> | null = null;
+  const pide = () => (datos ??= fetch('/es/favoritos.json').then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); }).catch((e) => { datos = null; throw e; }));
+
+  const marca = () => {
+    const f = lee();
+    document.querySelectorAll<HTMLButtonElement>('[data-fav]').forEach((b) => {
+      const v = f.includes(b.dataset.fav!); b.setAttribute('aria-pressed', String(v));
+      const s = b.querySelector('span'); if (s) s.textContent = v ? 'Guardada' : 'Guardar';
+    });
+    boton.hidden = !f.length; boton.querySelector('b')!.textContent = String(f.length);
+    boton.setAttribute('aria-label', `Ver favoritos: ${f.length}`);
+  };
+  const cambia = (ref: string) => { const f = lee(); guarda(f.includes(ref) ? f.filter((r) => r !== ref) : [...f, ref]); marca(); };
+  const di = (t: string) => { aviso.textContent = t; aviso.hidden = !t; };
+
+  const pinta = async () => {
+    let todas: P[];
+    try { todas = await pide(); } catch { lista.replaceChildren(); di('No hemos podido cargar la lista. Comprueba la conexión y vuelve a abrirla.'); return; }
+    const f = lee(), mias = f.map((r) => todas.find((p) => p.ref === r)).filter((p): p is P => !!p);
+    if (mias.length < f.length) { guarda(mias.map((p) => p.ref)); marca(); di('Alguna propiedad que guardaste ya no está en venta.'); }
+    lista.replaceChildren(...mias.map((p) => {
+      const li = el('li'), a = el('a') as HTMLAnchorElement; a.href = p.url;
+      if (p.foto) { const i = el('img') as HTMLImageElement; i.src = p.foto; i.alt = ''; i.loading = 'lazy'; a.append(i); } else a.append(el('i', 'sin'));
+      const d = el('span'); d.append(el('b', '', p.precioTxt), el('span', '', p.titulo),
+        el('small', '', [p.zona, metros(p) ? miles(metros(p)!) + ' m²' : '', p.dorm ? p.dorm + ' dorm.' : '', p.banos ? p.banos + (p.banos === 1 ? ' baño' : ' baños') : ''].filter(Boolean).join(' · ')));
+      a.append(d);
+      const x = el('button', 'fv-q', '×') as HTMLButtonElement; x.type = 'button'; x.setAttribute('aria-label', `Quitar de favoritos: ${p.titulo}`);
+      x.addEventListener('click', () => { cambia(p.ref); di(''); pinta(); panel.focus({ preventScroll: true }); });
+      li.append(a, x); return li;
+    }));
+    if (!mias.length) di('No tienes favoritos. Toca el corazón de una propiedad para guardarla aquí.');
+    $('.fv-b').hidden = !mias.length; $('.fv-cmp').hidden = mias.length < 2;
+    const enlace = `${location.origin}/es/#fav=${mias.map((p) => p.ref).join('.')}`;
+    const lineas = mias.map((p) => `• ${p.titulo} · ${p.precioTxt}`).join('\n');
+    $<HTMLAnchorElement>('.fv-env').href = 'https://wa.me/?text=' + encodeURIComponent(`Mira estas propiedades de Inmobiliaria Zenit:\n${lineas}\n\nVer la lista: ${enlace}`);
+    $<HTMLAnchorElement>('.fv-preg').href = `https://wa.me/${panel.dataset.wa}?text=` + encodeURIComponent(`Hola, me interesan estas propiedades de vuestra web:\n${mias.map((p) => `• Ref. ${p.ref}: ${p.titulo}`).join('\n')}`);
+    compara(mias);
+  };
+
+  // Comparación: una columna por propiedad y cada dato en su fila. Solo salen las filas que alguna tiene.
+  const compara = (ps: P[]) => {
+    const t = el('tbody');
+    const cab = el('tr'); ps.forEach((p) => { const td = el('td', 'c-c'), a = el('a') as HTMLAnchorElement; a.href = p.url; if (p.foto) { const i = el('img') as HTMLImageElement; i.src = p.foto; i.alt = ''; i.loading = 'lazy'; a.append(i); } a.append(el('span', '', p.titulo)); td.append(a); cab.append(td); }); t.append(cab);
+    const fila = (n: string, v: (p: P) => string | null, mejor?: { de: (p: P) => number | null; menor: boolean; dice: string }) => {
+      if (!ps.some((p) => v(p))) return;
+      const h = el('tr', 'c-n'), th = el('th') as HTMLTableCellElement; th.colSpan = ps.length; th.scope = 'colgroup'; th.append(el('span', '', n)); h.append(th);
+      const ns = mejor ? ps.map(mejor.de).filter((x): x is number => !!x) : [];
+      const top = mejor && ns.length > 1 && new Set(ns).size > 1 ? (mejor.menor ? Math.min(...ns) : Math.max(...ns)) : null;
+      const r = el('tr'); ps.forEach((p) => { const td = el('td', '', v(p) ?? '—'); if (top && mejor!.de(p) === top) { td.className = 'c-m'; td.append(el('small', '', mejor!.dice)); } r.append(td); });
+      t.append(h, r);
+    };
+    const pm = (p: P) => (p.precio && metros(p) ? p.precio / metros(p)! : null);
+    fila('Precio', (p) => p.precioTxt, { de: (p) => p.precio, menor: true, dice: 'el más bajo' });
+    fila('Metros', (p) => (metros(p) ? miles(metros(p)!) + ' m²' : null), { de: metros, menor: false, dice: 'la más grande' });
+    fila('Precio por metro', (p) => (pm(p) ? miles(pm(p)!) + ' €/m²' : null), { de: (p) => (pm(p) ? Math.round(pm(p)!) : null), menor: true, dice: 'el más bajo' });
+    fila('Dormitorios', (p) => (p.dorm ? String(p.dorm) : null)); fila('Baños', (p) => (p.banos ? String(p.banos) : null));
+    fila('Zona', (p) => p.zona); fila('Tipo', (p) => p.tipo);
+    fila('Parcela', (p) => (!p.solar && p.parcela ? miles(p.parcela) + ' m²' : null)); fila('Año', (p) => (p.ano ? String(p.ano) : null)); fila('Certificado energético', (p) => p.cee);
+    [...new Set(ps.flatMap((p) => p.car))].forEach((c) => fila(c, (p) => (p.car.includes(c) ? 'Sí' : null)));
+    tabla.style.setProperty('--n', String(ps.length)); tabla.replaceChildren(t);
+  };
+
+  document.addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-fav]');
+    if (b) { e.preventDefault(); e.stopPropagation(); cambia(b.dataset.fav!); b.classList.remove('late'); boton.classList.remove('late'); void b.offsetWidth; if (b.getAttribute('aria-pressed') === 'true') { b.classList.add('late'); boton.classList.add('late'); } }
+  }, true);
+  boton.addEventListener('click', () => { di(''); pinta(); });
+  $('.fv-cmp').addEventListener('click', () => { dlg.showModal(); $('.cmp-s').scrollTo(0, 0); });
+  $('.cmp-x').addEventListener('click', () => dlg.close());
+  addEventListener('popstate', () => { if (dlg.open) dlg.close(); });
+  addEventListener('pageshow', marca);
+  marca();
+
+  // Enlace recibido (#fav=REF.REF): se suman a los que ya hubiera y se abre la lista
+  const recibe = () => {
+    const m = location.hash.match(/^#fav=([A-Za-z0-9.-]{2,600})$/); if (!m) return;
+    const nuevas = m[1].split('.').filter((r) => VALE.test(r));
+    history.replaceState(null, '', location.pathname + location.search);
+    if (!nuevas.length) return;
+    guarda([...new Set([...lee(), ...nuevas])]); marca(); boton.click();
+    di(nuevas.length === 1 ? 'Te han enviado esta propiedad.' : `Te han enviado ${nuevas.length} propiedades.`);
+  };
+  if (document.readyState === 'complete') recibe(); else addEventListener('load', recibe);
+  addEventListener('hashchange', recibe);
+</script>
