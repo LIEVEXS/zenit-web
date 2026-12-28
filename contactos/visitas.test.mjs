@@ -107,3 +107,12 @@ test('la oficina no puede confirmar a una hora pasada ni tocar otros mensajes', 
   await enviar(env, { formulario: 'contacto', acepto: 'on', envio: 'envio-de-prueba-0003' });
   assert.equal((await oficina(env, { id: 'envio-de-prueba-0003', accion: 'anular' })).status, 404); assert.equal(JSON.parse(bd.prepare("SELECT datos FROM contactos WHERE id='envio-de-prueba-0003'").get().datos).estado, undefined);
 });
+test('pedida por WhatsApp: sin datos personales, sin correo, se ve en el panel y al confirmarla se ocupa la hora', async () => {
+  const { env, bd, correos } = entorno(); const { dias: [{ fecha, horas: [hora] }] } = await pedirHuecos(env); const wa = { via: 'whatsapp', referencia: 'P000337', fecha, hora };
+  assert.equal((await enviar(env, { ...wa, nombre: 'Persona Inventada' })).status, 200); assert.equal(correos.length, 0);
+  const f = bd.prepare('SELECT * FROM contactos').get(); assert.deepEqual([f.nombre, f.telefono, f.email, f.avisado_a, Boolean(f.avisado)], ['Cliente de WhatsApp', '', '', 'whatsapp', true]);
+  assert.equal((await enviar(env, { ...wa, referencia: '<b>' })).status, 400); assert.equal((await enviar(env, { ...wa, hora: '03:00' })).status, 409);
+  assert.equal((await enviar(env, { ...wa, calendario: '', nombre: '', telefono: '', email: '' })).status, 400, 'solo desde el calendario');
+  const { visitas: [v] } = await (await oficina(env)).json(); await oficina(env, { id: v.id, accion: 'confirmar' });
+  assert.ok(!horas((await pedirHuecos(env)).dias, fecha)?.includes(hora)); assert.equal((await enviar(env, wa)).status, 409);
+});

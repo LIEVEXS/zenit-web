@@ -491,3 +491,9 @@ html.menu-3d .favp .dhead:not(#n){justify-content:flex-start;margin-bottom:10px}
 .leaflet-bar a:not(#n){width:42px;height:42px;font:400 22px/42px var(--serif);color:#1D1D1F}
 @media (max-width:639px){.con-ficha .leaflet-control-zoom{display:none}}
 .leaflet-tile-pane{filter:saturate(.55) brightness(1.04)}
+
+/* Pedir visita por WhatsApp (Rafa, 28/12/2026) */
+.vis [hidden],.vis-ok[hidden]:not(#n){display:none!important}
+.vis:not(#n){display:block}
+.vis .vis-ok:not(#n){display:flex;align-items:center;justify-content:center;gap:9px;width:100%;height:56px;margin-top:16px;font-size:18px}
+.vis-n{margin:10px 2px 0;font-size:15px;line-height:1.4;color:#5C5C62;text-align:center}

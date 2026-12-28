@@ -326,3 +326,9 @@ if (suyo && suEnlace && suyo !== document.documentElement.lang && !desdeDentro) 
   x.addEventListener('click', () => caja.remove());
   caja.append(a, x); document.body.append(caja);
 }
+
+// Mientras el dominio oficial siga con la web antigua, los enlaces de compartir llevan a donde se está viendo la ficha.
+document.querySelectorAll<HTMLAnchorElement>('a[href^="https://wa.me/"]').forEach((a) => {
+  const oficial = enc('https://www.inmobiliariazenit.com');
+  if (a.href.includes(oficial)) a.href = a.href.replaceAll(oficial, enc(location.origin));
+});

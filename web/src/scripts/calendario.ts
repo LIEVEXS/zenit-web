@@ -1,5 +1,6 @@
-// Calendario para pedir visita en la ficha [27/12/2026]. Pide los huecos libres a /api/visitas al abrir el formulario y rellena
-// los campos «fecha» y «hora» de siempre. Si no hay conexión con los huecos, se queda el formulario normal. Solo en español por ahora.
+// Pedir visita en la ficha [28/12/2026, Rafa]: se elige día y hora entre los huecos libres (/api/visitas) y se confirma por WhatsApp,
+// sin pedir ningún dato. Al tocar el botón, la petición se apunta también en «Visitas» del panel, sin nombre ni teléfono, para que la
+// oficina la confirme y esa hora deje de ofrecerse. Si no se pueden leer los huecos, se eligen día y hora a mano. Solo en español.
 type Dia = { fecha: string; horas: string[] };
 const utc = (f: string) => new Date(f + 'T00:00:00Z');
 const largo = (f: string) => utc(f).toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).replace(',', '');
@@ -7,27 +8,34 @@ const mes = (f: string, o: 'long' | 'short') => utc(f).toLocaleDateString('es-ES
 const mas = (f: string, n: number) => new Date(utc(f).getTime() + n * 864e5).toISOString().slice(0, 10);
 const crea = <K extends keyof HTMLElementTagNameMap>(t: K, clase = '', txt = '') => { const e = document.createElement(t); if (clase) e.className = clase; if (txt) e.textContent = txt; return e; };
 
-document.querySelectorAll<HTMLElement>('.cal[data-cal]').forEach((caja) => {
-  const f = caja.closest('form')!, abre = caja.closest('details')!;
-  const fecha = f.elements.namedItem('fecha') as HTMLInputElement, hora = f.elements.namedItem('hora') as HTMLSelectElement;
-  const fila = f.querySelector<HTMLElement>('.brow')!, envia = f.querySelector<HTMLButtonElement>('button[type=submit]')!;
-  const marca = f.querySelector<HTMLInputElement>('input[name=calendario]')!;
+document.querySelectorAll<HTMLElement>('[data-vis]').forEach((f) => {
+  const caja = f.querySelector<HTMLElement>('.cal')!, abre = f.closest('details')!;
+  const fecha = f.querySelector<HTMLInputElement>('[name=fecha]')!, hora = f.querySelector<HTMLSelectElement>('[name=hora]')!;
+  const fila = f.querySelector<HTMLElement>('.brow')!, ok = f.querySelector<HTMLAnchorElement>('.vis-ok')!, nota = f.querySelector<HTMLElement>('.vis-n')!;
+  const { ref = '', titulo: casa = '', wa = '' } = f.dataset, sinHora = ok.href;
   const estado = crea('p', 'cal-est'); estado.setAttribute('role', 'status');
   const rejilla = crea('div', 'cal-dias'), tramos = crea('fieldset', 'cal-horas');
-  let dias: Dia[] = [], duracion = 60, turno = 0;
-  caja.append(rejilla, tramos, estado); tramos.hidden = true;
+  let dias: Dia[] = [], duracion = 60, turno = 0, elegido = '', apuntado = '';
+  caja.append(rejilla, tramos, estado); tramos.hidden = true; ok.hidden = true;
 
   const pon = (d: string, h: string) => {
-    fecha.value = d; hora.replaceChildren(new Option(h, h, true, true));
-    f.dispatchEvent(new Event('input', { bubbles: true }));
+    elegido = d && h ? `${d} ${h}` : ''; ok.hidden = nota.hidden = !elegido;
+    if (elegido) ok.href = `https://wa.me/${wa}?text=` + encodeURIComponent(`Hola, quiero visitar esta propiedad: ${casa} (ref. ${ref}).\nEl ${largo(d)} a las ${h}. ¿Me lo confirmáis?\n${location.origin}${location.pathname}`);
+    ok.querySelector('span')!.textContent = 'Confirmar por WhatsApp';
   };
+  ok.addEventListener('click', () => {
+    if (!elegido || apuntado === elegido || caja.hidden) return;
+    apuntado = elegido; const [d, h] = elegido.split(' ');
+    const datos = new URLSearchParams({ formulario: 'visita', via: 'whatsapp', calendario: '1', idioma: 'es', referencia: ref, propiedad: casa, fecha: d, hora: h });
+    void fetch('/api/contacto', { method: 'POST', body: datos, headers: { accept: 'application/json' }, keepalive: true }).catch(() => { apuntado = ''; });
+  });
   const hasta = (h: string) => { const m = +h.slice(0, 2) * 60 + +h.slice(3) + duracion; return String(Math.floor(m / 60) % 24).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
 
   const verHoras = (d: Dia) => {
     const leyenda = crea('legend', '', '¿A qué hora el ' + largo(d.fecha) + '?');
     tramos.replaceChildren(leyenda, ...d.horas.map((h) => {
       const l = crea('label'), r = crea('input'); r.type = 'radio'; r.name = 'tramo'; r.value = h;
-      r.addEventListener('change', () => { pon(d.fecha, h); estado.textContent = `Has elegido el ${largo(d.fecha)}, de ${h} a ${hasta(h)}.`; });
+      r.addEventListener('change', () => { pon(d.fecha, h); estado.textContent = `El ${largo(d.fecha)}, de ${h} a ${hasta(h)}.`; ok.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
       l.append(r, crea('span', '', `${h} – ${hasta(h)}`)); return l;
     }));
     tramos.hidden = false;
@@ -56,7 +64,7 @@ document.querySelectorAll<HTMLElement>('.cal[data-cal]').forEach((caja) => {
     rejilla.replaceChildren(titulo, ...cab, ...celdas);
   };
 
-  const carga = async (aviso = '') => {
+  const carga = async () => {
     const mio = ++turno;
     try {
       if (!dias.length) estado.textContent = 'Buscando días libres…';
@@ -66,24 +74,16 @@ document.querySelectorAll<HTMLElement>('.cal[data-cal]').forEach((caja) => {
       dias = j.dias; duracion = j.duracion || 60;
     } catch {
       if (mio !== turno) return;
-      // Sin huecos que enseñar: el formulario de siempre, con día y hora a mano.
-      caja.hidden = true; fila.hidden = false; fecha.required = true; marca.value = ''; return;
+      // Sin huecos que enseñar: día y hora a mano.
+      caja.hidden = true; fila.hidden = false; const hoy = new Date(Date.now() + 864e5).toISOString().slice(0, 10); fecha.min = hoy;
+      const lee = () => pon(fecha.value, hora.value); fecha.onchange = lee; hora.onchange = lee; return;
     }
-    fila.hidden = true; fecha.required = false; marca.value = '1'; caja.hidden = false; tramos.hidden = true; pon('', '');
-    if (dias.length) { pinta(); estado.textContent = aviso; envia.hidden = false; return; }
-    rejilla.replaceChildren(); envia.hidden = true;
-    estado.textContent = 'Ahora mismo no quedan días libres para pedir desde la web. Escríbenos por WhatsApp o llámanos y buscamos un hueco.';
+    tramos.hidden = true; pon('', '');
+    if (dias.length) { pinta(); estado.textContent = ''; return; }
+    rejilla.replaceChildren(); ok.href = sinHora; ok.hidden = false;
+    estado.textContent = 'Ahora mismo no quedan días libres para pedir desde la web. Escríbenos y buscamos un hueco.';
   };
 
-  fila.hidden = true; caja.hidden = false; fecha.required = false; // hasta saber los huecos, que no se vean las dos cosas
   const abrir = () => { if (abre.open && !turno) void carga(); };
   abre.addEventListener('toggle', abrir); abrir();
-  f.addEventListener('hueco', async () => { await carga('Ese hueco se acaba de ocupar. Elige otro, por favor.'); estado.scrollIntoView({ block: 'center' }); });
-  // Antes que el envío general (site.ts): sin día y hora no se manda nada.
-  f.addEventListener('submit', (e) => {
-    if (caja.hidden || (fecha.value && hora.value)) return;
-    e.preventDefault(); e.stopImmediatePropagation();
-    estado.textContent = tramos.hidden ? 'Elige primero un día del calendario.' : 'Elige también la hora.';
-    (tramos.hidden ? rejilla.querySelector<HTMLElement>('button') : tramos.querySelector<HTMLElement>('input'))?.focus();
-  }, { capture: true });
 });

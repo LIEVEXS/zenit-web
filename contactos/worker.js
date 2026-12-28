@@ -69,8 +69,13 @@ async function recibir(req, env, ctx) {
     datos: Object.fromEntries(DATOS.map((k) => [k, linea(d.get(k), 160)]).filter(([, v]) => v)),
     spam: linea(d.get('web'), 200) ? 1 : 0,
   };
-  if (!c.nombre || (c.telefono && !telOk(c.telefono)) || (c.email && !mailOk(c.email)) || (!c.telefono && !c.email)) return responder(req, idioma, 400, 'datos');
-  if (formulario === 'visita' && idioma === 'es' && !(c.telefono && c.email)) return responder(req, idioma, 400, 'visita');
+  // Pedida por WhatsApp (Rafa, 28/12/2026): sin nombre ni teléfono, que ya están en el chat. Solo desde el calendario y sin correo a la oficina.
+  const porWa = formulario === 'visita' && d.get('via') === 'whatsapp' && d.get('calendario') === '1';
+  if (porWa) {
+    if (!/^[A-Z]\d{6}$/.test(c.datos.referencia || '') || !/^\d{4}-\d\d-\d\d$/.test(c.datos.fecha || '') || !/^\d\d:\d\d$/.test(c.datos.hora || '')) return responder(req, idioma, 400, 'datos');
+    Object.assign(c, { nombre: 'Cliente de WhatsApp', telefono: '', email: '', mensaje: '' });
+  } else if (!c.nombre || (c.telefono && !telOk(c.telefono)) || (c.email && !mailOk(c.email)) || (!c.telefono && !c.email)) return responder(req, idioma, 400, 'datos');
+  if (!porWa && formulario === 'visita' && idioma === 'es' && !(c.telefono && c.email)) return responder(req, idioma, 400, 'visita');
   if (formulario !== 'visita' && !d.get('acepto')) return responder(req, idioma, 400, 'acepto');
 
   // Pedida desde el calendario: el hueco tiene que ser uno de los que se ofrecen. Sin calendario (otros idiomas o sin
@@ -93,7 +98,7 @@ async function recibir(req, env, ctx) {
       .bind(c.id, formulario, idioma, c.nombre, c.telefono, c.email, c.mensaje, JSON.stringify(c.datos), sitio, c.spam, ...extra).run();
     // Confirmada para otra persona en este mismo instante
     if (!r.meta.changes && extra.length && !(await env.DB.prepare('SELECT 1 AS si FROM contactos WHERE id=?').bind(c.id).first())) return responder(req, idioma, 409, 'ocupado');
-    if (r.meta.changes) ctx.waitUntil(Promise.allSettled([despertar(env), c.spam ? null : avisar(env, c)]));
+    if (r.meta.changes) ctx.waitUntil(Promise.allSettled([despertar(env), c.spam ? null : porWa ? env.DB.prepare("UPDATE contactos SET avisado=datetime('now'), avisado_a='whatsapp' WHERE id=?").bind(c.id).run() : avisar(env, c)]));
   } catch (e) {
     console.error('guardar', e?.message);
     return responder(req, idioma, 500, 'fallo');
