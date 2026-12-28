@@ -98,7 +98,11 @@ export function Direccion(props: ObjectInputProps) {
     if (!caja.current || mapa.current) return
     const map = L.map(caja.current, {center: SANXENXO, zoom: 13, maxZoom: 19, scrollWheelZoom: false})
     map.attributionControl.setPrefix(false)
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '© OpenStreetMap'}).addTo(map)
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
+      referrerPolicy: 'strict-origin-when-cross-origin', // el panel no manda su dirección y OpenStreetMap la exige
+    }).addTo(map)
     map.on('click', (e) => alMarcar.current({lat: e.latlng.lat, lng: e.latlng.lng}))
     mapa.current = {map, capa: L.layerGroup().addTo(map)}
     const ob = new ResizeObserver(() => map.invalidateSize())

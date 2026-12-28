@@ -78,7 +78,7 @@ export interface Propiedad {
   planta?: string | null;
   /** Centro del círculo de zona que calcula el panel (ya desplazado al azar). La dirección exacta no sale nunca del panel. */
   ubicacion?: { lat: number; lng: number } | null;
-  /** Radio en metros del círculo del mapa: 250 si la oficina ha puesto la dirección; más si solo se sabe la zona. */
+  /** Radio en metros del círculo del mapa: 250 si la oficina ha puesto la dirección; si solo se sabe la zona, el de lib/geo.ts. */
   radio: number;
   /** Centro del círculo del mapa. Nunca es la casa. */
   coords: [number, number] | null;
