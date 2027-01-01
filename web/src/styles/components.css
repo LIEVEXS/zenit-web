@@ -383,6 +383,9 @@ h2:after{content:"";display:block;width:56px;height:3px;border-radius:3px;backgr
 }
 /* Artículos del blog: listas, subapartados y negritas (18/12/2026) */
 .art h3{font-family:var(--serif);font-size:21px;font-weight:750;color:var(--ink);margin:22px 0 6px;line-height:1.25}
+.art-f{margin:26px 0}
+.art-f img{width:100%;height:auto;display:block;border-radius:14px}
+.art-f figcaption{margin-top:8px;font-size:14px;line-height:1.45;color:var(--mut)}
 .art ul{margin:10px 0 16px 0;padding-left:22px;display:grid;gap:6px}
 .art li{font-size:var(--fs-body);line-height:1.6;color:var(--txt)}
 .art li::marker{color:var(--or)}

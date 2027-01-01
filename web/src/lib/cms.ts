@@ -72,7 +72,7 @@ async function desdeSanity(): Promise<Contenido> {
       video, "videos": videos[]{ _type, url, titulo, "archivo": asset->{ url, mimeType } }
     },
     "articulos": *[_type == "articulo" && !(_id in path("drafts.**"))] | order(fecha desc) {
-      "slug": slug.current, categoria, fecha, lectura, titulo, extracto, cuerpo, "portada": portada{ ..., asset->{ _id, url, metadata { dimensions } } }
+      "slug": slug.current, categoria, fecha, lectura, titulo, extracto, cuerpo, "portada": portada{ ..., asset->{ _id, url, metadata { dimensions } } }, "fotos": fotos[]{ ..., asset->{ _id, url, metadata { dimensions } } }
     },
     "seguros": *[_type == "seguro" && !(_id in path("drafts.**"))] | order(orden asc) {
       orden, titulo, descripcion, palabraWhatsApp, enlaceTipo, "foto": foto{ ..., asset->{ _id, url, metadata { dimensions } } }
@@ -115,7 +115,7 @@ async function desdeSanity(): Promise<Contenido> {
     planta: p.planta ?? null,
     ...zonaMapa({ ref: p.ref, lugar: p.lugar, municipio: p.municipio, ubicacion: p.ubicacion ?? null }),
   }));
-  const articulos: Articulo[] = (r.articulos ?? []).map((a: any) => ({ ...a, cuerpo: splitText(a.cuerpo), portada: foto(a.portada) }));
+  const articulos: Articulo[] = (r.articulos ?? []).map((a: any) => ({ ...a, cuerpo: splitText(a.cuerpo), portada: foto(a.portada), fotos: (a.fotos ?? []).map(foto) }));
   const seguros: Seguro[] = (r.seguros ?? []).map((s: any) => ({ ...s, foto: foto(s.foto) }));
   const aj = r.ajustes ?? {};
   const destacada = propiedades.find((p) => p.destacado && p.fotos.length);

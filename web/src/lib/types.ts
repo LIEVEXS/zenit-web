@@ -100,6 +100,8 @@ export interface Articulo {
   lectura: ML;
   titulo: ML;
   extracto: ML;
+  /** Fotos dentro del texto: la línea «[1] pie» pinta la primera. */
+  fotos?: (Foto | null)[];
   /** Párrafos; una línea que empieza por "# " es un subtítulo. */
   cuerpo: MLList;
   portada: Foto | null;
