@@ -10,13 +10,13 @@ const lang = Astro.params.lang as Lang;
 const c = await getContenido();
 const aj = c.ajustes;
 const OFICINA: Record<Lang, string> = { es: 'Oficina', en: 'Office', fr: 'Agence', de: 'Büro', nl: 'Kantoor' };
-// Imágenes hechas por ordenador (Rafa, 01/01/2027): siempre con su aviso, no son fotos del local.
-const RECREACION: Record<Lang, { r: string; s: string; nota: string }> = {
-  es: { r: 'Recepción', s: 'Sala de reuniones', nota: 'Imágenes orientativas, hechas por ordenador.' },
-  en: { r: 'Reception', s: 'Meeting room', nota: 'Computer-generated images, for illustration only.' },
-  fr: { r: 'Accueil', s: 'Salle de réunion', nota: "Images d'illustration, créées par ordinateur." },
-  de: { r: 'Empfang', s: 'Besprechungsraum', nota: 'Computergenerierte Beispielbilder.' },
-  nl: { r: 'Receptie', s: 'Vergaderruimte', nota: 'Computerbeelden, ter illustratie.' },
+// Fotos de la oficina retocadas con IA; sin aviso por orden de Rafa (01/01/2027).
+const RECREACION: Record<Lang, { r: string; s: string }> = {
+  es: { r: 'Recepción', s: 'Sala de reuniones' },
+  en: { r: 'Reception', s: 'Meeting room' },
+  fr: { r: 'Accueil', s: 'Salle de réunion' },
+  de: { r: 'Empfang', s: 'Besprechungsraum' },
+  nl: { r: 'Receptie', s: 'Vergaderruimte' },
 };
 const rec = RECREACION[lang];
 const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
@@ -42,8 +42,7 @@ const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
       <a href={waUrl(aj.segurosWhatsapp, WA_MSG[lang].seg)}><Icon name="escudo" size={20} />{t(lang, 'seg_wa')}</a>
     </div>
     {aj.direccion && <figure class="ofi">
-      <div><img src="/oficina/recepcion.webp" alt={`${rec.r}. ${rec.nota}`} width="1344" height="756" loading="lazy" /><img src="/oficina/reuniones.webp" alt={`${rec.s}. ${rec.nota}`} width="1344" height="756" loading="lazy" /></div>
-      <figcaption>{rec.nota}</figcaption>
+      <div><img src="/oficina/recepcion.webp" alt={rec.r} width="1344" height="756" loading="lazy" /><img src="/oficina/reuniones.webp" alt={rec.s} width="1344" height="756" loading="lazy" /></div>
     </figure>}
     {!aj.direccion && <p class="note">{t(lang, 'con_note')}</p>}
 
@@ -88,7 +87,6 @@ const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
   .ofi{margin:28px 0 0}
   .ofi div{display:grid;gap:18px}
   .ofi img{display:block;width:100%;height:auto;border-radius:var(--r-2)}
-  .ofi figcaption{margin-top:10px;font-size:16px;color:var(--mut)}
   @media (min-width:900px){.ofi div{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (hover:hover){.ct-b:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}}
   @media (min-width:900px){.ct{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,2.2vw,56px)}.ct-tel{padding:32px;align-items:center}}
