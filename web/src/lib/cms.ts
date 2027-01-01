@@ -18,7 +18,8 @@ const TOKEN = import.meta.env.SANITY_READ_TOKEN as string | undefined;
 // cuando se cambie allí, esto sobra.
 const zona = (c: Contenido): Contenido => ({
   ...c,
-  ajustes: { ...c.ajustes, faq: c.ajustes.faq.map((q) => ({ ...q, respuesta: { ...q.respuesta, es: (q.respuesta.es || '').replace('desde Santiago hasta A Guarda', 'desde Pontevedra hasta Santiago de Compostela') } })) },
+  // Oficina reactivada (Rafa, 01/01/2027): si el panel no trae dirección, vale esta.
+  ajustes: { ...c.ajustes, direccion: c.ajustes.direccion || 'Rúa dos Mariñeiros, 3', faq: c.ajustes.faq.map((q) => ({ ...q, respuesta: { ...q.respuesta, es: (q.respuesta.es || '').replace('desde Santiago hasta A Guarda', 'desde Pontevedra hasta Santiago de Compostela') } })) },
 });
 let cache: Promise<Contenido> | null = null;
 export function getContenido(): Promise<Contenido> {

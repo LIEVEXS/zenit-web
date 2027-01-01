@@ -9,6 +9,16 @@ export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang 
 const lang = Astro.params.lang as Lang;
 const c = await getContenido();
 const aj = c.ajustes;
+const OFICINA: Record<Lang, string> = { es: 'Oficina', en: 'Office', fr: 'Agence', de: 'Büro', nl: 'Kantoor' };
+// Imágenes hechas por ordenador (Rafa, 01/01/2027): siempre con su aviso, no son fotos del local.
+const RECREACION: Record<Lang, { r: string; s: string; nota: string }> = {
+  es: { r: 'Recepción', s: 'Sala de reuniones', nota: 'Imágenes orientativas, hechas por ordenador.' },
+  en: { r: 'Reception', s: 'Meeting room', nota: 'Computer-generated images, for illustration only.' },
+  fr: { r: 'Accueil', s: 'Salle de réunion', nota: "Images d'illustration, créées par ordinateur." },
+  de: { r: 'Empfang', s: 'Besprechungsraum', nota: 'Computergenerierte Beispielbilder.' },
+  nl: { r: 'Receptie', s: 'Vergaderruimte', nota: 'Computerbeelden, ter illustratie.' },
+};
+const rec = RECREACION[lang];
 const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
 ---
 <Base lang={lang} title={`${t(lang, 'contacto')} · ${t(lang, 'con_h2')} · Inmobiliaria Zenit Sanxenxo`} description={ml(aj.sobre, lang)} activo="contacto">
@@ -28,9 +38,13 @@ const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
       </div>
     </div>
     <div class="ct-mas">
-      <address><b>{t(lang, 'l_of')}:</b> {aj.direccion ? aj.direccion + ', ' : ''}{aj.localidad || t(lang, 'of_v')}{aj.horario && ` · ${aj.horario}`}</address>
+      <address><b>{aj.direccion ? OFICINA[lang] : t(lang, 'l_of')}:</b> {aj.direccion ? aj.direccion + ', 36960 ' : ''}{aj.localidad || t(lang, 'of_v')}{aj.horario && ` · ${aj.horario}`}</address>
       <a href={waUrl(aj.segurosWhatsapp, WA_MSG[lang].seg)}><Icon name="escudo" size={20} />{t(lang, 'seg_wa')}</a>
     </div>
+    {aj.direccion && <figure class="ofi">
+      <div><img src="/oficina/recepcion.webp" alt={`${rec.r}. ${rec.nota}`} width="1344" height="756" loading="lazy" /><img src="/oficina/reuniones.webp" alt={`${rec.s}. ${rec.nota}`} width="1344" height="756" loading="lazy" /></div>
+      <figcaption>{rec.nota}</figcaption>
+    </figure>}
     {!aj.direccion && <p class="note">{t(lang, 'con_note')}</p>}
 
     <div class="about"><h2>{t(lang, 'con_form_h')}</h2><p>{t(lang, 'con_form_p')}</p></div>
@@ -71,6 +85,11 @@ const tel = (x: string) => 'tel:+34' + x.replace(/\s/g, '');
   .ct-mas address{font-style:normal}
   .ct-mas a{display:inline-flex;align-items:center;gap:8px;min-height:32px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
   .ct-mas :global(svg){color:var(--or)}
+  .ofi{margin:28px 0 0}
+  .ofi div{display:grid;gap:18px}
+  .ofi img{display:block;width:100%;height:auto;border-radius:var(--r-2)}
+  .ofi figcaption{margin-top:10px;font-size:16px;color:var(--mut)}
+  @media (min-width:900px){.ofi div{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (hover:hover){.ct-b:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}}
   @media (min-width:900px){.ct{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,2.2vw,56px)}.ct-tel{padding:32px;align-items:center}}
   @media (prefers-reduced-motion:reduce){.ct-b{transition:none}.ct-b:hover{transform:none}}
